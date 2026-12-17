@@ -77,7 +77,7 @@ void main() {
 			
 			object oPM1 = GetPartyMemberByIndex(1);
 			object oPM2 = GetPartyMemberByIndex(2);
-			location location1 = GetLocation(OBJECT_SELF);
+			location lLocation = GetLocation(OBJECT_SELF);
 			
 			if (GetIsObjectValid(oPM1))
 				{
@@ -91,7 +91,7 @@ void main() {
 			object oDoor1 = GetObjectByTag("k45_door_bast1", 0);
 			object oDoor2 = GetObjectByTag("k45_door_bast2", 0);
 			
-			CreateObject(OBJECT_TYPE_WAYPOINT, "g_lastlocal", location1);
+			CreateObject(OBJECT_TYPE_WAYPOINT, "g_lastlocal", lLocation);
 			DelayCommand(1.9, CombatEnd(OBJECT_SELF));
 			SetLocked(oDoor1, FALSE);
 			SetLocked(oDoor2, FALSE);
