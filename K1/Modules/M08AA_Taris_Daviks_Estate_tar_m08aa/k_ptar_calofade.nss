@@ -1,3 +1,5 @@
+#include "k_inc_utility"
+
 void FireExplosion(object oObject) {
 	
 	object oArea = GetArea(OBJECT_SELF);
