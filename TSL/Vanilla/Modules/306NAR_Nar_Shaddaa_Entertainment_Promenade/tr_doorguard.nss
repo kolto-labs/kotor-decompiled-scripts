@@ -1,5 +1,3 @@
-// Byte code does not match
-
 void main() {
 	object oEntering = GetEnteringObject();
 	if ((oEntering != GetPartyLeader())) {

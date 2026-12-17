@@ -7,7 +7,7 @@
 //:: Copyright (c) 2003 Bioware Corp.
 
 #include "k_inc_debug"
-#include "k_inc_utility"
+#include "k_inc_util_old"
 
 int StartingConditional()
 {

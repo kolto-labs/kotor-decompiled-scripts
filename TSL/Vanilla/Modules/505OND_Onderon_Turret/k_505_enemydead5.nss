@@ -1,5 +1,3 @@
-// Byte code does not match
-
 void main() {
 	SWMG_OnDeath();
 	SWMG_PlayAnimation(SWMG_GetPlayer(), "SithLoop05d", 1, 0, 1);

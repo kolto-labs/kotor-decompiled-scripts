@@ -10,7 +10,7 @@ void main() {
 	GN_SetSpawnInCondition(SW_FLAG_EVENT_ON_HEARTBEAT, TRUE);
 	GN_SetSpawnInCondition(SW_FLAG_EVENT_ON_DEATH, TRUE);
 	
-	DelayCommand(0.5, ExecuteScript("k_def_buff", OBJECT_SELF, -1));
+	DelayCommand(0.5, ExecuteScript("k_def_buff", OBJECT_SELF));
 	
 	if (GetTag(OBJECT_SELF) == "kas25_mandcomm")
 		{

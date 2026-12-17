@@ -10,5 +10,5 @@ void main() {
  	
 	SetLockOrientationInDialog(GetFirstPC(), TRUE);
  	
-	ExecuteScript("k_pman_player10", GetFirstPC(), -1);
+	ExecuteScript("k_pman_player10", GetFirstPC());
 }

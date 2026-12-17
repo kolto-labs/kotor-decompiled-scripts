@@ -20,5 +20,5 @@ void main() {
 	
 	UT_SetPlotBooleanFlag(GetObjectByTag("tar04_tpparty", 0), SW_PLOT_BOOLEAN_01, TRUE);
 	
-	ExecuteScript("k_act_cmusic_on", OBJECT_SELF, -1);
+	ExecuteScript("k_act_cmusic_on", OBJECT_SELF);
 }

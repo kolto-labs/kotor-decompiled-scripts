@@ -1,4 +1,4 @@
-#include "k_inc_utility"
+#include "k_inc_util_old"
 
 void PlaceNPC(string sTag, location lLocation) {
 	CreateObject(OBJECT_TYPE_CREATURE, sTag, lLocation, FALSE);
