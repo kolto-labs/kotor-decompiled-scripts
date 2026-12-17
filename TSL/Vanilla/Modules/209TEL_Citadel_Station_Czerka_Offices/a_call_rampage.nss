@@ -1,5 +1,3 @@
-// Byte code does not match
-
 // Globals
 	int intGLOB_1 = 1;
 	int intGLOB_2 = 2;
@@ -152,10 +150,10 @@ void main() {
 					AssignCommand(oNPC, ActionJumpToObject(GetObjectByTag("WP_player1", 0), 1));
 					AssignCommand(object7, ActionJumpToObject(GetObjectByTag("WP_player2", 0), 1));
 					AssignCommand(object9, ActionJumpToObject(GetObjectByTag("WP_player3", 0), 1));
-					vector struct2 = GetPositionFromLocation(GetLocation(GetObjectByTag("czerkam", 0)));
-					AssignCommand(oNPC, ActionDoCommand(SetFacingPoint(struct2)));
-					AssignCommand(object7, ActionDoCommand(SetFacingPoint(struct2)));
-					AssignCommand(object9, ActionDoCommand(SetFacingPoint(struct2)));
+					vector vFacingPoint = GetPositionFromLocation(GetLocation(GetObjectByTag("czerkam", 0)));
+					AssignCommand(oNPC, ActionDoCommand(SetFacingPoint(vFacingPoint)));
+					AssignCommand(object7, ActionDoCommand(SetFacingPoint(vFacingPoint)));
+					AssignCommand(object9, ActionDoCommand(SetFacingPoint(vFacingPoint)));
 					ActionResumeConversation();
 					object oWP_tiny_attack_1 = GetObjectByTag("WP_tiny_attack_1", 0);
 					AssignCommand(o203_t1n1, ActionForceMoveToObject(oWP_tiny_attack_1, 1, 1.0, 30.0));
@@ -211,9 +209,11 @@ void main() {
 				DestroyObject(o203_t1n1, 0.0, 0, 0.0, 0);
 				break;
 			case 7:
-				vector struct12 = GetPositionFromLocation(GetLocation(GetObjectByTag("203_t1n1", 0)));
-				AssignCommand(GetObjectByTag("dead_duck_1", 0), ActionDoCommand(SetFacingPoint(struct12)));
-				AssignCommand(GetObjectByTag("dead_duck_1", 0), SetLockOrientationInDialog(GetObjectByTag("dead_duck_1", 0), 1));
+				{
+					vector struct12 = GetPositionFromLocation(GetLocation(GetObjectByTag("203_t1n1", 0)));
+					AssignCommand(GetObjectByTag("dead_duck_1", 0), ActionDoCommand(SetFacingPoint(struct12)));
+					AssignCommand(GetObjectByTag("dead_duck_1", 0), SetLockOrientationInDialog(GetObjectByTag("dead_duck_1", 0), 1));
+				}
 				break;
 		}
 	}

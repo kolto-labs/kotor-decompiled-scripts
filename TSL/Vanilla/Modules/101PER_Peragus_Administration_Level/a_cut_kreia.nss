@@ -1,5 +1,3 @@
-// Byte code does not match
-
 void main() {
 	int nParam1 = GetScriptParameter(1);
 	switch (nParam1) {
@@ -31,9 +29,11 @@ void main() {
 			SetGlobalFadeIn(0.0, 1.5, 0.0, 0.0, 0.0);
 			break;
 		case 4:
-			vector struct2 = GetPositionFromLocation(GetLocation(GetObjectByTag("WP_bike", 0)));
-			AssignCommand(GetFirstPC(), SetFacingPoint(struct2));
-			AssignCommand(GetFirstPC(), ActionPlayAnimation(15, 1.0, (-1.0)));
+			{
+				vector vFacingPoint = GetPositionFromLocation(GetLocation(GetObjectByTag("WP_bike", 0)));
+				AssignCommand(GetFirstPC(), SetFacingPoint(vFacingPoint));
+				AssignCommand(GetFirstPC(), ActionPlayAnimation(15, 1.0, (-1.0)));
+			}
 			break;
 		case 5:
 			{

@@ -1,5 +1,3 @@
-// Byte code does not match
-
 // Prototypes
 string sub2(int intParam1);
 object sub1(int intParam1, string stringParam2);
@@ -79,11 +77,13 @@ void main() {
 			AssignCommand(GetObjectByTag("twindoor", 0), ActionOpenDoor(GetObjectByTag("twindoor", 0)));
 			break;
 		case 1:
-			AssignCommand(GetFirstPC(), ClearAllActions());
-			AssignCommand(GetFirstPC(), ActionJumpToObject(GetObjectByTag("WP_ATTON_CANTINA2a", 0), 1));
-			vector struct2 = GetPositionFromLocation(GetLocation(GetObjectByTag("bartender", 0)));
-			AssignCommand(GetFirstPC(), ActionDoCommand(SetFacingPoint(struct2)));
-			DelayCommand(1.0, SetLockOrientationInDialog(GetFirstPC(), 1));
+			{
+				AssignCommand(GetFirstPC(), ClearAllActions());
+				AssignCommand(GetFirstPC(), ActionJumpToObject(GetObjectByTag("WP_ATTON_CANTINA2a", 0), 1));
+				vector vFacingPoint = GetPositionFromLocation(GetLocation(GetObjectByTag("bartender", 0)));
+				AssignCommand(GetFirstPC(), ActionDoCommand(SetFacingPoint(vFacingPoint)));
+				DelayCommand(1.0, SetLockOrientationInDialog(GetFirstPC(), 1));
+			}
 			break;
 		case 2:
 			{
