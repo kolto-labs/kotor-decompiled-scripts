@@ -14,8 +14,8 @@ void main() {
 				object oP_kreia = GetObjectByTag("KreiaStuntman", 0);
 				AssignCommand(oP_kreia, ClearAllActions());
 				AssignCommand(oP_kreia, ActionJumpToObject(GetObjectByTag("MN_MEDLAB", 0), 1));
-				location location1 = GetLocation(GetObjectByTag("WP_KREIA_SPAWN1", 0));
-				oP_kreia = CreateObject(1, "p_kreia", location1, 0);
+				location lLocation = GetLocation(GetObjectByTag("WP_KREIA_SPAWN1", 0));
+				oP_kreia = CreateObject(1, "p_kreia", lLocation, 0);
 				ChangeToStandardFaction(oP_kreia, 5);
 				AssignCommand(oP_kreia, ClearAllActions());
 				AssignCommand(oP_kreia, ActionStartConversation(GetFirstPC(), "101kreia", 0, 0, 0, "", "", "", "", "", "", 0, 0xFFFFFFFF, 0xFFFFFFFF, 0));

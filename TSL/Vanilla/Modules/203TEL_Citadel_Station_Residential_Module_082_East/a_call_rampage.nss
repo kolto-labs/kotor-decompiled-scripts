@@ -142,18 +142,18 @@ void main() {
 				ActionPauseConversation();
 				{
 					object oNPC = GetPartyMemberByIndex(0);
-					object object7 = GetPartyMemberByIndex(1);
+					object oPartyMember = GetPartyMemberByIndex(1);
 					object object9 = GetPartyMemberByIndex(2);
 					AssignCommand(oNPC, ClearAllActions());
-					AssignCommand(object7, ClearAllActions());
+					AssignCommand(oPartyMember, ClearAllActions());
 					AssignCommand(object9, ClearAllActions());
 					AssignCommand(oNPC, ActionJumpToObject(GetObjectByTag("WP_player1", 0), 1));
-					AssignCommand(object7, ActionJumpToObject(GetObjectByTag("WP_player2", 0), 1));
+					AssignCommand(oPartyMember, ActionJumpToObject(GetObjectByTag("WP_player2", 0), 1));
 					AssignCommand(object9, ActionJumpToObject(GetObjectByTag("WP_player3", 0), 1));
-					vector vFacingPoint = GetPositionFromLocation(GetLocation(GetObjectByTag("czerkam", 0)));
-					AssignCommand(oNPC, ActionDoCommand(SetFacingPoint(vFacingPoint)));
-					AssignCommand(object7, ActionDoCommand(SetFacingPoint(vFacingPoint)));
-					AssignCommand(object9, ActionDoCommand(SetFacingPoint(vFacingPoint)));
+					vector struct2 = GetPositionFromLocation(GetLocation(GetObjectByTag("czerkam", 0)));
+					AssignCommand(oNPC, ActionDoCommand(SetFacingPoint(struct2)));
+					AssignCommand(oPartyMember, ActionDoCommand(SetFacingPoint(struct2)));
+					AssignCommand(object9, ActionDoCommand(SetFacingPoint(struct2)));
 					ActionResumeConversation();
 					object oWP_tiny_attack_1 = GetObjectByTag("WP_tiny_attack_1", 0);
 					AssignCommand(o203_t1n1, ActionForceMoveToObject(oWP_tiny_attack_1, 1, 1.0, 30.0));
@@ -210,8 +210,8 @@ void main() {
 				break;
 			case 7:
 				{
-					vector struct12 = GetPositionFromLocation(GetLocation(GetObjectByTag("203_t1n1", 0)));
-					AssignCommand(GetObjectByTag("dead_duck_1", 0), ActionDoCommand(SetFacingPoint(struct12)));
+					vector vFacingPoint = GetPositionFromLocation(GetLocation(GetObjectByTag("203_t1n1", 0)));
+					AssignCommand(GetObjectByTag("dead_duck_1", 0), ActionDoCommand(SetFacingPoint(vFacingPoint)));
 					AssignCommand(GetObjectByTag("dead_duck_1", 0), SetLockOrientationInDialog(GetObjectByTag("dead_duck_1", 0), 1));
 				}
 				break;
