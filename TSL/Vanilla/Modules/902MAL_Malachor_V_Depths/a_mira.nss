@@ -1,10 +1,8 @@
-// Byte code does not match
-
 // Prototypes
-void sub2();
-void sub1();
+void ReturnToRemote();
+void SwitchToPlayer();
 
-void sub2() {
+void ReturnToRemote() {
 	ApplyEffectToObject(0, EffectHeal(GetMaxHitPoints(GetFirstPC())), GetFirstPC(), 0.0);
 	SetMinOneHP(GetFirstPC(), 0);
 	DestroyObject(GetObjectByTag("Hanharr", 0), 0.0, 0, 0.0, 0);
@@ -12,7 +10,7 @@ void sub2() {
 	AssignCommand(GetFirstPC(), DelayCommand(0.5, StartNewModule("901MAL", "wp_remote_start", "", "", "", "", "", "")));
 }
 
-void sub1() {
+void SwitchToPlayer() {
 	SwitchPlayerCharacter((-1));
 }
 
@@ -31,15 +29,16 @@ void main() {
 		case 1:
 			DelayCommand(0.4, AssignCommand(oHanharr2, ActionMoveToLocation(GetLocation(GetWaypointByTag("wp_hanharr")), 0)));
 			break;
-		case 2:
-			object oPortcullis2 = GetObjectByTag("Portcullis1", 0);
-			DelayCommand(0.5, AssignCommand(oPortcullis2, ActionCloseDoor(oPortcullis2)));
-			DelayCommand(1.5, SetLocked(oPortcullis2, 1));
-			oPortcullis2 = GetObjectByTag("Portcullis2", 0);
-			DelayCommand(0.5, AssignCommand(oPortcullis2, ActionCloseDoor(oPortcullis2)));
-			DelayCommand(1.5, SetLocked(oPortcullis2, 1));
-			ChangeToStandardFaction(oHanharr2, 1);
-			break;
+		case 2: {
+				object oPortcullis = GetObjectByTag("Portcullis1", 0);
+				DelayCommand(0.5, AssignCommand(oPortcullis, ActionCloseDoor(oPortcullis)));
+				DelayCommand(1.5, SetLocked(oPortcullis, 1));
+				oPortcullis = GetObjectByTag("Portcullis2", 0);
+				DelayCommand(0.5, AssignCommand(oPortcullis, ActionCloseDoor(oPortcullis)));
+				DelayCommand(1.5, SetLocked(oPortcullis, 1));
+				ChangeToStandardFaction(oHanharr2, 1);
+				break;
+		}
 		case 3:
 			AssignCommand(oLeader, ActionDoCommand(SetFacing(180.0)));
 			AssignCommand(oHanharr2, ActionDoCommand(SetFacing(0.0)));
@@ -55,8 +54,8 @@ void main() {
 		case 6:
 			SetGlobalFadeOut(0.5, 2.0, 0.0, 0.0, 0.0);
 			SetFadeUntilScript();
-			AssignCommand(oHanharr2, DelayCommand(3.0, sub1()));
-			AssignCommand(oHanharr2, DelayCommand(3.2, sub2()));
+			AssignCommand(oHanharr2, DelayCommand(3.0, SwitchToPlayer()));
+			AssignCommand(oHanharr2, DelayCommand(3.2, ReturnToRemote()));
 			break;
 		case 7:
 			AssignCommand(oHanharr2, ActionMoveToObject(GetObjectByTag("wp_hanharr_end", 0), 0, 1.0));
