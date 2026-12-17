@@ -5,7 +5,7 @@ void main() {
 	int nUser = GetUserDefinedEventNumber();
 	if ((nUser == 1001)) {
 		object oNPC = GetPartyMemberByIndex(0);
-		object object3 = GetPartyMemberByIndex(1);
+		object oPartyMember = GetPartyMemberByIndex(1);
 		object object5 = GetPartyMemberByIndex(2);
 		if ((GetIsEnemy(oNPC, OBJECT_SELF) == 0)) {
 			if (((GetIsObjectValid(oNPC) == 1) && (GetDistanceToObject(oNPC) < 40.0))) {
@@ -14,9 +14,9 @@ void main() {
 				PlaySound("c_tach_bat1");
 			}
 			else {
-				if (((GetIsObjectValid(object3) == 1) && (GetDistanceToObject(object3) < 40.0))) {
+				if (((GetIsObjectValid(oPartyMember) == 1) && (GetDistanceToObject(oPartyMember) < 40.0))) {
 					ClearAllActions();
-					ActionMoveAwayFromObject(object3, 1, 40.0);
+					ActionMoveAwayFromObject(oPartyMember, 1, 40.0);
 					PlaySound("c_tach_bat1");
 				}
 				else {

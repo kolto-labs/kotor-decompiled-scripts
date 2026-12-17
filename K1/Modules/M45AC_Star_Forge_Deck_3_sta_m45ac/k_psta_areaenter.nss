@@ -7,8 +7,8 @@ void main() {
 	object oPC = GetFirstPC();
 	if ((((((GetGlobalNumber("G_FinalChoice") == 2) && (!GetIsObjectValid(oNearestSta_bastila))) && (!GetIsObjectValid(oNearestBastila))) && (!GetGlobalBoolean("STA_BASTSITH"))) && (GetEnteringObject() == oPC))) {
 		object oSta_way_bastila = GetObjectByTag("sta_way_bastila", 0);
-		location location1 = GetLocation(oSta_way_bastila);
-		DelayCommand(0.5, UT_CreateObject(1, "sta_bastila", location1));
+		location lLocation = GetLocation(oSta_way_bastila);
+		DelayCommand(0.5, UT_CreateObject(1, "sta_bastila", lLocation));
 		SetGlobalBoolean("STA_BASTSITH", 1);
 		Db_PostString("Bastila created", 10, 10, 5.0);
 	}

@@ -2,7 +2,7 @@
 
 void main() {
 	object oNPC = GetPartyMemberByIndex(1);
-	object object3 = GetPartyMemberByIndex(2);
+	object oPartyMember = GetPartyMemberByIndex(2);
 	object oK38a_way_party1 = GetObjectByTag("k38a_way_party1", 0);
 	object oK38a_way_party2 = GetObjectByTag("k38a_way_party2", 0);
 	object oPC = GetFirstPC();

@@ -2,7 +2,7 @@
 
 void main() {
 	object oSta_way_bastend = GetObjectByTag("sta_way_bastend", 0);
-	location location1 = GetLocation(oSta_way_bastend);
-	UT_CreateObject(1, "sta_bastila", location1);
+	location lLocation = GetLocation(oSta_way_bastend);
+	UT_CreateObject(1, "sta_bastila", lLocation);
 	DelayCommand(0.5, ActionMoveToObject(GetObjectByTag("sta_bastila", 0), 0, 1.0));
 }

@@ -1,6 +1,6 @@
 #include "k_inc_utility"
 
 void main() {
-	object object1 = GetLastOpenedBy();
-	AssignCommand(GetObjectByTag("tar08_davikguest02", 0), ActionStartConversation(object1, "", 0, 0, 1, "", "", "", "", "", ""));
+	object oOpener = GetLastOpenedBy();
+	AssignCommand(GetObjectByTag("tar08_davikguest02", 0), ActionStartConversation(oOpener, "", 0, 0, 1, "", "", "", "", "", ""));
 }

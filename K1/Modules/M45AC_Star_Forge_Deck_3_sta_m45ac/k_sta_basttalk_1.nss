@@ -6,7 +6,7 @@ void main() {
 	object oSta_way_party1 = GetObjectByTag("sta_way_party1", 0);
 	object oSta_way_party2 = GetObjectByTag("sta_way_party2", 0);
 	object oSta_bastila = GetObjectByTag("sta_bastila", 0);
-	location location1 = GetLocation(GetObjectByTag("STA_BAST_JUMP2", 0));
+	location lLocation = GetLocation(GetObjectByTag("STA_BAST_JUMP2", 0));
 	int int1 = (GetGlobalNumber("Sta_BastTalk") + 1);
 	SetGlobalNumber("Sta_BastTalk", int1);
 	Db_PostString(("Bast Talk=" + IntToString(int1)), 10, 10, 5.0);

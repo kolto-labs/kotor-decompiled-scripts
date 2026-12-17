@@ -2,7 +2,7 @@
 #include "k_inc_endgame"
 
 void main() {
-	location location1 = GetLocation(OBJECT_SELF);
+	location lLocation = GetLocation(OBJECT_SELF);
 	object oK45_door_bast1 = GetObjectByTag("k45_door_bast1", 0);
 	object oK45_door_bast2 = GetObjectByTag("k45_door_bast2", 0);
 	SetGlobalFadeOut(0.0, 0.0, 0.0, 0.0, 0.0);

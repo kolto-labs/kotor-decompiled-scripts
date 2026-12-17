@@ -3,14 +3,14 @@
 void main() {
 	SetPartyLeader(0xFFFFFFFF);
 	object oNPC = GetPartyMemberByIndex(1);
-	object object3 = GetPartyMemberByIndex(2);
+	object oPartyMember = GetPartyMemberByIndex(2);
 	if (GetIsObjectValid(oNPC)) {
 		RemovePartyMember(GetNPCConstant(GetTag(oNPC)));
 		DestroyObject(oNPC, 0.0, 0, 0.0, 0);
 	}
-	if (GetIsObjectValid(object3)) {
-		RemovePartyMember(GetNPCConstant(GetTag(object3)));
-		DestroyObject(object3, 0.0, 0, 0.0, 0);
+	if (GetIsObjectValid(oPartyMember)) {
+		RemovePartyMember(GetNPCConstant(GetTag(oPartyMember)));
+		DestroyObject(oPartyMember, 0.0, 0, 0.0, 0);
 	}
 	object oWP_KREIA_0 = GetWaypointByTag("WP_ATTON_0");
 	object object7 = SpawnAvailableNPC(0, GetLocation(oWP_KREIA_0));

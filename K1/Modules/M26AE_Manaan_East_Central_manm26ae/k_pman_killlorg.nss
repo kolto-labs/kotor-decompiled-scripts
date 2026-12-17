@@ -3,7 +3,7 @@
 void main() {
 	object oPC = GetFirstPC();
 	object oNPC = GetPartyMemberByIndex(1);
-	object object5 = GetPartyMemberByIndex(2);
+	object oPartyMember = GetPartyMemberByIndex(2);
 	object oMan_cut_soldier = GetObjectByTag("man_cut_soldier", 0);
 	object oLorgal = GetObjectByTag("Lorgal", 0);
 	vector struct2 = Vector(74.1193, 98.2838, 55.23);
@@ -21,8 +21,8 @@ void main() {
 	if (GetIsObjectValid(oNPC)) {
 		DelayCommand(4.3, AssignCommand(oNPC, PlayAnimation(100, 1.0, 0.0)));
 	}
-	if (GetIsObjectValid(object5)) {
-		DelayCommand(4.5, AssignCommand(object5, PlayAnimation(100, 1.0, 0.0)));
+	if (GetIsObjectValid(oPartyMember)) {
+		DelayCommand(4.5, AssignCommand(oPartyMember, PlayAnimation(100, 1.0, 0.0)));
 	}
 	DelayCommand(5.2, SetDialogPlaceableCamera(18));
 	DelayCommand(5.5, AssignCommand(oMan_cut_soldier, PlayAnimation(101, 1.0, 0.0)));

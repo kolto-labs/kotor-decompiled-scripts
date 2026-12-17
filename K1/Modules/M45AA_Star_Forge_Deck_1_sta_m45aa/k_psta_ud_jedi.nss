@@ -11,11 +11,11 @@ void main() {
 		string sTag = GetTag(OBJECT_SELF);
 		string string3 = GetStringRight(sTag, 1);
 		object object9 = GetNearestObjectByTag((("STA_RETURN" + string3) + "_WP"), OBJECT_SELF, 1);
-		location location1 = GetLocation(object9);
+		location lLocation = GetLocation(object9);
 		if ((((((!GetIsObjectValid(oSta45a_Sith01)) && (!GetIsObjectValid(oSta45a_Sith02))) && (!GetIsObjectValid(oSta45a_Sith03))) && (!GetIsObjectValid(oSta45a_Sith04))) || (((GetIsDead(oSta45a_Sith01) && GetIsDead(oSta45a_Sith02)) && GetIsDead(oSta45a_Sith03)) && GetIsDead(oSta45a_Sith04)))) {
 			if ((GetDistanceToObject(object9) > 1.0)) {
 				ClearAllActions();
-				ActionMoveToLocation(location1, 0);
+				ActionMoveToLocation(lLocation, 0);
 			}
 			else {
 				SetFacing(GetFacing(object9));

@@ -33,13 +33,13 @@ void main() {
 									ActionMoveToObject(oNearestSta_plc_captive2, 1, 1.0);
 									ActionCastFakeSpellAtObject(15, oNearestSta_plc_captive2, 0);
 									int nMaxHP = GetMaxHitPoints(OBJECT_SELF);
-									int int10 = GetCurrentHitPoints(OBJECT_SELF);
-									effect efHeal = EffectHeal((nMaxHP - int10));
+									int nCurrentHP = GetCurrentHitPoints(OBJECT_SELF);
+									effect efHeal = EffectHeal((nMaxHP - nCurrentHP));
 									ApplyEffectToObject(0, efHeal, OBJECT_SELF, 0.0);
 									int nMaxFP = GetMaxForcePoints(OBJECT_SELF);
 									int nCurFP = GetCurrentForcePoints(OBJECT_SELF);
-									effect effect3 = EffectHealForcePoints((nMaxFP - nCurFP));
-									ApplyEffectToObject(0, effect3, OBJECT_SELF, 0.0);
+									effect eHealFP = EffectHealForcePoints((nMaxFP - nCurFP));
+									ApplyEffectToObject(0, eHealFP, OBJECT_SELF, 0.0);
 									AssignCommand(oNearestSta_plc_captive2, ActionPlayAnimation(201, 1.0, 0.0));
 									SetGlobalNumber("STA_MALAK_JEDI", 2);
 								}
@@ -49,11 +49,11 @@ void main() {
 										ActionCastFakeSpellAtObject(15, oNearestSta_plc_captive3, 0);
 										int int18 = GetMaxHitPoints(OBJECT_SELF);
 										int int20 = GetCurrentHitPoints(OBJECT_SELF);
-										effect effect5 = EffectHeal((int18 - int20));
-										ApplyEffectToObject(0, effect5, OBJECT_SELF, 0.0);
+										effect eHeal = EffectHeal((int18 - int20));
+										ApplyEffectToObject(0, eHeal, OBJECT_SELF, 0.0);
 										int int22 = GetMaxForcePoints(OBJECT_SELF);
-										int int24 = GetCurrentForcePoints(OBJECT_SELF);
-										effect effect7 = EffectHealForcePoints((int22 - int24));
+										int nCurrentFP = GetCurrentForcePoints(OBJECT_SELF);
+										effect effect7 = EffectHealForcePoints((int22 - nCurrentFP));
 										ApplyEffectToObject(0, effect7, OBJECT_SELF, 0.0);
 										AssignCommand(oNearestSta_plc_captive3, ActionPlayAnimation(201, 1.0, 0.0));
 										SetGlobalNumber("STA_MALAK_JEDI", 3);

@@ -9,7 +9,7 @@ void main() {
 	object oStunt14_droid1_wp = GetObjectByTag("stunt14_droid1_wp", 0);
 	object oStunt14_droid1_wp2 = GetObjectByTag("stunt14_droid1_wp2", 0);
 	object oStunt14_push = GetObjectByTag("stunt14_push", 0);
-	location location1 = GetLocation(oStunt14_push);
+	location lLocation = GetLocation(oStunt14_push);
 	location location3 = GetLocation(GetObjectByTag("stunt14_explode", 0));
 	object oStunt14_computer = GetObjectByTag("stunt14_computer", 0);
 	location location5 = GetLocation(oStunt14_computer);
@@ -24,7 +24,7 @@ void main() {
 	DelayCommand(4.0, AssignCommand(oStunt14_bandon, ActionMoveToObject(oStunt14_bandon_wp1, 0, 1.0)));
 	DelayCommand(9.5, SetDialogPlaceableCamera(12));
 	DelayCommand(9.6, AssignCommand(oStunt14_bandon, ActionCastFakeSpellAtObject(23, oStunt14_computer, 0)));
-	DelayCommand(10.1, ApplyEffectToObject(1, EffectForcePushTargeted(location1, 1), oStunt14_droid_fixer, 0.15));
+	DelayCommand(10.1, ApplyEffectToObject(1, EffectForcePushTargeted(lLocation, 1), oStunt14_droid_fixer, 0.15));
 	DelayCommand(10.5, SetDialogPlaceableCamera(14));
 	DelayCommand(10.51, ApplyEffectToObject(0, EffectDamage(100, 8, 0), oStunt14_computer, 0.0));
 	DelayCommand(10.469999, ApplyEffectToObject(0, EffectVisualEffect(6002, 0), GetFirstPC(), 0.0));

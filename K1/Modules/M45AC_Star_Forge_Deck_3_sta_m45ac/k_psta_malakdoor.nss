@@ -1,7 +1,7 @@
 #include "k_inc_debug"
 
 void main() {
-	location location1 = GetLocation(GetObjectByTag("STA_JUMP0_WP", 0));
+	location lLocation = GetLocation(GetObjectByTag("STA_JUMP0_WP", 0));
 	location location3 = GetLocation(GetObjectByTag("sta_lastassoc_jump_wp", 0));
 	object oPC = GetFirstPC();
 	object oNPC = GetPartyMemberByIndex(1);
@@ -15,7 +15,7 @@ void main() {
 	Db_PostString("First node.", 12, 12, 5.0);
 	ActionResumeConversation();
 	AssignCommand(oPC, ClearAllActions());
-	AssignCommand(oPC, JumpToLocation(location1));
+	AssignCommand(oPC, JumpToLocation(lLocation));
 	AssignCommand(oNPC, ClearAllActions());
 	AssignCommand(oNPC, JumpToLocation(location3));
 	AssignCommand(oSta_jedivic1, PlayAnimation(116, 1.0, 999.0));

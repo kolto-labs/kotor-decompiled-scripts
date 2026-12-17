@@ -3,7 +3,7 @@
 void main() {
 	int int1 = 0;
 	object oNPC = GetPartyMemberByIndex(0);
-	object object3 = GetPartyMemberByIndex(1);
+	object oPartyMember = GetPartyMemberByIndex(1);
 	object object5 = GetPartyMemberByIndex(2);
 	effect efNext = GetFirstEffect(oNPC);
 	while ((GetIsEffectValid(efNext) == 1)) {
@@ -12,13 +12,13 @@ void main() {
 		}
 		efNext = GetNextEffect(oNPC);
 	}
-	if ((GetIsObjectValid(object3) == 1)) {
-		efNext = GetFirstEffect(object3);
+	if ((GetIsObjectValid(oPartyMember) == 1)) {
+		efNext = GetFirstEffect(oPartyMember);
 		while ((GetIsEffectValid(efNext) == 1)) {
 			if ((GetEffectType(efNext) == 62)) {
 				int1 = (int1 + 1);
 			}
-			efNext = GetNextEffect(object3);
+			efNext = GetNextEffect(oPartyMember);
 		}
 	}
 	if ((GetIsObjectValid(object5) == 1)) {

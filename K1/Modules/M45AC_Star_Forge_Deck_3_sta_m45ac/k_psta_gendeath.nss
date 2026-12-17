@@ -3,12 +3,12 @@
 
 void main() {
 	object oNearestSta_invis_beam6 = GetNearestObjectByTag("sta_invis_beam6", OBJECT_SELF, 1);
-	location location1 = GetLocation(oNearestSta_invis_beam6);
+	location lLocation = GetLocation(oNearestSta_invis_beam6);
 	effect efVisual = EffectVisualEffect(3003, 0);
-	effect effect3 = EffectVisualEffect(1007, 0);
+	effect eVisual = EffectVisualEffect(1007, 0);
 	UT_ActionPauseConversation(5.5);
-	DelayCommand(0.7, ApplyEffectAtLocation(0, efVisual, location1, 0.0));
-	DelayCommand(0.8, UT_CreateObject(64, "sta_smoke", location1));
+	DelayCommand(0.7, ApplyEffectAtLocation(0, efVisual, lLocation, 0.0));
+	DelayCommand(0.8, UT_CreateObject(64, "sta_smoke", lLocation));
 	int nGlobal = GetGlobalNumber("STA_GENERATORS");
 	nGlobal = (nGlobal + 1);
 	SetGlobalNumber("STA_GENERATORS", nGlobal);

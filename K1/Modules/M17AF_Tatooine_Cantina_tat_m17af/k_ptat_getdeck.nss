@@ -2,6 +2,6 @@
 
 void main() {
 	object oPC = GetFirstPC();
-	object object3 = GetItemPossessedBy(OBJECT_SELF, "g_i_pazdeck");
-	ActionGiveItem(object3, oPC);
+	object oItem = GetItemPossessedBy(OBJECT_SELF, "g_i_pazdeck");
+	ActionGiveItem(oItem, oPC);
  }

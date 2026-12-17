@@ -3,7 +3,7 @@
 void main() {
 	UT_SetPlotBooleanFlag(OBJECT_SELF, SW_PLOT_BOOLEAN_10, 1);
 	object oZuulanspeeder = GetObjectByTag("zuulanspeeder", 0);
-	location location1 = GetLocation(GetObjectByTag("wp_ZuulanSpeeder", 0));
+	location lLocation = GetLocation(GetObjectByTag("wp_ZuulanSpeeder", 0));
 	location location3 = GetLocation(GetObjectByTag("wp_ZuulanSpeeder_flame", 0));
 	location location5 = GetLocation(GetObjectByTag("dan_zuulan_move", 0));
 	object oDan_cut_zuulan = GetObjectByTag("dan_cut_zuulan", 0);
@@ -20,7 +20,7 @@ void main() {
 	DelayCommand(3.0, SetDialogPlaceableCamera(10));
 	DelayCommand(3.0, ApplyEffectToObject(0, EffectDamage(1000, 8, 0), oZuulanspeeder, 0.0));
 	DelayCommand(3.0, DestroyObject(GetObjectByTag("dan_alarm_obj", 0), 0.0, 0, 0.0));
-	DelayCommand(3.0, UT_CreateObject(64, "zuulanspeeder2", location1));
+	DelayCommand(3.0, UT_CreateObject(64, "zuulanspeeder2", lLocation));
 	DelayCommand(3.0, UT_CreateObject(64, "dan_speeder_flam", location3));
 	DelayCommand(3.0, ApplyEffectToObject(0, EffectDeath(0, 1), oDan_cut_zuulan, 0.0));
 	DelayCommand(3.2, ApplyEffectToObject(0, EffectDeath(0, 1), oDan_cut_droid1, 0.0));

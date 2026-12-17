@@ -5,8 +5,8 @@ void main() {
 	else {
 		if ((nUser == 1002)) {
 			object oPC = GetFirstPC();
-			object object3 = GetItemPossessedBy(oPC, "k35_itm_sithpass");
-			if (((oPC == GetLastPerceived()) && (!GetIsObjectValid(object3)))) {
+			object oItem = GetItemPossessedBy(oPC, "k35_itm_sithpass");
+			if (((oPC == GetLastPerceived()) && (!GetIsObjectValid(oItem)))) {
 				ChangeToStandardFaction(OBJECT_SELF, 1);
 			}
 		}

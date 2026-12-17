@@ -6,7 +6,7 @@ void main() {
 	object oSta_bast_pc_move0 = GetObjectByTag("sta_bast_pc_move0", 0);
 	object oSta_bast_pc_jump0 = GetObjectByTag("sta_bast_pc_jump0", 0);
 	object oSta_bast_pc_jump1 = GetObjectByTag("sta_bast_pc_jump1", 0);
-	location location1 = GetLocation(oSta_bast_pc_jump0);
+	location lLocation = GetLocation(oSta_bast_pc_jump0);
 	location location3 = GetLocation(oSta_bast_pc_jump1);
 	location location5 = GetLocation(GetObjectByTag("sta_party_last_jump_pc1", 0));
 	string string1;
@@ -53,11 +53,11 @@ void main() {
 	UT_ActionPauseConversation(5.9);
 	SetPartyLeader(0xFFFFFFFF);
 	RemovePartyMember(0);
-	AssignCommand(oPC, JumpToLocation(location1));
+	AssignCommand(oPC, JumpToLocation(lLocation));
 	AssignCommand(oBastila, ClearAllActions());
 	AssignCommand(oBastila, JumpToLocation(location3));
 	AssignCommand(GetObjectByTag(string1, 0), JumpToLocation(location5));
-	DelayCommand(0.5, AssignCommand(oPC, JumpToLocation(location1)));
+	DelayCommand(0.5, AssignCommand(oPC, JumpToLocation(lLocation)));
 	DelayCommand(0.5, AssignCommand(oBastila, JumpToLocation(location3)));
 	DelayCommand(0.5, AssignCommand(GetObjectByTag(string1, 0), JumpToLocation(location5)));
 	DelayCommand(1.0, AssignCommand(oPC, ActionMoveToLocation(GetLocation(oSta_bast_pc_move0), 0)));

@@ -6,7 +6,7 @@ void main() {
 	float fFacing = GetFacing(oVornsdroid);
 	vector vPosition = GetPosition(oVornsdroid);
 	location location1 = Location(vPosition, fFacing);
-	location location3 = GetLocation(GetObjectByTag("wp_vorndroidspawn", 0));
+	location lLocation = GetLocation(GetObjectByTag("wp_vorndroidspawn", 0));
 	UT_ActionPauseConversation(3.5);
 	DelayCommand(0.2, AssignCommand(oPC, PlayAnimation(15, 1.0, 3.0)));
 	DelayCommand(3.0, PlaySound("gui_minearm"));

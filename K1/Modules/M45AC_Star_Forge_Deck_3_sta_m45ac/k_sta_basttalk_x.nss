@@ -4,7 +4,7 @@
 void main() {
 	object oPC = GetFirstPC();
 	object oSta_way_party0 = GetObjectByTag("sta_way_party0", 0);
-	location location1 = GetLocation(oSta_way_party0);
+	location lLocation = GetLocation(oSta_way_party0);
 	object oSta_bastila = GetObjectByTag("sta_bastila", 0);
 	int int1 = (GetGlobalNumber("Sta_BastTalk") + 1);
 	SetGlobalNumber("Sta_BastTalk", int1);

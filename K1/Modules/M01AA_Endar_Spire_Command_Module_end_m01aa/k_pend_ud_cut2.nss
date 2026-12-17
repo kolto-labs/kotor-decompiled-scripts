@@ -217,7 +217,7 @@ void main() {
 								string string4 = "end_cut2_sith5";
 								string string5 = "end_cut2_soldier4";
 								string string6 = "end_soldier2";
-								location location1 = GetLocation(GetObjectByTag("end_grenade", 0));
+								location lLocation = GetLocation(GetObjectByTag("end_grenade", 0));
 								object oEnd_cut2_soldier1 = GetObjectByTag("end_cut2_soldier1", 0);
 								object oEnd_cut2_soldier2 = GetObjectByTag("end_cut2_soldier2", 0);
 								object oEnd_cut2_soldier3 = GetObjectByTag("end_cut2_soldier3", 0);
@@ -236,7 +236,7 @@ void main() {
 									else {
 										if ((sTag == string5)) {
 											int3 = 34;
-											AssignCommand(oEnd_cut2_sith3, DelayCommand(0.7, ActionMoveToLocation(location1, 1)));
+											AssignCommand(oEnd_cut2_sith3, DelayCommand(0.7, ActionMoveToLocation(lLocation, 1)));
 										}
 										else {
 											if ((sTag == string6)) {

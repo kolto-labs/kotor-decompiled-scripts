@@ -26,10 +26,10 @@ void main() {
 								object oK34_way_terdead2 = GetObjectByTag("k34_way_terdead2", 0);
 								object oK34_way_terdead3 = GetObjectByTag("k34_way_terdead3", 0);
 								object oK34_snd_shyrack = GetObjectByTag("k34_snd_shyrack", 0);
-								location location1 = GetLocation(oK34_way_terdead1);
+								location lLocation = GetLocation(oK34_way_terdead1);
 								location location3 = GetLocation(oK34_way_terdead2);
 								location location5 = GetLocation(oK34_way_terdead3);
-								UT_CreateObject(1, "kor34_terenwyrm", location1);
+								UT_CreateObject(1, "kor34_terenwyrm", lLocation);
 								UT_CreateObject(1, "kor34_terenwyrm", location3);
 								UT_CreateObject(1, "kor34_terenwyrm", location5);
 								SoundObjectPlay(oK34_snd_shyrack);

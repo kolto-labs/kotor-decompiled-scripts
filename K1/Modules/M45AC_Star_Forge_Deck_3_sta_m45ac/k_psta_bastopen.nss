@@ -5,10 +5,10 @@
 void main() {
 	if ((!UT_GetPlotBooleanFlag(OBJECT_SELF, SW_PLOT_BOOLEAN_10))) {
 		SetGlobalFadeOut(0.0, 0.5, 0.0, 0.0, 0.0);
-		location location1 = GetLocation(OBJECT_SELF);
+		location lLocation = GetLocation(OBJECT_SELF);
 		object oSta_bastila = GetObjectByTag("sta_bastila", 0);
 		UT_SetPlotBooleanFlag(OBJECT_SELF, SW_PLOT_BOOLEAN_10, 1);
-		CreateObject(32, "g_lastlocal", location1, 0);
+		CreateObject(32, "g_lastlocal", lLocation, 0);
 		object oK45_door_bast1 = GetObjectByTag("k45_door_bast1", 0);
 		object oK45_door_bast2 = GetObjectByTag("k45_door_bast2", 0);
 		AssignCommand(oK45_door_bast2, ActionCloseDoor(OBJECT_SELF));

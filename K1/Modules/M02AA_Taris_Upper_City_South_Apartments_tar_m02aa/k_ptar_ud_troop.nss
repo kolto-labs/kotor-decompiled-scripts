@@ -22,8 +22,8 @@ void main() {
 						}
 						else {
 							if ((nUser == 1007)) {
-								location location1 = GetLocation(OBJECT_SELF);
-								CreateObject(64, "tar_troop_pack", location1, 0);
+								location lLocation = GetLocation(OBJECT_SELF);
+								CreateObject(64, "tar_troop_pack", lLocation, 0);
 							}
 							else {
 								if ((nUser == 1008)) {

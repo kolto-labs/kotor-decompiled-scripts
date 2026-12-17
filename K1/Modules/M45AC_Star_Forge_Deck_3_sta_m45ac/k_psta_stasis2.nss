@@ -2,11 +2,11 @@
 
 void main() {
 	object oNPC = GetPartyMemberByIndex(2);
-	object object3 = GetPartyMemberByIndex(1);
+	object oPartyMember = GetPartyMemberByIndex(1);
 	object oPC = GetFirstPC();
 	object oSta_bastila = GetObjectByTag("sta_bastila", 0);
 	object oSta_way_party0 = GetObjectByTag("sta_way_party0", 0);
-	location location1 = GetLocation(oSta_way_party0);
+	location lLocation = GetLocation(oSta_way_party0);
 	effect effect1 = EffectCutSceneParalyze();
 	effect efVisual = EffectVisualEffect(2008, 0);
 	UT_ActionPauseConversation(2.9);

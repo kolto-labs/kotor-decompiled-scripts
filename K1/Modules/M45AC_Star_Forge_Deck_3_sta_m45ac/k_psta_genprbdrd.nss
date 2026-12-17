@@ -3,7 +3,7 @@
 
 void main() {
 	int nUser = GetUserDefinedEventNumber();
-	location location1 = GetLocation(GetObjectByTag("sta_way_assdroid", 0));
+	location lLocation = GetLocation(GetObjectByTag("sta_way_assdroid", 0));
 	location location3 = GetLocation(GetObjectByTag("sta_way_mk2droid", 0));
 	location location5 = GetLocation(GetObjectByTag("sta_way_mk4droid", 0));
 	location location7 = GetLocation(GetObjectByTag("sta_way_prbdroid", 0));
@@ -61,9 +61,9 @@ void main() {
 												if ((nUser == 245)) {
 													UT_SetPlotBooleanFlag(OBJECT_SELF, SW_PLOT_BOOLEAN_01, 1);
 													object oK45_gen_prbdroid = GetObjectByTag("k45_gen_prbdroid", 0);
-													effect effect8 = EffectVisualEffect(3010, 0);
+													effect eVisual = EffectVisualEffect(3010, 0);
 													location location13 = GetLocation(oK45_gen_prbdroid);
-													ApplyEffectAtLocation(0, effect8, location13, 0.0);
+													ApplyEffectAtLocation(0, eVisual, location13, 0.0);
 													DestroyObject(oK45_gen_prbdroid, 0.0, 0, 0.0);
 												}
 												else {

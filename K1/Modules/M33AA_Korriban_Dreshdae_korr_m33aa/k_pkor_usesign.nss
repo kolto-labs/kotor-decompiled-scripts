@@ -1,7 +1,7 @@
 #include "k_inc_utility"
 
 void main() {
-	object object1 = GetLastUsedBy();
+	object oUser = GetLastUsedBy();
 	SetGlobalNumber("KOR_DOOR33A", 2);
-	ActionStartConversation(object1, "", 0, 0, 0, "", "", "", "", "", "");
+	ActionStartConversation(oUser, "", 0, 0, 0, "", "", "", "", "", "");
 }

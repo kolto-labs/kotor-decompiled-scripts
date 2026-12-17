@@ -7,7 +7,7 @@ void main() {
 	ChangeToStandardFaction(OBJECT_SELF, 4);
 	AssignCommand(oSta45a_sta45d, ActionCloseDoor(oSta45a_sta45d));
 	SetLocked(oSta45a_sta45d, 1);
-	object object6 = GetItemPossessedBy(OBJECT_SELF, "g_w_lghtsbr01");
+	object oItem = GetItemPossessedBy(OBJECT_SELF, "g_w_lghtsbr01");
 	object oSta45a_Sith02 = GetObjectByTag("sta45a_Sith02", 0);
 	object oSta45a_Sith03 = GetObjectByTag("sta45a_Sith03", 0);
 	object oSta45a_Sith04 = GetObjectByTag("sta45a_Sith04", 0);

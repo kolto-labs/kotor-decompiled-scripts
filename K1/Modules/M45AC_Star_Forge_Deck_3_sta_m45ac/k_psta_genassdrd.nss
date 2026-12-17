@@ -3,7 +3,7 @@
 
 void main() {
 	int nUser = GetUserDefinedEventNumber();
-	location location1 = GetLocation(GetObjectByTag("sta_way_assdroid", 0));
+	location lLocation = GetLocation(GetObjectByTag("sta_way_assdroid", 0));
 	location location3 = GetLocation(GetObjectByTag("sta_way_mk2droid", 0));
 	location location5 = GetLocation(GetObjectByTag("sta_way_mk4droid", 0));
 	location location7 = GetLocation(GetObjectByTag("sta_way_prbdroid", 0));
@@ -53,17 +53,17 @@ void main() {
 													DelayCommand(4.8, ApplyEffectToObject(1, EffectBeam(2037, oNearestSta_invis_beam1, 1, 0), oNearestSta_invis_beam4, 1.2));
 													DelayCommand(4.8, ApplyEffectToObject(1, EffectBeam(2037, oNearestSta_invis_beam1, 1, 0), oNearestSta_invis_beam5, 1.2));
 													DelayCommand(4.8, ApplyEffectToObject(1, EffectBeam(2037, oNearestSta_invis_beam1, 1, 0), oNearestSta_invis_beam6, 1.2));
-													DelayCommand(5.5, ApplyEffectAtLocation(2, efVisual, location1, 0.0));
-													DelayCommand(5.5, UT_CreateObject(1, "k45_gen_assdroid", location1));
+													DelayCommand(5.5, ApplyEffectAtLocation(2, efVisual, lLocation, 0.0));
+													DelayCommand(5.5, UT_CreateObject(1, "k45_gen_assdroid", lLocation));
 												}
 											}
 											else {
 												if ((nUser == 245)) {
 													UT_SetPlotBooleanFlag(OBJECT_SELF, SW_PLOT_BOOLEAN_01, 1);
 													object oK45_gen_assdroid = GetObjectByTag("k45_gen_assdroid", 0);
-													effect effect8 = EffectVisualEffect(3009, 0);
+													effect eVisual = EffectVisualEffect(3009, 0);
 													location location13 = GetLocation(oK45_gen_assdroid);
-													ApplyEffectAtLocation(0, effect8, location13, 0.0);
+													ApplyEffectAtLocation(0, eVisual, location13, 0.0);
 													DestroyObject(oK45_gen_assdroid, 0.0, 0, 0.0);
 												}
 												else {
@@ -83,8 +83,8 @@ void main() {
 														DelayCommand(0.8, ApplyEffectToObject(1, EffectBeam(2049, object21, 1, 0), object27, 1.2));
 														DelayCommand(0.8, ApplyEffectToObject(1, EffectBeam(2049, object21, 1, 0), object29, 1.2));
 														DelayCommand(0.8, ApplyEffectToObject(1, EffectBeam(2049, object21, 1, 0), object31, 1.2));
-														DelayCommand(1.5, ApplyEffectAtLocation(2, effect10, location1, 0.0));
-														DelayCommand(2.45, UT_CreateObject(1, "k45_gen_newdroid", location1));
+														DelayCommand(1.5, ApplyEffectAtLocation(2, effect10, lLocation, 0.0));
+														DelayCommand(2.45, UT_CreateObject(1, "k45_gen_newdroid", lLocation));
 														location location17 = GetLocation(object31);
 														effect effect17 = EffectVisualEffect(3003, 0);
 														DelayCommand(2.5, ApplyEffectAtLocation(0, effect17, location17, 0.0));

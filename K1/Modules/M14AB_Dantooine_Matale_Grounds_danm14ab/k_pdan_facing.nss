@@ -5,7 +5,7 @@ void main() {
 	object oDan_cut_droid1 = GetObjectByTag("dan_cut_droid1", 0);
 	object oDan_cut_droid2 = GetObjectByTag("dan_cut_droid2", 0);
 	object oNPC = GetPartyMemberByIndex(0);
-	object object9 = GetPartyMemberByIndex(1);
+	object oPartyMember = GetPartyMemberByIndex(1);
 	object object11 = GetPartyMemberByIndex(2);
 	object oWp_ZuulanBike = GetObjectByTag("wp_ZuulanBike", 0);
 	object oDan_zuulan_move2 = GetObjectByTag("dan_zuulan_move2", 0);
@@ -14,7 +14,7 @@ void main() {
 	object oDan_alarm_obj = GetObjectByTag("dan_alarm_obj", 0);
 	UT_ActionPauseConversation(1.5);
 	AssignCommand(oNPC, ClearAllActions());
-	DelayCommand(0.3, AssignCommand(object9, SetFacing(fFacing)));
+	DelayCommand(0.3, AssignCommand(oPartyMember, SetFacing(fFacing)));
 	DelayCommand(0.4, AssignCommand(object11, SetFacing(fFacing)));
 	DelayCommand(0.2, AssignCommand(oDan_cut_zuulan, SetFacing(float3)));
 	DelayCommand(0.3, AssignCommand(oDan_cut_droid1, SetFacing(float3)));
