@@ -1,5 +1,3 @@
-// Byte code does not match
-
 // Globals
 	int intGLOB_1 = 0;
 	int intGLOB_2 = 1;
@@ -812,7 +810,7 @@ void sub1(object objectParam1, int intParam2, int intParam3) {
 					}
 				}
 				}
-				if ((int12 = FindSubString(string1, "[") >= 0)) {
+				if (((int12 = FindSubString(string1, "[")) >= 0)) {
 				int11 = StringToInt(GetSubString(string1, (int12 + 1), 4));
 				string2 = GetSubString(string1, 0, int12);
 				}
