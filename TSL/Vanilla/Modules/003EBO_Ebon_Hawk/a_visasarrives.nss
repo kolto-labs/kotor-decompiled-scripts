@@ -1,47 +1,4 @@
-// Prototypes
-string sub1(int intParam1);
-
-string sub1(int intParam1) {
-	switch (intParam1) {
-		case 0:
-			return "atton";
-			break;
-		case 1:
-			return "baodur";
-			break;
-		case 2:
-			return "mand";
-			break;
-		case 11:
-			return "disciple";
-			break;
-		case 3:
-			return "g0t0";
-			break;
-		case 4:
-			return "handmaiden";
-			break;
-		case 10:
-			return "hanharr";
-			break;
-		case 5:
-			return "hk47";
-			break;
-		case 6:
-			return "kreia";
-			break;
-		case 7:
-			return "mira";
-			break;
-		case 8:
-			return "t3m4";
-			break;
-		case 9:
-			return "visasmarr";
-			break;
-	}
-	return "ERROR";
-}
+#include "k_inc_glob_party"
 
 void main() {
 	int nParam1 = GetScriptParameter(1);
@@ -88,7 +45,7 @@ void main() {
 										object object17;
 										int3 = 0;
 										while ((int3 < 12)) {
-											object17 = GetObjectByTag(sub1(int3), 0);
+											object17 = GetObjectByTag(GetNPCTag(int3), 0);
 											SetMinOneHP(object17, 0);
 											(++int3);
 										}

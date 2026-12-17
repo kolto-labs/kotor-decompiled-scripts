@@ -1,11 +1,4 @@
-// Prototypes
-void sub1(string stringParam1, int intParam2, int intParam3, float floatParam4);
-
-void sub1(string stringParam1, int intParam2, int intParam3, float floatParam4) {
-	if ((!ShipBuild())) {
-		AurPostString(stringParam1, intParam2, intParam3, floatParam4);
-	}
-}
+#include "k_inc_debug"
 
 void main() {
 	object oK33_shastudent1 = GetObjectByTag("k33_shastudent1", 0);
@@ -36,7 +29,7 @@ void main() {
 		DelayCommand(1.8, ApplyEffectToObject(0, efDeath, oK33_shastudent3, 0.0));
 	}
 	else {
-		sub1("INVALID OBJECTS", 10, 10, 4.0);
+		Db_PostString("INVALID OBJECTS", 10, 10, 4.0);
 	}
 	ActionWait(1.5);
 	object oK33a_way_shaarda = GetObjectByTag("k33a_way_shaarda", 0);

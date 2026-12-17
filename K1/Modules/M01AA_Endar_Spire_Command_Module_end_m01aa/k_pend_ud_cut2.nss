@@ -191,27 +191,27 @@
 	string stringGLOB_14 = "g_i_belt010";
 
 void main() {
-	int int1 = GetUserDefinedEventNumber();
-	if ((int1 == 1001)) {
+	int nUser = GetUserDefinedEventNumber();
+	if ((nUser == 1001)) {
 	}
 	else {
-		if ((int1 == 1002)) {
+		if ((nUser == 1002)) {
 		}
 		else {
-			if ((int1 == 1003)) {
+			if ((nUser == 1003)) {
 			}
 			else {
-				if ((int1 == 1004)) {
+				if ((nUser == 1004)) {
 				}
 				else {
-					if ((int1 == 1005)) {
+					if ((nUser == 1005)) {
 					}
 					else {
-						if ((int1 == 1006)) {
+						if ((nUser == 1006)) {
 						}
 						else {
-							if ((int1 == 1007)) {
-								string string1 = GetTag(OBJECT_SELF);
+							if ((nUser == 1007)) {
+								string sTag = GetTag(OBJECT_SELF);
 								object oEnd01_sceneobj02 = GetObjectByTag("end01_sceneobj02", 0);
 								string string3 = "end_sith2";
 								string string4 = "end_cut2_sith5";
@@ -225,21 +225,21 @@ void main() {
 								object oEnd_cut2_sith3 = GetObjectByTag("end_cut2_sith3", 0);
 								object oEnd_cut2_sith5 = GetObjectByTag("end_cut2_sith5", 0);
 								int int3;
-								if ((string1 == string3)) {
+								if ((sTag == string3)) {
 									int3 = 26;
 								}
 								else {
-									if ((string1 == string4)) {
+									if ((sTag == string4)) {
 										int3 = 35;
 										DelayCommand(1.0, AssignCommand(oEnd_cut2_soldier1, CutsceneAttack(oEnd_cut2_sith2, 239, 4, 0)));
 									}
 									else {
-										if ((string1 == string5)) {
+										if ((sTag == string5)) {
 											int3 = 34;
 											AssignCommand(oEnd_cut2_sith3, DelayCommand(0.7, ActionMoveToLocation(location1, 1)));
 										}
 										else {
-											if ((string1 == string6)) {
+											if ((sTag == string6)) {
 												int3 = 22;
 											}
 										}
@@ -249,13 +249,13 @@ void main() {
 								AssignCommand(oEnd01_sceneobj02, DelayCommand(2.2, ActionResumeConversation()));
 							}
 							else {
-								if ((int1 == 1008)) {
+								if ((nUser == 1008)) {
 								}
 								else {
-									if ((int1 == 1009)) {
+									if ((nUser == 1009)) {
 									}
 									else {
-										if ((int1 == 1010)) {
+										if ((nUser == 1010)) {
 										}
 									}
 								}

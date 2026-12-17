@@ -1,12 +1,4 @@
-// Prototypes
-void sub1(object objectParam1, object oPC);
-
-void sub1(object objectParam1, object oPC) {
-	if ((oPC == OBJECT_INVALID)) {
-		oPC = GetFirstPC();
-	}
-	AssignCommand(objectParam1, SetFacingPoint(GetPositionFromLocation(GetLocation(oPC))));
-}
+#include "k_inc_fab"
 
 void main() {
 	int nParam1 = GetScriptParameter(1);
@@ -17,7 +9,7 @@ void main() {
 	}
 	else {
 		if ((nParam1 == 2)) {
-			sub1(GetObjectByTag("AtrisCut", 0), GetObjectByTag("Sister1Cut", 0));
+			FAB_Face(GetObjectByTag("AtrisCut", 0), GetObjectByTag("Sister1Cut", 0));
 		}
 		else {
 			if ((nParam1 == 3)) {

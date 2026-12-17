@@ -165,8 +165,8 @@
 	string stringGLOB_7 = "dan_wanderhound";
 
 void main() {
-	int int1 = GetUserDefinedEventNumber();
-	switch (int1) {
+	int nUser = GetUserDefinedEventNumber();
+	switch (nUser) {
 		case 10:
 			ActionForceMoveToObject(GetObjectByTag("dan13_wp_carth7", 0), 1, 1.0, 60.0);
 			ActionDoCommand(SetFacingPoint(GetPosition(GetObjectByTag("dan13_wp_carth6", 0))));

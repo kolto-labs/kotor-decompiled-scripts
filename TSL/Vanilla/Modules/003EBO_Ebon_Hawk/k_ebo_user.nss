@@ -31,8 +31,8 @@
 	int intGLOB_30 = 4001;
 
 void main() {
-	int int1 = GetUserDefinedEventNumber();
-	switch (int1) {
+	int nUser = GetUserDefinedEventNumber();
+	switch (nUser) {
 		case 4001:
 			{
 				object oHandmaiden = GetObjectByTag("Handmaiden", 0);

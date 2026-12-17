@@ -1,16 +1,4 @@
-// Prototypes
-void sub1();
-
-void sub1() {
-	SetPartyLeader(0xFFFFFFFF);
-	int int2 = 0;
-	while ((int2 < 12)) {
-		if (IsNPCPartyMember(int2)) {
-			RemoveNPCFromPartyToBase(int2);
-		}
-		(int2++);
-	}
-}
+#include "k_inc_glob_party"
 
 void main() {
 	object oEntering = GetEnteringObject();
@@ -21,7 +9,7 @@ void main() {
 		return;
 	}
 	SetLocalBoolean(OBJECT_SELF, 30, 1);
-	sub1();
+	ClearPlayerParty();
 	object oHandmaiden = GetObjectByTag("Handmaiden", 0);
 	if ((!GetIsObjectValid(oHandmaiden))) {
 		return;

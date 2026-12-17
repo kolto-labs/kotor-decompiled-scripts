@@ -1,6 +1,6 @@
 void main() {
-	int int1 = GetUserDefinedEventNumber();
-	switch (int1) {
+	int nUser = GetUserDefinedEventNumber();
+	switch (nUser) {
 		case 10:
 			ClearAllActions();
 			ActionJumpToObject(GetObjectByTag("man28ad_beast_final", 0), 1);

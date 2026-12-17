@@ -1,16 +1,4 @@
-// Prototypes
-object sub1(string stringParam1, int intParam2);
-
-object sub1(string stringParam1, int intParam2) {
-	string string1;
-	if ((intParam2 == 0)) {
-		string1 = ("sp_" + stringParam1);
-	}
-	else {
-		string1 = (("sp_" + stringParam1) + IntToString(intParam2));
-	}
-	return CreateObject(1, stringParam1, GetLocation(GetObjectByTag(string1, 0)), 0);
-}
+#include "k_inc_fab"
 
 void main() {
 	object oExit_door = GetObjectByTag("exit_door", 0);
@@ -20,7 +8,7 @@ void main() {
 				DestroyObject(GetObjectByTag("xarga", 0), 0.0, 0, 0.0, 0);
 			}
 			AurPostString("You've killed the ritual guys!", 5, 5, 5.0);
-			object object7 = sub1("npc_xarga", 0);
+			object object7 = FAB_Spawn("npc_xarga", 0);
 			object oWp_end_xarga = GetObjectByTag("wp_end_xarga", 0);
 			SetLocalBoolean(object7, 10, 1);
 			AssignCommand(object7, ActionMoveToObject(oWp_end_xarga, 1, 1.0));

@@ -1,6 +1,6 @@
 void main() {
-	int int1 = GetUserDefinedEventNumber();
-	switch (int1) {
+	int nUser = GetUserDefinedEventNumber();
+	switch (nUser) {
 		case 10:
 			ClearAllActions();
 			ActionForceMoveToObject(GetObjectByTag(("group_" + GetTag(OBJECT_SELF)), 0), 0, 1.0, 30.0);

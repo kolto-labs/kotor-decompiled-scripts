@@ -1,6 +1,6 @@
 void main() {
-	int int1 = GetUserDefinedEventNumber();
-	switch (int1) {
+	int nUser = GetUserDefinedEventNumber();
+	switch (nUser) {
 		case 50:
 			if ((GetObjectSeen(GetFirstPC(), OBJECT_SELF) == 0)) {
 				location location1 = GetLocation(OBJECT_SELF);

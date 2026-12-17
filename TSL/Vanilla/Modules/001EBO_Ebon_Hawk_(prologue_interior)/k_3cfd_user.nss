@@ -130,45 +130,45 @@
 	int intGLOB_128 = 5;
 
 void main() {
-	int int1 = GetUserDefinedEventNumber();
-	if ((int1 == 1001)) {
+	int nUser = GetUserDefinedEventNumber();
+	if ((nUser == 1001)) {
 		if ((GetLocalBoolean(OBJECT_SELF, 50) == 0)) {
 			ClearAllActions();
 			ActionPlayAnimation(44, 1.0, 10.0);
 		}
 	}
 	else {
-		if ((int1 == 1002)) {
+		if ((nUser == 1002)) {
 		}
 		else {
-			if ((int1 == 1003)) {
+			if ((nUser == 1003)) {
 			}
 			else {
-				if ((int1 == 1004)) {
+				if ((nUser == 1004)) {
 					if ((GetLocalBoolean(OBJECT_SELF, 50) == 0)) {
 						DelayCommand(0.1, ActionPlayAnimation(44, 1.0, 10.0));
 					}
 				}
 				else {
-					if ((int1 == 1005)) {
+					if ((nUser == 1005)) {
 					}
 					else {
-						if ((int1 == 1006)) {
+						if ((nUser == 1006)) {
 						}
 						else {
-							if ((int1 == 1007)) {
+							if ((nUser == 1007)) {
 							}
 							else {
-								if ((int1 == 1008)) {
+								if ((nUser == 1008)) {
 								}
 								else {
-									if ((int1 == 1009)) {
+									if ((nUser == 1009)) {
 									}
 									else {
-										if ((int1 == 1010)) {
+										if ((nUser == 1010)) {
 										}
 										else {
-											if ((int1 == 1011)) {
+											if ((nUser == 1011)) {
 												if ((GetLocalBoolean(OBJECT_SELF, 50) == 0)) {
 													ClearAllActions();
 													ActionPlayAnimation(44, 1.0, 10.0);

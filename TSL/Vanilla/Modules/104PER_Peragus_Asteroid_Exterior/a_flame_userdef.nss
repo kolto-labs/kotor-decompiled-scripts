@@ -1,6 +1,6 @@
 void main() {
-	int int1 = GetUserDefinedEventNumber();
-	switch (int1) {
+	int nUser = GetUserDefinedEventNumber();
+	switch (nUser) {
 		case 0:
 			AurPostString("Flames Activated", 15, 15, 5.0);
 			SetLocalBoolean(OBJECT_SELF, 45, 1);

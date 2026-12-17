@@ -1,6 +1,6 @@
 void main() {
-	int int1 = GetUserDefinedEventNumber();
-	switch (int1) {
+	int nUser = GetUserDefinedEventNumber();
+	switch (nUser) {
 		case 1007:
 			SetGlobalNumber("DAN_ROMANCE_PLOT", 3);
 			CreateObject(1, "dan14_nurik", GetLocation(GetObjectByTag("dan14ad_wp_nurik1", 0)), 0);

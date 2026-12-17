@@ -1,19 +1,19 @@
 void main() {
-	string string1 = GetTag(OBJECT_SELF);
+	string sTag = GetTag(OBJECT_SELF);
 	string string3;
-	if ((string1 == "MilitiaWoundedA")) {
+	if ((sTag == "MilitiaWoundedA")) {
 		string3 = "602DAN_Wounded1_State";
 	}
 	else {
-		if ((string1 == "MilitiaWoundedB")) {
+		if ((sTag == "MilitiaWoundedB")) {
 			string3 = "602DAN_Wounded2_State";
 		}
 		else {
-			if ((string1 == "MilitiaWoundedC")) {
+			if ((sTag == "MilitiaWoundedC")) {
 				string3 = "602DAN_Wounded3_State";
 			}
 			else {
-				if ((string1 == "MilitiaWoundedD")) {
+				if ((sTag == "MilitiaWoundedD")) {
 					string3 = "602DAN_Wounded4_State";
 				}
 			}

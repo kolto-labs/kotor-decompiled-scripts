@@ -1,18 +1,11 @@
-// Prototypes
-void sub1(string stringParam1, int intParam2, int intParam3, float floatParam4);
-
-void sub1(string stringParam1, int intParam2, int intParam3, float floatParam4) {
-	if ((!ShipBuild())) {
-		AurPostString(stringParam1, intParam2, intParam3, floatParam4);
-	}
-}
+#include "k_inc_debug"
 
 void main() {
 	int int1;
 	object oShapeObject;
 	int int2 = GetTrapBaseType(OBJECT_SELF);
 	location location1 = GetLocation(OBJECT_SELF);
-	sub1("Trap Fired", 5, 5, 4.0);
+	Db_PostString("Trap Fired", 5, 5, 4.0);
 	if ((((int2 == 0) || (int2 == 1)) || (int2 == 2))) {
 		if ((int2 == 0)) {
 			int1 = 15;
@@ -113,4 +106,3 @@ void main() {
 		}
 	}
 }
-
