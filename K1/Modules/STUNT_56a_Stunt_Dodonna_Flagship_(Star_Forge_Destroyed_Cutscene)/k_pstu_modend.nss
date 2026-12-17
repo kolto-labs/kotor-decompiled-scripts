@@ -1,10 +1,5 @@
-// Prototypes
-void sub1();
-
-void sub1() {
-	StartNewModule("STUNT_57", "", "56b", "", "", "", "", "");
-}
+#include "k_inc_endgame"
 
 void main() {
-	sub1();
+	ST_PlayEndCreditsLight();
 }
