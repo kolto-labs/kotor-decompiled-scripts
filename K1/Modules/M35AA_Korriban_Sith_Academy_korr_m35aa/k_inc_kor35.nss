@@ -67,7 +67,3 @@ void SetYuthuraState1(int nValue) {
 void SetYuthuraState2(int nValue) {
 	SetGlobalNumber("KOR_YUTHURA2", nValue);
 }
-
-int ShaardanFlag() {
-	return GetGlobalNumber("KOR33_SHAARDAN");
-}
