@@ -1,27 +1,9 @@
-// Prototypes
-void sub2();
-void sub1();
+#include "k_inc_revive"
 
-void sub2() {
+void LeaveModule() {
 	SetSoloMode(0);
 	SetPartyLeader(0xFFFFFFFF);
 	DelayCommand(0.2, StartNewModule("107PER", "", "", "", "", "", "", ""));
-}
-
-void sub1() {
-	int int1 = 0;
-	while ((int1 < 3)) {
-		{
-			object oNPC = GetPartyMemberByIndex(int1);
-			if (GetIsObjectValid(oNPC)) {
-			if ((GetCurrentHitPoints(oNPC) <= 0)) {
-				effect efResurrect = EffectResurrection(100);
-				ApplyEffectToObject(0, efResurrect, oNPC, 0.0);
-			}
-			}
-		}
-		(int1++);
-	}
 }
 
 void main() {
@@ -46,8 +28,8 @@ void main() {
 		}
 		else {
 			BarkString(OBJECT_INVALID, 113784, (-1), 200);
-			sub1();
-			DelayCommand(5.0, sub2());
+			RevivePartyMembers();
+			DelayCommand(5.0, LeaveModule());
 		}
 	}
 }
