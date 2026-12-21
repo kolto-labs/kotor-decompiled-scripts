@@ -1,16 +1,11 @@
-// Byte code does not match
-
-// Prototypes
-void sub1();
-
-void sub1() {
-	int int1;
+void RestoreParty() {
+	int nIndex;
 	effect efResurrect = EffectResurrection(100);
 	effect efHeal;
 	object oNPC;
-	int1 = 0;
-	while ((int1 < 3)) {
-		oNPC = GetPartyMemberByIndex(int1);
+	nIndex = 0;
+	while ((nIndex < 3)) {
+		oNPC = GetPartyMemberByIndex(nIndex);
 		if (GetIsObjectValid(oNPC)) {
 			if ((GetCurrentHitPoints(oNPC) <= 0)) {
 				ApplyEffectToObject(0, efResurrect, oNPC, 0.0);
@@ -20,28 +15,28 @@ void sub1() {
 				ApplyEffectToObject(0, efHeal, oNPC, 0.0);
 			}
 		}
-		(int1++);
+		(nIndex++);
 	}
 }
 
 void main() {
 	if ((GetEnteringObject() == GetPartyLeader())) {
-		int int1;
+		int bCanBoard;
 		object oDrdtank = GetObjectByTag("drdtank", 0);
 		if (GetIsObjectValid(oDrdtank)) {
 			if ((GetStandardFaction(oDrdtank) == 1)) {
-				int1 = 0;
+				bCanBoard = 0;
 			}
 			else {
-				int1 = 1;
+				bCanBoard = 1;
 			}
 		}
 		else {
-			int1 = 1;
+			bCanBoard = 1;
 		}
 		object oTelosShuttle = GetObjectByTag("TelosShuttle", 0);
-		if ((GetIsObjectValid(oTelosShuttle) && int1)) {
-			sub1();
+		if ((GetIsObjectValid(oTelosShuttle) && bCanBoard)) {
+			RestoreParty();
 			AssignCommand(oTelosShuttle, ClearAllActions());
 			AssignCommand(GetFirstPC(), ClearAllActions());
 			AssignCommand(GetFirstPC(), ActionStartConversation(GetFirstPC(), "shuttle", 0, 0, 0, "", "", "", "", "", "", 0, 0xFFFFFFFF, 0xFFFFFFFF, 0));

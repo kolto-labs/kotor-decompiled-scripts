@@ -1,5 +1,3 @@
-// Byte code does not match
-
 void main() {
 	SWMG_PlayAnimation(SWMG_GetPlayer(), "hit", 0, 0, 0);
 	if ((GetGlobalBoolean("421DXN_END_SYNC") == 0)) {

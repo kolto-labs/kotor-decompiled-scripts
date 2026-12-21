@@ -13,6 +13,7 @@ import subprocess
 import tempfile
 
 from fetch_nwscript import fetch_tables, verified_tables
+from historical_tables import historical_tables
 
 GLOBALS = {"K1": Path("K1/Data/scripts.bif"), "TSL": Path("TSL/Vanilla/Data/Scripts")}
 MANIFEST = "tools/bytecode/references.tsv"
@@ -132,6 +133,8 @@ def tables(directory, prepared=None):
             encoding="latin1",
         )
         paths["K1"].append(table)
+    for game_id, candidates in paths.items():
+        candidates.extend(historical_tables(directory, game_id, candidates[0]))
     return paths
 
 
