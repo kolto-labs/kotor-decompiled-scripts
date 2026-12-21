@@ -8,7 +8,7 @@
 //:: Copyright (c) 2002 Bioware Corp.
 
 #include "k_inc_debug"
-#include "k_inc_generic"
+#include "k_inc_gen_mid"
 
 void main()
 {
@@ -22,10 +22,10 @@ void main()
             ChangeToStandardFaction(oThug1, STANDARD_FACTION_HOSTILE_1);
             DelayCommand(0.5, AssignCommand(oThug1, ClearAllActions()));
             DelayCommand(0.5, AssignCommand(oThug1, GN_DetermineCombatRound()));
-        }
+}
         nIdx++;
         oThug1 = GetObjectByTag("CaloThug", nIdx);
-    }
+}
     ChangeToStandardFaction(OBJECT_SELF, STANDARD_FACTION_HOSTILE_1);
     DelayCommand(0.5, ClearAllActions());
     DelayCommand(0.5, GN_DetermineCombatRound());

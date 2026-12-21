@@ -10,7 +10,7 @@
 
 #include "k_inc_debug"
 #include "k_inc_utility"
-#include "k_inc_generic"
+#include "k_inc_gen_mid"
 
 void main()
 {
@@ -21,10 +21,10 @@ void main()
         //I commented it out because it was making the droid hosile to enemies
         //before the droid had been reactivated
         GN_ResetDroidDeactivationState();
-    }
+}
     else if(GetLocalBoolean(OBJECT_SELF, SW_PLOT_REPAIR_ACTIVATE_PATROL_ROUTE) == TRUE)
     {
         ChangeToStandardFaction(OBJECT_SELF, STANDARD_FACTION_FRIENDLY_1);
         GN_DetermineCombatRound();
-    }
+}
 }

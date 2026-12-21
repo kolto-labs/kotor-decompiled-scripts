@@ -4,7 +4,7 @@
 */
 //:: Created By: John Winski
 //:: Copyright (c) 2002 Bioware Corp.
-#include "k_inc_tat"
+#include "k_inc_tat_mid"
 
 void main()
 {

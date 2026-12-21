@@ -1,16 +1,14 @@
-// Bytecode does not match. Bytecode match for main function, mismatch in include functions due to changes in k_inc_generic during development.
-
-#include "k_inc_generic"
+#include "k_inc_gen_early"
 #include "k_inc_utility"
 
 void main() {
-	
+
 	int nUser = GetUserDefinedEventNumber();
-	
+
 	if (nUser == 1001) // ON_HEARTBEAT
 		{
 			object oWP;
-			
+
 			if (UT_GetPlotBooleanFlag(OBJECT_SELF, SW_PLOT_BOOLEAN_01))
 				{
 					oWP = GetObjectByTag("tar02_wpsearch0", 0);
@@ -27,7 +25,7 @@ void main() {
 							{
 								return;
 							}
-		
+
 			if (GetStandardFaction(OBJECT_SELF) != STANDARD_FACTION_HOSTILE_1)
 				{
 					if (GetDistanceBetween(oWP, OBJECT_SELF) > 0.6)
