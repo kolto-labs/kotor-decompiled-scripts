@@ -1,9 +1,10 @@
+#include "k_inc_generic"
 #include "k_inc_kas"
 
 void main() {
-	
+
 	GN_SetSpawnInCondition(SW_FLAG_EVENT_ON_DEATH, TRUE);
-	
+
 	if (GetTag(OBJECT_SELF) == "Rulan4")
 		{
 			SetCommandable(FALSE, OBJECT_SELF);
@@ -17,7 +18,7 @@ void main() {
 			DelayCommand(0.5, UT_CreateObject(OBJECT_TYPE_CREATURE, "kas_fake", GetLocation(GetObjectByTag("rulan_tach_wp4", 0))));
 			DelayCommand(10.0, SetCommandable(TRUE, OBJECT_SELF));
 		}
-	
+
 	GN_SetDayNightPresence(AMBIENT_PRESENCE_ALWAYS_PRESENT);
 	GN_SetListeningPatterns();
 	GN_WalkWayPoints();
