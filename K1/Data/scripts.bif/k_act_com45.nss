@@ -7,8 +7,8 @@
 //:: Copyright (c) 2002 Bioware Corp.
 
 #include "k_inc_debug"
-#include "k_inc_utility"
-#include "k_inc_generic"
+#include "k_inc_util_old"
+#include "k_inc_gen_com_early"
 
 void main()
 {
