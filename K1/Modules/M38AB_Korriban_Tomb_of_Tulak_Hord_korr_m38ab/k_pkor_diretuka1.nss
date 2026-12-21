@@ -1,20 +1,15 @@
+#include "k_inc_debug"
 #include "k_inc_utility"
 
 // Prototypes
 void sub5(int intParam1, string stringParam2, location locationParam3);
-void sub4(string stringParam1, int intParam2, int intParam3, float floatParam4);
+
 void sub3(object objectParam1, int intParam2, int intParam3);
 int sub2(object objectParam1, int intParam2);
 void sub1(string stringParam1, string stringParam2, string stringParam3);
 
 void sub5(int intParam1, string stringParam2, location locationParam3) {
 	object object1 = CreateObject(intParam1, stringParam2, locationParam3, 0);
-}
-
-void sub4(string stringParam1, int intParam2, int intParam3, float floatParam4) {
-	if ((!ShipBuild())) {
-		AurPostString(stringParam1, intParam2, intParam3, floatParam4);
-	}
 }
 
 void sub3(object objectParam1, int intParam2, int intParam3) {
@@ -62,7 +57,7 @@ void sub1(string stringParam1, string stringParam2, string stringParam3) {
 	if (((GetEnteringObject() == oNPC) && (!sub2(OBJECT_SELF, SW_PLOT_BOOLEAN_01)))) {
 		sub3(OBJECT_SELF, SW_PLOT_BOOLEAN_01, 1);
 		int nLevel = GetHitDice(oPC);
-		sub4(("Level: " + IntToString(nLevel)), 10, 10, 5.0);
+		Db_PostString(("Level: " + IntToString(nLevel)), 10, 10, 5.0);
 		if (((nLevel > 11) && (nLevel < 15))) {
 			sub5(1, stringParam1, location1);
 		}

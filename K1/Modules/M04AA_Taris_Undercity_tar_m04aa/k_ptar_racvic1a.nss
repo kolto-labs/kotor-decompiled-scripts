@@ -1,32 +1,19 @@
 #include "k_inc_utility"
 
 // Prototypes
-void sub3(location locationParam1);
-void sub2(object objectParam1, location locationParam2);
-void sub1(object objectParam1);
+void SpawnRakghoul(location lSpawn);
 
-void sub3(location locationParam1) {
-	CreateObject(1, "tar04_rakghoulvi", locationParam1, 0);
+void TransformRakghoulVictim(object oVictim);
+
+void SpawnRakghoul(location lSpawn) {
+	CreateObject(1, "tar04_rakghoulvi", lSpawn, 0);
 }
 
-void sub2(object objectParam1, location locationParam2) {
-	if ((!GetIsObjectValid(objectParam1))) {
-		return;
-	}
-	if ((GetCurrentHitPoints(objectParam1) < 1)) {
-		ApplyEffectToObject(0, EffectResurrection(), objectParam1, 0.0);
-		ApplyEffectToObject(0, EffectHeal(1), objectParam1, 0.0);
-	}
-	SetCommandable(1, objectParam1);
-	AssignCommand(objectParam1, ClearAllActions());
-	AssignCommand(objectParam1, ActionJumpToLocation(locationParam2));
-}
-
-void sub1(object objectParam1) {
-	location location1 = GetLocation(objectParam1);
-	object oPtar_wpgraveyard = GetObjectByTag("ptar_wpgraveyard", 0);
-	sub2(objectParam1, GetLocation(oPtar_wpgraveyard));
-	sub3(location1);
+void TransformRakghoulVictim(object oVictim) {
+	location lVictim = GetLocation(oVictim);
+	object oGraveyard = GetObjectByTag("ptar_wpgraveyard", 0);
+	UT_TeleportPartyMember(oVictim, GetLocation(oGraveyard));
+	SpawnRakghoul(lVictim);
 }
 
 void main() {
@@ -34,9 +21,9 @@ void main() {
 	object oRakghoulvic01 = GetObjectByTag("rakghoulvic01", 0);
 	object oRakghoulvic02 = GetObjectByTag("rakghoulvic02", 0);
 	PlaySound("cs_ghoulchange");
-	sub1(oRakghoulvic00);
-	sub1(oRakghoulvic01);
-	sub1(oRakghoulvic02);
+	TransformRakghoulVictim(oRakghoulvic00);
+	TransformRakghoulVictim(oRakghoulvic01);
+	TransformRakghoulVictim(oRakghoulvic02);
 	ActionPauseConversation();
 	ActionWait(2.0);
 	ActionResumeConversation();

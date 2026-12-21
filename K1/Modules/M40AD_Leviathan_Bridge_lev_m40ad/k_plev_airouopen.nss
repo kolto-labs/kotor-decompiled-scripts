@@ -1,8 +1,8 @@
+#include "k_inc_debug"
 #include "k_inc_utility"
 
 // Prototypes
 void sub2();
-void sub1(string stringParam1, int intParam2, int intParam3, float floatParam4);
 
 void sub2() {
 	int int1;
@@ -29,15 +29,9 @@ void sub2() {
 		oNPC = GetPartyMemberByIndex(int1);
 		AssignCommand(oNPC, ActionUnequipItem(GetItemInSlot(5, oNPC), 0));
 		AssignCommand(oNPC, ActionUnequipItem(GetItemInSlot(4, oNPC), 0));
-		sub1("APPLYING DISGUISE", 5, (5 + int1), 5.0);
+		Db_PostString("APPLYING DISGUISE", 5, (5 + int1), 5.0);
 		ApplyEffectToObject(2, EffectDisguise(279), oNPC, 0.0);
 		(int1++);
-	}
-}
-
-void sub1(string stringParam1, int intParam2, int intParam3, float floatParam4) {
-	if ((!ShipBuild())) {
-		AurPostString(stringParam1, intParam2, intParam3, floatParam4);
 	}
 }
 
@@ -48,7 +42,7 @@ void main() {
 	AssignCommand(oNearestLev40_airlockin, ActionCloseDoor(oNearestLev40_airlockin));
 	oNPC = GetItemPossessedBy(GetFirstPC(), "lev40_spacesuit");
 	if ((!GetIsObjectValid(oNPC))) {
-		sub1("NO SPACE SUIT", 5, 5, 5.0);
+		Db_PostString("NO SPACE SUIT", 5, 5, 5.0);
 		int1 = 0;
 		while ((int1 < GetPartyMemberCount())) {
 			oNPC = GetPartyMemberByIndex(int1);

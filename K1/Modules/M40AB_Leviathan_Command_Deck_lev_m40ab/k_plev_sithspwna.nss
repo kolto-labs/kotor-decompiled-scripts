@@ -1,19 +1,14 @@
+#include "k_inc_debug"
 #include "k_inc_utility"
 
 // Prototypes
-void sub4(string stringParam1, int intParam2, int intParam3, float floatParam4);
+
 void sub3(object objectParam1);
 void sub2(object objectParam1, int intParam2);
 int sub1(object objectParam1);
 
-void sub4(string stringParam1, int intParam2, int intParam3, float floatParam4) {
-	if ((!ShipBuild())) {
-		AurPostString(stringParam1, intParam2, intParam3, floatParam4);
-	}
-}
-
 void sub3(object objectParam1) {
-	sub4(("MOVING OUT - " + GetTag(objectParam1)), 5, 5, 5.0);
+	Db_PostString(("MOVING OUT - " + GetTag(objectParam1)), 5, 5, 5.0);
 	ClearAllActions();
 	ActionMoveToLocation(GetLocation(objectParam1), 1);
 }
