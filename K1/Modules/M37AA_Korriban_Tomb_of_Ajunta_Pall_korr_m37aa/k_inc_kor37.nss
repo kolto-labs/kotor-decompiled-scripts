@@ -62,3 +62,7 @@ void RevealSwordStatue() {
 	CreateObject(64, "k37_statuesword", lStatue, 0);
 	SetGlobalFadeIn(1.0, 1.0, 0.0, 0.0, 0.0);
 }
+
+void SpawnTombCreature(int nObjectType, string sResRef, location lSpawn) {
+	object oCreature = CreateObject(nObjectType, sResRef, lSpawn, 0);
+}

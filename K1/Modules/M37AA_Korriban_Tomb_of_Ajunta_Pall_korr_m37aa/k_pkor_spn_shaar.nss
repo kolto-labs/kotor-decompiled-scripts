@@ -1,9 +1,5 @@
 #include "k_inc_kor37"
 
-void SpawnTombCreature(int nObjectType, string sResRef, location lSpawn) {
-	object oCreature = CreateObject(nObjectType, sResRef, lSpawn, 0);
-}
-
 void main() {
 	object oPC = GetFirstPC();
 	object oNPC = GetPartyMemberByIndex(1);
