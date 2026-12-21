@@ -31,3 +31,17 @@ void SpawnCaveEncounter(string sTemplate, string sWaypoint1, string sWaypoint2, 
 		}
 	}
 }
+
+void ActivateCaveEncounter(string sEncounterTag) {
+	object oOtherEncounter = GetObjectByTag(sEncounterTag, 0);
+	if ((!UT_GetPlotBooleanFlag(OBJECT_SELF, SW_PLOT_BOOLEAN_01))) {
+		SetEncounterActive(1, OBJECT_SELF);
+		UT_SetPlotBooleanFlag(OBJECT_SELF, SW_PLOT_BOOLEAN_01, 1);
+		SetEncounterActive(0, oOtherEncounter);
+		UT_SetPlotBooleanFlag(oOtherEncounter, SW_PLOT_BOOLEAN_01, 1);
+		Db_PostString(("Encounter Inactive: " + sEncounterTag), 8, 8, 5.0);
+	}
+	else {
+		Db_PostString("Encounter Already Active", 8, 8, 5.0);
+	}
+}
