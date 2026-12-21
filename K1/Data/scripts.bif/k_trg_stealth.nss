@@ -1,4 +1,4 @@
-#include "k_inc_dan"
+#include "k_inc_dan_stealth"
 /////////////////////////////////////////////////////
 // This script will award the modules current stealth xp
 // Aidan-Feb 18,03
