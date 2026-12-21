@@ -61,3 +61,13 @@ void SetOpponent(int nOpponent)
 {
     SetGlobalNumber("MAN_SWOOP_OPP",nOpponent);
 }
+
+void SetQueedleGaveMoneyBackLocal(int bValue)
+{
+    // This uses SW_PLOT_BOOLEAN_05 for Queedle in the area man_26ab.
+
+    if (bValue == TRUE || bValue == FALSE)
+    {
+        UT_SetPlotBooleanFlag(OBJECT_SELF, SW_PLOT_BOOLEAN_05, bValue);
+    }
+}
