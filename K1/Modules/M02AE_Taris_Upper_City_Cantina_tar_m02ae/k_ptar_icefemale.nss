@@ -1,14 +1,11 @@
-// Byte code does not match
-
 int StartingConditional() {
-	int int1 = GetGender(GetPCSpeaker());
-	int int3;
-	if ((int1 == 1)) {
-		int3 = 1;
+	int nGender = GetGender(GetPCSpeaker());
+	int bMatchesGender;
+	if ((nGender == 1)) {
+		bMatchesGender = 1;
 	}
 	else {
-		int3 = 0;
+		bMatchesGender = 0;
 	}
-	int3;
-	return (int3 && (!GetGlobalBoolean("TAR_DUELINPROGRESS")));
+	return (bMatchesGender && (!GetGlobalBoolean("TAR_DUELINPROGRESS")));
 }
