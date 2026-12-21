@@ -3,6 +3,8 @@ name: Vanilla bytecode
 on:
   pull_request:
   merge_group:
+  push:
+    branches: [master]
   workflow_dispatch:
     inputs:
       scope:
@@ -17,7 +19,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: vanilla-bytecode-${{ github.event.pull_request.number || github.ref }}
+  group: vanilla-bytecode-${{ github.event_name == 'push' && format('push-{0}', github.run_id) || github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -61,8 +63,8 @@ jobs:
               git fetch --no-tags origin "$MERGE_QUEUE_BASE"
               python3 tools/verify_bytecode.py --compiler "$compiler" --base "$MERGE_QUEUE_BASE"
               ;;
-            workflow_dispatch)
-              if [[ "$SCOPE" == all ]]; then
+            push|workflow_dispatch)
+              if [[ "$EVENT" == push || "$SCOPE" == all ]]; then
                 python3 tools/verify_bytecode.py --compiler "$compiler" --all
               else
                 git fetch --no-tags origin master
