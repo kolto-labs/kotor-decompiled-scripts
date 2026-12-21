@@ -1,11 +1,11 @@
-#include "k_inc_kas"
+#include "k_inc_generic"
 
 void SetWalkNumber(int nNum) {
 	SetLocalNumber(OBJECT_SELF, WALKWAYS_SERIES_NUMBER, nNum);
 }
 
 void main() {
-	
+
 	GN_SetSpawnInCondition(SW_FLAG_WAYPOINT_WALK_RANDOM);
 	GN_SetSpawnInCondition(SW_FLAG_WAYPOINT_WALK_STOP_RANDOM);
 	SetWalkNumber(1);
