@@ -1,5 +1,7 @@
+#include "k_inc_util_old"
+
 void main() {
-	
+
 	object oPM0 = GetPartyMemberByIndex(0);
 	object oPM1 = GetPartyMemberByIndex(1);
 	object oPM2 = GetPartyMemberByIndex(2);
