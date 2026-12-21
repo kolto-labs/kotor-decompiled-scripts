@@ -1,104 +1,28 @@
-// Prototypes
-void sub3();
-int sub2(string stringParam1);
-void sub1();
+#include "k_inc_glob_party"
 
-void sub3() {
+void SwitchToB4D4() {
 	SetPartyLeader(0xFFFFFFFF);
-	int int2 = 0;
-	while ((int2 < 12)) {
-		if (IsNPCPartyMember(int2)) {
-			RemoveNPCFromPartyToBase(int2);
-		}
-		(int2++);
+	object oFirstCompanion = GetPartyMemberByIndex(1);
+	object oSecondCompanion = GetPartyMemberByIndex(2);
+	if (GetIsObjectValid(oFirstCompanion)) {
+		int nFirstCompanion = GetNPCConstant(GetTag(oFirstCompanion));
+		SetGlobalNumber("204_B4D4_PARTY_1", nFirstCompanion);
 	}
-}
-
-int sub2(string stringParam1) {
-	if ((stringParam1 == "atton")) {
-		return 0;
+	if (GetIsObjectValid(oSecondCompanion)) {
+		int nSecondCompanion = GetNPCConstant(GetTag(oSecondCompanion));
+		SetGlobalNumber("204_B4D4_PARTY_2", nSecondCompanion);
 	}
-	else {
-		if ((stringParam1 == "baodur")) {
-			return 1;
-		}
-		else {
-			if ((stringParam1 == "mand")) {
-				return 2;
-			}
-			else {
-				if ((stringParam1 == "disciple")) {
-					return 11;
-				}
-				else {
-					if ((stringParam1 == "g0t0")) {
-						return 3;
-					}
-					else {
-						if ((stringParam1 == "handmaiden")) {
-							return 4;
-						}
-						else {
-							if ((stringParam1 == "hanharr")) {
-								return 10;
-							}
-							else {
-								if ((stringParam1 == "hk47")) {
-									return 5;
-								}
-								else {
-									if ((stringParam1 == "kreia")) {
-										return 6;
-									}
-									else {
-										if ((stringParam1 == "mira")) {
-											return 7;
-										}
-										else {
-											if ((stringParam1 == "t3m4")) {
-												return 8;
-											}
-											else {
-												if ((stringParam1 == "visasmarr")) {
-													return 9;
-												}
-											}
-										}
-									}
-								}
-							}
-						}
-					}
-				}
-			}
-		}
-	}
-	return (-1);
-}
-
-void sub1() {
-	SetPartyLeader(0xFFFFFFFF);
-	object oNPC = GetPartyMemberByIndex(1);
-	object object3 = GetPartyMemberByIndex(2);
-	if (GetIsObjectValid(oNPC)) {
-		int int3 = sub2(GetTag(oNPC));
-		SetGlobalNumber("204_B4D4_PARTY_1", int3);
-	}
-	if (GetIsObjectValid(object3)) {
-		int int6 = sub2(GetTag(object3));
-		SetGlobalNumber("204_B4D4_PARTY_2", int6);
-	}
-	sub3();
-	object o204_b4d4 = GetObjectByTag("204_b4d4", 0);
-	AddAvailableNPCByObject(1, o204_b4d4);
+	ClearPlayerParty();
+	object oB4D4 = GetObjectByTag("204_b4d4", 0);
+	AddAvailableNPCByObject(1, oB4D4);
 	SwitchPlayerCharacter(1);
-	DestroyObject(o204_b4d4, 0.0, 1, 0.0, 0);
+	DestroyObject(oB4D4, 0.0, 1, 0.0, 0);
 }
 
 void main() {
-	object o204_habat = GetObjectByTag("204_habat", 0);
+	object oHabat = GetObjectByTag("204_habat", 0);
 	SetGlobalNumber("203TEL_B-4D4_PC", 1);
-	sub1();
-	DelayCommand(1.0, AssignCommand(o204_habat, ClearAllActions()));
-	DelayCommand(1.0, AssignCommand(o204_habat, ActionStartConversation(GetFirstPC(), "", 0, 0, 0, "", "", "", "", "", "", 0, 0xFFFFFFFF, 0xFFFFFFFF, 0)));
+	SwitchToB4D4();
+	DelayCommand(1.0, AssignCommand(oHabat, ClearAllActions()));
+	DelayCommand(1.0, AssignCommand(oHabat, ActionStartConversation(GetFirstPC(), "", 0, 0, 0, "", "", "", "", "", "", 0, 0xFFFFFFFF, 0xFFFFFFFF, 0)));
 }
