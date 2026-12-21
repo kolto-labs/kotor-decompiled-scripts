@@ -3439,8 +3439,8 @@ struct structtype1 {
  	sub7("");
  	sub7(("GENERIC SHOUT DEBUG *************** Respond to Shout Started for " + sub8(OBJECT_SELF)));
  	sub7(("GENERIC SHOUT DEBUG *************** Intruder Object = " + sub8(oTarget)));
- 	int int1;
  	{
+		int int1;
  		int nStyle = GetPartyAIStyle();
  		int nNPCStyle = GetNPCAIStyle(OBJECT_SELF);
  		if (((((GetLocalNumber(objectParam1, intGLOB_38) == GetLocalNumber(OBJECT_SELF, intGLOB_36)) || (GetLocalNumber(objectParam1, intGLOB_38) == 0)) || (GetLocalNumber(OBJECT_SELF, intGLOB_38) == 0)) || IsObjectPartyMember(OBJECT_SELF))) {
