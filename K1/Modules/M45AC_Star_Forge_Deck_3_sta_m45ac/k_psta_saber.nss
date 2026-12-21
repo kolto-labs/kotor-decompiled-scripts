@@ -1,50 +1,18 @@
-// Globals
-	int intGLOB_1 = 0;
-	int intGLOB_2 = 1;
-	int intGLOB_3 = 2;
-	int intGLOB_4 = 3;
-	int intGLOB_5 = 4;
-	int intGLOB_6 = 5;
-	int intGLOB_7 = 6;
-	int intGLOB_8 = 7;
-	int intGLOB_9 = 8;
-	int intGLOB_10 = 9;
-	int intGLOB_11 = 10;
-	int intGLOB_12 = 11;
-	int intGLOB_13 = 12;
-	int intGLOB_14 = 13;
-	int intGLOB_15 = 14;
-	int intGLOB_16 = 15;
-	int intGLOB_17 = 16;
-	int intGLOB_18 = 17;
-	int intGLOB_19 = 18;
-	int intGLOB_20 = 19;
-	int intGLOB_21 = 1100;
-	int intGLOB_22 = (-6);
-	int intGLOB_23 = (-5);
-	int intGLOB_24 = (-4);
-	int intGLOB_25 = (-2);
-	int intGLOB_26 = (-1);
-	int intGLOB_27 = 0;
+#include "k_inc_utility"
 
-// Prototypes
-void sub3(object objectParam1);
-int sub2(object objectParam1);
-void sub1(float floatParam1);
-
-void sub3(object objectParam1) {
-	if ((((GetBaseItemType(GetItemInSlot(4, objectParam1)) != 10) && (GetBaseItemType(GetItemInSlot(4, objectParam1)) != 9)) && (GetBaseItemType(GetItemInSlot(4, objectParam1)) != 8))) {
-		CreateItemOnObject("sta_temp_saber", objectParam1, 1);
-		DelayCommand(0.2, AssignCommand(objectParam1, ClearAllActions()));
-		DelayCommand(1.0, AssignCommand(objectParam1, ActionEquipItem(GetItemPossessedBy(objectParam1, "sta_temp_saber"), 4, 1)));
+void EquipFallbackLightsaber(object oTarget) {
+	if ((((GetBaseItemType(GetItemInSlot(INVENTORY_SLOT_RIGHTWEAPON, oTarget)) != BASE_ITEM_SHORT_LIGHTSABER) && (GetBaseItemType(GetItemInSlot(INVENTORY_SLOT_RIGHTWEAPON, oTarget)) != BASE_ITEM_DOUBLE_BLADED_LIGHTSABER)) && (GetBaseItemType(GetItemInSlot(INVENTORY_SLOT_RIGHTWEAPON, oTarget)) != BASE_ITEM_LIGHTSABER))) {
+		CreateItemOnObject("sta_temp_saber", oTarget, 1);
+		DelayCommand(0.2, AssignCommand(oTarget, ClearAllActions()));
+		DelayCommand(1.0, AssignCommand(oTarget, ActionEquipItem(GetItemPossessedBy(oTarget, "sta_temp_saber"), 4, 1)));
 	}
 }
 
-int sub2(object objectParam1) {
-	int int1 = 10;
-	int int2 = 9;
-	int int3 = 8;
-	if ((((GetBaseItemType(GetItemInSlot(4, objectParam1)) != int1) && (GetBaseItemType(GetItemInSlot(4, objectParam1)) != int3)) && (GetBaseItemType(GetItemInSlot(4, objectParam1)) != int2))) {
+int HasLightsaberEquipped(object oTarget) {
+	int nShortSaber = BASE_ITEM_SHORT_LIGHTSABER;
+	int nDoubleSaber = BASE_ITEM_DOUBLE_BLADED_LIGHTSABER;
+	int nLightsaber = BASE_ITEM_LIGHTSABER;
+	if ((((GetBaseItemType(GetItemInSlot(INVENTORY_SLOT_RIGHTWEAPON, oTarget)) != nShortSaber) && (GetBaseItemType(GetItemInSlot(INVENTORY_SLOT_RIGHTWEAPON, oTarget)) != nLightsaber)) && (GetBaseItemType(GetItemInSlot(INVENTORY_SLOT_RIGHTWEAPON, oTarget)) != nDoubleSaber))) {
 		return 0;
 	}
 	else {
@@ -52,33 +20,28 @@ int sub2(object objectParam1) {
 	}
 }
 
-void sub1(float floatParam1) {
-	ActionPauseConversation();
-	DelayCommand(floatParam1, ActionResumeConversation());
-}
-
 void main() {
 	object oPC = GetFirstPC();
 	object oInvItem = GetFirstItemInInventory(oPC);
-	object oSta_bastila = GetObjectByTag("sta_bastila", 0);
-	sub1(2.0);
-	AssignCommand(oSta_bastila, ActionUnequipItem(GetItemInSlot(4, OBJECT_SELF), 1));
-	if (GetIsObjectValid(GetItemInSlot(5, oPC))) {
-		if ((((GetBaseItemType(GetItemInSlot(5, oPC)) != 10) && (GetBaseItemType(GetItemInSlot(5, oPC)) != 9)) && (GetBaseItemType(GetItemInSlot(5, oPC)) != 8))) {
-			AssignCommand(oPC, ActionUnequipItem(GetItemInSlot(5, OBJECT_SELF), 1));
+	object oBastila = GetObjectByTag("sta_bastila", 0);
+	UT_ActionPauseConversation(2.0);
+	AssignCommand(oBastila, ActionUnequipItem(GetItemInSlot(INVENTORY_SLOT_RIGHTWEAPON, OBJECT_SELF), 1));
+	if (GetIsObjectValid(GetItemInSlot(INVENTORY_SLOT_LEFTWEAPON, oPC))) {
+		if ((((GetBaseItemType(GetItemInSlot(INVENTORY_SLOT_LEFTWEAPON, oPC)) != BASE_ITEM_SHORT_LIGHTSABER) && (GetBaseItemType(GetItemInSlot(INVENTORY_SLOT_LEFTWEAPON, oPC)) != BASE_ITEM_DOUBLE_BLADED_LIGHTSABER)) && (GetBaseItemType(GetItemInSlot(INVENTORY_SLOT_LEFTWEAPON, oPC)) != BASE_ITEM_LIGHTSABER))) {
+			AssignCommand(oPC, ActionUnequipItem(GetItemInSlot(INVENTORY_SLOT_LEFTWEAPON, OBJECT_SELF), 1));
 		}
 	}
-	if (GetIsObjectValid(GetItemInSlot(4, oPC))) {
-		if ((((GetBaseItemType(GetItemInSlot(4, oPC)) != 10) && (GetBaseItemType(GetItemInSlot(4, oPC)) != 9)) && (GetBaseItemType(GetItemInSlot(4, oPC)) != 8))) {
-			AssignCommand(oPC, ActionUnequipItem(GetItemInSlot(4, OBJECT_SELF), 1));
+	if (GetIsObjectValid(GetItemInSlot(INVENTORY_SLOT_RIGHTWEAPON, oPC))) {
+		if ((((GetBaseItemType(GetItemInSlot(INVENTORY_SLOT_RIGHTWEAPON, oPC)) != BASE_ITEM_SHORT_LIGHTSABER) && (GetBaseItemType(GetItemInSlot(INVENTORY_SLOT_RIGHTWEAPON, oPC)) != BASE_ITEM_DOUBLE_BLADED_LIGHTSABER)) && (GetBaseItemType(GetItemInSlot(INVENTORY_SLOT_RIGHTWEAPON, oPC)) != BASE_ITEM_LIGHTSABER))) {
+			AssignCommand(oPC, ActionUnequipItem(GetItemInSlot(INVENTORY_SLOT_RIGHTWEAPON, OBJECT_SELF), 1));
 		}
 	}
-	while (((oInvItem != OBJECT_INVALID) && (sub2(oPC) == 0))) {
-		if ((((GetBaseItemType(oInvItem) == 8) || (GetBaseItemType(oInvItem) == 9)) || (GetBaseItemType(oInvItem) == 10))) {
+	while (((oInvItem != OBJECT_INVALID) && (HasLightsaberEquipped(oPC) == 0))) {
+		if ((((GetBaseItemType(oInvItem) == BASE_ITEM_LIGHTSABER) || (GetBaseItemType(oInvItem) == BASE_ITEM_DOUBLE_BLADED_LIGHTSABER)) || (GetBaseItemType(oInvItem) == BASE_ITEM_SHORT_LIGHTSABER))) {
 			AssignCommand(oPC, ActionEquipItem(oInvItem, 4, 1));
 		}
 		oInvItem = GetNextItemInInventory(oPC);
 	}
-	DelayCommand(1.0, sub3(oPC));
+	DelayCommand(1.0, EquipFallbackLightsaber(oPC));
 	DelayCommand(1.1, SetLightsaberPowered(oPC, 0, 0, 0));
 }
