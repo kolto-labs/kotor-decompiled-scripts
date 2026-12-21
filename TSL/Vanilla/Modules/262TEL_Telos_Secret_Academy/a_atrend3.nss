@@ -1,17 +1,17 @@
 #include "k_inc_ai_old"
 
-void sub1(object objectParam1) {
-	ChangeToStandardFaction(objectParam1, 1);
+void StartAtrisFight(object oFighter) {
+	ChangeToStandardFaction(oFighter, STANDARD_FACTION_HOSTILE_1);
 	GN_OldDetermineCombatRound(GetFirstPC());
 }
 
 void main() {
-	int nParam1 = GetScriptParameter(1);
+	int nScene = GetScriptParameter(1);
 	object oAtris = GetObjectByTag("Atris", 0);
-	switch (nParam1) {
+	switch (nScene) {
 		case 0:
 			DelayCommand(1.0, SetLightsaberPowered(oAtris, 1, 1, 1));
-			DelayCommand(1.0, sub1(oAtris));
+			DelayCommand(1.0, StartAtrisFight(oAtris));
 			break;
 		case 1:
 			{
@@ -40,19 +40,19 @@ void main() {
 			break;
 		case 5:
 			{
-				object object14 = GetObjectByTag("MedChamber", 0);
-				AssignCommand(object14, ActionCloseDoor(object14));
-				SetLocked(object14, 1);
+				object oMedChamber = GetObjectByTag("MedChamber", 0);
+				AssignCommand(oMedChamber, ActionCloseDoor(oMedChamber));
+				SetLocked(oMedChamber, 1);
 				SetGlobalFadeOut(0.0, 3.0, 0.0, 0.0, 0.0);
 				object oPC = GetFirstPC();
-				object object18 = GetNextPC();
-				object object20 = GetNextPC();
+				object oFirstCompanion = GetNextPC();
+				object oSecondCompanion = GetNextPC();
 				AssignCommand(oPC, ClearAllActions());
-				AssignCommand(object18, ClearAllActions());
-				AssignCommand(object20, ClearAllActions());
+				AssignCommand(oFirstCompanion, ClearAllActions());
+				AssignCommand(oSecondCompanion, ClearAllActions());
 				DelayCommand(4.0, AssignCommand(oPC, ActionJumpToObject(GetWaypointByTag("wp_pc_end"), 1)));
-				DelayCommand(4.0, AssignCommand(object18, ActionJumpToObject(GetWaypointByTag("wp_npc1_end"), 1)));
-				DelayCommand(4.0, AssignCommand(object20, ActionJumpToObject(GetWaypointByTag("wp_npc2_end"), 1)));
+				DelayCommand(4.0, AssignCommand(oFirstCompanion, ActionJumpToObject(GetWaypointByTag("wp_npc1_end"), 1)));
+				DelayCommand(4.0, AssignCommand(oSecondCompanion, ActionJumpToObject(GetWaypointByTag("wp_npc2_end"), 1)));
 				DelayCommand(5.0, AssignCommand(oPC, SetFacing(90.0)));
 			}
 			break;
@@ -60,11 +60,11 @@ void main() {
 			{
 				effect efBeam = EffectBeam(2038, GetFirstPC(), 1, 0);
 				effect efVisual = EffectVisualEffect(1021, 0);
-				int int3 = 0;
-				int3 = 0;
-				while ((int3 < 10)) {
-					ApplyEffectToObject(1, efBeam, GetObjectByTag("Holocron", int3), 4.0);
-					(int3++);
+				int nHolocron = 0;
+				nHolocron = 0;
+				while ((nHolocron < 10)) {
+					ApplyEffectToObject(1, efBeam, GetObjectByTag("Holocron", nHolocron), 4.0);
+					(nHolocron++);
 				}
 				ApplyEffectToObject(1, efVisual, GetFirstPC(), 4.0);
 			}
@@ -72,19 +72,19 @@ void main() {
 		case 7:
 			SetGlobalFadeOut(1.0, 2.0, 0.0, 0.0, 0.0);
 			{
-				object object28 = GetFirstPC();
-				object object30 = GetNextPC();
-				object object32 = GetNextPC();
-				AssignCommand(object28, ClearAllActions());
-				AssignCommand(object30, ClearAllActions());
-				AssignCommand(object32, ClearAllActions());
-				DelayCommand(3.0, AssignCommand(object28, ActionJumpToObject(GetWaypointByTag("wp_pc_end"), 1)));
-				DelayCommand(3.0, AssignCommand(object30, ActionJumpToObject(GetWaypointByTag("wp_npc1_end"), 1)));
-				DelayCommand(3.0, AssignCommand(object32, ActionJumpToObject(GetWaypointByTag("wp_npc2_end"), 1)));
-				DelayCommand(3.0, AssignCommand(object28, SetFacing(90.0)));
-				object object37 = GetObjectByTag("MedChamber", 0);
-				DelayCommand(5.0, AssignCommand(object37, ActionCloseDoor(object37)));
-				SetLocked(object37, 1);
+				object oLeader = GetFirstPC();
+				object oFirstCompanion = GetNextPC();
+				object oSecondCompanion = GetNextPC();
+				AssignCommand(oLeader, ClearAllActions());
+				AssignCommand(oFirstCompanion, ClearAllActions());
+				AssignCommand(oSecondCompanion, ClearAllActions());
+				DelayCommand(3.0, AssignCommand(oLeader, ActionJumpToObject(GetWaypointByTag("wp_pc_end"), 1)));
+				DelayCommand(3.0, AssignCommand(oFirstCompanion, ActionJumpToObject(GetWaypointByTag("wp_npc1_end"), 1)));
+				DelayCommand(3.0, AssignCommand(oSecondCompanion, ActionJumpToObject(GetWaypointByTag("wp_npc2_end"), 1)));
+				DelayCommand(3.0, AssignCommand(oLeader, SetFacing(90.0)));
+				object oMedChamber = GetObjectByTag("MedChamber", 0);
+				DelayCommand(5.0, AssignCommand(oMedChamber, ActionCloseDoor(oMedChamber)));
+				SetLocked(oMedChamber, 1);
 			}
 			break;
 		case 8:

@@ -1,7 +1,4 @@
-// Prototypes
-void sub1();
-
-void sub1() {
+void StartBaoDurCageConversation() {
 	AssignCommand(GetFirstPC(), ClearAllActions());
 	AssignCommand(GetObjectByTag("baodur", 0), ClearAllActions());
 	AssignCommand(GetObjectByTag("baodur", 0), ActionStartConversation(GetFirstPC(), "262bdcg", 0, 0, 0, "", "", "", "", "", "", 0, 0xFFFFFFFF, 0xFFFFFFFF, 0));
@@ -19,5 +16,5 @@ void main() {
 	DestroyObject(GetObjectByTag("baodur_cage_block", 0), 0.0, 0, 0.0, 0);
 	effect efResurrect = EffectResurrection(10);
 	ApplyEffectToObject(0, efResurrect, GetObjectByTag("baodur", 0), 0.0);
-	DelayCommand(1.0, sub1());
+	DelayCommand(1.0, StartBaoDurCageConversation());
 }

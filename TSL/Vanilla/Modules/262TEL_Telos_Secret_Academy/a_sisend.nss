@@ -1,14 +1,11 @@
-// Prototypes
-void sub1();
-
-void sub1() {
+void SpawnTrayaAtAtrisWaypoint() {
 	CreateObject(1, "n_darthtraya002", GetLocation(GetWaypointByTag("sp_atris_atrend1")), 0);
 }
 
 void main() {
-	int nParam1 = GetScriptParameter(1);
+	int nScene = GetScriptParameter(1);
 	object oLeader = GetPartyLeader();
-	switch (nParam1) {
+	switch (nScene) {
 		case 0:
 			DelayCommand(1.0, AssignCommand(oLeader, ActionMoveToObject(GetWaypointByTag("wp_hand_sisend"), 0, 1.0)));
 			SetLockOrientationInDialog(oLeader, 1);
@@ -23,7 +20,7 @@ void main() {
 				DelayCommand(2.3, ApplyEffectToObject(2, efDeath, GetObjectByTag("SisterFight", 1), 0.0));
 				DelayCommand(2.1, ApplyEffectToObject(2, efDeath, GetObjectByTag("SisterFight", 0), 0.0));
 				DelayCommand(3.0, AssignCommand(oLeader, ActionJumpToObject(GetWaypointByTag("sp_hand_atrend1"), 1)));
-				DelayCommand(4.0, sub1());
+				DelayCommand(4.0, SpawnTrayaAtAtrisWaypoint());
 				DelayCommand(4.0, AssignCommand(oLeader, ClearAllActions()));
 				DelayCommand(4.0, AssignCommand(oLeader, ActionStartConversation(oLeader, "Atrend1", 0, 0, 0, "", "", "", "", "", "", 0, 0xFFFFFFFF, 0xFFFFFFFF, 0)));
 				SetLockOrientationInDialog(oLeader, 0);

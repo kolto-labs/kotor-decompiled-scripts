@@ -1,15 +1,15 @@
 #include "k_inc_ai_old"
 
-void sub1(object objectParam1) {
-	ChangeToStandardFaction(objectParam1, 1);
-	AssignCommand(objectParam1, GN_OldDetermineCombatRound(GetFirstPC()));
+void StartAtrisFight(object oFighter) {
+	ChangeToStandardFaction(oFighter, STANDARD_FACTION_HOSTILE_1);
+	AssignCommand(oFighter, GN_OldDetermineCombatRound(GetFirstPC()));
 }
 
 void main() {
-	int nParam1 = GetScriptParameter(1);
+	int nScene = GetScriptParameter(1);
 	object oLeader = GetPartyLeader();
 	object oAtris = GetObjectByTag("Atris", 0);
-	switch (nParam1) {
+	switch (nScene) {
 		case 0:
 			SetGlobalFadeIn(0.1, 2.0, 0.0, 0.0, 0.0);
 			break;
@@ -24,7 +24,7 @@ void main() {
 				oCouncilRoom = GetObjectByTag("CouncilRoom", 0);
 				AssignCommand(oCouncilRoom, ActionCloseDoor(oCouncilRoom));
 				SetLocked(oCouncilRoom, 1);
-				DelayCommand(1.0, sub1(oAtris));
+				DelayCommand(1.0, StartAtrisFight(oAtris));
 			}
 			break;
 	}
