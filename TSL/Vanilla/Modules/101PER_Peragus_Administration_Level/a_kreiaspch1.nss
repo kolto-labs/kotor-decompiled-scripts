@@ -1,11 +1,8 @@
-// Prototypes
-void sub1();
-
-void sub1() {
+void StartKreiaSpeech() {
 	object oPC = GetFirstPC();
 	AssignCommand(oPC, ClearAllActions());
-	object oWP_player_speech = GetObjectByTag("WP_player_speech", 0);
-	AssignCommand(oPC, ActionJumpToLocation(GetLocation(oWP_player_speech)));
+	object oPlayerWaypoint = GetObjectByTag("WP_player_speech", 0);
+	AssignCommand(oPC, ActionJumpToLocation(GetLocation(oPlayerWaypoint)));
 	object oGuardRoomDr = GetObjectByTag("GuardRoomDr", 0);
 	SetGlobalFadeIn(1.0, 1.0, 0.0, 0.0, 0.0);
 	DelayCommand(0.1, AssignCommand(oGuardRoomDr, ClearAllActions()));
@@ -24,6 +21,6 @@ void main() {
 		}
 		SetLocalBoolean(OBJECT_SELF, 30, 1);
 		SetGlobalFadeOut(0.0, 1.0, 0.0, 0.0, 0.0);
-		DelayCommand(1.0, sub1());
+		DelayCommand(1.0, StartKreiaSpeech());
 	}
 }

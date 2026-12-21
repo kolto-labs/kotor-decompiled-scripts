@@ -1,13 +1,10 @@
-// Prototypes
-void sub1();
-
-void sub1() {
+void RemoveT3FromParty() {
 	object oT3m4 = GetObjectByTag("t3m4", 0);
 	if (GetIsObjectValid(oT3m4)) {
 		AurPostString("destroying t3 off the map", 5, 15, 10.0);
 		DestroyObject(oT3m4, 0.0, 0, 0.0, 0);
 	}
-	SetNPCSelectability(8, 0);
+	SetNPCSelectability(NPC_T3_M4, 0);
 	object oPC = GetFirstPC();
 	effect efNext = GetFirstEffect(oPC);
 	while (GetIsEffectValid(efNext)) {
@@ -36,7 +33,7 @@ void main() {
 		}
 		if (GetGlobalBoolean("PER_TURNINTO_T3M4")) {
 			SetGlobalBoolean("PER_TURNINTO_T3M4", 0);
-			DelayCommand(0.1, sub1());
+			DelayCommand(0.1, RemoveT3FromParty());
 		}
 		if ((GetGlobalNumber("105PER_T3_End") == 1)) {
 			SetGlobalFadeIn(0.0, 1.0, 0.0, 0.0, 0.0);
