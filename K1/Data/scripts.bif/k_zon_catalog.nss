@@ -14,7 +14,7 @@
 //:: Copyright (c) 2002 Bioware Corp.
 
 #include "k_inc_debug"
-#include "k_inc_zone"
+#include "k_inc_zone_early"
 
 
 void main()

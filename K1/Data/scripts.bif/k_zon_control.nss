@@ -10,7 +10,7 @@
 //:: Copyright (c) 2002 Bioware Corp.
 
 #include "k_inc_debug"
-#include "k_inc_zone"
+#include "k_inc_zone_early"
 #include "k_inc_utility"
 
 void CUSTOM_PrintClosestTargets();
@@ -26,7 +26,7 @@ void main()
         CUSTOM_PrintClosestTargets();
         bValid = TRUE;
     }
-    
+
     object oFollower = GetNearestCreature(CREATURE_TYPE_REPUTATION, REPUTATION_TYPE_FRIEND, OBJECT_SELF, nCnt);
     while(GetIsObjectValid(oFollower))
     {
