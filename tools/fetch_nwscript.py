@@ -7,19 +7,19 @@ import re
 from urllib.request import urlopen
 
 SOURCE = (
-    "https://raw.githubusercontent.com/KobaltBlu/KotOR-Scripting-Tool/"
-    "ddd580e1b85e9c25bf5eea77a0b6938e396579c6/NWN%20Script"
+    "https://raw.githubusercontent.com/KotORPublicDomain/DeNCS/"
+    "1f87a47fdb93b19a560d07415b025d415a4905d2/src/main/resources"
 )
-# Game directory, upstream SHA-256, and the SHA-256 of the validated CI table.
+# Resource filename, upstream SHA-256, and the SHA-256 of the validated CI table.
 TABLES = {
     "K1": (
-        "k1",
-        "d02538ab3a4b4b801cb532c236ed8784deb1fc0fc99e5d8ed86a763ba197eb34",
+        "k1_nwscript.nss",
+        "fa4386a4f6e20df6e4ea6d93d9bd277f4f11b1578cfbed874ec5c7ec8220efcf",
         "108b2b859abf4c63637fc3f7c7c1ae95a3a34cff41f35a470363d33e6b8252e8",
     ),
     "TSL": (
-        "k2",
-        "6121c5d21e4a64f1f4283c196b8a67d549979c006aa2fb780f545609ae1ce739",
+        "tsl_nwscript.nss",
+        "653d1affa7566b86a82a14660a53c8a7828c23bb1314793d0851ba9de6b53d18",
         "6594803aa36ccd40a3382b9c48f8e9bc076ceacbf3aa1c4471098aadc11ca946",
     ),
 }
@@ -36,8 +36,8 @@ def check_digest(data, expected, label):
 
 def fetch_tables(directory):
     directory.mkdir(parents=True, exist_ok=True)
-    for game, (folder, upstream_digest, table_digest) in TABLES.items():
-        with urlopen(f"{SOURCE}/{folder}/nwscript.nss", timeout=30) as response:
+    for game, (filename, upstream_digest, table_digest) in TABLES.items():
+        with urlopen(f"{SOURCE}/{filename}", timeout=30) as response:
             raw = response.read(1024 * 1024)
         check_digest(raw, upstream_digest, f"{game} download")
         code = COMMENTS.sub(lambda m: m[0] if m[0].startswith(b'"') else b" ", raw)

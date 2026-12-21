@@ -20,9 +20,8 @@ only proves that the edit preserves what the repository already compiles.
    the PR. Bytecode does not preserve the original variable names or comments.
 
 The manifest contains 18,160 archive-specific pairings from the vanilla audit.
-CI downloads both game declaration tables from the
-[KotOR Scripting Tool](https://github.com/KobaltBlu/KotOR-Scripting-Tool/tree/ddd580e1b85e9c25bf5eea77a0b6938e396579c6/NWN%20Script),
-an independent project also linked from its [Deadly Stream release](https://deadlystream.com/files/file/191-kotor-scripting-tool-2021/).
+CI downloads both game declaration tables from
+[KotORPublicDomain's DeNCS resources](https://github.com/KotORPublicDomain/DeNCS/tree/1f87a47fdb93b19a560d07415b025d415a4905d2/src/main/resources).
 The downloader pins the commit and verifies the SHA-256 of each download and
 each prepared table. The TSL copy needs two signature corrections to match
 the audited Steam version. The repository carries no engine tables or NCS
