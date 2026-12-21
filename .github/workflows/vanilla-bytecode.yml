@@ -35,7 +35,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1 (Node.js 24)
         with:
           repository: kolto-labs/odynsscomp
-          ref: d265fd68f0fbccbee241881ff9c8aa1841bf8d44
+          ref: c018fbe3c01bcf4a77f2b7d017b1e1df73ca5184
           path: .compiler
           persist-credentials: false
       - name: Test verification planning
