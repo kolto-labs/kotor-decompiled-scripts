@@ -28,7 +28,9 @@ TSLRCM is outside the vanilla check.
 The check starts with the retail engine tables. For K1 it also tries the
 11- and five-argument ActionStartConversation declarations and reports which
 table matched. Other historical signatures can still cause a failure.
-The manual workflow runs a full audit and can report pre-existing failures.
+The manual workflow defaults to checking the selected branch against its merge
+base with master. Choose **all** to audit every paired executable and report
+pre-existing failures.
 After merging the workflow, require the **Verify vanilla NCS** check on the
 protected branch if it should block merges.
 
