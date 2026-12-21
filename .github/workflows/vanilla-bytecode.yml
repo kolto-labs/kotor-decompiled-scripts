@@ -3,6 +3,8 @@ name: Vanilla bytecode
 on:
   pull_request:
   merge_group:
+  push:
+    branches: [master]
   workflow_dispatch:
     inputs:
       scope:
@@ -17,7 +19,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: vanilla-bytecode-${{ github.event.pull_request.number || github.ref }}
+  group: vanilla-bytecode-${{ github.event_name == 'push' && format('push-{0}', github.run_id) || github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -26,11 +28,11 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1 (Node.js 24)
         with:
           fetch-depth: 0
           persist-credentials: false
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1 (Node.js 24)
         with:
           repository: kolto-labs/odynsscomp
           ref: d265fd68f0fbccbee241881ff9c8aa1841bf8d44
@@ -61,8 +63,8 @@ jobs:
               git fetch --no-tags origin "$MERGE_QUEUE_BASE"
               python3 tools/verify_bytecode.py --compiler "$compiler" --base "$MERGE_QUEUE_BASE"
               ;;
-            workflow_dispatch)
-              if [[ "$SCOPE" == all ]]; then
+            push|workflow_dispatch)
+              if [[ "$EVENT" == push || "$SCOPE" == all ]]; then
                 python3 tools/verify_bytecode.py --compiler "$compiler" --all
               else
                 git fetch --no-tags origin master

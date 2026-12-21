@@ -30,11 +30,18 @@ files. TSLRCM is outside the vanilla check.
 The check starts with the retail engine tables. For K1 it also tries the
 11- and five-argument ActionStartConversation declarations and reports which
 table matched. Other historical signatures can still cause a failure.
+
+Every push to `master`, including a PR merge, runs the full vanilla audit.
+Open the **Verify archived bytecode** step in that commit's **Vanilla bytecode**
+run to see the failures and the total matched. Each push gets its own run, so
+a newer merge can arrive while the previous audit is still running. Any
+failed comparison makes that commit's audit fail.
+
 The manual workflow defaults to checking the selected branch against its merge
 base with master. Choose **all** to audit every paired executable and report
 pre-existing failures.
-After merging the workflow, require the **Verify vanilla NCS** check on the
-protected branch if it should block merges.
+To block merges on PR regressions, require **Verify vanilla NCS** in the
+branch rules.
 
 ## Run locally
 
