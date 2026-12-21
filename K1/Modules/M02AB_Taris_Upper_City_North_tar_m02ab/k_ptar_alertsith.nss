@@ -1,8 +1,8 @@
 #include "k_inc_tar"
 
 void main() {
-	int int1 = (GetGlobalBoolean("TAR_PAPERSSHOWN") || TAR_GetWearingSithArmor(OBJECT_INVALID));
-	if ((!int1)) {
+	int bHasAccess = (GetGlobalBoolean("TAR_PAPERSSHOWN") || TAR_GetWearingSithArmor(OBJECT_INVALID));
+	if ((!bHasAccess)) {
 		UT_NPC_InitConversation("SithGuard", "", OBJECT_INVALID);
 	}
 	else {

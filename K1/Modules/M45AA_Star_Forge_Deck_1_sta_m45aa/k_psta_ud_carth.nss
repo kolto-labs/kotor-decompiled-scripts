@@ -25,19 +25,19 @@ void main() {
 								object oSta_bastila = GetObjectByTag("sta_bastila", 0);
 								object oPC = GetFirstPC();
 								if (GetIsObjectValid(oSta_bastila)) {
-									object object5 = GetObjectByTag("sta_bastila", 0);
-									object object7 = GetFirstPC();
-									AssignCommand(object5, ClearAllActions());
-									AssignCommand(object7, ClearAllActions());
+									object oBastila = GetObjectByTag("sta_bastila", 0);
+									object oPlayer = GetFirstPC();
+									AssignCommand(oBastila, ClearAllActions());
+									AssignCommand(oPlayer, ClearAllActions());
 									SetGlobalFadeOut(1.0, 3.0, 0.0, 0.0, 0.0);
 									DelayCommand(3.0, UT_NPC_InitConversation("sta_bastila", "", OBJECT_INVALID));
 									SetGlobalFadeIn(3.0, 1.0, 0.0, 0.0, 0.0);
 								}
 								else {
-									object object9 = GetFirstPC();
+									object oPlayerToMove = GetFirstPC();
 									object oSta_way_exit = GetObjectByTag("sta_way_exit", 0);
-									AssignCommand(object9, ClearAllActions());
-									AssignCommand(object9, ActionMoveToObject(oSta_way_exit, 0, 1.0));
+									AssignCommand(oPlayerToMove, ClearAllActions());
+									AssignCommand(oPlayerToMove, ActionMoveToObject(oSta_way_exit, 0, 1.0));
 								}
 							}
 							else {

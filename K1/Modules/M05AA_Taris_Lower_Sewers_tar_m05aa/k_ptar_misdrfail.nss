@@ -2,8 +2,8 @@
 #include "k_inc_debug"
 
 void main() {
-	int int1;
-	object object1;
+	int nUnused;
+	object oUnused;
 	object oMission = GetObjectByTag("mission", 0);
 	object oNearestTar05_wpmissiondoor = GetNearestObjectByTag("tar05_wpmissiondoor", OBJECT_SELF, 1);
 	string sTag = GetTag(OBJECT_SELF);

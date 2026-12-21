@@ -21,33 +21,33 @@ void main() {
 			}
 		}
 		else {
-			object object12 = GetObjectByTag("kor37_bridge1", 0);
-			object object14 = GetObjectByTag("kor37_bridge2", 0);
-			object object16 = GetObjectByTag("kor37_bridge3", 0);
-			object object18 = GetObjectByTag("kor37_bridge4", 0);
-			if (GetIsObjectValid(object12)) {
-				CancelCombat(object12);
-				AssignCommand(object12, ClearAllEffects());
-				AssignCommand(object12, ClearAllActions());
-				ChangeToStandardFaction(object12, 5);
+			object oBridge1 = GetObjectByTag("kor37_bridge1", 0);
+			object oBridge2 = GetObjectByTag("kor37_bridge2", 0);
+			object oBridge3 = GetObjectByTag("kor37_bridge3", 0);
+			object oBridge4 = GetObjectByTag("kor37_bridge4", 0);
+			if (GetIsObjectValid(oBridge1)) {
+				CancelCombat(oBridge1);
+				AssignCommand(oBridge1, ClearAllEffects());
+				AssignCommand(oBridge1, ClearAllActions());
+				ChangeToStandardFaction(oBridge1, 5);
 			}
-			if (GetIsObjectValid(object14)) {
-				CancelCombat(object14);
-				AssignCommand(object14, ClearAllEffects());
-				AssignCommand(object14, ClearAllActions());
-				ChangeToStandardFaction(object14, 5);
+			if (GetIsObjectValid(oBridge2)) {
+				CancelCombat(oBridge2);
+				AssignCommand(oBridge2, ClearAllEffects());
+				AssignCommand(oBridge2, ClearAllActions());
+				ChangeToStandardFaction(oBridge2, 5);
 			}
-			if (GetIsObjectValid(object16)) {
-				CancelCombat(object16);
-				AssignCommand(object16, ClearAllEffects());
-				AssignCommand(object16, ClearAllActions());
-				ChangeToStandardFaction(object16, 5);
+			if (GetIsObjectValid(oBridge3)) {
+				CancelCombat(oBridge3);
+				AssignCommand(oBridge3, ClearAllEffects());
+				AssignCommand(oBridge3, ClearAllActions());
+				ChangeToStandardFaction(oBridge3, 5);
 			}
-			if (GetIsObjectValid(object18)) {
-				CancelCombat(object18);
-				AssignCommand(object18, ClearAllEffects());
-				AssignCommand(object18, ClearAllActions());
-				ChangeToStandardFaction(object18, 5);
+			if (GetIsObjectValid(oBridge4)) {
+				CancelCombat(oBridge4);
+				AssignCommand(oBridge4, ClearAllEffects());
+				AssignCommand(oBridge4, ClearAllActions());
+				ChangeToStandardFaction(oBridge4, 5);
 			}
 		}
 	}
