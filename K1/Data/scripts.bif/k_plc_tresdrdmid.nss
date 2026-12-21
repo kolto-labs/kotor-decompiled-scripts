@@ -1,5 +1,5 @@
-#include "k_inc_utility"
-#include "k_inc_treasure"
+#include "k_inc_util_old"
+#include "k_inc_tres_old"
 void main()
 {
     if(!UT_GetTalkedToBooleanFlag(OBJECT_SELF))

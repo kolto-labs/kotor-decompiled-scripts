@@ -1,4 +1,4 @@
-#include "k_inc_end"
+#include "k_inc_end_door"
 void main()
 {
     int nState = GetTraskState();
