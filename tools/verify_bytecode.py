@@ -12,6 +12,8 @@ import re
 import subprocess
 import tempfile
 
+from fetch_nwscript import fetch_tables, verified_tables
+
 GLOBALS = {"K1": Path("K1/Data/scripts.bif"), "TSL": Path("TSL/Vanilla/Data/Scripts")}
 MANIFEST = "tools/bytecode/references.tsv"
 COMMENTS = re.compile(r'"(?:\\.|[^"\\])*"|//[^\r\n]*|/\*[\s\S]*?\*/')
@@ -108,8 +110,11 @@ def plan(sources, changed, refs, require_callers):
     return executables, headers
 
 
-def tables(directory):
-    paths = {game_id: [Path(MANIFEST).parent / f"{game_id}.nss"] for game_id in GLOBALS}
+def tables(directory, prepared=None):
+    if prepared is None:
+        prepared = directory
+        fetch_tables(prepared)
+    paths = {game_id: [path] for game_id, path in verified_tables(prepared).items()}
     stock = paths["K1"][0].read_text(encoding="latin1")
     declaration = re.search(r"(?m)^void ActionStartConversation\([^\n]+\);$", stock)
     if declaration is None:
@@ -204,6 +209,12 @@ def main():
         "--smoke", action="store_true", help="Check one reference per game"
     )
     parser.add_argument("--compiler", default="odynsscomp")
+    parser.add_argument(
+        "--nwscript-dir",
+        type=Path,
+        default=os.environ.get("NWSCRIPT_TABLE_DIR"),
+        help="Directory prepared by tools/fetch_nwscript.py (default: fetch into a temporary directory)",
+    )
     parser.add_argument("--jobs", type=int, default=min(8, os.cpu_count() or 1))
     parser.add_argument("--k1-install", help="Also check installed K1 archives with kq")
     parser.add_argument(
@@ -228,13 +239,6 @@ def main():
                 raise ValueError(
                     f"Keep NCS binaries out of the repository: {binaries[0]}"
                 )
-            for table_path in Path(MANIFEST).parent.glob("*.nss"):
-                if table_path in changed and git(
-                    "ls-tree", args.base, "--", table_path.as_posix()
-                ):
-                    changed.update(
-                        path for path in refs if game(path) == table_path.stem
-                    )
             if Path(MANIFEST) in changed:
                 if git("ls-tree", args.base, "--", MANIFEST):
                     baseline = manifest(git("show", f"{args.base}:{MANIFEST}").decode())
@@ -288,7 +292,7 @@ def main():
                 print(f"Include-only source: {path}")
         installs = {"K1": args.k1_install, "TSL": args.tsl_install}
         with tempfile.TemporaryDirectory(prefix="nwscript-tables-") as temp:
-            engine_tables = tables(Path(temp)) if paths else {}
+            engine_tables = tables(Path(temp), args.nwscript_dir) if paths else {}
             with ThreadPoolExecutor(max_workers=max(1, min(args.jobs, 32))) as pool:
                 results = list(
                     pool.map(

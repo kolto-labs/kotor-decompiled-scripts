@@ -40,6 +40,11 @@ jobs:
         run: python3 -B -m unittest discover -s tools
       - name: Build odynsscomp
         run: cargo build --manifest-path .compiler/Cargo.toml --locked --release -p odynsscomp-cli
+      - name: Fetch and verify NWScript declarations
+        run: |
+          table_dir="$(mktemp -d "$RUNNER_TEMP/nwscript.XXXXXX")"
+          python3 -B tools/fetch_nwscript.py "$table_dir"
+          echo "NWSCRIPT_TABLE_DIR=$table_dir" >> "$GITHUB_ENV"
       - name: Exercise the bytecode gate
         run: python3 -B tools/check_bytecode_gate.py "$PWD/.compiler/target/release/odynsscomp"
       - name: Verify archived bytecode
