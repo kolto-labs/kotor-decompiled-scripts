@@ -59,7 +59,7 @@ void main()
     {
         Db_MyPrintString("Starting Return to Port Section");
         //This allows the players to be ambushed in the starport outside the Ebon Hawk
-        if(nXor == 1)
+        if(nXor == 1 && IsNPCPartyMember(NPC_JUHANI))
         {
             Db_MyPrintString("Xor 1 == 1");
             if(GetGlobalBoolean("K_XOR_AMBUSH_FIX") == FALSE)
