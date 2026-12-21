@@ -1,13 +1,11 @@
-// Original could not recompile. DeNCS failed to declare EventUserDefined as an event.
-
 #include "k_inc_generic"
 #include "k_inc_utility"
 
 void main() {
-	
+
 	int nUser = GetUserDefinedEventNumber();
 	event eUser = EventUserDefined(44);
-	
+
 	if (nUser == 1001) // HEARTBEAT
 		{
 
@@ -36,7 +34,7 @@ void main() {
 			object oPM1 = GetPartyMemberByIndex(1);
 			object oPM2 = GetPartyMemberByIndex(2);
 			object oInvis = GetObjectByTag("tat_invis_conv1", 0);
-			
+
 			if (nCurHP <= 40 && UT_GetTalkedToBooleanFlag(OBJECT_SELF) == FALSE && GetIsObjectValid(oInvis))
 				{
 					CancelCombat(OBJECT_SELF);
@@ -50,7 +48,7 @@ void main() {
 					DelayCommand(0.5, ApplyEffectToObject(DURATION_TYPE_INSTANT, EffectVisualEffect(VFX_PRO_DROID_DISABLE, FALSE), OBJECT_SELF, 0.0));
 					DelayCommand(0.5, SignalEvent(OBJECT_SELF, eUser));
 				}
-			
+
 			if (GetTag(GetLastAttacker(OBJECT_SELF)) == "Vorn")
 				{
 					ApplyEffectToObject(DURATION_TYPE_INSTANT, EffectDeath(FALSE, TRUE), OBJECT_SELF, 0.0);
@@ -71,6 +69,9 @@ void main() {
 	else if (nUser == 1010) // SPELL CAST AT
 		{
 
+		}
+	else if (nUser == 1011)
+		{
 		}
 	else if (nUser == 44)
 		{

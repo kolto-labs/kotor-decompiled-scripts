@@ -1,3 +1,5 @@
+#include "k_inc_utility"
+
 #include "k_inc_debug"
 
 void SpawnRubble(object oObject) {

@@ -1,3 +1,4 @@
+#include "k_inc_generic"
 #include "k_inc_utility"
 
 void PushParty(object oTarget) {
@@ -20,7 +21,7 @@ void PushParty(object oTarget) {
 }
 
 void main() {
-	
+
 	int nUser = GetUserDefinedEventNumber();
 
 	if (nUser == 1001) // HEARTBEAT
@@ -51,7 +52,7 @@ void main() {
 		{
 			int nHP = (GetMaxHitPoints(OBJECT_SELF) / 2);
 			object oInvis = GetObjectByTag("invis_ter_conv", 0);
-			
+
 			if (GetCurrentHitPoints(OBJECT_SELF) <= nHP)
 				{
 					ChangeToStandardFaction(OBJECT_SELF, STANDARD_FACTION_FRIENDLY_2);
@@ -76,6 +77,9 @@ void main() {
 	else if (nUser == 1010) // SPELL CAST AT
 		{
 
+		}
+	else if (nUser == 1011)
+		{
 		}
 	else if (nUser == HOSTILE_RETREAT)
 		{

@@ -1,7 +1,7 @@
-#include "k_inc_generic"
+#include "k_inc_gen_early"
 
 void main() {
-	
+
 	object oHulas = GetObjectByTag("Hulas", 0);
 	object oSenni = GetObjectByTag("tat_senni", 0);
 	object oBH = GetObjectByTag("tat_bounty", 0);
@@ -12,7 +12,7 @@ void main() {
 	object oTurret1 = GetObjectByTag("tat18_aturret_01", 0);
 	object oTurret2 = GetObjectByTag("tat18_aturret_02", 0);
 	object oTurret3 = GetObjectByTag("tat18_aturret_02", 1);
-	
+
 	ChangeToStandardFaction(oTurret1, STANDARD_FACTION_NEUTRAL);
 	ChangeToStandardFaction(oTurret2, STANDARD_FACTION_NEUTRAL);
 	ChangeToStandardFaction(oTurret3, STANDARD_FACTION_NEUTRAL);

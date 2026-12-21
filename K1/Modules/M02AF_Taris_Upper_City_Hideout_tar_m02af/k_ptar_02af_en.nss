@@ -4,5 +4,5 @@ void main() {
 	
 	AssignCommand(oDoor, ActionCloseDoor(oDoor));
 	
-	RevealMap(GetPosition(GetFirstPC()), -1);
+	RevealMap(GetPosition(GetFirstPC()));
 }

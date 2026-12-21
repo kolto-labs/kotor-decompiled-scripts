@@ -3192,8 +3192,8 @@ void sub7(object objectParam1, int intParam2, object oTarget) {
 	sub8("");
 	sub8(("GENERIC SHOUT DEBUG *************** Respond to Shout Started for " + sub9(OBJECT_SELF)));
 	sub8(("GENERIC SHOUT DEBUG *************** Intruder Object = " + sub9(oTarget)));
-	int int1;
 	{
+		int int1;
 		int nStyle = GetPartyAIStyle();
 		int nNPCStyle = GetNPCAIStyle(OBJECT_SELF);
 		if (((((GetLocalNumber(objectParam1, intGLOB_11) == GetLocalNumber(OBJECT_SELF, intGLOB_9)) || (GetLocalNumber(objectParam1, intGLOB_11) == 0)) || (GetLocalNumber(OBJECT_SELF, intGLOB_11) == 0)) || IsObjectPartyMember(OBJECT_SELF))) {

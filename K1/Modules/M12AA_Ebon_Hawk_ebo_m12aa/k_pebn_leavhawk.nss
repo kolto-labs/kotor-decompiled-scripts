@@ -6,11 +6,11 @@ void main() {
 		{
 			if (GetGlobalNumber("K_CURRENT_PLANET") == 50 && GetGlobalNumber("G_FinalChoice") == 1)
 				{
-					ShowPartySelectionGUI("k_pebn_exithawk", NPC_BASTILA, -1);
+					ShowPartySelectionGUI("k_pebn_exithawk", NPC_BASTILA);
 				}
 				else
 					{
-						ShowPartySelectionGUI("k_pebn_exithawk", -1, -1);
+						ShowPartySelectionGUI("k_pebn_exithawk");
 					}
 		}
 }

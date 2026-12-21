@@ -1,10 +1,10 @@
 #include "k_inc_dan"
 
 void main() {
-	
+
 	int nUser = GetUserDefinedEventNumber();
 	string sAhlan = "dan13_wp_ahlan";
-	
+
 	switch (nUser)
 	{
 		case 0:
@@ -42,6 +42,5 @@ void main() {
 		case 30:
 			UT_SetPlotBooleanFlag(OBJECT_SELF, SW_PLOT_BOOLEAN_05, TRUE);
 			ActionStartConversation(GetFirstPC(), "", FALSE, 0, TRUE);
-		break;
 	}
 }
