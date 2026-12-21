@@ -114,3 +114,19 @@ void SetPillarUsed(int nValue) {
 void SetRightPillar(int nValue) {
 	SetGlobalNumber("KOR_PILLARR", nValue);
 }
+
+void SetFlag(int nState) {
+	UT_SetPlotBooleanFlag(OBJECT_SELF, SW_PLOT_BOOLEAN_01, nState);
+}
+
+int GetFlag() {
+	return UT_GetPlotBooleanFlag(OBJECT_SELF, SW_PLOT_BOOLEAN_01);
+}
+
+void SetSithHostile(int nState) {
+	SetGlobalNumber("KOR39_SITH_HOSTILE", nState);
+}
+
+int GetSithHostile() {
+	return GetGlobalNumber("KOR39_SITH_HOSTILE");
+}
