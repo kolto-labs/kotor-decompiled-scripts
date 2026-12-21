@@ -1,9 +1,9 @@
-#include "k_inc_utility"
+#include "k_inc_dan"
 
 void main() {
-	
+
 	object oEntering = GetEnteringObject();
-	
+
 	if (oEntering == GetFirstPC() && oEntering == GetPartyMemberByIndex(0) && UT_GetPlotBooleanFlag(GetArea(OBJECT_SELF), SW_PLOT_BOOLEAN_07) == FALSE)
 		{
 			UT_SetPlotBooleanFlag(GetArea(OBJECT_SELF), SW_PLOT_BOOLEAN_07, TRUE);

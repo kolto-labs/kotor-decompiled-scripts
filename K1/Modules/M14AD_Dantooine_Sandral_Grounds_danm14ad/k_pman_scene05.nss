@@ -1,7 +1,7 @@
 // Prototypes
-void sub1();
+void RemoveRomanceSceneActors();
 
-void sub1() {
+void RemoveRomanceSceneActors() {
 	DestroyObject(GetObjectByTag("dan14_nurik", 0), 0.0, 1, 0.0);
 	DestroyObject(GetObjectByTag("dan14_shen", 0), 0.0, 1, 0.0);
 	DestroyObject(GetObjectByTag("dan14_ahlan", 0), 0.0, 1, 0.0);
@@ -13,5 +13,5 @@ void sub1() {
 }
 
 void main() {
-	sub1();
+	RemoveRomanceSceneActors();
 }

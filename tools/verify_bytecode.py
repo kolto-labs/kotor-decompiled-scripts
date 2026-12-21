@@ -17,6 +17,7 @@ from historical_tables import historical_tables
 
 GLOBALS = {"K1": Path("K1/Data/scripts.bif"), "TSL": Path("TSL/Vanilla/Data/Scripts")}
 MANIFEST = "tools/bytecode/references.tsv"
+STANDALONE = Path("tools/bytecode/standalone")
 COMMENTS = re.compile(r'"(?:\\.|[^"\\])*"|//[^\r\n]*|/\*[\s\S]*?\*/')
 INCLUDE = re.compile(r'(?mi)^[ \t]*#[ \t]*include[ \t]+"([^"\r\n]+)"')
 ENTRY = re.compile(r"\b(?:void\s+main|int\s+StartingConditional)\s*\([^)]*\)\s*\{")
@@ -39,6 +40,29 @@ def tracked_sources():
         for name in os.fsdecode(git("ls-files", "-z")).split("\0")
         if name and Path(name).suffix.lower() == ".nss" and game(Path(name))
     }
+
+
+def standalone_sources(sources, refs):
+    """Resolve archived NCS variants whose shared NSS has no entry point."""
+    standalone = {}
+    for name in os.fsdecode(git("ls-files", "-z", "--", str(STANDALONE))).split("\0"):
+        if not name:
+            continue
+        wrapper = Path(name)
+        relative = wrapper.relative_to(STANDALONE)
+        if not relative.name.endswith(".entry.nss"):
+            raise ValueError(f"Expected an .entry.nss standalone source: {wrapper}")
+        original = relative.with_name(relative.name.removesuffix(".entry.nss") + ".nss")
+        if original not in refs or original not in sources:
+            raise ValueError(f"No manifest-backed shared source for standalone entry: {wrapper}")
+        if wrapper.is_symlink() or not wrapper.is_file():
+            raise ValueError(f"Expected a regular standalone source: {wrapper}")
+        if ENTRY.search(COMMENTS.sub(" ", original.read_text(encoding="latin1"))):
+            raise ValueError(f"Standalone source shadows an executable: {original}")
+        if not ENTRY.search(COMMENTS.sub(" ", wrapper.read_text(encoding="latin1"))):
+            raise ValueError(f"Standalone source has no entry point: {wrapper}")
+        standalone[original] = wrapper
+    return standalone
 
 
 def manifest(data):
@@ -138,7 +162,7 @@ def tables(directory, prepared=None):
     return paths
 
 
-def verify(path, reference, compiler, engine_tables, install=None):
+def verify(path, reference, compiler, engine_tables, install=None, standalone=None):
     game_id = game(path)
     container, expected = reference
     if install:
@@ -174,7 +198,7 @@ def verify(path, reference, compiler, engine_tables, install=None):
                     compiler,
                     "--restrict-includes",
                     "-c",
-                    str(path),
+                    str(standalone or path),
                     "-g",
                     "1" if game_id == "K1" else "2",
                     "-n",
@@ -227,6 +251,8 @@ def main():
     try:
         refs = manifest(Path(MANIFEST).read_text())
         sources = tracked_sources()
+        standalone = standalone_sources(sources, refs)
+        changed_standalone = set()
         if args.base:
             changed = {
                 Path(p)
@@ -235,6 +261,14 @@ def main():
                 ).split("\0")
                 if p
             }
+            standalone_paths = set(standalone.values())
+            removed = {
+                path for path in changed
+                if path.is_relative_to(STANDALONE) and path not in standalone_paths
+            }
+            if removed:
+                raise ValueError(f"Standalone source was removed: {min(removed)}")
+            changed_standalone = {source for source, path in standalone.items() if path in changed}
             binaries = sorted(
                 p for p in changed if p.suffix.lower() == ".ncs" and p.exists()
             )
@@ -270,7 +304,7 @@ def main():
                         f"Archived executable lost its entry point: {path}"
                     )
         elif args.all:
-            changed = refs.keys() & sources
+            changed = refs.keys()
         elif args.smoke:
             changed = {
                 Path("K1/Data/scripts.bif/01_test.nss"),
@@ -290,8 +324,12 @@ def main():
             paths, headers = plan(sources, changed, refs, require_callers=not args.all)
         else:
             paths, headers = [], []
+        wrappers = (changed & standalone.keys()) | changed_standalone
+        paths = sorted(set(paths) | wrappers)
+        for path in sorted(wrappers):
+            print(f"Standalone source: {standalone[path]}")
         for path in headers:
-            if path in changed:
+            if path in changed and path not in wrappers:
                 print(f"Include-only source: {path}")
         installs = {"K1": args.k1_install, "TSL": args.tsl_install}
         with tempfile.TemporaryDirectory(prefix="nwscript-tables-") as temp:
@@ -305,6 +343,7 @@ def main():
                             args.compiler,
                             engine_tables,
                             installs[game(path)],
+                            standalone.get(path),
                         ),
                         paths,
                     )

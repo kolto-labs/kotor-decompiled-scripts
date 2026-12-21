@@ -1,10 +1,5 @@
-// Prototypes
-void sub1();
-
-void sub1() {
-	StartNewModule("STUNT_55a", "", "54b", "", "", "", "", "");
-}
+#include "k_inc_endgame"
 
 void main() {
-	sub1();
+	ST_PlaySithCeremony();
 }

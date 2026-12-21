@@ -1,16 +1,4 @@
-// Prototypes
-object sub1(string stringParam1, int intParam2);
-
-object sub1(string stringParam1, int intParam2) {
-	string string1;
-	if ((intParam2 == 0)) {
-		string1 = ("sp_" + stringParam1);
-	}
-	else {
-		string1 = (("sp_" + stringParam1) + IntToString(intParam2));
-	}
-	return CreateObject(1, stringParam1, GetLocation(GetObjectByTag(string1, 0)), 0);
-}
+#include "k_inc_fab"
 
 void main() {
 	int nParam1 = GetScriptParameter(1);
@@ -25,8 +13,8 @@ void main() {
 			oWp_ds_kadron2 = GetObjectByTag("sw_exit2", 0);
 			DelayCommand(0.1, AssignCommand(oDs_sith_elite_sp, ActionMoveToObject(oWp_ds_kadron2, 1, 1.0)));
 			oTobin = GetObjectByTag("tobin", 0);
-			object2 = sub1("ds_v_troop_tob", 1);
-			object3 = sub1("ds_v_troop_tob", 2);
+			object2 = FAB_Spawn("ds_v_troop_tob", 1);
+			object3 = FAB_Spawn("ds_v_troop_tob", 2);
 			DelayCommand(10.1, AssignCommand(oTobin, ActionMoveToObject(GetObjectByTag("wp_dsentry_tobin", 0), 1, 1.0)));
 			DelayCommand(11.0, AssignCommand(object2, ActionMoveToObject(GetObjectByTag("wp_dsentry_guard1", 0), 1, 1.0)));
 			DelayCommand(11.5, AssignCommand(object3, ActionMoveToObject(GetObjectByTag("wp_dsentry_guard2", 0), 1, 1.0)));

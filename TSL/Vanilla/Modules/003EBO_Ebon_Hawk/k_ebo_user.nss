@@ -31,8 +31,8 @@
 	int intGLOB_30 = 4001;
 
 void main() {
-	int int1 = GetUserDefinedEventNumber();
-	switch (int1) {
+	int nUser = GetUserDefinedEventNumber();
+	switch (nUser) {
 		case 4001:
 			{
 				object oHandmaiden = GetObjectByTag("Handmaiden", 0);
@@ -52,8 +52,8 @@ void main() {
 				SetMinOneHP(oHandmaiden, 0);
 				effect efHeal = EffectHeal((GetMaxHitPoints(oPC) - GetCurrentHitPoints(oPC)));
 				ApplyEffectToObject(0, efHeal, oPC, 0.0);
-				effect effect3 = EffectHeal((GetMaxHitPoints(oHandmaiden) - GetCurrentHitPoints(oHandmaiden)));
-				ApplyEffectToObject(0, effect3, oHandmaiden, 0.0);
+				effect eHeal = EffectHeal((GetMaxHitPoints(oHandmaiden) - GetCurrentHitPoints(oHandmaiden)));
+				ApplyEffectToObject(0, eHeal, oHandmaiden, 0.0);
 				DelayCommand(1.1, AssignCommand(oHandmaiden, ActionStartConversation(oPC, "", 0, 0, 0, "", "", "", "", "", "", 0, 0xFFFFFFFF, 0xFFFFFFFF, 0)));
 				object oWp_gspawn_handmaiden = GetObjectByTag("wp_gspawn_handmaiden", 0);
 				DelayCommand(1.5, AssignCommand(oHandmaiden, ActionMoveToLocation(GetLocation(oWp_gspawn_handmaiden), 0)));

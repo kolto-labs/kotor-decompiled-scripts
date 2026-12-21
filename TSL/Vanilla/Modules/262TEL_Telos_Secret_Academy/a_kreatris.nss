@@ -1,13 +1,6 @@
-// Prototypes
-void sub3();
-void sub2();
-void sub1();
+#include "k_inc_atris"
 
-void sub3() {
-	CreateObject(1, "n_darthtraya001", GetLocation(GetWaypointByTag("sp_traya")), 0);
-}
-
-void sub2() {
+void StageSisters() {
 	CreateObject(1, "p_handmaiden012", GetLocation(GetWaypointByTag("sp_sis_sisend1")), 0);
 	CreateObject(1, "p_handmaiden013", GetLocation(GetWaypointByTag("sp_sis_sisend2")), 0);
 	CreateObject(1, "p_handmaiden014", GetLocation(GetWaypointByTag("sp_sis_sisend3")), 0);
@@ -19,17 +12,17 @@ void sub2() {
 	AssignCommand(GetPartyLeader(), ActionStartConversation(GetPartyLeader(), "sisend", 0, 0, 0, "", "", "", "", "", "", 0, 0xFFFFFFFF, 0xFFFFFFFF, 0));
 }
 
-void sub1() {
-	SwitchPlayerCharacter(4);
+void SwitchToHandmaiden() {
+	SwitchPlayerCharacter(NPC_HANDMAIDEN);
 }
 
 void main() {
-	int nParam1 = GetScriptParameter(1);
+	int nScene = GetScriptParameter(1);
 	object oAtris = GetObjectByTag("Atris", 0);
 	object oKreiaEvil = GetObjectByTag("KreiaEvil", 0);
 	object oSister1 = GetObjectByTag("Sister1", 0);
 	object oSister2 = GetObjectByTag("Sister2", 0);
-	switch (nParam1) {
+	switch (nScene) {
 		case 0:
 			AssignCommand(oKreiaEvil, ActionMoveToObject(GetWaypointByTag("wp_kreia_end2"), 0, 1.0));
 			break;
@@ -69,14 +62,14 @@ void main() {
 			DelayCommand(4.0, DestroyObject(oSister1, 0.0, 0, 0.0, 0));
 			DelayCommand(4.0, DestroyObject(oSister2, 0.0, 0, 0.0, 0));
 			if (GetGlobalBoolean("000_PLAYER_GENDER")) {
-				SetNPCSelectability(4, 1);
-				DelayCommand(4.0, sub1());
-				DelayCommand(5.0, sub2());
+				SetNPCSelectability(NPC_HANDMAIDEN, 1);
+				DelayCommand(4.0, SwitchToHandmaiden());
+				DelayCommand(5.0, StageSisters());
 				DelayCommand(5.5, SetGlobalFadeIn(0.1, 2.0, 0.0, 0.0, 0.0));
 				DelayCommand(8.0, DestroyObject(oKreiaEvil, 0.0, 0, 0.0, 0));
 			}
 			else {
-				DelayCommand(5.0, sub3());
+				DelayCommand(5.0, SpawnTraya());
 				DelayCommand(6.0, SetGlobalFadeIn(0.1, 2.0, 0.0, 0.0, 0.0));
 				DelayCommand(10.0, DestroyObject(oKreiaEvil, 0.0, 0, 0.0, 0));
 			}

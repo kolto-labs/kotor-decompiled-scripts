@@ -1,6 +1,6 @@
 void main() {
-	int int1 = GetUserDefinedEventNumber();
-	switch (int1) {
+	int nUser = GetUserDefinedEventNumber();
+	switch (nUser) {
 		case 100:
 			{
 				object oDan16_rahasia = CreateObject(1, "dan16_rahasia", GetLocation(GetObjectByTag("dan16_wp_plotdoor01", 0)), 0);

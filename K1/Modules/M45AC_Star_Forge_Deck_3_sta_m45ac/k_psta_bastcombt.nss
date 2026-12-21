@@ -1,62 +1,59 @@
-// Prototypes
-int sub1();
-
-int sub1() {
-	int int1 = d2(1);
-	int int3 = 0;
-	if ((int1 == 1)) {
-		int3 = 9;
+int RollControlPower() {
+	int nRoll = d2(1);
+	int nPower = 0;
+	if ((nRoll == 1)) {
+		nPower = FORCE_POWER_CHOKE;
 	}
 	else {
-		int3 = 29;
+		nPower = FORCE_POWER_HOLD;
 	}
-	return int3;
+	return nPower;
 }
 
 void main() {
 	object oPC = GetFirstPC();
-	object oNPC = GetPartyMemberByIndex(0);
-	object object5 = GetPartyMemberByIndex(1);
-	object object7 = GetPartyMemberByIndex(2);
-	if ((oPC == oNPC)) {
-		if (GetIsDebilitated(object5)) {
-			if (GetIsDebilitated(object7)) {
-				ActionAttack(oNPC, 0);
+	object oFirstPartyMember = GetPartyMemberByIndex(0);
+	object oSecondPartyMember = GetPartyMemberByIndex(1);
+	object oThirdPartyMember = GetPartyMemberByIndex(2);
+	if ((oPC == oFirstPartyMember)) {
+		if (GetIsDebilitated(oSecondPartyMember)) {
+			if (GetIsDebilitated(oThirdPartyMember)) {
+				ActionAttack(oFirstPartyMember, 0);
 			}
 			else {
-				ActionCastSpellAtObject(sub1(), object7, 0, 0, 0, 0, 0);
+				ActionCastSpellAtObject(RollControlPower(), oThirdPartyMember, 0, 0, 0, 0, 0);
 			}
 		}
 		else {
-			ActionCastSpellAtObject(sub1(), object5, 0, 0, 0, 0, 0);
+			ActionCastSpellAtObject(RollControlPower(), oSecondPartyMember, 0, 0, 0, 0, 0);
 		}
 	}
 	else {
-		if ((oPC == object5)) {
-			if (GetIsDebilitated(oNPC)) {
-				if (GetIsDebilitated(object7)) {
-					ActionAttack(object5, 0);
+		if ((oPC == oSecondPartyMember)) {
+			if (GetIsDebilitated(oFirstPartyMember)) {
+				if (GetIsDebilitated(oThirdPartyMember)) {
+					ActionAttack(oSecondPartyMember, 0);
 				}
 				else {
-					ActionCastSpellAtObject(sub1(), object7, 0, 0, 0, 0, 0);
+					ActionCastSpellAtObject(RollControlPower(), oThirdPartyMember, 0, 0, 0, 0, 0);
 				}
 			}
 			else {
-				ActionCastSpellAtObject(sub1(), oNPC, 0, 0, 0, 0, 0);
+				ActionCastSpellAtObject(RollControlPower(), oFirstPartyMember, 0, 0, 0, 0, 0);
 			}
 		}
 		else {
-			if ((oPC == object7)) {
-				if (GetIsDebilitated(oNPC)) {
-					if (GetIsDebilitated(object5)) {
-						ActionAttack(object7, 0);
+			if ((oPC == oThirdPartyMember)) {
+				if (GetIsDebilitated(oFirstPartyMember)) {
+					if (GetIsDebilitated(oSecondPartyMember)) {
+						ActionAttack(oThirdPartyMember, 0);
 					}
 					else {
-						ActionCastSpellAtObject(sub1(), object5, 0, 0, 0, 0, 0);
+						ActionCastSpellAtObject(RollControlPower(), oSecondPartyMember, 0, 0, 0, 0, 0);
 					}
 				}
 				else {
-					ActionCastSpellAtObject(sub1(), oNPC, 0, 0, 0, 0, 0);
+					ActionCastSpellAtObject(RollControlPower(), oFirstPartyMember, 0, 0, 0, 0, 0);
 				}
 			}
 		}

@@ -1,6 +1,6 @@
 void main() {
-	int int1 = GetUserDefinedEventNumber();
-	switch (int1) {
+	int nUser = GetUserDefinedEventNumber();
+	switch (nUser) {
 		case 10:
 			ActionJumpToObject(GetObjectByTag("dan13_WP_zhar01", 0), 1);
 			break;

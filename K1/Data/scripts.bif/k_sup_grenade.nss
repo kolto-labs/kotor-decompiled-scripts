@@ -41,7 +41,7 @@ void main()
         {
             if(!GetIsNeutral(oTarget))
             {
-                SignalEvent(oTarget, EventSpellCastAt(OBJECT_SELF, GetSpellId(), SWFP_HARMFUL));
+                SignalEvent(oTarget, EventSpellCastAt(OBJECT_SELF, GetSpellId(), TRUE));
                 nDCCheck = nDC;
                 nDCCheck -= GR_GetGrenadeDC(oTarget);
                 if(!ReflexSave(oTarget, nDCCheck, SAVING_THROW_TYPE_NONE))
@@ -65,13 +65,13 @@ void main()
         effect eDroidStun = EffectDroidStun();
         eStun = SetEffectIcon(eStun, 41);
         eStun = EffectLinkEffects(eStun, EffectVisualEffect(VFX_IMP_STUN));
-        
+
         oTarget = GetFirstObjectInShape(SHAPE_SPHERE, 4.0, GetSpellTargetLocation());
         while(GetIsObjectValid(oTarget))
         {
             if(!GetIsNeutral(oTarget))
             {
-                SignalEvent(oTarget, EventSpellCastAt(OBJECT_SELF, GetSpellId(), SWFP_HARMFUL));
+                SignalEvent(oTarget, EventSpellCastAt(OBJECT_SELF, GetSpellId(), TRUE));
                 nDCCheck = nDC;
                 nDCCheck -= GR_GetGrenadeDC(oTarget);
                 if(!WillSave(oTarget, nDCCheck, SAVING_THROW_TYPE_SONIC))
@@ -105,7 +105,7 @@ void main()
         {
             if(!GetIsNeutral(oTarget))
             {
-                SignalEvent(oTarget, EventSpellCastAt(OBJECT_SELF, GetSpellId(), SWFP_HARMFUL));
+                SignalEvent(oTarget, EventSpellCastAt(OBJECT_SELF, GetSpellId(), TRUE));
                 nDCCheck = nDC;
                 nDCCheck -= GR_GetGrenadeDC(oTarget);
                 if(!ReflexSave(oTarget, nDCCheck, SAVING_THROW_TYPE_BLASTER))
@@ -130,7 +130,7 @@ void main()
         {
             if(!GetIsNeutral(oTarget))
             {
-                SignalEvent(oTarget, EventSpellCastAt(OBJECT_SELF, GetSpellId(), SWFP_HARMFUL));
+                SignalEvent(oTarget, EventSpellCastAt(OBJECT_SELF, GetSpellId(), TRUE));
                 if(!GetIsPoisoned(oTarget))
                 {
                     ApplyEffectToObject(DURATION_TYPE_PERMANENT, ePoison, oTarget);
@@ -151,7 +151,7 @@ void main()
         {
             if(!GetIsNeutral(oTarget))
             {
-                SignalEvent(oTarget, EventSpellCastAt(OBJECT_SELF, GetSpellId(), SWFP_HARMFUL));
+                SignalEvent(oTarget, EventSpellCastAt(OBJECT_SELF, GetSpellId(), TRUE));
                 nDCCheck = nDC;
                 nDCCheck -= GR_GetGrenadeDC(oTarget);
                 if(!WillSave(oTarget, nDCCheck, SAVING_THROW_TYPE_SONIC))
@@ -179,7 +179,7 @@ void main()
         {
             if(!GetIsNeutral(oTarget))
             {
-                SignalEvent(oTarget, EventSpellCastAt(OBJECT_SELF, GetSpellId(), SWFP_HARMFUL));
+                SignalEvent(oTarget, EventSpellCastAt(OBJECT_SELF, GetSpellId(), TRUE));
                 if(!GetIsLinkImmune(oTarget, eDex) || GetRacialType(oTarget) == RACIAL_TYPE_DROID)
                 {
                     ApplyEffectToObject(DURATION_TYPE_TEMPORARY, eDex, oTarget, 15.0);
@@ -201,7 +201,7 @@ void main()
         {
             if(!GetIsNeutral(oTarget))
             {
-                SignalEvent(oTarget, EventSpellCastAt(OBJECT_SELF, GetSpellId(), SWFP_HARMFUL));
+                SignalEvent(oTarget, EventSpellCastAt(OBJECT_SELF, GetSpellId(), TRUE));
                 nDCCheck = nDC;
                 nDCCheck -= GR_GetGrenadeDC(oTarget);
                 if(!ReflexSave(oTarget, nDCCheck, SAVING_THROW_TYPE_COLD))
@@ -236,7 +236,7 @@ void main()
         {
             if(!GetIsNeutral(oTarget))
             {
-                SignalEvent(oTarget, EventSpellCastAt(OBJECT_SELF, GetSpellId(), SWFP_HARMFUL));
+                SignalEvent(oTarget, EventSpellCastAt(OBJECT_SELF, GetSpellId(), TRUE));
                 nDCCheck = nDC;
                 nDCCheck -= GR_GetGrenadeDC(oTarget);
                 if(!ReflexSave(oTarget, nDCCheck, SAVING_THROW_TYPE_FIRE))
@@ -266,7 +266,7 @@ void main()
             nDamage = 15 + nFeat;
             if(!GetIsNeutral(oTarget))
             {
-                SignalEvent(oTarget, EventSpellCastAt(OBJECT_SELF, GetSpellId(), SWFP_HARMFUL));
+                SignalEvent(oTarget, EventSpellCastAt(OBJECT_SELF, GetSpellId(), TRUE));
                 nDCCheck = nDC;
                 nDCCheck -= GR_GetGrenadeDC(oTarget);
                 if(GetRacialType(oTarget) == RACIAL_TYPE_DROID)

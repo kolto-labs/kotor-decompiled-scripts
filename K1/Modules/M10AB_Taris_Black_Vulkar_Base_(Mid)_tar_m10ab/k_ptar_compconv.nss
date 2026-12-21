@@ -1,5 +1,3 @@
-// Byte code does not match
-
 void main() {
-	ActionStartConversation(GetPartyMemberByIndex(0), "", 0, 1, 1);
+	ActionStartConversation(GetPartyMemberByIndex(0), "", FALSE, CONVERSATION_TYPE_COMPUTER, TRUE);
 }

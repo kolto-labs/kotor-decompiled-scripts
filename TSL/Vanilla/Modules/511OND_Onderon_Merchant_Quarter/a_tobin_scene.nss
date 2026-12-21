@@ -1,16 +1,4 @@
-// Prototypes
-object sub1(string stringParam1, int intParam2);
-
-object sub1(string stringParam1, int intParam2) {
-	string string1;
-	if ((intParam2 == 0)) {
-		string1 = ("sp_" + stringParam1);
-	}
-	else {
-		string1 = (("sp_" + stringParam1) + IntToString(intParam2));
-	}
-	return CreateObject(1, stringParam1, GetLocation(GetObjectByTag(string1, 0)), 0);
-}
+#include "k_inc_fab"
 
 void main() {
 	int nParam1 = GetScriptParameter(1);
@@ -27,7 +15,7 @@ void main() {
 			AssignCommand(oSoldier_salute, ActionMoveToObject(oSw_exit2, 0, 1.0));
 			break;
 		case 1:
-			sub1("npc_vaklu", 0);
+			FAB_Spawn("npc_vaklu", 0);
 			break;
 		case 2:
 			oSoldier_salute = GetObjectByTag("vaklu", 0);

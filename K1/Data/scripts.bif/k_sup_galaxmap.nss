@@ -23,8 +23,7 @@
 //:: Created By: Preston Watamaniuk
 //:: Copyright (c) 2002 Bioware Corp.
 
-#include "k_inc_ebonhawk"
-#include "k_inc_stunt"
+#include "k_inc_galaxmap_early"
 
 void main()
 {

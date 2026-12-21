@@ -1,16 +1,4 @@
-// Prototypes
-void sub1();
-
-void sub1() {
-	SetPartyLeader(0xFFFFFFFF);
-	int int2 = 0;
-	while ((int2 < 12)) {
-		if (IsNPCPartyMember(int2)) {
-			RemoveNPCFromPartyToBase(int2);
-		}
-		(int2++);
-	}
-}
+#include "k_inc_glob_party"
 
 void main() {
 	object oEntering = GetEnteringObject();
@@ -39,7 +27,7 @@ void main() {
 				}
 				else {
 					SetGlobalFadeOut(0.0, 1.0, 0.0, 0.0, 0.0);
-					DelayCommand(1.0, sub1());
+					DelayCommand(1.0, ClearPlayerParty());
 					DelayCommand(2.0, StartNewModule("003EBO", "WP_from_outside", "", "", "", "", "", ""));
 					return;
 				}

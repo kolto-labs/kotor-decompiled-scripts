@@ -1,15 +1,15 @@
 void main() {
-	string string1 = GetTag(OBJECT_SELF);
+	string sTag = GetTag(OBJECT_SELF);
 	object oKhoonda_turret3;
-	if ((string1 == "turret_fake_a")) {
+	if ((sTag == "turret_fake_a")) {
 		oKhoonda_turret3 = GetObjectByTag("khoonda_turret2", 0);
 	}
 	else {
-		if ((string1 == "turret_fake_b")) {
+		if ((sTag == "turret_fake_b")) {
 			oKhoonda_turret3 = GetObjectByTag("khoonda_turret1", 0);
 		}
 		else {
-			if ((string1 == "turret_fake_c")) {
+			if ((sTag == "turret_fake_c")) {
 				oKhoonda_turret3 = GetObjectByTag("khoonda_turret3", 0);
 			}
 		}

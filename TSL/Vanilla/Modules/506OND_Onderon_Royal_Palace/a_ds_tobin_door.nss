@@ -1,16 +1,4 @@
-// Prototypes
-object sub1(string stringParam1, int intParam2);
-
-object sub1(string stringParam1, int intParam2) {
-	string string1;
-	if ((intParam2 == 0)) {
-		string1 = ("sp_" + stringParam1);
-	}
-	else {
-		string1 = (("sp_" + stringParam1) + IntToString(intParam2));
-	}
-	return CreateObject(1, stringParam1, GetLocation(GetObjectByTag(string1, 0)), 0);
-}
+#include "k_inc_fab"
 
 void main() {
 	int nParam1 = GetScriptParameter(1);
@@ -30,8 +18,8 @@ void main() {
 			break;
 		case 1:
 			DelayCommand(1.0, AssignCommand(oTobin, PlayAnimation(10346, 1.0, 0.0)));
-			sub1("ds_v_troop_tob", 3);
-			sub1("ds_v_troop_tob", 4);
+			FAB_Spawn("ds_v_troop_tob", 3);
+			FAB_Spawn("ds_v_troop_tob", 4);
 			break;
 	}
 }

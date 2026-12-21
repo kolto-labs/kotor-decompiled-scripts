@@ -1,19 +1,19 @@
-// Byte code does not match
-#include "k_inc_utility"
+#include "k_inc_unk_elder"
 
 void main() {
-	
+
 	object oEntering = GetEnteringObject();
-	object oPC = GetFirstPC();
-	
+
+
 	if (((GetIsPC(oEntering) == TRUE) && (UT_GetTalkedToBooleanFlag(OBJECT_SELF) == FALSE)))
 		{
-			SetPartyLeader(NPC_PLAYER);
+			Db_PostString("setting leader 1");
+			Db_PrintInteger(SetPartyLeader(-1));
 			UT_SetTalkedToBooleanFlag(OBJECT_SELF, TRUE);
-			
+
 			if ((!GetGlobalBoolean("Unk_RedHostile")))
 				{
-					AssignCommand(GetObjectByTag("unk42_redelder", 0), ActionStartConversation(oPC, "", FALSE, CONVERSATION_TYPE_CINEMATIC, FALSE));
+					AssignCommand(GetObjectByTag("unk42_redelder", 0), ActionStartConversation(GetFirstPC(), "", FALSE, CONVERSATION_TYPE_CINEMATIC, FALSE));
 				}
 		}
 }

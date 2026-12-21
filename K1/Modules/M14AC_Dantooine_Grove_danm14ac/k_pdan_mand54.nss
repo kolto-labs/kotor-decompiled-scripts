@@ -1,6 +1,6 @@
 void main() {
-	int int1 = GetUserDefinedEventNumber();
-	switch (int1) {
+	int nUser = GetUserDefinedEventNumber();
+	switch (nUser) {
 		case 1007:
 			{
 				int nGlobal = GetGlobalNumber("DAN_MAND_STATE");

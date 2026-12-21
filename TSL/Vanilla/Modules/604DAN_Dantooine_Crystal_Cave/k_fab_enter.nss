@@ -1,16 +1,4 @@
-// Prototypes
-object sub1(string stringParam1, int intParam2);
-
-object sub1(string stringParam1, int intParam2) {
-	string string1;
-	if ((intParam2 == 0)) {
-		string1 = ("sp_" + stringParam1);
-	}
-	else {
-		string1 = (("sp_" + stringParam1) + IntToString(intParam2));
-	}
-	return CreateObject(1, stringParam1, GetLocation(GetObjectByTag(string1, 0)), 0);
-}
+#include "k_inc_fab"
 
 void main() {
 	if (GetLoadFromSaveGame()) {
@@ -38,13 +26,13 @@ void main() {
 		}
 		if ((GetGlobalNumber("604DAN_Vrook_Status") == 1)) {
 			SetGlobalNumber("604DAN_Vrook_Status", 2);
-			sub1("g_merc_capt", 0);
-			sub1("g_merc", 0);
-			sub1("g_merc", 1);
-			sub1("g_merc001", 0);
-			sub1("g_merc002", 0);
-			sub1("g_merc005", 0);
-			sub1("npc_vrook", 0);
+			FAB_Spawn("g_merc_capt", 0);
+			FAB_Spawn("g_merc", 0);
+			FAB_Spawn("g_merc", 1);
+			FAB_Spawn("g_merc001", 0);
+			FAB_Spawn("g_merc002", 0);
+			FAB_Spawn("g_merc005", 0);
+			FAB_Spawn("npc_vrook", 0);
 			DelayCommand(0.8, AssignCommand(GetObjectByTag("vrookcage", 0), ActionPlayAnimation(203, 1.0, 0.0)));
 			CreateObject(64, "g_tresmillow004", GetLocation(GetObjectByTag("sp_g_tresmillow004", 0)), 0);
 			CreateObject(64, "g_tresmillow004", GetLocation(GetObjectByTag("sp_g_tresmillow0041", 0)), 0);

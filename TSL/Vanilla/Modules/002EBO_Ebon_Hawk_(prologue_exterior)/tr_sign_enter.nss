@@ -10,13 +10,13 @@ void main() {
 		return;
 	}
 	SetLocalBoolean(OBJECT_SELF, 30, 1);
-	string string1 = GetTag(OBJECT_SELF);
+	string sTag = GetTag(OBJECT_SELF);
 	int int3;
-	if ((string1 == "tr_sign_port")) {
+	if ((sTag == "tr_sign_port")) {
 		int3 = 1;
 	}
 	else {
-		if ((string1 == "tr_sign_starboard")) {
+		if ((sTag == "tr_sign_starboard")) {
 			int3 = 2;
 		}
 	}

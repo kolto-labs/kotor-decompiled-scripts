@@ -1,4 +1,4 @@
 int StartingConditional() {
-	string string1 = GetTag(OBJECT_SELF);
-	return ((string1 == "man26ac_door03") || (string1 == "man26ac_door05"));
+	string sTag = GetTag(OBJECT_SELF);
+	return ((sTag == "man26ac_door03") || (sTag == "man26ac_door05"));
 }

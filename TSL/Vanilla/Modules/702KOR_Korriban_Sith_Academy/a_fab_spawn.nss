@@ -1,26 +1,29 @@
-// Prototypes
-object sub2(string stringParam1, int intParam2);
-void sub1(string stringParam1, int intParam2);
+// a_fab_spawn
+/*
+    Spawns a single creature
+    String (sTag)   - The tag of the creature you want to spawn
+    Param1 (iInst)  - The instance of the object
+    Param2 (iDelay) - The delay (whole number) before spawning
 
-object sub2(string stringParam1, int intParam2) {
-	string string1;
-	if ((intParam2 == 0)) {
-		string1 = ("sp_" + stringParam1);
-	}
-	else {
-		string1 = (("sp_" + stringParam1) + IntToString(intParam2));
-	}
-	return CreateObject(1, stringParam1, GetLocation(GetObjectByTag(string1, 0)), 0);
+    Note, creature will spawn at waypoint "sp_<sTag><iInst>"
+    For example, if you wanted to spawn "evil_jedi", place a waypoint called "sp_evil_jedi"
+*/
+// Created by TDE 7/29/04
+
+#include "k_inc_fab"
+
+void SpawnSith(string sCrt, int iNum = 0)
+{
+    FAB_Spawn( sCrt, iNum );
 }
 
-void sub1(string stringParam1, int intParam2) {
-	sub2(stringParam1, intParam2);
-}
+void main()
+{
+    string sTag = GetScriptStringParameter();
+    int iInst = GetScriptParameter(1);
+    int iDelay = GetScriptParameter(2);
 
-void main() {
-	string sParam = GetScriptStringParameter();
-	int nParam1 = GetScriptParameter(1);
-	int nParam2 = GetScriptParameter(2);
-	AurPostString((((("Spawning " + sParam) + " at sp_") + sParam) + IntToString(nParam1)), 5, 5, 5.0);
-	DelayCommand(IntToFloat(nParam2), sub1(sParam, nParam1));
+    AurPostString("Spawning " + sTag + " at sp_" + sTag + IntToString(iInst), 5, 5, 5.0);
+    DelayCommand(IntToFloat(iDelay), SpawnSith(sTag, iInst));
+
 }

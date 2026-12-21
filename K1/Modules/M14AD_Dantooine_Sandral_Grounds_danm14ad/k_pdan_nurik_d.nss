@@ -1,7 +1,7 @@
 void main() {
-	int int1 = GetUserDefinedEventNumber();
-	object object1 = GetItemPossessedBy(OBJECT_SELF, "G_W_BLSTRPSTL020");
-	switch (int1) {
+	int nUser = GetUserDefinedEventNumber();
+	object oItem = GetItemPossessedBy(OBJECT_SELF, "G_W_BLSTRPSTL020");
+	switch (nUser) {
 		case 10:
 			DestroyObject(OBJECT_SELF, 0.0, 1, 0.0);
 			break;
@@ -9,7 +9,7 @@ void main() {
 			DestroyObject(OBJECT_SELF, 0.0, 1, 0.0);
 			break;
 		case 60:
-			ActionEquipItem(object1, 4, 0);
+			ActionEquipItem(oItem, 4, 0);
 			break;
 		case 70:
 			{

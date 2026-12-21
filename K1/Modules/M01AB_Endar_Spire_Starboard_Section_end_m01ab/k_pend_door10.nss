@@ -1,8 +1,5 @@
-// Globals
-	int intGLOB_1 = 32220;
-	int intGLOB_2 = 10235;
-	int intGLOB_3 = 10236;
+#include "k_inc_end_bark"
 
 void main() {
-	BarkString(OBJECT_INVALID, intGLOB_3);
+	BarkString(OBJECT_INVALID, END_DOOR_HOSTILES_NEARBY);
 }

@@ -1,15 +1,12 @@
 #include "k_inc_ai_old"
-
-void SpawnTraya() {
-	CreateObject(1, "n_darthtraya001", GetLocation(GetWaypointByTag("sp_traya")), 0);
-}
+#include "k_inc_atris"
 
 void main() {
-	int nParam1 = GetScriptParameter(1);
+	int nScene = GetScriptParameter(1);
 	object oPC = GetFirstPC();
 	object oHandmaiden = GetObjectByTag("Handmaiden", 0);
 	object oAtris = GetObjectByTag("Atris", 0);
-	switch (nParam1) {
+	switch (nScene) {
 		case 0:
 			SetGlobalFadeIn(2.0, 2.0, 0.0, 0.0, 0.0);
 			DelayCommand(0.5, AssignCommand(oAtris, ActionJumpToObject(GetWaypointByTag("wp_atris_atrend1"), 1)));

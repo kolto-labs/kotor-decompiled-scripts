@@ -2,8 +2,8 @@
 
 void main() {
 	object oPC = GetFirstPC();
-	int int1 = GetUserDefinedEventNumber();
-	switch (int1) {
+	int nUser = GetUserDefinedEventNumber();
+	switch (nUser) {
 		case 100:
 			if ((GetIsConversationActive() == 0)) {
 				ActionStartConversation(oPC, "kas25_wraid_attk", 0, 0, 0, "", "", "", "", "", "");

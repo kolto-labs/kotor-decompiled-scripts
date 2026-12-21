@@ -13,7 +13,7 @@ void main()
     object oParty3 = GetPartyMemberByIndex(2);
     object oWaypoint = GetWaypointByTag("tat18_leavekrayt");
 
-    AssignCommand(oParty1, JumpToObject(oWaypoint));
-    AssignCommand(oParty2, JumpToObject(oWaypoint));
-    AssignCommand(oParty3, JumpToObject(oWaypoint));
+    AssignCommand(oParty1, DelayCommand(0.5, ActionJumpToObject(oWaypoint)));
+    AssignCommand(oParty2, DelayCommand(0.5, ActionJumpToObject(oWaypoint)));
+    AssignCommand(oParty3, DelayCommand(0.5, ActionJumpToObject(oWaypoint)));
 }

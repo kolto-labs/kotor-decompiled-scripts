@@ -1,12 +1,4 @@
-// Prototypes
-void sub1(object objectParam1, object oPC);
-
-void sub1(object objectParam1, object oPC) {
-	if ((oPC == OBJECT_INVALID)) {
-		oPC = GetFirstPC();
-	}
-	AssignCommand(objectParam1, SetFacingPoint(GetPositionFromLocation(GetLocation(oPC))));
-}
+#include "k_inc_fab"
 
 void main() {
 	int nParam1 = GetScriptParameter(1);
@@ -32,8 +24,8 @@ void main() {
 			ChangeToStandardFaction(object10, 2);
 			AssignCommand(object12, ClearAllActions());
 			AssignCommand(object14, ClearAllActions());
-			DelayCommand(0.3, sub1(object12, oPC));
-			DelayCommand(0.8, sub1(object14, oPC));
+			DelayCommand(0.3, FAB_Face(object12, oPC));
+			DelayCommand(0.8, FAB_Face(object14, oPC));
 		}
 		else {
 			if ((nParam1 == 3)) {

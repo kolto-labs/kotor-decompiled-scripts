@@ -1,36 +1,28 @@
-// Prototypes
-void sub1(string stringParam1, int intParam2, int intParam3, float floatParam4);
-
-void sub1(string stringParam1, int intParam2, int intParam3, float floatParam4) {
-	if ((!ShipBuild())) {
-		AurPostString(stringParam1, intParam2, intParam3, floatParam4);
-	}
-}
+#include "k_inc_debug"
 
 void main() {
-	int int1 = GetRunScriptVar();
-	if (((int1 > 1) && (int1 < 21))) {
-		int int3;
-		int1;
-		while ((int1 > 1)) {
-			int3 = (int3 + ((int1 - 1) * 1000));
-			(int1--);
+	int nLevel = GetRunScriptVar();
+	if (((nLevel > 1) && (nLevel < 21))) {
+		int nTargetXP;
+		nLevel;
+		while ((nLevel > 1)) {
+			nTargetXP = (nTargetXP + ((nLevel - 1) * 1000));
+			(nLevel--);
 		}
-		sub1(("XP to be granted = " + IntToString(int3)), 5, 5, 1.0);
-		int int4;
-		int int5 = 0;
+		Db_PostString(("XP to be granted = " + IntToString(nTargetXP)), 5, 5, 1.0);
+		int nXPToGrant;
+		int nIndex = 0;
 		object oNPC;
-		int5;
-		while ((int5 <= 2)) {
-			oNPC = GetPartyMemberByIndex(int5);
+		nIndex;
+		while ((nIndex <= 2)) {
+			oNPC = GetPartyMemberByIndex(nIndex);
 			if (GetIsObjectValid(oNPC)) {
-				int4 = (int3 - GetXP(oNPC));
-				if ((int4 > 0)) {
-					GiveXPToCreature(oNPC, int4);
+				nXPToGrant = (nTargetXP - GetXP(oNPC));
+				if ((nXPToGrant > 0)) {
+					GiveXPToCreature(oNPC, nXPToGrant);
 				}
 			}
-			(int5++);
+			(nIndex++);
 		}
 	}
 }
-

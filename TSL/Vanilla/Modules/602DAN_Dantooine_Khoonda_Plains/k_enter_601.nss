@@ -1,16 +1,4 @@
-// Prototypes
-object sub1(string stringParam1, int intParam2);
-
-object sub1(string stringParam1, int intParam2) {
-	string string1;
-	if ((intParam2 == 0)) {
-		string1 = ("sp_" + stringParam1);
-	}
-	else {
-		string1 = (("sp_" + stringParam1) + IntToString(intParam2));
-	}
-	return CreateObject(1, stringParam1, GetLocation(GetObjectByTag(string1, 0)), 0);
-}
+#include "k_inc_fab"
 
 void main() {
 	if (GetLoadFromSaveGame()) {
@@ -21,9 +9,9 @@ void main() {
 		object oTo_601 = GetObjectByTag("To_601", 0);
 		if (((((!GetLocalBoolean(oTo_601, 44)) && GetGlobalNumber("604DAN_Vrook_Status")) && (!GetGlobalNumber("000_Disciple_Joined"))) && ((GetGlobalNumber("601DAN_Battle_Mili") == 0) || (GetGlobalNumber("601DAN_Battle_Mili") == 4)))) {
 			SetLocalBoolean(oTo_601, 44, 1);
-			sub1("p_disciple", 0);
+			FAB_Spawn("p_disciple", 0);
 			if ((GetGlobalNumber("101PER_Revan_End") == 0)) {
-				sub1("carth_holo", 0);
+				FAB_Spawn("carth_holo", 0);
 			}
 			AssignCommand(GetObjectByTag("disciple", 0), ActionStartConversation(GetFirstPC(), "disc_enc", 0, 0, 0, "", "", "", "", "", "", 0, 0xFFFFFFFF, 0xFFFFFFFF, 0));
 		}

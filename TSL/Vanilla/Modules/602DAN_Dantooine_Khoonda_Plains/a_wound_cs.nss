@@ -1,25 +1,25 @@
 void main() {
 	SetGlobalFadeOut(0.0, 0.2, 0.0, 0.0, 0.0);
 	SetFadeUntilScript();
-	string string1 = GetTag(OBJECT_SELF);
+	string sTag = GetTag(OBJECT_SELF);
 	string string3;
 	object oG_militia_d;
-	if ((string1 == "MilitiaWoundedA")) {
+	if ((sTag == "MilitiaWoundedA")) {
 		string3 = "WP_militia_a";
 		oG_militia_d = GetObjectByTag("g_militia_a", 0);
 	}
 	else {
-		if ((string1 == "MilitiaWoundedB")) {
+		if ((sTag == "MilitiaWoundedB")) {
 			string3 = "WP_militia_b";
 			oG_militia_d = GetObjectByTag("g_militia_b", 0);
 		}
 		else {
-			if ((string1 == "MilitiaWoundedC")) {
+			if ((sTag == "MilitiaWoundedC")) {
 				string3 = "WP_militia_c";
 				oG_militia_d = GetObjectByTag("g_militia_c", 0);
 			}
 			else {
-				if ((string1 == "MilitiaWoundedD")) {
+				if ((sTag == "MilitiaWoundedD")) {
 					string3 = "WP_militia_d";
 					oG_militia_d = GetObjectByTag("g_militia_d", 0);
 				}

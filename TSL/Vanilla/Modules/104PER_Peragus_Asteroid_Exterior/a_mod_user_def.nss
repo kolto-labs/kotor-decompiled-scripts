@@ -1,6 +1,6 @@
 void main() {
-	int int1 = GetUserDefinedEventNumber();
-	switch (int1) {
+	int nUser = GetUserDefinedEventNumber();
+	switch (nUser) {
 		case 0:
 			DelayCommand(3.0, SignalEvent(OBJECT_SELF, EventUserDefined(1)));
 			break;

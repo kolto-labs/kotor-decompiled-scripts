@@ -1,12 +1,4 @@
-// Prototypes
-void sub1(object objectParam1, object oPC);
-
-void sub1(object objectParam1, object oPC) {
-	if ((oPC == OBJECT_INVALID)) {
-		oPC = GetFirstPC();
-	}
-	AssignCommand(objectParam1, SetFacingPoint(GetPositionFromLocation(GetLocation(oPC))));
-}
+#include "k_inc_fab"
 
 void main() {
 	int nParam1 = GetScriptParameter(1);
@@ -18,8 +10,8 @@ void main() {
 		AssignCommand(oCzerkaguard02, ClearAllActions());
 		AssignCommand(o201_benok, ActionMoveToLocation(GetLocation(GetObjectByTag("wp_czofficerintercept", 0)), 0));
 		AssignCommand(oCzerkaguard02, ActionMoveToLocation(GetLocation(GetObjectByTag("wp_czguard02intercept", 0)), 0));
-		AssignCommand(o201_benok, ActionDoCommand(sub1(o201_benok, OBJECT_INVALID)));
-		AssignCommand(oCzerkaguard02, ActionDoCommand(sub1(oCzerkaguard02, OBJECT_INVALID)));
+		AssignCommand(o201_benok, ActionDoCommand(FAB_Face(o201_benok, OBJECT_INVALID)));
+		AssignCommand(oCzerkaguard02, ActionDoCommand(FAB_Face(oCzerkaguard02, OBJECT_INVALID)));
 		ActionResumeConversation();
 	}
 	else {

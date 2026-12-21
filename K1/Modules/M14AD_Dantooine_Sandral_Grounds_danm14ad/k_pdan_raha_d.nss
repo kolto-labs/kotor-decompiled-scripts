@@ -1,6 +1,6 @@
 void main() {
-	int int1 = GetUserDefinedEventNumber();
-	switch (int1) {
+	int nUser = GetUserDefinedEventNumber();
+	switch (nUser) {
 		case 10:
 			ActionForceMoveToObject(GetObjectByTag("dan15ad_wp_rahasia1", 0), 1, 1.0, 30.0);
 			SetCommandable(0, OBJECT_SELF);

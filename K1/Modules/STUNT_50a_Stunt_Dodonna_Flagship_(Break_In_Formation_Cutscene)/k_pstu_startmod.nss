@@ -1,10 +1,5 @@
-// Prototypes
-void sub1();
-
-void sub1() {
-	StartNewModule("sta_m45ac", "K_LAST_LOCATION", "50", "", "", "", "", "");
-}
+#include "k_inc_endgame"
 
 void main() {
-	sub1();
+	ST_PlayReturnToStarForgeLight();
 }

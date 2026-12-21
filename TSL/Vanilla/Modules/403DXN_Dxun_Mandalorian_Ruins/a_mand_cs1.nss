@@ -1,16 +1,4 @@
-// Prototypes
-object sub1(string stringParam1, int intParam2);
-
-object sub1(string stringParam1, int intParam2) {
-	string string1;
-	if ((intParam2 == 0)) {
-		string1 = ("sp_" + stringParam1);
-	}
-	else {
-		string1 = (("sp_" + stringParam1) + IntToString(intParam2));
-	}
-	return CreateObject(1, stringParam1, GetLocation(GetObjectByTag(string1, 0)), 0);
-}
+#include "k_inc_fab"
 
 void main() {
 	SetGlobalNumber("403DXN_Camp_Visited", 1);
@@ -68,7 +56,7 @@ void main() {
 			if ((GetJournalEntry("missingm") < 50)) {
 				AddJournalQuestEntry("missingm", 50, 0);
 			}
-			sub1("kex_work", 0);
+			FAB_Spawn("kex_work", 0);
 			AurPostString("Starting mand_cs_1", 5, 5, 5.0);
 			oWp_mcs1_mand = GetObjectByTag("wp_mcs1_mand", 0);
 			ClearAllActions();

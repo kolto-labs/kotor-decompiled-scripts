@@ -170,8 +170,3 @@ void ZN_MoveToController(object oController, object oFollower)
     AssignCommand(oFollower, ActionDoCommand(SetCommandable(TRUE, oFollower)));
     AssignCommand(oFollower, SetCommandable(FALSE, oFollower));
 }
-
-
-
-
-

@@ -22,7 +22,9 @@ def main(compiler):
         git("init")
         git("config", "user.name", "Bytecode fixture")
         git("config", "user.email", "fixture@example.invalid")
-        shutil.copytree(ROOT / Path(MANIFEST).parent, fixture / Path(MANIFEST).parent)
+        manifest = fixture / MANIFEST
+        manifest.parent.mkdir(parents=True)
+        shutil.copyfile(ROOT / MANIFEST, manifest)
         source = fixture / SOURCE
         source.parent.mkdir(parents=True)
         original = (ROOT / SOURCE).read_bytes()

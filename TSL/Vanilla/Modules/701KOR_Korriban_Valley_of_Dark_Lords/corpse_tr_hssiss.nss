@@ -1,16 +1,4 @@
-// Prototypes
-object sub1(string stringParam1, int intParam2);
-
-object sub1(string stringParam1, int intParam2) {
-	string string1;
-	if ((intParam2 == 0)) {
-		string1 = ("sp_" + stringParam1);
-	}
-	else {
-		string1 = (("sp_" + stringParam1) + IntToString(intParam2));
-	}
-	return CreateObject(1, stringParam1, GetLocation(GetObjectByTag(string1, 0)), 0);
-}
+#include "k_inc_fab"
 
 void main() {
 	if (GetLocalBoolean(OBJECT_SELF, 40)) {
@@ -18,42 +6,42 @@ void main() {
 	}
 	SetLocalBoolean(OBJECT_SELF, 40, 1);
 	if ((GetObjectByTag("corpse_tr_hssiss", 0) == OBJECT_SELF)) {
-		sub1("hssiss", 0);
-		sub1("hssiss", 1);
-		sub1("hssiss", 2);
+		FAB_Spawn("hssiss", 0);
+		FAB_Spawn("hssiss", 1);
+		FAB_Spawn("hssiss", 2);
 	}
 	else {
 		if ((GetObjectByTag("corpse_tr_hss001", 0) == OBJECT_SELF)) {
-			sub1("hssiss", 3);
-			sub1("hssiss", 4);
-			sub1("hssiss", 5);
+			FAB_Spawn("hssiss", 3);
+			FAB_Spawn("hssiss", 4);
+			FAB_Spawn("hssiss", 5);
 		}
 		else {
 			if ((GetObjectByTag("corpse_tr_hss002", 0) == OBJECT_SELF)) {
-				sub1("hssiss", 6);
-				sub1("hssiss", 7);
+				FAB_Spawn("hssiss", 6);
+				FAB_Spawn("hssiss", 7);
 			}
 			else {
 				if ((GetObjectByTag("corpse_tr_hss003", 0) == OBJECT_SELF)) {
-					sub1("hssiss", 8);
-					sub1("hssiss", 9);
-					sub1("hssiss", 10);
+					FAB_Spawn("hssiss", 8);
+					FAB_Spawn("hssiss", 9);
+					FAB_Spawn("hssiss", 10);
 				}
 				else {
 					if ((GetObjectByTag("corpse_tr_hss004", 0) == OBJECT_SELF)) {
-						sub1("hssiss", 11);
-						sub1("hssiss", 12);
+						FAB_Spawn("hssiss", 11);
+						FAB_Spawn("hssiss", 12);
 					}
 					else {
 						if ((GetObjectByTag("corpse_tr_hss005", 0) == OBJECT_SELF)) {
-							sub1("hssiss", 13);
-							sub1("hssiss", 14);
-							sub1("hssiss", 15);
+							FAB_Spawn("hssiss", 13);
+							FAB_Spawn("hssiss", 14);
+							FAB_Spawn("hssiss", 15);
 						}
 						else {
 							if ((GetObjectByTag("corpse_tr_hss006", 0) == OBJECT_SELF)) {
-								sub1("hssiss", 16);
-								sub1("hssiss", 17);
+								FAB_Spawn("hssiss", 16);
+								FAB_Spawn("hssiss", 17);
 							}
 						}
 					}

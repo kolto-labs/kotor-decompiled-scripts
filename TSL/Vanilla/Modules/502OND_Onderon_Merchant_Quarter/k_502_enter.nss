@@ -1,16 +1,4 @@
-// Prototypes
-object sub1(string stringParam1, int intParam2);
-
-object sub1(string stringParam1, int intParam2) {
-	string string1;
-	if ((intParam2 == 0)) {
-		string1 = ("sp_" + stringParam1);
-	}
-	else {
-		string1 = (("sp_" + stringParam1) + IntToString(intParam2));
-	}
-	return CreateObject(1, stringParam1, GetLocation(GetObjectByTag(string1, 0)), 0);
-}
+#include "k_inc_fab"
 
 void main() {
 	int int1;
@@ -48,7 +36,7 @@ void main() {
 		oFrom_503OND = GetObjectByTag("From_503OND", 0);
 		int1 = 1;
 		while ((int1 <= 4)) {
-			sub1("vaklu_common", int1);
+			FAB_Spawn("vaklu_common", int1);
 			(int1++);
 		}
 		DestroyObject(GetObjectByTag("mp_gsoldier", 0), 0.0, 0, 0.0, 0);
@@ -64,8 +52,8 @@ void main() {
 		}
 	}
 	if (((!GetLocalBoolean(oTo_501, 51)) && (GetGlobalNumber("512OND_Visited") == 1))) {
-		sub1("vaklu", 0);
-		sub1("tobin", 0);
+		FAB_Spawn("vaklu", 0);
+		FAB_Spawn("tobin", 0);
 		SetLocalBoolean(oTo_501, 51, 1);
 		oVaklu = GetObjectByTag("vaklu", 0);
 		AssignCommand(oVaklu, ActionStartConversation(GetFirstPC(), "", 0, 0, 0, "", "", "", "", "", "", 0, 0xFFFFFFFF, 0xFFFFFFFF, 0));
