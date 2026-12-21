@@ -1,13 +1,11 @@
-// Original could not recompile. DeNCS failed to declare EventUserDefined as an event.
-
 #include "k_inc_generic"
 #include "k_inc_utility"
 
 void main() {
-	
+
 	int nUser = GetUserDefinedEventNumber();
 	event eUser = EventUserDefined(44);
-	
+
 	if (nUser == 1001) // HEARTBEAT
 		{
 
@@ -55,6 +53,9 @@ void main() {
 	else if (nUser == 1010) // SPELL CAST AT
 		{
 
+		}
+	else if (nUser == 1011)
+		{
 		}
 	else if (nUser == 44)
 		{
