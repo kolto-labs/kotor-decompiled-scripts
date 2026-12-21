@@ -2,12 +2,12 @@
 
 int StartingConditional() {
 	
+	int bHasGrenade;
 	object oPile = GetObjectByTag("tar05_corpsepile", 0);
 	object oInvItem;
 	int nInvNum;
-	int nGrenCheck;
 	
-	nGrenCheck = (GetIsObjectValid(GetItemPossessedBy(oPile, "g_w_fraggren01")) || GetIsObjectValid(GetItemPossessedBy(oPile, "G_w_ThermlDet01")) ||
+	bHasGrenade = (GetIsObjectValid(GetItemPossessedBy(oPile, "g_w_fraggren01")) || GetIsObjectValid(GetItemPossessedBy(oPile, "G_w_ThermlDet01")) ||
 				GetIsObjectValid(GetItemPossessedBy(oPile, "G_w_StunGren01")) || GetIsObjectValid(GetItemPossessedBy(oPile, "g_w_poisngren01")) ||
 				GetIsObjectValid(GetItemPossessedBy(oPile, "G_w_SonicGren01")) || GetIsObjectValid(GetItemPossessedBy(oPile, "g_w_adhsvgren001")) ||
 				GetIsObjectValid(GetItemPossessedBy(oPile, "G_W_CRYOBGREN001")) || GetIsObjectValid(GetItemPossessedBy(oPile, "G_W_FIREGREN001")) ||
@@ -21,9 +21,9 @@ int StartingConditional() {
 		{
 			Db_PostString("EATING - " + GetTag(oInvItem), 5, (5 + nInvNum), 5.0);
 			
-			DestroyObject(oInvItem);
+			DestroyObject(oInvItem, 0.0, TRUE);
 			oInvItem = GetNextItemInInventory(oPile);
 			(nInvNum++);
 		}
-	return nGrenCheck;
+	return bHasGrenade;
 }
