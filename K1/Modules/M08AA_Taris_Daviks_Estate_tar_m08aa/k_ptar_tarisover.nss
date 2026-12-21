@@ -3,14 +3,14 @@
 #include "k_inc_stunt"
 
 void main() {
-	
+
 	if (!GetIsObjectValid(GetObjectByTag("calo082", 0)))
 		{
 			Db_PostString("TRIGGERFIRE", 5, 5, 3.0);
-			
+
 			SetGlobalNumber("K_CURRENT_PLANET", 15);
 			SetGlobalBoolean("Tar_Destroyed", TRUE);
-			
+
 			RemoveJournalQuestEntry("tar_party");
 			RemoveJournalQuestEntry("k_rapidtransit");
 			RemoveJournalQuestEntry("Tar_rancor");
@@ -29,16 +29,16 @@ void main() {
 			RemoveJournalQuestEntry("tar_promisedland");
 			RemoveJournalQuestEntry("tar_bastsearch");
 			RemoveJournalQuestEntry("tar_buydroid");
-			
+
 			AddJournalQuestEntry("tar_escape", 99);
 			AddJournalQuestEntry("tar_planetinfo", 99);
 			GivePlotXP("tar_main", 20);
-			
-			SetPartyLeader(NPC_PLAYER);
-			
+
+			SetPartyLeader(-1);
+
 			ApplyEffectToObject(DURATION_TYPE_INSTANT, EffectResurrection(), GetFirstPC());
 			UT_HealParty();
-			
+
 			ST_PlayTarisEscape();
 		}
 }
