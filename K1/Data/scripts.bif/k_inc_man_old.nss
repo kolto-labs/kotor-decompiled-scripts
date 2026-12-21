@@ -1,4 +1,4 @@
-// Reconstructed race times. Only helpers used by the area load script are included.
+// Reconstructed race times with surviving area and race helpers.
 #include "k_inc_generic"
 #include "k_inc_utility"
 
@@ -40,4 +40,24 @@ int HasNeverTriggered()
         UT_SetPlotBooleanFlag(OBJECT_SELF,SW_PLOT_BOOLEAN_10,TRUE);
     }
     return bReturn;
+}
+
+int GetPlayerLostLastRaceGlobal()
+{
+    return GetGlobalBoolean("man_PlayerLostLast");
+}
+
+int GetManaanRaceStateGlobal()
+{
+    return GetGlobalNumber("man_ManaanRaceState");
+}
+
+int GetQueedleStateGlobal()
+{
+    return GetGlobalNumber("tat_QueedleState");
+}
+
+void SetOpponent(int nOpponent)
+{
+    SetGlobalNumber("MAN_SWOOP_OPP",nOpponent);
 }

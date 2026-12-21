@@ -1,11 +1,4 @@
-// Prototypes
-void sub1(string stringParam1, int intParam2, int intParam3, float floatParam4);
-
-void sub1(string stringParam1, int intParam2, int intParam3, float floatParam4) {
-	if ((!ShipBuild())) {
-		AurPostString(stringParam1, intParam2, intParam3, floatParam4);
-	}
-}
+#include "k_inc_debug"
 
 void main() {
 	int int1 = GetRunScriptVar();
@@ -16,7 +9,7 @@ void main() {
 			int3 = (int3 + ((int1 - 1) * 1000));
 			(int1--);
 		}
-		sub1(("XP to be granted = " + IntToString(int3)), 5, 5, 1.0);
+		Db_PostString(("XP to be granted = " + IntToString(int3)), 5, 5, 1.0);
 		int int4;
 		int int5 = 0;
 		object oNPC;
@@ -33,4 +26,3 @@ void main() {
 		}
 	}
 }
-
