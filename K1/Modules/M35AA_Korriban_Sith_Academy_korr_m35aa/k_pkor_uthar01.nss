@@ -1,12 +1,6 @@
-int sub2() {
-	return GetGlobalNumber("KOR_SITHTEST");
-}
-
-int sub1() {
-	return GetGlobalNumber("KOR_YUTHURA1");
-}
+#include "k_inc_kor35"
 
 int StartingConditional() {
-	int int1 = ((sub1() == 2) && (sub2() == 0));
-	return int1;
+	int bResult = ((GetYuthuraState1() == 2) && (GetTestState() == 0));
+	return bResult;
 }
