@@ -1,5 +1,3 @@
-// Byte code does not match
-
 void main() {
-	AssignCommand(GetObjectByTag("VulkarMech03", 0), ActionStartConversation(GetFirstPC(), "tar10_vulkmech03", 0, 0, 0));
+	AssignCommand(GetObjectByTag("VulkarMech03", 0), ActionStartConversation(GetFirstPC(), "tar10_vulkmech03", FALSE, CONVERSATION_TYPE_CINEMATIC, FALSE));
 }

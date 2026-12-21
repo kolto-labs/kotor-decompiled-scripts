@@ -1,5 +1,3 @@
-// Byte code does not match
-
 void main() {
-	ActionStartConversation(GetNearestCreature(1, 1, OBJECT_SELF, 1, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF), "", 0, 0, 0);
+	ActionStartConversation(GetNearestCreature(CREATURE_TYPE_PLAYER_CHAR, PLAYER_CHAR_IS_PC), "", FALSE, CONVERSATION_TYPE_CINEMATIC, FALSE);
 }
