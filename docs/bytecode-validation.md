@@ -20,10 +20,13 @@ only proves that the edit preserves what the repository already compiles.
    the PR. Bytecode does not preserve the original variable names or comments.
 
 The manifest contains 18,160 archive-specific pairings from the vanilla audit.
-The engine tables contain the declarations and constants needed to compile on
-GitHub-hosted runners. They were extracted from the K1 and TSL Steam
-installations and stripped of comments. The workflow stores no game NCS files.
-TSLRCM is outside the vanilla check.
+CI downloads both game declaration tables from the
+[KotOR Scripting Tool](https://github.com/KobaltBlu/KotOR-Scripting-Tool/tree/ddd580e1b85e9c25bf5eea77a0b6938e396579c6/NWN%20Script),
+an independent project also linked from its [Deadly Stream release](https://deadlystream.com/files/file/191-kotor-scripting-tool-2021/).
+The downloader pins the commit and verifies the SHA-256 of each download and
+each prepared table. The TSL copy needs two signature corrections to match
+the audited Steam version. The repository carries no engine tables or NCS
+files. TSLRCM is outside the vanilla check.
 
 The check starts with the retail engine tables. For K1 it also tries the
 11- and five-argument ActionStartConversation declarations and reports which
@@ -42,6 +45,10 @@ compiler revision pinned in the workflow for the same results.
     python3 tools/verify_bytecode.py --base origin/master
     python3 tools/verify_bytecode.py --paths K1/Data/scripts.bif/01_test.nss
     python3 tools/verify_bytecode.py --all --jobs 8
+
+The verifier fetches the pinned declarations when needed. To reuse downloads
+locally, run `python3 tools/fetch_nwscript.py /path/to/tables` and pass
+`--nwscript-dir /path/to/tables`. The verifier checks their digests before use.
 
 Stage newly added files before running the local Git diff check.
 
