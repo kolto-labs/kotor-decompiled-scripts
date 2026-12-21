@@ -1,0 +1,75 @@
+name: Vanilla bytecode
+
+on:
+  pull_request:
+  merge_group:
+  push:
+    branches: [master]
+  workflow_dispatch:
+    inputs:
+      scope:
+        description: Validate branch changes against master or audit every paired executable
+        type: choice
+        options:
+          - branch
+          - all
+        default: branch
+
+permissions:
+  contents: read
+
+concurrency:
+  group: vanilla-bytecode-${{ github.event_name == 'push' && format('push-{0}', github.run_id) || github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Verify vanilla NCS
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1 (Node.js 24)
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1 (Node.js 24)
+        with:
+          repository: kolto-labs/odynsscomp
+          ref: d265fd68f0fbccbee241881ff9c8aa1841bf8d44
+          path: .compiler
+          persist-credentials: false
+      - name: Test verification planning
+        run: python3 -B -m unittest discover -s tools
+      - name: Build odynsscomp
+        run: cargo build --manifest-path .compiler/Cargo.toml --locked --release -p odynsscomp-cli
+      - name: Fetch and verify NWScript declarations
+        run: |
+          table_dir="$(mktemp -d "$RUNNER_TEMP/nwscript.XXXXXX")"
+          python3 -B tools/fetch_nwscript.py "$table_dir"
+          echo "NWSCRIPT_TABLE_DIR=$table_dir" >> "$GITHUB_ENV"
+      - name: Exercise the bytecode gate
+        run: python3 -B tools/check_bytecode_gate.py "$PWD/.compiler/target/release/odynsscomp"
+      - name: Verify archived bytecode
+        env:
+          SCOPE: ${{ inputs.scope }}
+          EVENT: ${{ github.event_name }}
+          MERGE_QUEUE_BASE: ${{ github.event.merge_group.base_sha }}
+        run: |
+          compiler="$PWD/.compiler/target/release/odynsscomp"
+          python3 tools/verify_bytecode.py --compiler "$compiler" --smoke
+          case "$EVENT" in
+            pull_request) python3 tools/verify_bytecode.py --compiler "$compiler" --base HEAD^1 ;;
+            merge_group)
+              git fetch --no-tags origin "$MERGE_QUEUE_BASE"
+              python3 tools/verify_bytecode.py --compiler "$compiler" --base "$MERGE_QUEUE_BASE"
+              ;;
+            push|workflow_dispatch)
+              if [[ "$EVENT" == push || "$SCOPE" == all ]]; then
+                python3 tools/verify_bytecode.py --compiler "$compiler" --all
+              else
+                git fetch --no-tags origin master
+                base=$(git merge-base HEAD FETCH_HEAD)
+                python3 tools/verify_bytecode.py --compiler "$compiler" --base "$base"
+              fi
+              ;;
+          esac
