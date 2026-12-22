@@ -1,6 +1,6 @@
-// Byte code does not match. Original appears to use an earlier version of ActionStartConversation with one less input variable.
+// Original appears to use an earlier version of ActionStartConversation with one less input variable.
 
-#include "k_inc_generic"
+#include "k_inc_gen_early"
 #include "k_inc_utility"
 #include "k_inc_debug"
 
@@ -49,7 +49,7 @@ void main() {
 			object oInvis1 = GetNearestObjectByTag("sta_jedi_conv", OBJECT_SELF, 1);
 			int nJedi = GetGlobalNumber("STA_MALAK_JEDI");
 			object oPC = GetFirstPC();
-			object oInvis1 = GetObjectByTag("sta_invis_conv_2", 0);
+			object oInvis2 = GetObjectByTag("sta_invis_conv_2", 0);
 			string sName = GetName(oDrain);
 			object oCaptive = GetObjectByTag("sta_plc_captive" + sName, 0);
 
@@ -73,7 +73,7 @@ void main() {
 
 									if (nJedi == 0)
 										{
-											DelayCommand(1.0, AssignCommand(oInvis1, ActionStartConversation(oInvis1, "", FALSE, CONVERSATION_TYPE_CINEMATIC, FALSE)));
+											DelayCommand(1.0, AssignCommand(oInvis2, ActionStartConversation(oInvis2, "", FALSE, CONVERSATION_TYPE_CINEMATIC, FALSE)));
 										}
 										else
 											{
@@ -97,7 +97,7 @@ void main() {
 								DelayCommand(0.4, ClearAllEffects());
 								DelayCommand(0.4, PlayAnimation(ANIMATION_LOOPING_KNEEL_TALK_SAD, 1.0, 999.0));
 								DelayCommand(0.5, SetCommandable(FALSE, OBJECT_SELF));
-								DelayCommand(3.5, AssignCommand(oInvis1, ActionStartConversation(oInvis1, "", FALSE, CONVERSATION_TYPE_CINEMATIC, FALSE)));
+								DelayCommand(3.5, AssignCommand(oInvis2, ActionStartConversation(oInvis2, "", FALSE, CONVERSATION_TYPE_CINEMATIC, FALSE)));
 							}
 				}
 		}

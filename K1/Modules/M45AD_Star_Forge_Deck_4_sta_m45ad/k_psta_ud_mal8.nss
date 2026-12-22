@@ -1,7 +1,7 @@
-// Byte code does not match. Original appears to use an earlier version of ActionStartConversation with one less input variable.
+// Original appears to use an earlier version of ActionStartConversation with one less input variable.
 // Used a Star Forge include that does not exist in the shipped game files.
 
-#include "k_inc_generic"
+#include "k_inc_gen_early"
 #include "k_inc_utility"
 #include "k_inc_debug"
 
@@ -77,7 +77,7 @@ void main() {
 			object oInvis1 = GetNearestObjectByTag("sta_jedi_conv", OBJECT_SELF, 1);
 			int nDrain = GetGlobalBoolean("STA_MALAK_DRAIN");
 
-			if (nTalk > 0 && !GetIsInConversation(oInvis1) && !GetIsInConversation(OBJECT_SELF) && nDrain != FALSE)
+			if (nTalk > 0 && !GetIsInConversation(oInvis1) && !GetIsInConversation(OBJECT_SELF) && nDrain != TRUE)
 				{
 					if (nCurFP <= 50 && !PCHalfHealth())
 						{

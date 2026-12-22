@@ -13,8 +13,8 @@ void main() {
 
 	effect efBeam = EffectBeam(VFX_BEAM_DEATH_FIELD_TENTACLE, OBJECT_SELF, BODY_NODE_HAND, FALSE);
 
-	ApplyEffectToObject(DURATION_TYPE_INSTANT, efBeam, oJedi1, 2.0);
-	ApplyEffectToObject(DURATION_TYPE_INSTANT, efBeam, oJedi2, 2.0);
+	ApplyEffectToObject(DURATION_TYPE_TEMPORARY, efBeam, oJedi1, 2.0);
+	ApplyEffectToObject(DURATION_TYPE_TEMPORARY, efBeam, oJedi2, 2.0);
 
 	DelayCommand(2.0, ApplyEffectToObject(0, EffectDeath(FALSE, TRUE), oJedi1, 0.0));
 	DelayCommand(2.0, ApplyEffectToObject(0, EffectDeath(FALSE, TRUE), oJedi2, 0.0));
