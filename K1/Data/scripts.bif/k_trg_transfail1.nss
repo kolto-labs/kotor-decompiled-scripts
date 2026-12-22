@@ -7,6 +7,4 @@
 void main()
 {
     AssignCommand(GetPartyMemberByIndex(0),JumpToObject(GetNearestObjectByTag("wp_transabort")));
-    SetGlobalFadeOut();
-    SetGlobalFadeIn(0.0,0.5);
 }

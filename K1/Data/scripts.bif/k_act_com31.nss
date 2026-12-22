@@ -6,8 +6,8 @@
 //:: Created By: Preston Watamaniuk
 //:: Copyright (c) 2002 Bioware Corp.
 
-#include "k_inc_debug"
-#include "k_inc_utility"
+#include "k_inc_debug_raw"
+#include "k_inc_util_old"
 
 void main()
 {

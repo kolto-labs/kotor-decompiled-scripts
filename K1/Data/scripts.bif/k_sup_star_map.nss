@@ -10,14 +10,14 @@
 */
 #include "k_inc_debug"
 
-#include "k_inc_utility"
+#include "k_inc_util_spawn"
 void main()
 {
     object oPC = GetFirstPC();
     if(GetEnteringObject()==oPC &&
         UT_GetPlotBooleanFlag(OBJECT_SELF,SW_PLOT_BOOLEAN_01)==FALSE)
     {
-        UT_SetPlotBooleanFlag(OBJECT_SELF,SW_PLOT_BOOLEAN_01,TRUE);
+        UT_SetPlotBooleanFlagEarly(OBJECT_SELF,SW_PLOT_BOOLEAN_01,TRUE);
         int nStar = GetGlobalNumber("K_STAR_MAP");
         location lWay = GetLocation(GetNearestObjectByTag("K_WAY_STAR_MAP"));
         if(nStar==0)
