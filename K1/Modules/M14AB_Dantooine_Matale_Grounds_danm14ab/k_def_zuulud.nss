@@ -1,3 +1,4 @@
+#include "k_inc_generic"
 #include "k_inc_utility"
 
 void main() {
@@ -44,6 +45,9 @@ void main() {
 	else if (nUser == 1010) // SPELL CAST AT
 		{
 
+		}
+	else if (nUser == 1011)
+		{
 		}
 	else if (nUser == HOSTILE_RETREAT)
 		{
