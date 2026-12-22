@@ -1,5 +1,4 @@
-// DeNCS failed to decompile. Manual reconstruction. Bytecode match for main function and added subroutine, except original used an earlier version
-// of ActionStartConversation with one less input variable.
+// DeNCS failed to decompile. Manual reconstruction. Uses an earlier ActionStartConversation declaration.
 // Likely used a Korriban include that does not exist in the shipped game files.
 
 string sCalo = "kor_calo";
@@ -16,7 +15,7 @@ void SpawnMooks(string sNPC) {
 	if (sNPC == sCalo)
 		{
 			vector vDrink1 = GetPosition(GetObjectByTag("kas_drink_wp", 0));
-			vector vDrink2 = Vector(vDrink1.x, vDrink1.y, vDrink1.z + 0.35);
+			vector vDrink2 = Vector(vDrink1.x, vDrink1.y, vDrink1.z + 0.35000002);
 			location lDrink = Location(vDrink2, GetFacing(GetObjectByTag("kas_drink_wp", 0)));
 
 			sMook1 = "kor_calo_thug1";

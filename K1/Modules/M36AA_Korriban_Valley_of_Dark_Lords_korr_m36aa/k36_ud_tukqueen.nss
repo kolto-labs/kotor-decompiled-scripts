@@ -1,8 +1,7 @@
-// Byte code does not match. Original appears to use an earlier version of ActionStartConversation with one less input variable.
-
+#include "k_inc_generic"
 #include "k_inc_utility"
 
- void main() {
+void main() {
 
 	int nUser = GetUserDefinedEventNumber();
 
@@ -39,10 +38,10 @@
 				{
 					object oPC = GetFirstPC();
 					location lQueen = GetLocation(OBJECT_SELF);
-					object oLashowe = GetObjectByTag("kor36_lashowe", 0);
 
 					UT_CreateObject(OBJECT_TYPE_PLACEABLE, "kor36_plc_queen", lQueen);
 
+					object oLashowe = GetObjectByTag("kor36_lashowe", 0);
 					SetGlobalBoolean("KOR_TUKATA_GONE", TRUE);
 
 					CancelCombat(oLashowe);
@@ -65,4 +64,4 @@
 		{
 
 		}
- }
+}

@@ -1,3 +1,4 @@
+#include "k_inc_kor39"
 #include "k_inc_debug"
 
 void main() {

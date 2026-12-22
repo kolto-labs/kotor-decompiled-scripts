@@ -1,10 +1,6 @@
+#include "k_inc_kor39"
+
 // Original could not recompile. DeNCS failed to declare EventUserDefined as an event.
-
-#include "k_inc_utility"
-
-void PillarFlag(int nState) {
-	SetGlobalBoolean("KOR_PILLAR_START", nState);
-}
 
 void main() {
 
@@ -12,7 +8,7 @@ void main() {
 	object oPillar2 = GetObjectByTag("k39_plc_pillar2", 0);
 	object oPillar = GetObjectByTag("k39_plc_pillar", 0);
 
-	PillarFlag(FALSE);
+	SetPillarStarted(FALSE);
 
 	ActionPauseConversation();
 

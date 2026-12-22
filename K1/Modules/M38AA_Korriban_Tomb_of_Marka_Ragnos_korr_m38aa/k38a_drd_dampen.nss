@@ -2,7 +2,7 @@
 
 int StartingConditional() {
 
-	//int nState;
+	int nState;
 	object oDoor = GetObjectByTag("k38a_door_locked", 0);
 
 	if (!UT_GetPlotBooleanFlag(oDoor, SW_PLOT_BOOLEAN_02))

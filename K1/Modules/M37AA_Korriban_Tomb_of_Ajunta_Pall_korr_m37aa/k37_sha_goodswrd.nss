@@ -1,11 +1,4 @@
-void SoundPlay() {
-	object oSnd = GetObjectByTag("k37_snd_unsheath", 0);
-	SoundObjectPlay(oSnd);
-}
-
-void SetSwordState(int nState) {
-	SetGlobalNumber("KOR_SHAARDAN_SWORD", nState);
-}
+#include "k_inc_kor37"
 
 void main() {
 

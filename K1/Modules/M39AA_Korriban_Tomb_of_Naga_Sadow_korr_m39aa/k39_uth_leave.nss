@@ -1,24 +1,25 @@
+#include "k_inc_kor39"
 #include "k_inc_debug"
 
 void main() {
 
 	object oTrap = GetObjectByTag("G_T_TRAP002", 0);
-	object oDoorExit = GetObjectByTag("kor39_kor36", 0);
-	object oDoorAcid = GetObjectByTag("kor39_dooracid", 0);
-	object oDoorStarMap = GetObjectByTag("k39_door_starmap", 0);
-	object oWP_Exit = GetObjectByTag("k39_way_yuthexit", 0);
 
 	if (GetIsObjectValid(oTrap))
 		{
 			DestroyObject(oTrap, 0.0, TRUE);
 		}
 
+	object oDoorExit = GetObjectByTag("kor39_kor36", 0);
 	SetLocked(oDoorExit, FALSE);
 
+	object oDoorAcid = GetObjectByTag("kor39_dooracid", 0);
 	SetLocked(oDoorAcid, FALSE);
 
+	object oDoorStarMap = GetObjectByTag("k39_door_starmap", 0);
 	SetLocked(oDoorStarMap, FALSE);
 
+	object oWP_Exit = GetObjectByTag("k39_way_yuthexit", 0);
 	SetGlobalNumber("KOR_FINAL_TEST", 6);
 
 	if (GetIsObjectValid(oWP_Exit))

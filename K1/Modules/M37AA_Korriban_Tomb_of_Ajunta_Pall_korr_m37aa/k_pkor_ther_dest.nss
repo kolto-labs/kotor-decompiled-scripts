@@ -1,12 +1,12 @@
 void main() {
 
+	effect eVFX = EffectVisualEffect(VFX_FNF_GRENADE_PLASMA);
 	object oPC = GetFirstPC();
+	effect eDeath = EffectDeath();
+	object oTherObel = GetObjectByTag("kor37_therangen", 0);
+	location lTherObel = GetLocation(oTherObel);
 	object oPad1 = GetItemPossessedBy(oPC, "kor37_datapad01");
 	object oPad2 = GetItemPossessedBy(oPC, "kor37_datapad02");
-	object oTherObel = GetObjectByTag("kor37_therangen", 0);
-	effect eVFX = EffectVisualEffect(VFX_FNF_GRENADE_PLASMA);
-	effect eDeath = EffectDeath();
-	location lTherObel = GetLocation(oTherObel);
 
 	ActionPauseConversation();
 
