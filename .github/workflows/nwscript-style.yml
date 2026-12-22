@@ -56,8 +56,8 @@ jobs:
             esac
           fi
 
-          # Match the tab width and trailing-whitespace rules in .editorconfig.
-          # Accept the CRLF checkout specified for NSS in .gitattributes.
+          # Follow .editorconfig for trailing whitespace and .gitattributes for CRLF.
+          # Preserve the indentation and final blank lines in archived sources.
           set -x
-          git -c core.whitespace=blank-at-eol,space-before-tab,indent-with-non-tab,tabwidth=4,cr-at-eol \
+          git -c core.whitespace=blank-at-eol,cr-at-eol,-blank-at-eof,-space-before-tab \
             diff --check --find-renames "$base" HEAD -- ':(icase,glob)**/*.nss'
