@@ -1,3 +1,5 @@
+#include "k_inc_utility"
+
 void main() {
 
 	object oDuncan = GetObjectByTag("DeadeyeDun021", 0);
@@ -5,7 +7,7 @@ void main() {
 	object oAnnouncer = GetObjectByTag("DuelAnnoun021", 0);
 	float nDelay = 1.0;
 
-	SetPartyLeader(NPC_PLAYER);
+	SetPartyLeader(-1);
 
 	SetGlobalBoolean("TAR_DUELINPROGRESS", TRUE);
 	SetGlobalLocation("TAR_DUELCUT_START1", GetLocation(oDuncan));
