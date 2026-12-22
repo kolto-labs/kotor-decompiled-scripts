@@ -1,4 +1,4 @@
-#include "k_inc_dan"
+#include "k_inc_dan_train"
 
 void UnequipWeapons() {
 	object oPC = GetFirstPC();
