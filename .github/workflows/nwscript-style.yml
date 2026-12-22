@@ -1,0 +1,63 @@
+name: NWScript style
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, labeled, unlabeled]
+  merge_group:
+  push:
+    branches: [master]
+  workflow_dispatch:
+    inputs:
+      scope:
+        description: Check the entire repository or the changes against master
+        type: choice
+        options: [all, changed]
+        default: all
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  style:
+    name: Check NWScript formatting and hygiene
+    if: ${{ (github.event.action != 'labeled' && github.event.action != 'unlabeled') || github.event.label.name == 'nwscript-style-all' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check NWScript style
+        env:
+          EVENT: ${{ github.event_name }}
+          MERGE_GROUP_BASE: ${{ github.event.merge_group.base_sha }}
+          PUSH_BASE: ${{ github.event.before }}
+          FULL_REPOSITORY: ${{ inputs.scope == 'all' || contains(github.event.pull_request.labels.*.name, 'nwscript-style-all') }}
+        run: |
+          if [[ "$FULL_REPOSITORY" == true ]]; then
+            base=$(git hash-object -t tree -w /dev/null)
+            echo "Checking every tracked NWScript file"
+          else
+            case "$EVENT" in
+              workflow_dispatch) base=$(git merge-base HEAD origin/master) ;;
+              pull_request) base=$(git rev-parse HEAD^1) ;;
+              merge_group) base="$MERGE_GROUP_BASE" ;;
+              push)
+                base="$PUSH_BASE"
+                if [[ "$base" =~ ^0+$ ]]; then
+                  base=$(git hash-object -t tree -w /dev/null)
+                fi
+                ;;
+            esac
+          fi
+
+          # Follow .editorconfig for trailing whitespace and .gitattributes for CRLF.
+          # Preserve the indentation and final blank lines in archived sources.
+          set -x
+          git -c core.whitespace=blank-at-eol,cr-at-eol,-blank-at-eof,-space-before-tab \
+            diff --check --find-renames "$base" HEAD -- ':(icase,glob)**/*.nss'
