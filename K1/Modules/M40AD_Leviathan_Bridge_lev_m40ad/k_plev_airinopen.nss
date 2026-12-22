@@ -1,3 +1,5 @@
+#include "k_inc_utility"
+
 void NPC_Jump(object oWP) {
 	ClearAllEffects();
 	ClearAllActions();

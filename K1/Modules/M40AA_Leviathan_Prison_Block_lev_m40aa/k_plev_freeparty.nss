@@ -1,4 +1,4 @@
-// DeNCS failed to decompile. Manual reconstruction. Partial binary match. Original script omits a variable for ActionStartConversation.
+// DeNCS failed to decompile. Manual reconstruction. Original script omits a variable for ActionStartConversation.
 
 #include "k_inc_lev"
 
@@ -46,7 +46,7 @@ void main() {
 	SignalEvent(oInvis, EventUserDefined(2000));
 
 	AssignCommand(oCellDoor, ActionOpenDoor(oCellDoor));
-	AssignCommand(oCellDoor, ActionOpenDoor(oPtyDoor));
+	AssignCommand(oPtyDoor, ActionOpenDoor(oPtyDoor));
 
 	nCnt = 0;
 

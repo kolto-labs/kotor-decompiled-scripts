@@ -1,6 +1,6 @@
 void main() {
 
-	SetPartyLeader(NPC_PLAYER);
+	SetPartyLeader(-1);
 
 	ActionPauseConversation();
 	ActionWait(3.0);

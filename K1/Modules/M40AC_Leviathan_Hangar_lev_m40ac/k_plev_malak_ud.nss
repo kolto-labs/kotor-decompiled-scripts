@@ -1,7 +1,5 @@
-// Byte code does not match. Original appears to use an earlier version of ActionStartConversation with one less input variable.
-
-#include "k_inc_utility"
 #include "k_inc_generic"
+#include "k_inc_utility"
 
 void main() {
 
@@ -75,7 +73,7 @@ void main() {
 
 						NoClicksFor(1.2);
 
-						DelayCommand(1.0, AssignCommand(oInvis, ActionStartConversation(oInvis, "lev40_carth", FALSE, CONVERSATION_TYPE_CINEMATIC, FALSE)));
+						DelayCommand(1.0, AssignCommand(oInvis, ActionStartConversation(oInvis, "lev40_carth", FALSE, CONVERSATION_TYPE_COMPUTER, FALSE)));
 					}
 		}
 	else if (nUser == 1007) // DEATH
