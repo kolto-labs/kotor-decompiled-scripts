@@ -52,7 +52,7 @@ void main() {
 							PlaceNPC(sJuhani, "");
 						}
 
-					if (GetGlobalNumber("DAN_ROMANCE_PLOT") == 4)
+					if (GetGlobalNumber("DAN_ROMANCE_PLOT") == ROMANCE_DONE)
 						{
 							PlaceNPC(sRahasia, "");
 							PlaceNPC(sShen, "");
