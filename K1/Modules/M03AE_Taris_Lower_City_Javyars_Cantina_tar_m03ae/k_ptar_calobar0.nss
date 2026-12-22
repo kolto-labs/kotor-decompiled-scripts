@@ -5,7 +5,7 @@ void main() {
 	object oRodian = GetObjectByTag("taproomvic031", 0);
 	object oTwilek1 = GetObjectByTag("taproomvic032", 0);
 	object oTwilek2 = GetObjectByTag("taproomvic033", 0);
-	//object oCalo = GetObjectByTag("calo031", 0);
+	object oCalo = GetObjectByTag("calo031", 0);
 	object oWP_PC = GetObjectByTag("TAR_JUMP0_WP", 0);
 	object oWP_PM1 = GetObjectByTag("TAR_JUMP1_WP", 0);
 	object oWP_PM2 = GetObjectByTag("TAR_JUMP2_WP", 0);
