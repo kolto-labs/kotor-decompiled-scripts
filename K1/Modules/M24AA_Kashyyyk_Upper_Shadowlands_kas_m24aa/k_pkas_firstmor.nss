@@ -36,7 +36,7 @@ void Respawn(string sString, location lLoc1, int nNum1, int nNum2) {
 	DelayCommand(1.8, DestroyObject(oRulan, 0.0, FALSE, 0.0));
 
 	DelayCommand(2.7, PlaySound("v_pro_afflict"));
-	DelayCommand(0.9, ApplyEffectAtLocation(DURATION_TYPE_INSTANT, EffectVisualEffect(nEffect1, FALSE), lLoc1, 0.0));
+	DelayCommand(0.90000004, ApplyEffectAtLocation(DURATION_TYPE_INSTANT, EffectVisualEffect(nEffect1, FALSE), lLoc1, 0.0));
 	DelayCommand(1.8, ApplyEffectAtLocation(DURATION_TYPE_INSTANT, EffectVisualEffect(nEffect2, FALSE), lLoc1, 0.0));
 
 	DelayCommand(0.02, UT_CreateObject(OBJECT_TYPE_CREATURE, sString, lLoc2));
