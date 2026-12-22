@@ -1,0 +1,58 @@
+#include "k_inc_sup_end"
+#include "k_inc_walkways"
+
+struct tLastRound
+{
+    int nLastAction;
+    int nLastActionID;
+    int nLastTalentCode;
+    object oLastTarget;
+    int nTalentSuccessCode;
+    int nIsLastTargetDebil;
+    int nLastCombo;
+    int nLastComboIndex;
+    int nCurrentCombo;
+};
+
+struct tLastRound tPR;
+
+int AMBIENT_PRESENCE_DAY_ONLY = 1;
+int AMBIENT_PRESENCE_NIGHT_ONLY = 2;
+int AMBIENT_PRESENCE_ALWAYS_PRESENT = 3;
+int SW_FLAG_EVENT_ON_PERCEPTION =   20;
+int SW_FLAG_EVENT_ON_ATTACKED   =   21;
+int SW_FLAG_EVENT_ON_DAMAGED    =   22;
+int SW_FLAG_EVENT_ON_FORCE_AFFECTED = 23;
+int SW_FLAG_EVENT_ON_DISTURBED = 24;
+int SW_FLAG_EVENT_ON_COMBAT_ROUND_END = 25;
+int SW_FLAG_EVENT_ON_DIALOGUE    = 26;
+int SW_FLAG_EVENT_ON_DEATH       = 27;
+int SW_FLAG_EVENT_ON_HEARTBEAT   = 28;
+int SW_FLAG_FAST_BUFF            = 31;
+int SW_FLAG_ASC_IS_BUSY          = 32;
+int SW_FLAG_ASC_AGGRESSIVE_MODE  = 33;
+int SW_FLAG_AMBIENT_DAY_ONLY     = 40;
+int SW_FLAG_AMBIENT_NIGHT_ONLY   = 43;
+int SW_FLAG_EVENT_ON_SPELL_CAST_AT = 44;
+int SW_FLAG_EVENT_ON_BLOCKED     = 45;
+int SW_FLAG_ON_DIALOGUE_COMPUTER = 48;
+int SW_FLAG_FORMATION_POSITION_0 = 49;
+int SW_FLAG_FORMATION_POSITION_1 = 50;
+int SW_FLAG_FORMATION_POSITION_2 = 51;
+int SW_FLAG_FORMATION_POSITION_3 = 52;
+int SW_FLAG_FORMATION_POSITION_4 = 53;
+int SW_FLAG_FORMATION_POSITION_5 = 54;
+int SW_FLAG_FORMATION_POSITION_6 = 55;
+int SW_FLAG_FORMATION_POSITION_7 = 56;
+int SW_FLAG_FORMATION_POSITION_8 = 57;
+int SW_FLAG_FORMATION_POSITION_9 = 58;
+int SW_FLAG_COMMONER_BEHAVIOR    = 60;
+int SW_FLAG_SPECTATOR_STATE      = 61;
+int SW_FLAG_AI_OFF               = 62;
+int SW_CANDEROUS_COMBAT_REGEN    = 63;
+int SW_FLAG_BOSS_AI              = 64;
+int SW_FLAG_SHIELD_USED          = 65;
+int GEN_TALENT_SUPRESS_FORCE = 1;
+int GEN_TALENT_REMOVE_POISON = 2;
+int GEN_TALENT_HEALING       = 3;
+int GEN_TALENT_BUFF          = 4;

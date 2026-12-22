@@ -9,7 +9,7 @@
 //:: Copyright (c) 2002 Bioware Corp.
 
 #include "k_inc_debug"
-#include "k_inc_generic"
+#include "k_inc_gen_mid"
 
 void main()
 {
