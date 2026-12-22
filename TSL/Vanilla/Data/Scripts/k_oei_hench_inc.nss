@@ -1512,4 +1512,3 @@ void Do711UserDef(object oPartyMember,int pUserEvent)
         }break;
     }
 }
-

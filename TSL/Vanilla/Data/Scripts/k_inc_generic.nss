@@ -4023,4 +4023,3 @@ int GN_RunDefaultPuppetAIRoutine(object oIntruder)
 
     return 0;
 }
-

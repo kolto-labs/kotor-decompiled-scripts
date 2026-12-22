@@ -164,5 +164,3 @@ location FAB_Behind( object oTarg, float fMult = 2.5 )
     return Location( vTest,fFacing );
 
 }
-
-

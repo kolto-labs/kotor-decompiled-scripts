@@ -4033,4 +4033,3 @@ string GN_ITS(int sFutureString)
 {
     return IntToString(sFutureString);
 }
-
