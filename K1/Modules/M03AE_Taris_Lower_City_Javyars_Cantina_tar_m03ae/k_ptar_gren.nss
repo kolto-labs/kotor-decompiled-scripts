@@ -1,7 +1,7 @@
 void main() {
 
-	//string sGren = "flash_gren";
-	//location lGren = GetLocation(GetObjectByTag("GRENADE_WP", 0));
+	string sGren = "flash_gren";
+	location lGren = GetLocation(GetObjectByTag("GRENADE_WP", 0));
 	object oRodian = GetObjectByTag("taproomvic031", 0);
 	object oTwilek1 = GetObjectByTag("taproomvic032", 0);
 	object oTwilek2 = GetObjectByTag("taproomvic033", 0);
