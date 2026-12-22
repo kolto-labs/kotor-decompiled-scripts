@@ -1,5 +1,5 @@
 #include "k_inc_tar"
-#include "k_inc_generic"
+#include "k_inc_gen_early"
 
 void NPC_Move(object oObject, int nRun) {
 	ActionForceMoveToObject(oObject, nRun);
@@ -45,8 +45,8 @@ void main() {
 			object oHendar = GetObjectByTag("OutcastMan046", 0);
 			object oHester = GetObjectByTag("OutcastWoman043", 0);
 			object oGate = GetObjectByTag("tar04_maingate", 0);
-			object oNPC;
 			int nCount;
+			object oNPC;
 
 			Db_PostString("HENDAR SAFE", 5, 5, 1.0);
 
@@ -93,10 +93,7 @@ void main() {
 		{
 
 		}
-    else if (nUser == 1011) // DIALOGUE END
-		{
 
-		}
     else if (nUser == 2000) // PLAYER REFUSES TO HELP HENDAR
 		{
 			object oHendar = GetObjectByTag("OutcastMan046", 0);

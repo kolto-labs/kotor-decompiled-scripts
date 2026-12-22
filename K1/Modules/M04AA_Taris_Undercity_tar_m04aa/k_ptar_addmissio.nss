@@ -8,6 +8,6 @@ void main() {
 		}
 		else
 			{
-				DelayCommand(1.0, ShowPartySelectionGUI("k_ptar_desmis", NPC_MISSION, -1));
+				DelayCommand(1.0, ShowPartySelectionGUI("k_ptar_desmis", NPC_MISSION));
 			}
 }

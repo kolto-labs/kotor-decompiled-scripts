@@ -1,3 +1,5 @@
+#include "k_inc_utility"
+
 void main() {
 
 	AssignCommand(GetObjectByTag("OutcastWoman043", 0), ActionForceMoveToObject(GetObjectByTag("tar04_hendartent", 0), TRUE));
