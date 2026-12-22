@@ -45,6 +45,9 @@ void main() {
 		{
 
 		}
+	else if (nUser == 1011)
+		{
+		}
 	else if (nUser == HOSTILE_RETREAT)
 		{
 			UT_ReturnToBase("wp_homebase");
