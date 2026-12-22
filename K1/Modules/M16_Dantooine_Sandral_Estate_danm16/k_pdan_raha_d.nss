@@ -1,3 +1,5 @@
+#include "k_inc_dan"
+
 void main() {
 
 	int nUser = GetUserDefinedEventNumber();
