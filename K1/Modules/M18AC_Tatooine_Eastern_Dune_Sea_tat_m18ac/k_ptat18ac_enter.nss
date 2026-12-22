@@ -9,11 +9,11 @@ void CreateHolocron() {
 }
 
 void main() {
+	SandpeopleDisguiseUsable();
 
 	object oPC = GetFirstPC();
 	object oHolocron = GetObjectByTag("K_SWG_HELENA01", 0);
 
-	SandpeopleDisguiseUsable();
 
 	if (GetGlobalNumber("K_SWG_HELENA") == 3 && GetIsObjectValid(oHolocron) == FALSE)
 		{
