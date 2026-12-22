@@ -1,3 +1,5 @@
+#include "k_inc_dan"
+
 void main() {
 	if (GetIsPC(GetEnteringObject()))
 		{
@@ -13,7 +15,7 @@ void main() {
 
 			if (IsNPCPartyMember(NPC_BASTILA) == FALSE && GetGlobalBoolean("DAN_STARMAP_DONE") == FALSE)
 				{
-					DelayCommand(2.0, ShowPartySelectionGUI("", NPC_BASTILA, -1));
+					DelayCommand(2.0, ShowPartySelectionGUI("", NPC_BASTILA, NPC_PLAYER));
 				}
 		}
 }
