@@ -42,6 +42,5 @@ void main() {
 		case 30:
 			UT_SetPlotBooleanFlag(OBJECT_SELF, SW_PLOT_BOOLEAN_05, TRUE);
 			ActionStartConversation(GetFirstPC(), "", FALSE, 0, TRUE);
-		break;
 	}
 }

@@ -3,5 +3,5 @@
 void main() {
 
 	GN_SetDayNightPresence(AMBIENT_PRESENCE_ALWAYS_PRESENT);
-	GN_WalkWayPoints();
+	GN_SetListeningPatterns();
 }
