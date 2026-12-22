@@ -1,3 +1,5 @@
+#include "k_inc_utility"
+
 void main() {
 
 	object oForcefield = GetObjectByTag("tar05_forcefield", 0);
