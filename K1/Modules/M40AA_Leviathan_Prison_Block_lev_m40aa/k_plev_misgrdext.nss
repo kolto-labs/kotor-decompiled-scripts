@@ -1,3 +1,5 @@
+#include "k_inc_utility"
+
 void main() {
 
 	object oDoor = GetNearestObjectByTag("lev40_cell08", OBJECT_SELF, 1);

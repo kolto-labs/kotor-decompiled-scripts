@@ -16,7 +16,7 @@ void JailBreakerSpawn() {
 	GiveItem(GetItemInSlot(INVENTORY_SLOT_RIGHTWEAPON, GetFirstPC()), oSlotHandR);
 	GiveItem(GetItemInSlot(INVENTORY_SLOT_LEFTWEAPON, GetFirstPC()), oSlotHandL);
 
-	SwitchPlayerCharacter(NPC_PLAYER);
+	SwitchPlayerCharacter(-1);
 
 	AssignCommand(GetFirstPC(), ActionJumpToObject(GetObjectByTag("lev40_wppcesc", 0), 0));
 

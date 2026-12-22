@@ -1,5 +1,3 @@
-// Byte code does not match
-
 #include "k_inc_utility"
 #include "k_inc_debug"
 
@@ -8,7 +6,7 @@ void main() {
 	object oOpener = GetLastOpenedBy();
 	object oPtyDoor = GetObjectByTag("lev40_partycelldoor", 0);
 
-	if (GetIsPC(oOpener) || (oOpener == OBJECT_SELF && !UT_GetTalkedToBooleanFlag(OBJECT_SELF)))
+	if ((GetIsPC(oOpener) || oOpener == OBJECT_SELF) && !UT_GetTalkedToBooleanFlag(OBJECT_SELF))
 		{
 			UT_SetTalkedToBooleanFlag(OBJECT_SELF, TRUE);
 
