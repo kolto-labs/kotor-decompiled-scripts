@@ -15,8 +15,8 @@ void PlayCrowdSFX() {
 }
 
 void main() {
-	
+
 	PlayCrowdSFX();
-	
+
 	AssignCommand(GetFirstPC(), FaceOpponent());
 }

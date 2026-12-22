@@ -54,7 +54,7 @@ void main()
     }
     else if(nUser == 1011) //DIALOGUE END
     {
-    
+
     }
     else if(nUser == HOSTILE_RETREAT)
     {

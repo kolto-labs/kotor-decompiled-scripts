@@ -736,10 +736,10 @@ int GN_RunBossTargetedRoutine()
             nDroid = TRUE;
         }
         tUse = GN_GetBossCombatMove(SW_BOSS_ATTACK_TYPE_NPC, nDroid);
-        
+
         tUse = GN_CheckThrowLightSaberUsage(oTarget, tUse);
         tUse = GN_CheckNonDroidForcePower(oTarget, tUse);
-        
+
         //MODIFIED by Preston Watamaniuk on April 2, 2003
         //Added this check to make the Droid setting was used for non-specific attacks.
         GN_MyPrintString("GENERIC DEBUG *************** Boss AI: Target = " + GN_ITS(GetIsObjectValid(oTarget)));
@@ -800,7 +800,7 @@ int GN_RunBossAIRoutine(object oIntruder = OBJECT_INVALID)
     This AI is just for Darth Malak on the Star
     Forge. It assumes there is only the PC and
     no one else.
-    
+
     Malak's Force Powers
         Master Speed
         Force Push
@@ -810,7 +810,7 @@ int GN_RunBossAIRoutine(object oIntruder = OBJECT_INVALID)
         Imp. Energy Resist
         Lightning (15)
         Force Breach
-        
+
     This routine is an add-on for boss ai.  It
     tests certain conditions that could be
     occurring in the Malak fight and reacts to them
@@ -1246,7 +1246,7 @@ void GN_SetListeningPatterns()
     {
         DR_SpawnCreatureTreasure(OBJECT_SELF);
     }
-    
+
     //MODIFIED by Preston Watamaniuk on May 8, 2003
     //Added functionality for dynamic or encounter creatures
     //to latch onto a Zone Controller.

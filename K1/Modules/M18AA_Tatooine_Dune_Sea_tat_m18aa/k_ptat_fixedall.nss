@@ -154,26 +154,26 @@
  	int intGLOB_150 = 2470;
  	int intGLOB_151 = 2350;
  	string stringGLOB_1 = GetStringByStrRef(32289);
- 
+
  // Prototypes
  int sub5();
  int sub4();
  int sub3();
  int sub2(object objectParam1, int intParam2);
  int sub1();
- 
+
  int sub5() {
  	return sub2(GetArea(OBJECT_SELF), intGLOB_9);
  }
- 
+
  int sub4() {
  	return sub2(GetArea(OBJECT_SELF), intGLOB_8);
  }
- 
+
  int sub3() {
  	return sub2(GetArea(OBJECT_SELF), intGLOB_7);
  }
- 
+
  int sub2(object objectParam1, int intParam2) {
  	int nLocalBool;
  	if ((((intParam2 >= 0) && (intParam2 <= 19)) && GetIsObjectValid(objectParam1))) {
@@ -184,11 +184,11 @@
  	}
  	return 0;
  }
- 
+
  int sub1() {
  	return sub2(GetArea(OBJECT_SELF), intGLOB_6);
  }
- 
+
  int StartingConditional() {
  	object oTat18_10droid_01 = GetObjectByTag("tat18_10droid_01", 0);
  	object oTat18_10droid_02 = GetObjectByTag("tat18_10droid_02", 0);

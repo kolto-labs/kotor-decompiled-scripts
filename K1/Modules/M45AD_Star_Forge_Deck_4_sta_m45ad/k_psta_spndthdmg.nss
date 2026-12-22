@@ -1,7 +1,7 @@
 #include "k_inc_generic"
 
 void main() {
-	
+
 	GN_SetSpawnInCondition(SW_FLAG_EVENT_ON_HEARTBEAT);
 	GN_SetSpawnInCondition(SW_FLAG_EVENT_ON_DAMAGED);
 	GN_SetSpawnInCondition(SW_FLAG_EVENT_ON_DEATH);

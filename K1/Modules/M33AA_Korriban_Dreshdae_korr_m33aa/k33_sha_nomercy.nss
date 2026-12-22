@@ -8,6 +8,6 @@ void SetShaarGlobal(int nState) {
 }
 
 void main() {
-	
+
 	SetShaarGlobal(1);
 }

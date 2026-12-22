@@ -154,23 +154,23 @@
  	int intGLOB_150 = 2329;
  	int intGLOB_151 = 2251;
  	string stringGLOB_1 = GetStringByStrRef(32289);
- 
+
  // Prototypes
  void sub2(int intParam1);
  void sub1(int intParam1);
- 
+
  void sub2(int intParam1) {
  	if (((intParam1 == 1) || (intParam1 == 0))) {
  		SetGlobalBoolean("tat_NotPaid", intParam1);
  	}
  	return;
  }
- 
+
  void sub1(int intParam1) {
  	SetGlobalNumber("tat_RaceComplete", intParam1);
  	return;
  }
- 
+
  void main() {
  	sub1(3);
  	sub2(1);

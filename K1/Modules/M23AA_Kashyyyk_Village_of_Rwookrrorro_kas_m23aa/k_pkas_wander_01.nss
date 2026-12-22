@@ -5,7 +5,7 @@ void SetWalkNumber(int nNum) {
 }
 
 void main() {
-	
+
 	GN_SetSpawnInCondition(SW_FLAG_WAYPOINT_WALK_RANDOM);
 	GN_SetSpawnInCondition(SW_FLAG_WAYPOINT_WALK_STOP_RANDOM);
 	SetWalkNumber(1);

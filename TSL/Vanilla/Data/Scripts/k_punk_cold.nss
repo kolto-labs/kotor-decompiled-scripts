@@ -11,7 +11,7 @@ void main()
 {
   int i;
   object obj;
-  
+
   for(i = 0;i < GetPartyMemberCount();i++)
   {
     obj = GetPartyMemberByIndex(i);

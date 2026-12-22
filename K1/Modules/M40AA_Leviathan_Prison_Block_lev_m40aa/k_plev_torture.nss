@@ -21,18 +21,18 @@ void TortureTarget(object oNearestTo) {
 }
 
 void main() {
-	
+
 	object oBastila = GetObjectByTag("bastila", 0);
 	object oCarth = GetObjectByTag("carth", 0);
-	
+
 	TortureTarget(oBastila);
 	PlaySound("cs_bastscrm");
-	
+
 	TortureTarget(oCarth);
 	PlaySound("cs_carthscrm");
-	
+
 	TortureTarget(GetFirstPC());
-	
+
 	ActionPauseConversation();
 	ActionWait(6.0);
 	ActionResumeConversation();

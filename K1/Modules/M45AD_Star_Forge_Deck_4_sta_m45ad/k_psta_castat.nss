@@ -8,7 +8,7 @@ void PlaySFX() {
 }
 
 void main() {
-	
+
 	int nState1 = SW_PLOT_BOOLEAN_02;
 	int nState2 = SW_PLOT_BOOLEAN_03;
 	int nState3 = SW_PLOT_BOOLEAN_04;
@@ -25,7 +25,7 @@ void main() {
 	object oBuzz = GetNearestObjectByTag("buzzz", OBJECT_SELF, 1);
 	int nLeft = GetGlobalNumber("K_END_JEDI_LEFT");
 	int nUsed = GetGlobalNumber("K_END_MALAK_JEDI_USED");
-	
+
 	if (GetFactionEqual(OBJECT_SELF, oInvis))
 		{
 			if (nLastPower == FORCE_POWER_DRAIN_LIFE || nLastPower == FORCE_POWER_DEATH_FIELD)
@@ -33,17 +33,17 @@ void main() {
 					Db_PostString("Captives left = " + IntToString(nLeft - 1), 10, 10, 5.0);
 					SetGlobalNumber("K_END_JEDI_LEFT", nLeft - 1);
 					Db_PostString("Malak drained = " + IntToString(nUsed), 12, 12, 5.0);
-					
+
 					ChangeToStandardFaction(OBJECT_SELF, STANDARD_FACTION_NEUTRAL);
-					
+
 					DestroyObject(oDrain);
 					UT_SetTalkedToBooleanFlag(OBJECT_SELF, FALSE);
 					UT_SetPlotBooleanFlag(OBJECT_SELF, nState1, TRUE);
-					
+
 					DelayCommand(0.3, PlayAnimation(ANIMATION_PLACEABLE_DEACTIVATE));
 					DelayCommand(0.3, ApplyEffectToObject(DURATION_TYPE_INSTANT, EffectHeal(nMaxHP - nCurHP), oCaster));
 					DelayCommand(0.3, ApplyEffectToObject(DURATION_TYPE_INSTANT, EffectHealForcePoints(nMaxFP - nCurFP), oCaster));
-					
+
 					SoundObjectStop(oBuzz);
 					DelayCommand(0.5, CancelCombat(oCaster));
 				}
@@ -52,15 +52,15 @@ void main() {
 						Db_PostString("Captives left = " + IntToString(nLeft - 1), 10, 10, 5.0);
 						SetGlobalNumber("K_END_JEDI_LEFT", nLeft - 1);
 						Db_PostString("Malak drained = " + IntToString(nUsed), 12, 12, 5.0);
-						
+
 						ChangeToStandardFaction(OBJECT_SELF, STANDARD_FACTION_NEUTRAL);
 						DestroyObject(oDrain);
 						UT_SetTalkedToBooleanFlag(OBJECT_SELF, FALSE);
-						
+
 						DelayCommand(0.3, PlaySFX());
 						DelayCommand(0.3, PlayAnimation(ANIMATION_PLACEABLE_DEACTIVATE));
 						DelayCommand(0.5, CancelCombat(oCaster));
-						
+
 						UT_SetPlotBooleanFlag(OBJECT_SELF, nState3, TRUE);
 						SoundObjectStop(oBuzz);
 					}
@@ -68,7 +68,7 @@ void main() {
 							 nLastPower == FORCE_POWER_LIGHT_SABER_THROW || nLastPower == FORCE_POWER_LIGHT_SABER_THROW_ADVANCED)
 						{
 							DestroyObject(oDrain);
-							
+
 							if (!IsDark())
 								{
 									if (nLastPower == FORCE_POWER_LIGHT_SABER_THROW || nLastPower == FORCE_POWER_LIGHT_SABER_THROW_ADVANCED)
@@ -76,11 +76,11 @@ void main() {
 											Db_PostString("Captives left = " + IntToString(nLeft - 1), 10, 10, 5.0);
 											SetGlobalNumber("K_END_JEDI_LEFT", nLeft - 1);
 											Db_PostString("Malak drained = " + IntToString(nUsed), 12, 12, 5.0);
-											
+
 											DelayCommand(1.2, PlaySFX());
 											DelayCommand(1.2, PlayAnimation(ANIMATION_PLACEABLE_OPEN));
 											UT_SetPlotBooleanFlag(OBJECT_SELF, nState2, TRUE);
-											
+
 											DelayCommand(1.5, ApplyEffectToObject(DURATION_TYPE_INSTANT, EffectVisualEffect(VFX_IMP_HEAL), oCaster));
 											DelayCommand(1.2, ChangeToStandardFaction(OBJECT_SELF, STANDARD_FACTION_NEUTRAL));
 											DelayCommand(1.6, ApplyEffectToObject(DURATION_TYPE_INSTANT, EffectHealForcePoints(nMaxFP - nCurFP), oCaster));
@@ -91,12 +91,12 @@ void main() {
 												Db_PostString("Captives left = " + IntToString(nLeft - 1), 10, 10, 5.0);
 												SetGlobalNumber("K_END_JEDI_LEFT", nLeft - 1);
 												Db_PostString("Malak drained = " + IntToString(nUsed), 12, 12, 5.0);
-												
+
 												DelayCommand(0.3, PlaySFX());
 												DelayCommand(0.3, PlayAnimation(ANIMATION_PLACEABLE_OPEN));
 												UT_SetPlotBooleanFlag(OBJECT_SELF, nState2, TRUE);
 												DelayCommand(0.3, ChangeToStandardFaction(OBJECT_SELF, STANDARD_FACTION_NEUTRAL));
-												
+
 												DelayCommand(0.3, ApplyEffectToObject(DURATION_TYPE_INSTANT, EffectVisualEffect(VFX_IMP_HEAL), oCaster));
 												DelayCommand(0.4, ApplyEffectToObject(DURATION_TYPE_INSTANT, EffectHealForcePoints(nMaxFP - nCurFP), oCaster));
 												DelayCommand(0.5, CancelCombat(oCaster));
@@ -107,12 +107,12 @@ void main() {
 										Db_PostString("Captives left = " + IntToString(nLeft - 1), 10, 10, 5.0);
 										SetGlobalNumber("K_END_JEDI_LEFT", nLeft - 1);
 										Db_PostString("Malak drained = " + IntToString(nUsed), 12, 12, 5.0);
-										
+
 										DelayCommand(1.2, PlaySFX());
 										DelayCommand(1.2, PlayAnimation(ANIMATION_PLACEABLE_DEACTIVATE));
 										DelayCommand(1.2, ChangeToStandardFaction(OBJECT_SELF, STANDARD_FACTION_NEUTRAL));
 										DelayCommand(1.5, CancelCombat(oCaster));
-										
+
 										UT_SetPlotBooleanFlag(OBJECT_SELF, nState1, TRUE);
 									}
 									else
@@ -120,14 +120,14 @@ void main() {
 											Db_PostString("Captives left = " + IntToString(nLeft - 1), 10, 10, 5.0);
 											SetGlobalNumber("K_END_JEDI_LEFT", nLeft - 1);
 											Db_PostString("Malak drained = " + IntToString(nUsed), 12, 12, 5.0);
-											
+
 											DelayCommand(0.3, PlaySFX());
 											DelayCommand(0.3, PlayAnimation(ANIMATION_PLACEABLE_DEACTIVATE));
 											UT_SetPlotBooleanFlag(OBJECT_SELF, nState1, TRUE);
 											DelayCommand(0.0, ChangeToStandardFaction(OBJECT_SELF, STANDARD_FACTION_NEUTRAL));
 											DelayCommand(0.5, CancelCombat(oCaster));
 										}
-								
+
 									UT_SetTalkedToBooleanFlag(OBJECT_SELF, FALSE);
 									SoundObjectStop(oField1);
 									SoundObjectStop(oField2);

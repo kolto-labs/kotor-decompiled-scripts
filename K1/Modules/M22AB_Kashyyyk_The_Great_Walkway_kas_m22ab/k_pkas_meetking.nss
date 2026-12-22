@@ -1,7 +1,7 @@
 void main() {
-	
+
 	object oZaalbar = GetObjectByTag("Zaalbar", 0);
-	
+
 	if ((GetIsObjectValid(oZaalbar) == TRUE))
 		{
 			SetGlobalBoolean("kas_ZaalbarParty", TRUE);

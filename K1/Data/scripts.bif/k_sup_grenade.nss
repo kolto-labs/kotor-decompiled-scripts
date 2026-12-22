@@ -65,7 +65,7 @@ void main()
         effect eDroidStun = EffectDroidStun();
         eStun = SetEffectIcon(eStun, 41);
         eStun = EffectLinkEffects(eStun, EffectVisualEffect(VFX_IMP_STUN));
-        
+
         oTarget = GetFirstObjectInShape(SHAPE_SPHERE, 4.0, GetSpellTargetLocation());
         while(GetIsObjectValid(oTarget))
         {

@@ -191,24 +191,24 @@
  	int intGLOB_175 = 31;
  	string stringGLOB_13 = "end_locker01";
  	string stringGLOB_14 = "g_i_belt010";
- 
+
  // Prototypes
  void sub3(int intParam1);
  object sub2();
  int sub1();
- 
+
  void sub3(int intParam1) {
  	SetGlobalNumber("END_TRASK_DLG", intParam1);
  }
- 
+
  object sub2() {
  	return GetObjectByTag(stringGLOB_1, 0);
  }
- 
+
  int sub1() {
  	return GetGlobalNumber("END_TRASK_DLG");
  }
- 
+
  void main() {
  	object oPC = GetFirstPC();
  	int int1 = sub1();

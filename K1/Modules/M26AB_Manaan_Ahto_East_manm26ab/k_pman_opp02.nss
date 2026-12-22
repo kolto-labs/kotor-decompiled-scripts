@@ -163,14 +163,14 @@
  	string stringGLOB_1 = GetStringByStrRef(32289);
  	string stringGLOB_2 = "man27_visstm0";
  	string stringGLOB_3 = "man26_repdip";
- 
+
  // Prototypes
  void sub1(int intParam1);
- 
+
  void sub1(int intParam1) {
  	SetGlobalNumber("MAN_SWOOP_OPP", intParam1);
  }
- 
+
  void main() {
  	sub1(intGLOB_149);
  }

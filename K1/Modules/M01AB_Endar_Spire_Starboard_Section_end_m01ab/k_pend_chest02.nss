@@ -3,6 +3,6 @@
 #include "k_inc_end"
 
 void main() {
-	
+
 	AssignCommand(GetTrask(), TalkTrask());
 }

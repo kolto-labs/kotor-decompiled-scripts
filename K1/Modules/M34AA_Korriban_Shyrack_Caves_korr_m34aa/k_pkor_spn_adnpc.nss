@@ -1,7 +1,7 @@
 #include "k_inc_generic"
 
 void main() {
-	
+
 	GN_SetSpawnInCondition(SW_FLAG_AMBIENT_ANIMATIONS, TRUE);
 	GN_SetSpawnInCondition(SW_FLAG_EVENT_ON_DEATH, TRUE);
 	SetNPCAIStyle(OBJECT_SELF, NPC_AISTYLE_JEDI_SUPPORT);

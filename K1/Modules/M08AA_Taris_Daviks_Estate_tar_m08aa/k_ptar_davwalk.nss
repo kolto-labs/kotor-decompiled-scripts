@@ -11,7 +11,7 @@ void WalkDavik() {
 }
 
 void main() {
-	
+
 	AssignCommand(GetObjectByTag("Davik082", 0), WalkDavik());
 	AssignCommand(GetObjectByTag("Calo082", 0), WalkCalo());
 }

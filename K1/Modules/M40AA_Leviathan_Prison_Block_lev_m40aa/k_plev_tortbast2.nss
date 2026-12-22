@@ -17,10 +17,10 @@ void Torture(object oTarget, object oNPC, float fDuration) {
 }
 
 void main() {
-	
+
 	object oBastila = GetObjectByTag("bastila", 0);
-	
+
 	Torture(GetNearestObjectByTag("lev40_tortcage", oBastila, 1), oBastila, 6.0);
-	
+
 	DelayCommand(6.0, ApplyEffectToObject(DURATION_TYPE_PERMANENT, EffectSleep(), oBastila, 0.0));
 }

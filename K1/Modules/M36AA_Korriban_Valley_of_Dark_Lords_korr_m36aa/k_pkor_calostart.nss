@@ -9,12 +9,12 @@ void main() {
 	object oThug2 = GetObjectByTag("kor_calo_thug2", 0);
 	object oTarget = GetObjectByTag("kor_calo_target", 0);
 	object oDoor = GetObjectByTag("kor36_kor35", 0);
-	
+
 	SetLocked(oDoor, TRUE);
-	
+
 	UT_ActionPauseConversation(4.6);
-	
+
 	SetPartyLeader(NPC_PLAYER);
-	
+
 	DelayCommand(0.6, UT_TeleportWholeParty(oWP_PC, oWP_PM1, oWP_PM2));
 }

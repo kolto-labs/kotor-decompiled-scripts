@@ -2,9 +2,9 @@
 #include "k_inc_utility"
 
 void main() {
-	
+
 	int nUser = GetUserDefinedEventNumber();
-	
+
 	if (nUser == 1001) //HEARTBEAT
 		{
 			if (!GetIsInConversation(OBJECT_SELF))
@@ -13,29 +13,29 @@ void main() {
 					vector vPosition;
 					int nRoll = d2(1);
 					object oFriend = GetNearestCreature(CREATURE_TYPE_REPUTATION, REPUTATION_TYPE_FRIEND, OBJECT_SELF, nRoll, CREATURE_TYPE_PERCEPTION, PERCEPTION_SEEN, -1, -1);
-					
+
 					if (!GetIsObjectValid(oFriend))
 						{
 							oFriend = GetNearestCreature(CREATURE_TYPE_REPUTATION, REPUTATION_TYPE_NEUTRAL, OBJECT_SELF, nRoll, CREATURE_TYPE_PERCEPTION, PERCEPTION_SEEN, -1, -1);
 						}
-					
+
 					object oEnemy = GetNearestCreature(CREATURE_TYPE_REPUTATION, REPUTATION_TYPE_ENEMY, OBJECT_SELF, 1, -1, -1, -1, -1);
 					int nLevel = GetHitDice(OBJECT_SELF);
 					int nHitDice = GetHitDice(oFriend);
-					
+
 					if (!GN_CheckShouldFlee() || !GN_GetSpawnInCondition(SW_FLAG_COMMONER_BEHAVIOR))
 						{
 							vPosition = GetPosition(oFriend);
 							nRoll = d6(1);
-							
+
 							if (GetIsObjectValid(oFriend) && GetDistanceBetween(oFriend, OBJECT_SELF) < 5.0 && !IsObjectPartyMember(oFriend))
 								{
 									SetFacingPoint(vPosition);
-									
+
 									GN_MyPrintString("GENERIC DEBUG *************** Clear 2600");
-									
+
 									ClearAllActions();
-									
+
 									if (nRoll == 1 || nRoll == 2)
 										{
 											ActionPlayAnimation(ANIMATION_LOOPING_TALK_NORMAL, 1.0, 3.0);
@@ -61,7 +61,7 @@ void main() {
 						else
 							{
 								nRoll = d6(1);
-								
+
 								if (nRoll == 1)
 									{
 										ActionPlayAnimation(ANIMATION_FIREFORGET_PAUSE_BORED);

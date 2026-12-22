@@ -64,7 +64,7 @@ int SWTR_IsUnique(string sTemplate,string sFilter)
   {
     return(TRUE);
   }
-  
+
   if(FindSubString(sFilter,sTemplate) >= 0)
   {
     return(FALSE);
@@ -81,7 +81,7 @@ string SWTR_GetQuantity(int iCount)
   string str = IntToString(iCount);
   string pad = "0";
   int length = 4;
-  
+
   while(GetStringLength(str) < length)
   {
     str = pad + str;
@@ -98,7 +98,7 @@ string SWTR_GetTreasure(int iTable,string sFilter = "")
   int bFound = FALSE;
   string sObjDesc = "";
   string sQuantity;
-  
+
   //first, generate a random number (0-99) and then, using the specified table
   //lookup the treasure
   do {

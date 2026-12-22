@@ -7,17 +7,17 @@ void PlayAnim() {
 			case 0:
 				ActionPlayAnimation(ANIMATION_LOOPING_DANCE, 1.0, 3.0);
 			break;
-			
+
 			default:
 				ActionPlayAnimation(ANIMATION_LOOPING_DANCE1, 1.0, 3.0);
 			break;
 		}
-	
+
 	ActionDoCommand(PlayAnim());
 }
 
 void main() {
-	
+
 	int nUser = GetUserDefinedEventNumber();
 
 	if (nUser == 1001) // HEARTBEAT

@@ -1,5 +1,5 @@
 void main() {
-	
+
 	DestroyObject(GetItemPossessedBy(GetPCSpeaker(), "W_RTAPE"));
 	DestroyObject(GetItemPossessedBy(GetPCSpeaker(), "w_sithkey"));
 	DestroyObject(GetItemPossessedBy(GetPCSpeaker(), "W_REPKEY"));

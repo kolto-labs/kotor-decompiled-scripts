@@ -1,7 +1,7 @@
 // Byte code does not match
 
 void main() {
- 	
+
  	if (GetLocked(OBJECT_SELF) == FALSE)
  		{
  			if (GetGlobalNumber("Tar_LastHolo") != 1)

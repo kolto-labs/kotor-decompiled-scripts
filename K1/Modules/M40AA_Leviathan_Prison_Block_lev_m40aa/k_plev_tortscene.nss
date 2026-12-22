@@ -1,11 +1,11 @@
 // Byte code does not match
 
 void main() {
- 	
+
  	object oLev40_celldoor = GetObjectByTag("lev40_celldoor", 0);
- 	
+
  	AssignCommand(oLev40_celldoor, ActionOpenDoor(oLev40_celldoor));
- 	
+
  	DelayCommand(6.0, DestroyObject(GetObjectByTag("sithcommander", 0)));
  	DelayCommand(6.0, DestroyObject(GetObjectByTag("sithtrooper1", 0)));
  	DelayCommand(6.0, DestroyObject(GetObjectByTag("sithtrooper2", 0)));

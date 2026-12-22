@@ -163,14 +163,14 @@
  	string stringGLOB_1 = GetStringByStrRef(32289);
  	string stringGLOB_2 = "man27_visstm0";
  	string stringGLOB_3 = "man26_repdip";
- 
+
  // Prototypes
  int sub1();
- 
+
  int sub1() {
  	return (GetGlobalNumber("MAN_PLANET_PLOT") == intGLOB_157);
  }
- 
+
  int StartingConditional() {
  	return (sub1() && (Random(5) == 0));
  }

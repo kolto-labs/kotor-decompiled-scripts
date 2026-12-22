@@ -154,29 +154,29 @@
  	int intGLOB_150 = 2470;
  	int intGLOB_151 = 2350;
  	string stringGLOB_1 = GetStringByStrRef(32289);
- 
+
  // Prototypes
  void sub3(int intParam1);
  void sub2(int intParam1);
  void sub1(int intParam1);
- 
+
  void sub3(int intParam1) {
  	SetGlobalNumber("tat_GriffCaptive", intParam1);
  	return;
  }
- 
+
  void sub2(int intParam1) {
  	SetGlobalNumber("tat_MissCaptive", intParam1);
  	return;
  }
- 
+
  void sub1(int intParam1) {
  	if (((intParam1 == 1) || (intParam1 == 0))) {
  		SetGlobalBoolean("tat_GriffGreeta", intParam1);
  	}
  	return;
  }
- 
+
  void main() {
  	object oTat20aa_exit = GetWaypointByTag("tat20aa_exit");
  	ClearAllActions();

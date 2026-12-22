@@ -146,10 +146,10 @@
  	int intGLOB_142 = (-2);
  	int intGLOB_143 = (-1);
  	int intGLOB_144 = 0;
- 
+
  // Prototypes
  void sub1(string stringParam1);
- 
+
  void sub1(string stringParam1) {
  	object object1 = OBJECT_SELF;
  	if (GetCommandable(object1)) {
@@ -160,7 +160,7 @@
  		SetCommandable(0, OBJECT_SELF);
  	}
  }
- 
+
  void main() {
  	int int1 = GetUserDefinedEventNumber();
  	if ((int1 == 1001)) {

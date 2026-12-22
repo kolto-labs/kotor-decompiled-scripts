@@ -17,10 +17,10 @@ void Torture(object oTarget, object oNPC, float fDuration) {
 }
 
 void main() {
-	
+
 	object oCarth = GetObjectByTag("carth", 0);
-	
+
 	Torture(GetNearestObjectByTag("lev40_tortcage", oCarth, 1), oCarth, 6.0);
-	
+
 	DelayCommand(6.0, ApplyEffectToObject(DURATION_TYPE_PERMANENT, EffectSleep(), oCarth, 0.0));
 }

@@ -20,7 +20,7 @@ void main()
         int numberOfItems = Random(4)+1;
 
         PlaceTreasure(oContainer, numberOfItems);
-        
+
         // CTJ-OEI 09-29-04
         // Optimization - We don't want to keep executing this script
         // over and over once it is done.  Script execution, and the

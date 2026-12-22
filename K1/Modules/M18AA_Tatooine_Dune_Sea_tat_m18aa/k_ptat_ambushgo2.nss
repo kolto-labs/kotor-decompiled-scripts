@@ -1,8 +1,8 @@
 void main() {
-	
+
 	object oPC = GetFirstPC();
 	object oDroid = GetObjectByTag("kas18_ambush_drd", 0);
-	
+
 	ActionPauseConversation();
 	DelayCommand(1.0, ActionResumeConversation());
 	DestroyObject(oDroid, 1.5, TRUE, 0.0);

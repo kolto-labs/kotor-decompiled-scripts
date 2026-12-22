@@ -154,7 +154,7 @@
  	int intGLOB_150 = 2470;
  	int intGLOB_151 = 2350;
  	string stringGLOB_1 = GetStringByStrRef(32289);
- 
+
  void main() {
  	object oTat18_wp_tuskmov = GetWaypointByTag("tat18_wp_tuskmov");
  	object oTat18_wp_tuskmo2 = GetWaypointByTag("tat18_wp_tuskmo2");

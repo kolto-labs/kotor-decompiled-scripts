@@ -17,7 +17,7 @@ void CombatSurrender(object oNPC) {
 }
 
 void main() {
-	
+
 	int nUser = GetUserDefinedEventNumber();
 
 	if (nUser == 1001) // ON HEARTBEAT
@@ -48,7 +48,7 @@ void main() {
 			int nHPStart = GetCurrentHitPoints(OBJECT_SELF);
 			int nMaxHP = GetMaxHitPoints(OBJECT_SELF);
 			int nUser1 = nMaxHP / 2 - nHPStart;
-			
+
 			if (nCurHP <= 10 && nGlobal == 3)
 				{
 					CombatSurrender(oPC);
@@ -72,23 +72,23 @@ void main() {
 	else if (nUser == 1007) // ON DEATH
 		{
 			SetGlobalBoolean("STA_BASTILA_DEAD", TRUE);
-			
+
 			object oPM1 = GetPartyMemberByIndex(1);
 			object oPM2 = GetPartyMemberByIndex(2);
 			location location1 = GetLocation(OBJECT_SELF);
-			
+
 			if (GetIsObjectValid(oPM1))
 				{
-					
+
 				}
 			if (GetIsObjectValid(oPM2))
 				{
-					
+
 				}
-			
+
 			object oDoor1 = GetObjectByTag("k45_door_bast1", 0);
 			object oDoor2 = GetObjectByTag("k45_door_bast2", 0);
-			
+
 			CreateObject(OBJECT_TYPE_WAYPOINT, "g_lastlocal", location1);
 			DelayCommand(1.9, CombatEnd(OBJECT_SELF));
 			SetLocked(oDoor1, FALSE);

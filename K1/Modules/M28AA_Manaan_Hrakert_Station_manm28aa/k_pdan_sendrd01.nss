@@ -163,14 +163,14 @@
  	string stringGLOB_1 = GetStringByStrRef(32289);
  	string stringGLOB_2 = "man27_visstm0";
  	string stringGLOB_3 = "man26_repdip";
- 
+
  // Prototypes
  void sub5();
  void sub4(int intParam1, int intParam2);
  int sub3(int intParam1, int intParam2);
  int sub2(int intParam1);
  void sub1();
- 
+
  void sub5() {
  	int nRandom = d8(1);
  	if ((nRandom == 1)) {
@@ -220,11 +220,11 @@
  		}
  	}
  }
- 
+
  void sub4(int intParam1, int intParam2) {
  	SetLocalBoolean(OBJECT_SELF, intParam1, intParam2);
  }
- 
+
  int sub3(int intParam1, int intParam2) {
  	int int1;
  	int int2 = sub2(intGLOB_54);
@@ -250,7 +250,7 @@
  	}
  	return int1;
  }
- 
+
  int sub2(int intParam1) {
  	int nLocalBool = GetLocalBoolean(OBJECT_SELF, intParam1);
  	if ((nLocalBool > 0)) {
@@ -258,7 +258,7 @@
  	}
  	return 0;
  }
- 
+
  void sub1() {
  	if ((!sub2(intGLOB_55))) {
  		string string1 = "POST_";
@@ -387,7 +387,7 @@
  		}
  	}
  }
- 
+
  void main() {
  	object oMan28_shield = GetObjectByTag("man28_shield", 0);
  	if ((GetExitingObject() == oMan28_shield)) {

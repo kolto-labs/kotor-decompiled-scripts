@@ -1,7 +1,7 @@
 #include "k_inc_kas"
 
 void main() {
-	
+
 	object oMission = GetObjectByTag("Mission", 0);
 	object oCarth = GetObjectByTag("Carth", 0);
 	object oBastila = GetObjectByTag("Bastila", 0);
@@ -9,9 +9,9 @@ void main() {
 	object oCand = GetObjectByTag("Cand", 0);
 	object oHK47 = GetObjectByTag("HK47", 0);
 	object oWP_PM = GetWaypointByTag("kas_party_wp");
-	
+
 	SetPartyTalk1Local(TRUE, OBJECT_SELF);
-	
+
 	if (GetIsObjectValid(oMission) == TRUE)
 		{
 			AssignCommand(oMission, ClearAllActions());

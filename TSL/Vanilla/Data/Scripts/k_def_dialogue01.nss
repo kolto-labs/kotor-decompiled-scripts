@@ -17,7 +17,7 @@ void main()
         int nMatch = GetListenPatternNumber();
         object oShouter = GetLastSpeaker();
         object oIntruder;
-        
+
         object oAttacker = GetLastHostileActor(oShouter);
         if(!GetIsObjectValid(oAttacker) || GetIsDead(oAttacker) || !GetObjectSeen(oAttacker, oShouter))
         {

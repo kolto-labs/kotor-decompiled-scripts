@@ -12,7 +12,7 @@ struct structtype1 {
  	int int15;
  	int int17;
  };
- 
+
  // Globals
  	int intGLOB_1 = 0;
  	int intGLOB_2 = 1;
@@ -158,7 +158,7 @@ struct structtype1 {
  	int intGLOB_150 = 2470;
  	int intGLOB_151 = 2350;
  	string stringGLOB_1 = GetStringByStrRef(32289);
- 
+
  // Prototypes
  void sub80(string stringParam1, int intParam2, int intParam3, float floatParam4);
  void sub79();
@@ -240,10 +240,10 @@ struct structtype1 {
  void sub3(object objectParam1);
  void sub2(object objectParam1, int intParam2, int intParam3);
  void sub1(int intParam1);
- 
+
  void sub80(string stringParam1, int intParam2, int intParam3, float floatParam4) {
  }
- 
+
  void sub79() {
  	int nRandom = d8(1);
  	if ((nRandom == 1)) {
@@ -293,7 +293,7 @@ struct structtype1 {
  		}
  	}
  }
- 
+
  int sub78(int intParam1, int intParam2) {
  	int int1;
  	int int2 = sub8(intGLOB_81);
@@ -319,7 +319,7 @@ struct structtype1 {
  	}
  	return int1;
  }
- 
+
  void sub77() {
  	if ((!sub8(intGLOB_82))) {
  		string string1 = "POST_";
@@ -448,13 +448,13 @@ struct structtype1 {
  		}
  	}
  }
- 
+
  void sub76(string stringParam1) {
  	if ((!ShipBuild())) {
  		PrintString(stringParam1);
  	}
  }
- 
+
  int sub75(object objectParam1) {
  	string string1 = (("WP_" + GetTag(objectParam1)) + "_01");
  	string string3 = ("POST_" + GetTag(objectParam1));
@@ -482,11 +482,11 @@ struct structtype1 {
  	}
  	return 0;
  }
- 
+
  void sub74() {
  	int int1 = sub72();
  }
- 
+
  int sub73() {
  	sub4("GENERIC DEBUG *************** Start Commoner AI");
  	object oNearest = GetNearestCreature(3, 1, OBJECT_SELF, 1, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF);
@@ -525,7 +525,7 @@ struct structtype1 {
  	}
  	return 0;
  }
- 
+
  int sub72() {
  	sub4(("GENERIC DEBUG *************** Post DCR Checks for " + sub5(OBJECT_SELF)));
  	if ((sub8(intGLOB_128) && (!sub8(intGLOB_129)))) {
@@ -560,7 +560,7 @@ struct structtype1 {
  	}
  	return 0;
  }
- 
+
  object sub71(object objectParam1) {
  	sub4("GENERIC DEBUG *************** Starting: Determine Attack Target");
  	int nStyle = GetPartyAIStyle();
@@ -631,7 +631,7 @@ struct structtype1 {
  	sub4("GENERIC DEBUG *************** No Attack Targets Found");
  	return OBJECT_INVALID;
  }
- 
+
  int sub70(object objectParam1) {
  	object object1 = sub34();
  	talent talent1;
@@ -688,7 +688,7 @@ struct structtype1 {
  	sub4("GENERIC DEBUG *************** Jedi Support AI: Fall Through");
  	return sub33(OBJECT_INVALID);
  }
- 
+
  int sub69(object objectParam1) {
  	if ((IsObjectPartyMember(OBJECT_SELF) || (d100(1) > 50))) {
  		int int3 = 0;
@@ -709,7 +709,7 @@ struct structtype1 {
  	}
  	return 0;
  }
- 
+
  talent sub68(object objectParam1, talent talentParam2) {
  	int int1;
  	sub4("GENERIC DEBUG *************** Starting Droid Talent Double Check");
@@ -744,7 +744,7 @@ struct structtype1 {
  	}
  	return talentParam2;
  }
- 
+
  int sub67(int intParam1) {
  	int int1;
  	int nRandom = d4(1);
@@ -803,7 +803,7 @@ struct structtype1 {
  	}
  	return nRandom;
  }
- 
+
  int sub66(int intParam1) {
  	int int1 = 0;
  	int nRandom = d6(1);
@@ -850,7 +850,7 @@ struct structtype1 {
  	}
  	return nRandom;
  }
- 
+
  int sub65() {
  	talent talBest = GetCreatureTalentBest(4481, 20, OBJECT_SELF, 0, 0xFFFFFFFF, 0xFFFFFFFF);
  	if ((GetIsTalentValid(talBest) && GetCreatureHasTalent(talBest, OBJECT_SELF))) {
@@ -859,7 +859,7 @@ struct structtype1 {
  	}
  	return (-1);
  }
- 
+
  int sub64() {
  	if (GetHasSpell(19, OBJECT_SELF)) {
  		return 19;
@@ -871,7 +871,7 @@ struct structtype1 {
  	}
  	return (-1);
  }
- 
+
  int sub63() {
  	if (GetHasSpell(11, OBJECT_SELF)) {
  		return 11;
@@ -883,7 +883,7 @@ struct structtype1 {
  	}
  	return (-1);
  }
- 
+
  int sub62() {
  	if (GetHasSpell(4, OBJECT_SELF)) {
  		return 4;
@@ -895,7 +895,7 @@ struct structtype1 {
  	}
  	return (-1);
  }
- 
+
  int sub61() {
  	if (GetHasSpell(38, OBJECT_SELF)) {
  		return 38;
@@ -912,7 +912,7 @@ struct structtype1 {
  	}
  	return (-1);
  }
- 
+
  int sub60() {
  	if (GetHasSpell(44, OBJECT_SELF)) {
  		return 44;
@@ -929,7 +929,7 @@ struct structtype1 {
  	}
  	return (-1);
  }
- 
+
  int sub59() {
  	if (GetHasSpell(25, OBJECT_SELF)) {
  		return 25;
@@ -946,7 +946,7 @@ struct structtype1 {
  	}
  	return (-1);
  }
- 
+
  int sub58() {
  	talent talBest = GetCreatureTalentBest(4356, 20, OBJECT_SELF, 0, 0xFFFFFFFF, 0xFFFFFFFF);
  	if ((GetIsTalentValid(talBest) && GetCreatureHasTalent(talBest, OBJECT_SELF))) {
@@ -955,7 +955,7 @@ struct structtype1 {
  	}
  	return (-1);
  }
- 
+
  int sub57() {
  	if (GetHasSpell(37, OBJECT_SELF)) {
  		return 37;
@@ -972,7 +972,7 @@ struct structtype1 {
  	}
  	return (-1);
  }
- 
+
  int sub56() {
  	if (GetHasSpell(17, OBJECT_SELF)) {
  		return 17;
@@ -989,7 +989,7 @@ struct structtype1 {
  	}
  	return (-1);
  }
- 
+
  int sub55() {
  	if (GetHasSpell(3, OBJECT_SELF)) {
  		return 3;
@@ -1001,7 +1001,7 @@ struct structtype1 {
  	}
  	return (-1);
  }
- 
+
  int sub54() {
  	if (GetHasSpell(26, OBJECT_SELF)) {
  		return 26;
@@ -1018,7 +1018,7 @@ struct structtype1 {
  	}
  	return (-1);
  }
- 
+
  int sub53() {
  	if (GetHasSpell(32, OBJECT_SELF)) {
  		return 32;
@@ -1035,7 +1035,7 @@ struct structtype1 {
  	}
  	return (-1);
  }
- 
+
  talent sub52(int intParam1) {
  	SetLocalBoolean(OBJECT_SELF, intGLOB_69, 0);
  	int nLocal = GetLocalNumber(OBJECT_SELF, intGLOB_35);
@@ -1415,7 +1415,7 @@ struct structtype1 {
  	}
  	return talent2;
  }
- 
+
  string sub51(int intParam1) {
  	if ((intParam1 == intGLOB_39)) {
  		return "SW_COMBO_RANGED_FEROCIOUS";
@@ -1557,7 +1557,7 @@ struct structtype1 {
  	}
  	return "NO COMBO SELECTED";
  }
- 
+
  int sub50() {
  	talent talRandom = GetCreatureTalentRandom(32768, OBJECT_SELF, 0);
  	if (GetIsTalentValid(talRandom)) {
@@ -1565,91 +1565,91 @@ struct structtype1 {
  	}
  	return 0;
  }
- 
+
  int sub49() {
  	if ((GetHasSpell(48, OBJECT_SELF) || GetHasSpell(19, OBJECT_SELF))) {
  		return 1;
  	}
  	return 0;
  }
- 
+
  int sub48() {
  	if ((GetHasSpell(15, OBJECT_SELF) || GetHasSpell(11, OBJECT_SELF))) {
  		return 1;
  	}
  	return 0;
  }
- 
+
  int sub47() {
  	if ((GetHasSpell(49, OBJECT_SELF) || GetHasSpell(4, OBJECT_SELF))) {
  		return 1;
  	}
  	return 0;
  }
- 
+
  int sub46() {
  	if (((GetHasSpell(45, OBJECT_SELF) || GetHasSpell(7, OBJECT_SELF)) || GetHasSpell(38, OBJECT_SELF))) {
  		return 1;
  	}
  	return 0;
  }
- 
+
  int sub45() {
  	if (((GetHasSpell(46, OBJECT_SELF) || GetHasSpell(29, OBJECT_SELF)) || GetHasSpell(44, OBJECT_SELF))) {
  		return 1;
  	}
  	return 0;
  }
- 
+
  int sub44() {
  	if (((GetHasSpell(43, OBJECT_SELF) || GetHasSpell(35, OBJECT_SELF)) || GetHasSpell(25, OBJECT_SELF))) {
  		return 1;
  	}
  	return 0;
  }
- 
+
  int sub43() {
  	if (((GetHasSpell(8, OBJECT_SELF) || GetHasSpell(37, OBJECT_SELF)) || GetHasSpell(34, OBJECT_SELF))) {
  		return 1;
  	}
  	return 0;
  }
- 
+
  int sub42() {
  	if (((GetHasSpell(17, OBJECT_SELF) || GetHasSpell(24, OBJECT_SELF)) || GetHasSpell(18, OBJECT_SELF))) {
  		return 1;
  	}
  	return 0;
  }
- 
+
  int sub41() {
  	if ((GetHasSpell(21, OBJECT_SELF) || GetHasSpell(3, OBJECT_SELF))) {
  		return 1;
  	}
  	return 0;
  }
- 
+
  int sub40() {
  	if (((GetHasSpell(9, OBJECT_SELF) || GetHasSpell(50, OBJECT_SELF)) || GetHasSpell(32, OBJECT_SELF))) {
  		return 1;
  	}
  	return 0;
  }
- 
+
  int sub39() {
  	if (((GetHasSpell(23, OBJECT_SELF) || GetHasSpell(27, OBJECT_SELF)) || GetHasSpell(26, OBJECT_SELF))) {
  		return 1;
  	}
  	return 0;
  }
- 
+
  int sub38() {
  	if (((((((((((((((GetHasSpell(9, OBJECT_SELF) || GetHasSpell(11, OBJECT_SELF)) || GetHasSpell(15, OBJECT_SELF)) || GetHasSpell(13, OBJECT_SELF)) || GetHasSpell(12, OBJECT_SELF)) || GetHasSpell(23, OBJECT_SELF)) || GetHasSpell(25, OBJECT_SELF)) || GetHasSpell(26, OBJECT_SELF)) || GetHasSpell(27, OBJECT_SELF)) || GetHasSpell(32, OBJECT_SELF)) || GetHasSpell(49, OBJECT_SELF)) || GetHasSpell(4, OBJECT_SELF)) || GetHasSpell(35, OBJECT_SELF)) || GetHasSpell(43, OBJECT_SELF)) || GetHasSpell(50, OBJECT_SELF))) {
  		return 1;
  	}
  	return 0;
  }
- 
+
  int sub37(int intParam1) {
  	if ((intParam1 == intGLOB_68)) {
  		return 0;
@@ -1842,7 +1842,7 @@ struct structtype1 {
  	}
  	return 0;
  }
- 
+
  int sub36(int intParam1) {
  	int int1;
  	int nRandom;
@@ -1881,7 +1881,7 @@ struct structtype1 {
  	}
  	return nRandom;
  }
- 
+
  talent sub35(int intParam1) {
  	int nRandom;
  	int int2;
@@ -1927,7 +1927,7 @@ struct structtype1 {
  	}
  	return talent1;
  }
- 
+
  object sub34() {
  	sub4("GENERIC DEBUG *************** Starting Poison Check");
  	effect efNext;
@@ -1957,7 +1957,7 @@ struct structtype1 {
  	sub4("GENERIC DEBUG ***************  Returning Invalid Poison Object");
  	return OBJECT_INVALID;
  }
- 
+
  int sub33(object objectParam1) {
  	object oNPC;
  	object oNearest;
@@ -2039,7 +2039,7 @@ struct structtype1 {
  	sub4("GENERIC DEBUG *************** Default AI has failed to do an action");
  	return 0;
  }
- 
+
  talent sub32(object objectParam1, talent talentParam2) {
  	int int1 = 0;
  	if ((GetTypeFromTalent(talentParam2) == 0)) {
@@ -2061,7 +2061,7 @@ struct structtype1 {
  	}
  	return talentParam2;
  }
- 
+
  talent sub31(object objectParam1, talent talentParam2) {
  	int int1 = 0;
  	if ((GetTypeFromTalent(talentParam2) == 0)) {
@@ -2084,7 +2084,7 @@ struct structtype1 {
  	}
  	return talentParam2;
  }
- 
+
  int sub30() {
  	sub4("GENERIC DEBUG *************** Boss AI: Start Targeted Action Routine");
  	talent talent1;
@@ -2149,7 +2149,7 @@ struct structtype1 {
  	sub4("GENERIC DEBUG *************** Boss AI: Targeted Failure");
  	return 0;
  }
- 
+
  object sub29() {
  	int int1 = 0;
  	int int2 = 0;
@@ -2165,7 +2165,7 @@ struct structtype1 {
  	}
  	return object1;
  }
- 
+
  int sub28() {
  	sub4("GENERIC DEBUG *************** Boss AI: AOE Function Starting");
  	talent talent1;
@@ -2187,7 +2187,7 @@ struct structtype1 {
  	sub4("GENERIC DEBUG *************** Boss AI: AOE Failure");
  	return 0;
  }
- 
+
  talent sub27(int intParam1) {
  	talent talRandom;
  	int int1;
@@ -2352,7 +2352,7 @@ struct structtype1 {
  	}
  	return talRandom;
  }
- 
+
  talent sub26(int intParam1) {
  	talent talent1;
  	int int1;
@@ -2489,7 +2489,7 @@ struct structtype1 {
  	sub4(("GENERIC DEBUG *************** Force Power Returned = " + sub10(GetIdFromTalent(talent1))));
  	return talent1;
  }
- 
+
  talent sub25(int intParam1) {
  	talent talSpell;
  	int int1;
@@ -2623,7 +2623,7 @@ struct structtype1 {
  	return talent11;
  	return talent11;
  }
- 
+
  talent sub24(int intParam1, int intParam2) {
  	talent talent1;
  	talent talRandom;
@@ -2688,7 +2688,7 @@ struct structtype1 {
  	}
  	return talRandom;
  }
- 
+
  int sub23(object objectParam1, float floatParam2) {
  	int int1;
  	object oShapeObject = GetFirstObjectInShape(4, floatParam2, GetLocation(objectParam1), 0, 1, [0.0,0.0,0.0]);
@@ -2700,7 +2700,7 @@ struct structtype1 {
  	}
  	return int1;
  }
- 
+
  int sub22(object objectParam1, float floatParam2) {
  	int int1;
  	int int2;
@@ -2714,7 +2714,7 @@ struct structtype1 {
  	}
  	return int1;
  }
- 
+
  object sub21() {
  	int int1 = 0;
  	if (IsObjectPartyMember(OBJECT_SELF)) {
@@ -2738,7 +2738,7 @@ struct structtype1 {
  	}
  	return object1;
  }
- 
+
  int sub20() {
  	sub4("GENERIC DEBUG *************** Boss AI: Grenade Function Starting");
  	talent talent1;
@@ -2761,7 +2761,7 @@ struct structtype1 {
  	sub4("GENERIC DEBUG *************** Boss AI: AOE Failure");
  	return 0;
  }
- 
+
  int sub19(object objectParam1) {
  	object oRWeapItem = GetItemInSlot(4, objectParam1);
  	if (GetIsObjectValid(oRWeapItem)) {
@@ -2777,7 +2777,7 @@ struct structtype1 {
  	sub4("GENERIC DEBUG *************** Return No Weapon Type");
  	return 0;
  }
- 
+
  int sub18() {
  	object oInvItem;
  	if (((((GetIsObjectValid(GetAttackTarget(OBJECT_SELF)) && (GetDistanceBetween(GetAttackTarget(OBJECT_SELF), OBJECT_SELF) <= 3.0)) && (sub19(OBJECT_SELF) != 1)) && (GetRacialType(OBJECT_SELF) == 6)) && (!IsObjectPartyMember(OBJECT_SELF)))) {
@@ -2813,7 +2813,7 @@ struct structtype1 {
  	sub4("GENERIC DEBUG *************** Should not currently change weapons");
  	return 0;
  }
- 
+
  object sub17(int intParam1) {
  	object oNPC = GetPartyMemberByIndex(0);
  	object object3 = GetPartyMemberByIndex(1);
@@ -2924,7 +2924,7 @@ struct structtype1 {
  	sub4(("GENERIC DEBUG *************** Get Active Party Member: " + sub5(oNearest)));
  	return oNearest;
  }
- 
+
  int sub16(int intParam1, object objectParam2) {
  	if (GetIsObjectValid(objectParam2)) {
  		talent talSpell;
@@ -3087,7 +3087,7 @@ struct structtype1 {
  	sub4("GENERIC DEBUG *************** Healing Not Used");
  	return 0;
  }
- 
+
  object sub15() {
  	sub4("GENERIC DEBUG ***************  Starting Injury Check Function");
  	if ((IsObjectPartyMember(OBJECT_SELF) || (GetRacialType(OBJECT_SELF) == 5))) {
@@ -3131,7 +3131,7 @@ struct structtype1 {
  	}
  	return OBJECT_INVALID;
  }
- 
+
  int sub14(object objectParam1) {
  	sub4("GENERIC DEBUG *************** Boss AI Start");
  	object object1 = sub15();
@@ -3159,7 +3159,7 @@ struct structtype1 {
  	sub4("GENERIC DEBUG *************** Boss AI: Fall Through");
  	return sub33(OBJECT_INVALID);
  }
- 
+
  int sub13() {
  	sub4("GENERIC DEBUG *************** Malak AI Start");
  	int nGlobal = GetGlobalNumber("K_END_JEDI_LEFT");
@@ -3224,7 +3224,7 @@ struct structtype1 {
  	sub4("GENERIC DEBUG *************** Malak AI Drop Out");
  	return 0;
  }
- 
+
  int sub12() {
  	int int1 = 0;
  	if (((sub8(intGLOB_135) == 0) && (!IsObjectPartyMember(OBJECT_SELF)))) {
@@ -3252,15 +3252,15 @@ struct structtype1 {
  	}
  	return int1;
  }
- 
+
  void sub11(int intParam1, int intParam2) {
  	SetLocalBoolean(OBJECT_SELF, intParam1, intParam2);
  }
- 
+
  string sub10(int intParam1) {
  	return IntToString(intParam1);
  }
- 
+
  int sub9() {
  	sub4("GENERIC DEBUG *************** Starting Forcefield Search");
  	sub4(((("GENERIC DEBUG *************** Shield Boolean (" + sub10(intGLOB_133)) + ") = ") + sub10(sub8(intGLOB_133))));
@@ -3300,7 +3300,7 @@ struct structtype1 {
  	}
  	return 0;
  }
- 
+
  int sub8(int intParam1) {
  	int nLocalBool = GetLocalBoolean(OBJECT_SELF, intParam1);
  	if ((nLocalBool > 0)) {
@@ -3308,7 +3308,7 @@ struct structtype1 {
  	}
  	return 0;
  }
- 
+
  string sub7(object objectParam1) {
  	if ((GetNPCAIStyle(objectParam1) == 3)) {
  		return "NPC_AISTYLE_AID";
@@ -3333,7 +3333,7 @@ struct structtype1 {
  	string1 = ("No Valid AI Set, state = " + string1);
  	return string1;
  }
- 
+
  void sub6() {
  	talent talFeat;
  	structGLOB_1.object1 = GetLastHostileTarget(OBJECT_SELF);
@@ -3356,18 +3356,18 @@ struct structtype1 {
  	structGLOB_1.int13 = GetLocalNumber(OBJECT_SELF, intGLOB_35);
  	structGLOB_1.int15 = GetLocalNumber(OBJECT_SELF, intGLOB_34);
  }
- 
+
  string sub5(object objectParam1) {
  	string string1 = ((GetName(objectParam1) + "_") + ObjectToString(objectParam1));
  	return string1;
  }
- 
+
  void sub4(string stringParam1) {
  	if ((!ShipBuild())) {
  		PrintString(stringParam1);
  	}
  }
- 
+
  void sub3(object objectParam1) {
  	sub4("");
  	sub4(("GENERIC DEBUG *************** START DETERMINE COMBAT ROUND " + sub5(OBJECT_SELF)));
@@ -3439,7 +3439,7 @@ struct structtype1 {
  		sub4("GENERIC DEBUG *************** WARNING DETERMINE COMBAT ROUND FAILURE");
  	}
  }
- 
+
  void sub2(object objectParam1, int intParam2, int intParam3) {
  	int nLevel = GetHitDice(GetFirstPC());
  	if ((intParam3 == 1)) {
@@ -3463,14 +3463,14 @@ struct structtype1 {
  		}
  	}
  }
- 
+
  void sub1(int intParam1) {
  	if (((intParam1 == 1) || (intParam1 == 0))) {
  		sub2(GetArea(OBJECT_SELF), intGLOB_1, intParam1);
  	}
  	return;
  }
- 
+
  void main() {
  	object oTat18_wp_tuskam1 = GetWaypointByTag("tat18_wp_tuskam1");
  	object oTat18_wp_tuskam2 = GetWaypointByTag("tat18_wp_tuskam2");

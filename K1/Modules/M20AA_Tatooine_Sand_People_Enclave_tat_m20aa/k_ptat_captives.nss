@@ -154,29 +154,29 @@
  	int intGLOB_150 = 2470;
  	int intGLOB_151 = 2350;
  	string stringGLOB_1 = GetStringByStrRef(32289);
- 
+
  // Prototypes
  int sub4();
  int sub3();
  int sub2();
  int sub1();
- 
+
  int sub4() {
  	return GetGlobalNumber("tat_MissCaptive");
  }
- 
+
  int sub3() {
  	return GetGlobalNumber("tat_GriffCaptive");
  }
- 
+
  int sub2() {
  	return GetGlobalNumber("tat_IzizCaptive");
  }
- 
+
  int sub1() {
  	return GetGlobalNumber("tat_JawaCaptive");
  }
- 
+
  int StartingConditional() {
  	if (((((sub1() == 1) || (sub2() == 1)) || (sub3() == 1)) || (sub4() == 1))) {
  		return 1;

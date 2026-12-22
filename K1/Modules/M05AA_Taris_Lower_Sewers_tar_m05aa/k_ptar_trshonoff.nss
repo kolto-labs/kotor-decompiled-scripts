@@ -28,16 +28,16 @@
  	int intGLOB_25 = (-2);
  	int intGLOB_26 = (-1);
  	int intGLOB_27 = 0;
- 
+
  // Prototypes
  void sub1(string stringParam1, int intParam2, int intParam3, float floatParam4);
- 
+
  void sub1(string stringParam1, int intParam2, int intParam3, float floatParam4) {
  	if ((!ShipBuild())) {
  		AurPostString(stringParam1, intParam2, intParam3, floatParam4);
  	}
  }
- 
+
  void main() {
  	object oTar05_trshdoor = GetObjectByTag("tar05_trshdoor", 0);
  	sub1("SWITCHING TRASH", 5, 5, 5.0);

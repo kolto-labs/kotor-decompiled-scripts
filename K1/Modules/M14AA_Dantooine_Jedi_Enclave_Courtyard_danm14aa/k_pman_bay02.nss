@@ -3,7 +3,7 @@
 #include "k_inc_dan"
 
 void main() {
-	
+
 	if (IsObjectPartyMember(GetEnteringObject()) && HasNeverTriggered())
 		{
 			ActionStartConversation(GetFirstPC(), "dan14_cut01", FALSE, CONVERSATION_TYPE_CINEMATIC, TRUE);

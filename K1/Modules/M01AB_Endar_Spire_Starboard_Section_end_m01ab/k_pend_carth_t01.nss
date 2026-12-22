@@ -3,7 +3,7 @@
 #include "k_inc_end"
 
 void main() {
-	
+
 	if (HasNeverTriggered())
 		{
 			// ROOM7_DEAD = 2

@@ -4,9 +4,9 @@ void RumblePlay() {
 }
 
 void main() {
-	
+
 	int nUser = GetUserDefinedEventNumber();
-	
+
 	switch (nUser) {
 		case 2000:
 			DelayCommand(1.0, RumblePlay());

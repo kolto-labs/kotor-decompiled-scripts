@@ -23,24 +23,24 @@ void TortureTarget(object oNearestTo) {
 }
 
 void main() {
-	
+
 	object oBastila = GetObjectByTag("bastila", 0);
 	object oCarth = GetObjectByTag("carth", 0);
 	object oDoor = GetObjectByTag("lev40_celldoor", 0);
 	object object7;
-	
+
 	ActionPauseConversation();
-	
+
 	TortureTarget(oBastila);
 	TortureTarget(oCarth);
-	
+
 	PlaySound("cs_carthscrm");
-	
+
 	TortureTarget(GetFirstPC());
-	
+
 	DelayCommand(5.0, SetGlobalFadeOut(0.0, 3.0));
 	DelayCommand(7.0, AssignCommand(oDoor, ActionCloseDoor(oDoor)));
-	
+
 	ActionPauseConversation();
 	ActionMoveToObject(GetNearestObjectByTag("plev_wpnpcext", OBJECT_SELF, 1));
 	ActionResumeConversation();

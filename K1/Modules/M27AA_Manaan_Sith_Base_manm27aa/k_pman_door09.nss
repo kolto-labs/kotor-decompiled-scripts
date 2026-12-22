@@ -163,19 +163,19 @@
  	string stringGLOB_1 = GetStringByStrRef(32289);
  	string stringGLOB_2 = "man27_visstm0";
  	string stringGLOB_3 = "man26_repdip";
- 
+
  // Prototypes
  void sub4(string stringParam1);
  void sub3(object objectParam1, int intParam2, int intParam3);
  int sub2(object objectParam1, int intParam2);
  int sub1();
- 
+
  void sub4(string stringParam1) {
  	if ((!GetIsObjectValid(GetObjectByTag(stringParam1, 0)))) {
  		CreateObject(1, stringParam1, GetLocation(GetObjectByTag(("POST_" + stringParam1), 0)), 0);
  	}
  }
- 
+
  void sub3(object objectParam1, int intParam2, int intParam3) {
  	int nLevel = GetHitDice(GetFirstPC());
  	if ((intParam3 == 1)) {
@@ -199,7 +199,7 @@
  		}
  	}
  }
- 
+
  int sub2(object objectParam1, int intParam2) {
  	int nLocalBool;
  	if ((((intParam2 >= 0) && (intParam2 <= 19)) && GetIsObjectValid(objectParam1))) {
@@ -210,7 +210,7 @@
  	}
  	return 0;
  }
- 
+
  int sub1() {
  	int int1;
  	if ((sub2(OBJECT_SELF, intGLOB_127) == 0)) {
@@ -219,7 +219,7 @@
  	}
  	return int1;
  }
- 
+
  void main() {
  	if (sub1()) {
  		sub4("man27_seljed6");

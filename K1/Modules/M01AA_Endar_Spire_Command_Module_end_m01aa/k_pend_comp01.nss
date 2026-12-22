@@ -191,7 +191,7 @@
  	int intGLOB_175 = 31;
  	string stringGLOB_13 = "end_locker01";
  	string stringGLOB_14 = "g_i_belt010";
- 
+
  void main() {
  	ActionStartConversation(GetLastUsedBy(), "", 0, 1, 0, "", "", "", "", "", "");
  }

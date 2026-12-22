@@ -1,10 +1,10 @@
 // Byte code does not match
 
 #include "k_inc_lev"
- 
+
  void SwitchPlayer(int nChar) {
  	SwitchPlayerCharacter(nChar);
- 	
+
  	switch (nChar)
  		{
  			case 3:
@@ -25,12 +25,12 @@
  				LEV_StripCharacter(GetFirstPC(), GetObjectByTag("lev40_ptylocker", 0));
  				break;
  		}
- 	
+
  	return;
  }
- 
+
  void main() {
- 	
+
  	switch (GetGlobalNumber("lev_escape"))
  		{
  			case 1:
@@ -52,7 +52,7 @@
  				SwitchPlayer(NPC_HK_47);
  				break;
  		}
- 	
+
  	ActionPauseConversation();
  	ActionWait(3.0);
  	ActionResumeConversation();

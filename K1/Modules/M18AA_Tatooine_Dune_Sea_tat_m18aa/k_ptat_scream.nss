@@ -154,19 +154,19 @@
  	int intGLOB_150 = 2470;
  	int intGLOB_151 = 2350;
  	string stringGLOB_1 = GetStringByStrRef(32289);
- 
+
  // Prototypes
  int sub2();
  int sub1();
- 
+
  int sub2() {
  	return GetGlobalBoolean("tat_KraytFight");
  }
- 
+
  int sub1() {
  	return GetGlobalBoolean("tat_KraytDead");
  }
- 
+
  void main() {
  	object oEntering = GetEnteringObject();
  	if (((sub1() == 0) && (sub2() == 0))) {

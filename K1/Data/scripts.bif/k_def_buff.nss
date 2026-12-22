@@ -147,7 +147,7 @@ void main()
     {
         nVP = GetMaxHitPoints(OBJECT_SELF) + nVP;
         SetMaxHitPoints(OBJECT_SELF, nVP);
-        
+
     }
     if(bValid == TRUE)
     {

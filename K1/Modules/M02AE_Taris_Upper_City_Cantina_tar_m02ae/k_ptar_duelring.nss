@@ -15,14 +15,14 @@ void DisableAI() {
 }
 
 void main() {
-	
+
 	location lLocation1;
 	object oDueler;
 	int nGlobal;
 	int nNPCID;
 	object oNPC;
 	string sString1;
-	
+
 	switch (GetGlobalNumber("tar_duel"))
 		{
 			case 0:
@@ -47,13 +47,13 @@ void main() {
 				oDueler = CreateObject(OBJECT_TYPE_CREATURE, "tar02_bendak021", GetLocation(GetObjectByTag("tar02_wpopparena2", 0)));
 				break;
 		}
-	
+
 	SetGlobalLocation("TAR_DUELIST_START", GetLocation(oDueler));
-	
+
 	Db_PostString("PREP DUELRING", 5, 5, 5.0);
-	
+
 	SetGlobalBoolean("TAR_DUELINPROGRESS", TRUE);
-	
+
 	if (GetGlobalNumber("tar_duel") < 6)
 		{
 			SetMinOneHP(GetFirstPC(), TRUE);
@@ -61,17 +61,17 @@ void main() {
 			SetPlotFlag(oDueler, FALSE);
 			ApplyEffectToObject(DURATION_TYPE_INSTANT, EffectHeal(GetMaxHitPoints(oDueler) - GetCurrentHitPoints(oDueler)), oDueler);
 		}
-	
+
 	ApplyEffectToObject(DURATION_TYPE_INSTANT, EffectHeal(GetMaxHitPoints(GetFirstPC()) - GetCurrentHitPoints(GetFirstPC())), GetFirstPC());
-	
+
 	SetGlobalNumber("TAR_ARENANPCS", GetPartyMemberCount());
-	
+
 	nGlobal = 0;
-	
+
 	while (GetPartyMemberCount() > 1)
 		{
 			nNPCID = 0;
-			
+
 			while (nNPCID <= 8)
 				{
 					if (IsNPCPartyMember(nNPCID))
@@ -89,28 +89,28 @@ void main() {
 											Db_PostString("NPC NOT FOUND", 5, 8, 5.0);
 											oNPC = OBJECT_INVALID;
 										}
-							
+
 							SetGlobalNumber("TAR_ARENANPC" + IntToString(nGlobal), nNPCID);
-							
+
 							RemovePartyMember(nNPCID);
 							SetCommandable(TRUE, oNPC);
 							AssignCommand(oNPC, DisableAI());
-							
+
 							nGlobal++;
 						}
-					
+
 					nNPCID++;
 				}
 		}
-	
+
 	SetGlobalFadeOut(0.0, 1.0);
-	
+
 	ActionPauseConversation();
-	
+
 	AssignCommand(oDueler, PlotMove(GetObjectByTag("tar02_wpopparena2", 0), 1.0));
-	
+
 	DelayCommand(1.0, AssignCommand(GetFirstPC(), ActionJumpToLocation(GetLocation(GetObjectByTag("tar02_wppcarena2", 0)))));
-	
+
 	ActionWait(1.0);
 	ActionResumeConversation();
 }

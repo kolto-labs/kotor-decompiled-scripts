@@ -30,7 +30,7 @@ void main()
 
     int nShield;
     int nIcon;
-    
+
     if(nIndex == 99)
     {
         nShield = SHIELD_ENERGY;

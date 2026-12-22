@@ -62,7 +62,7 @@ void main()
             effect eLink2 = EffectLinkEffects(eStr, eHit);
             eLink1 = EffectLinkEffects(eLink1, eDam);
             eLink1 = EffectLinkEffects(eLink1, eLink2);
-            
+
             DelayCommand(12.0, ApplyEffectToObject(DURATION_TYPE_INSTANT, eRaise, OBJECT_SELF));
             ApplyEffectToObject(DURATION_TYPE_TEMPORARY, eLink1, OBJECT_SELF, 42.0);
             GN_SetSpawnInCondition(SW_CANDEROUS_COMBAT_REGEN, FALSE);

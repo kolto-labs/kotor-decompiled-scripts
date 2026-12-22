@@ -3,7 +3,7 @@
 #include "k_inc_end"
 
 void main() {
-	
+
 	object oSith4 = GetObjectByTag("end_cut2_sith4", 0);
 	object oSith2 = GetObjectByTag("end_cut2_sith2", 0);
 	object oSith3 = GetObjectByTag("end_cut2_sith3", 0);
@@ -17,9 +17,9 @@ void main() {
 	location lGrenade = GetLocation(GetObjectByTag("end_grenade", 0));
 	object oTrask = GetTrask();
 	object oPC = GetFirstPC();
-	
+
 	UT_ActionPauseConversation(6.0);
-	
+
 	DelayCommand(2.0, AssignCommand(oSith3, ClearAllActions()));
 	DelayCommand(2.1, AssignCommand(oSith3, CutsceneAttack(oRepSold2, 163, 4, 0)));
 	DelayCommand(0.5, AssignCommand(oSith2, CutsceneAttack(oRepSold1, 239, 4, 0)));

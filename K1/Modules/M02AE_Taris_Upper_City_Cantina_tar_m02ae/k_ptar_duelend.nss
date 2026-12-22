@@ -11,13 +11,13 @@ void AddPartyMembers() {
 	string sTag;
 	int nNPCID;
 	object oNPC;
-	
+
 	nCnt = 0;
-	
+
 	while (nCnt < GetGlobalNumber("TAR_ARENANPCS"))
 		{
 			nNPCID = GetGlobalNumber("TAR_ARENANPC" + IntToString(nCnt));
-			
+
 			switch (nNPCID)
 				{
 					case 0:
@@ -48,13 +48,13 @@ void AddPartyMembers() {
 						sTag = "zaalbar";
 						break;
 				}
-			
+
 			oNPC = GetObjectByTag(sTag, 0);
-			
+
 			AddPartyMember(nNPCID, oNPC);
 			SetCommandable(TRUE, oNPC);
 			AssignCommand(oNPC, EnableAI());
-			
+
 			nCnt++;
 		}
 }
@@ -94,19 +94,19 @@ void StopCrowdSFX() {
 }
 
 void main() {
-	
+
 	object oDueler;
 	int nGlobal = GetGlobalNumber("tar_duel");
 	int nNum1;
 	object oObject1;
 	int nNum2;
 	string sString1;
-	
+
 	if (!GetGlobalBoolean("Tar_DuelLost"))
 		{
 			nGlobal--;
 		}
-	
+
 	switch (nGlobal)
 		{
 			case 0:
@@ -129,16 +129,16 @@ void main() {
 				oDueler = GetObjectByTag("Bendakstar021", 0);
 				break;
 		}
-	
+
 	StopCrowdSFX();
-	
+
 	SetGlobalBoolean("TAR_DUELINPROGRESS", FALSE);
-	
+
 	SetMinOneHP(GetFirstPC(), FALSE);
-	
+
 	AddMedPac();
-	
+
 	AssignCommand(GetFirstPC(), JumpToWP2());
-	
+
 	DelayCommand(3.0, AddPartyMembers());
 }

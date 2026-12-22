@@ -1,5 +1,5 @@
 // Byte code does not match
-// Likely used a Korriban include that does not exist in the shipped game files. 
+// Likely used a Korriban include that does not exist in the shipped game files.
 
 #include "k_inc_utility"
 #include "k_inc_generic"
@@ -17,7 +17,7 @@ int GetSithHostile() {
 }
 
 void main() {
-	
+
 	int nUser = GetUserDefinedEventNumber();
 
 	if (nUser == 1001) // HEARTBEAT
@@ -55,16 +55,16 @@ void main() {
 					{
 							object oWP = GetObjectByTag("k35_way_hall", 0);
 							object oPC = GetFirstPC();
-							
+
 							AssignCommand(oPC, ActionJumpToObject(oWP, TRUE));
-							
+
 							object oUthar = GetObjectByTag("kor35_uthar", 0);
 							object oUthar_WP = GetObjectByTag("k35_way_uthhall", 0);
-							
+
 							AssignCommand(oUthar_WP, ActionJumpToObject(oUthar, TRUE));
-							
+
 							SetTestState(9);
-							
+
 							DelayCommand(1.0, AssignCommand(oUthar_WP, ActionStartConversation(oPC, "", FALSE, CONVERSATION_TYPE_CINEMATIC, FALSE)));
 					}
 		}

@@ -163,11 +163,11 @@
  	string stringGLOB_1 = GetStringByStrRef(32289);
  	string stringGLOB_2 = "man27_visstm0";
  	string stringGLOB_3 = "man26_repdip";
- 
+
  // Prototypes
  int sub2(string stringParam1);
  void sub1(string stringParam1, string stringParam2);
- 
+
  int sub2(string stringParam1) {
  	int int1 = 0;
  	if ((stringParam1 != "")) {
@@ -175,7 +175,7 @@
  	}
  	return int1;
  }
- 
+
  void sub1(string stringParam1, string stringParam2) {
  	if (((!sub2(stringParam1)) && (!sub2(stringParam2)))) {
  		ActionOpenDoor(OBJECT_SELF);
@@ -184,7 +184,7 @@
  		BarkString(GetPartyMemberByIndex(0), 32128);
  	}
  }
- 
+
  void main() {
  	sub1("A", "C");
  }

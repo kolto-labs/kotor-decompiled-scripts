@@ -5,7 +5,7 @@ void ToggleAI(int nIndex, int nState) {
 }
 
 void main() {
-	
+
 	ToggleAI(SW_FLAG_AI_OFF, TRUE);
 	ClearAllActions();
 	ActionMoveToObject(GetObjectByTag("wp_droid02", 0));

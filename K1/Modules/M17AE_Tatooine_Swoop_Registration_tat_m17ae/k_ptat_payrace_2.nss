@@ -154,19 +154,19 @@
  	int intGLOB_150 = 2329;
  	int intGLOB_151 = 2251;
  	string stringGLOB_1 = GetStringByStrRef(32289);
- 
+
  // Prototypes
  int sub2();
  int sub1();
- 
+
  int sub2() {
  	return GetGlobalBoolean("tat_NotPaid");
  }
- 
+
  int sub1() {
  	return GetGlobalNumber("tat_RaceComplete");
  }
- 
+
  int StartingConditional() {
  	if (((sub1() == 2) && (sub2() == 1))) {
  		return 1;

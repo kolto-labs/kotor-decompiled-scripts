@@ -2,14 +2,14 @@
 
 #include "k_inc_generic"
 #include "k_inc_tar"
- 
+
  void SignalExp(object oExp) {
  	object oArea = GetArea(OBJECT_SELF);
  	SignalEvent(oExp, EventUserDefined(2000));
  }
- 
+
  void main() {
-	
+
 	int nUser = GetUserDefinedEventNumber();
 
 	if (nUser == 1001) // HEARTBEAT
@@ -38,9 +38,9 @@
 				{
 					object oDavik = GetObjectByTag("davik082", 0);
 					object oExp = GetNearestObjectByTag("tar08_wpexplosion", oDavik, 1);
-					
+
 					SignalExp(oExp);
-					
+
 					SetMinOneHP(oDavik, FALSE);
 					ApplyEffectToObject(DURATION_TYPE_INSTANT, EffectDeath(), oDavik);
 				}
@@ -65,9 +65,9 @@
 		{
 			int nNum;
 			object oObj;
-			
+
 			Db_PostString("Surrendering", 5, 5, 5.0);
-			
+
 			ClearAllActions();
 			SurrenderToEnemies();
 			CancelCombat(GetPartyMemberByIndex(0));

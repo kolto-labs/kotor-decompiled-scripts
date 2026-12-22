@@ -7,7 +7,7 @@ void PlaySFX(string sSound) {
 }
 
 void main() {
-	
+
 	int nUser = GetUserDefinedEventNumber();
 
 	if (nUser == 1001) // HEARTBEAT
@@ -15,7 +15,7 @@ void main() {
 			object oPC = GetPartyMemberByIndex(0);
 			object oPM1 = GetPartyMemberByIndex(1);
 			object oPM2 = GetPartyMemberByIndex(2);
-			
+
 			if (!GetIsInConversation(OBJECT_SELF))
 				{
 					if (GetIsEnemy(oPC, OBJECT_SELF) == FALSE)

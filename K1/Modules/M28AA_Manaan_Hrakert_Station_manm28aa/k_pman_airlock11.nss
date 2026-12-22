@@ -1,12 +1,12 @@
 #include "k_inc_man"
 
 void main() {
-	
+
 	int nIndex;
 	int int2;
 	object oNPC;
 	//nIndex;
-	
+
 	while (nIndex < 3)
 		{
 			oNPC = GetPartyMemberByIndex(nIndex);
@@ -18,13 +18,13 @@ void main() {
 							SaveNPCState(nIdx);
 						}
 				}
-			
+
 			nIndex++;
 		}
-	
+
 	UT_StoreParty();
 	DonSuits();
-	
+
 	if (GetTag(OBJECT_SELF) == "28d")
 		{
 			StartNewModule("manm28ad", ("from" + GetTag(OBJECT_SELF)));

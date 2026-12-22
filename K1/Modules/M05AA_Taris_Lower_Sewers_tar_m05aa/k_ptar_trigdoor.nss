@@ -28,7 +28,7 @@
  	int intGLOB_25 = (-2);
  	int intGLOB_26 = (-1);
  	int intGLOB_27 = 0;
- 
+
  // Prototypes
  void sub6(object objectParam1, location locationParam2);
  void sub5();
@@ -36,7 +36,7 @@
  void sub3(string stringParam1, int intParam2, int intParam3, float floatParam4);
  int sub2(object objectParam1);
  int sub1(object objectParam1);
- 
+
  void sub6(object objectParam1, location locationParam2) {
  	if ((!GetIsObjectValid(objectParam1))) {
  		return;
@@ -49,7 +49,7 @@
  	AssignCommand(objectParam1, ClearAllActions());
  	AssignCommand(objectParam1, ActionJumpToLocation(locationParam2));
  }
- 
+
  void sub5() {
  	int int1 = 0;
  	object oNPC = GetPartyMemberByIndex(int1);
@@ -62,7 +62,7 @@
  		oNPC = GetPartyMemberByIndex(int1);
  	}
  }
- 
+
  void sub4(object objectParam1, object objectParam2, object objectParam3) {
  	object oNPC = GetPartyMemberByIndex(0);
  	object object3 = GetPartyMemberByIndex(1);
@@ -81,13 +81,13 @@
  		DelayCommand(0.3, AssignCommand(object5, SetFacing(GetFacing(objectParam3))));
  	}
  }
- 
+
  void sub3(string stringParam1, int intParam2, int intParam3, float floatParam4) {
  	if ((!ShipBuild())) {
  		AurPostString(stringParam1, intParam2, intParam3, floatParam4);
  	}
  }
- 
+
  int sub2(object objectParam1) {
  	object oNearest = GetNearestCreature(3, 1, objectParam1, 1, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF);
  	if (GetIsObjectValid(oNearest)) {
@@ -97,7 +97,7 @@
  	}
  	return 0;
  }
- 
+
  int sub1(object objectParam1) {
  	int nLocalBool;
  	if (GetIsObjectValid(objectParam1)) {
@@ -108,7 +108,7 @@
  	}
  	return 0;
  }
- 
+
  void main() {
  	object oEntering = GetEnteringObject();
  	object oExiting = GetExitingObject();

@@ -1,19 +1,19 @@
 // Byte code does not match
 
 #include "k_inc_utility"
- 
+
  void SetFlag(int nState) {
  	UT_SetPlotBooleanFlag(OBJECT_SELF, SW_PLOT_BOOLEAN_01, nState);
  }
- 
+
  int GetFlag() {
  	return UT_GetPlotBooleanFlag(OBJECT_SELF, SW_PLOT_BOOLEAN_01);
  }
- 
+
  void main() {
- 	
+
  	//object oPC = GetFirstPC();
- 	
+
  	if ((GetFlag() == FALSE))
  	{
  		object oPC = GetFirstPC();
@@ -32,7 +32,7 @@
  		//object oDoor = GetObjectByTag("k38a_door_locked", 0);
  		object oPCBelt = GetItemInSlot(10, oPC);
  		object oPM0Belt = GetItemInSlot(10, oPM0);
- 		
+
  		if (GetIsObjectValid(oPCBelt) || GetIsObjectValid(oPM0Belt))
  			{
  				if ((oPCBelt == oBelt06 || oPCBelt == oBelt07 || oPCBelt == oBelt08 || oPCBelt == oBelt10 || oPCBelt == oBeltGeno) ||

@@ -28,16 +28,16 @@ void main() {
 	SetGlobalNumber("STA_SPYDER_DROID", 1);
 	SetGlobalNumber("STA_WAR_DROID", 1);
 	effect efVisual;
-	
+
 	UT_ActionPauseConversation(16.5);
-	
+
 	DelayCommand(0.1, PlaySound("cs_sfgenstart"));
 	DelayCommand(1.5, SoundObjectPlay(GetObjectByTag("sta_generator", 0)));
 	SetGlobalBoolean("STA_MALAK_START", 1);
 	AssignCommand(GetFirstPC(), SetFacing(GetFacing(oSta45_pc_facing_wp)));
-	
+
 	SetLocked(oK45_door_malak, TRUE);
-	
+
 	oNearestSta_invis_beam1 = GetNearestObjectByTag("sta_invis_beam1", GetObjectByTag("sta_way_wardroid", 0), 1);
 	oNearestSta_invis_beam2 = GetNearestObjectByTag("sta_invis_beam2", GetObjectByTag("sta_way_wardroid", 0), 1);
 	oNearestSta_invis_beam3 = GetNearestObjectByTag("sta_invis_beam3", GetObjectByTag("sta_way_wardroid", 0), 1);

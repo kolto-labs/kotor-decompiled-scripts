@@ -1,12 +1,12 @@
 // Byte code does not match
 
 #include "k_inc_utility"
- 
+
  int GrenadeCheck() {
- 	
+
  	object oItem = GetInventoryDisturbItem();
  	string sItemTag = GetTag(oItem);
- 	
+
  	if (((((((((((((((((((sItemTag == "G_w_StunGren01") ||
  	(sItemTag == "g_w_adhsvgren001")) ||
  	(sItemTag == "g_w_fraggren01")) ||
@@ -33,11 +33,11 @@
  			return FALSE;
  		}
  }
- 
+
  void main() {
- 	
+
  	object oInvItem = GetInventoryDisturbItem();
- 	
+
  	if (((GetInventoryDisturbType() == INVENTORY_DISTURB_TYPE_ADDED) && GrenadeCheck()))
  		{
  			ChangeFactionByFaction(STANDARD_FACTION_HOSTILE_1, STANDARD_FACTION_NEUTRAL);

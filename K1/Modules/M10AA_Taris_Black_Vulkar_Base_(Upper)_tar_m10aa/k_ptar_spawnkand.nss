@@ -28,7 +28,7 @@
  	int intGLOB_25 = (-2);
  	int intGLOB_26 = (-1);
  	int intGLOB_27 = 0;
- 
+
  // Prototypes
  void sub6();
  void sub5(string stringParam1, string stringParam2, object objectParam3);
@@ -36,7 +36,7 @@
  void sub3(object objectParam1, int intParam2);
  int sub2(object objectParam1);
  void sub1(string stringParam1, int intParam2, int intParam3, float floatParam4);
- 
+
  void sub6() {
  	int int1 = 0;
  	object oNPC = GetPartyMemberByIndex(int1);
@@ -49,7 +49,7 @@
  		oNPC = GetPartyMemberByIndex(int1);
  	}
  }
- 
+
  void sub5(string stringParam1, string stringParam2, object objectParam3) {
  	object object1 = GetObjectByTag(stringParam1, 0);
  	object oPC = GetFirstPC();
@@ -84,7 +84,7 @@
  		}
  	}
  }
- 
+
  void sub4() {
  	object oTar10_kandona001;
  	object oAreaObject;
@@ -104,7 +104,7 @@
  	}
  	sub5(GetTag(oTar10_kandona001), "", OBJECT_INVALID);
  }
- 
+
  void sub3(object objectParam1, int intParam2) {
  	if (GetIsObjectValid(objectParam1)) {
  		if (((intParam2 == 1) || (intParam2 == 0))) {
@@ -112,7 +112,7 @@
  		}
  	}
  }
- 
+
  int sub2(object objectParam1) {
  	int nLocalBool;
  	if (GetIsObjectValid(objectParam1)) {
@@ -123,13 +123,13 @@
  	}
  	return 0;
  }
- 
+
  void sub1(string stringParam1, int intParam2, int intParam3, float floatParam4) {
  	if ((!ShipBuild())) {
  		AurPostString(stringParam1, intParam2, intParam3, floatParam4);
  	}
  }
- 
+
  void main() {
  	object oEntering = GetEnteringObject();
  	sub1("SPAWNING KANDOR", 5, 5, 5.0);

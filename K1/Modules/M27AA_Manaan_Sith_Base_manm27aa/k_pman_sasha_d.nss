@@ -2,9 +2,9 @@
 #include "k_inc_utility"
 
 void main() {
-	
+
 	int nUser = GetUserDefinedEventNumber();
-	
+
 	if (nUser == 1001) // HEARTBEAT
 		{
 

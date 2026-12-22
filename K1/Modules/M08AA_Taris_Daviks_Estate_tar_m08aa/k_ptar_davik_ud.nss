@@ -2,7 +2,7 @@
 #include "k_inc_tar"
 
 void main() {
-	
+
 	int nUser = GetUserDefinedEventNumber();
 
 	if (nUser == 1001) // HEARTBEAT
@@ -36,7 +36,7 @@ void main() {
 	else if (nUser == 1007) // DEATH
 		{
 			object oCalo = GetObjectByTag("calo082", 0);
-			
+
 			SignalEvent(oCalo, EventUserDefined(2000));
 		}
 	else if (nUser == 1008) // DISTURBED

@@ -63,11 +63,11 @@
  			RemoveJournalQuestEntry("Geno_Vorn");
  			RemoveJournalQuestEntry("Geno_Zuulan");
  			RemoveJournalQuestEntry("k_pazaak");
- 			
+
  			if (GetGlobalBoolean("EBO_HYPER_FIXED") == FALSE)
  				{
  					AssignCommand(GetObjectByTag("Hyperdrive", 0), ActionPlayAnimation(ANIMATION_PLACEABLE_DEACTIVATE));
- 					
+
  					if (GetGlobalBoolean("UNK_SHIPPARTS") == TRUE)
  						{
  							UT_NPC_InitConversation("invis", "ebo41_tell", OBJECT_INVALID);
@@ -77,15 +77,15 @@
  					{
  						AssignCommand(GetObjectByTag("Hyperdrive", 0), ActionPlayAnimation(ANIMATION_PLACEABLE_ACTIVATE));
  					}
- 			
+
  			PlayRoomAnimation("m12aa_01q", 7);
- 			
+
  			if (IsAvailableCreature(NPC_JOLEE) == TRUE)
  				{
  					DestroyObject(GetObjectByTag("bastila", 0), 0.0, TRUE);
  					RemovePartyMember(NPC_BASTILA);
  				}
- 			
+
  			RevealMap();
  		}
  }

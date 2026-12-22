@@ -163,11 +163,11 @@
  	string stringGLOB_1 = GetStringByStrRef(32289);
  	string stringGLOB_2 = "man27_visstm0";
  	string stringGLOB_3 = "man26_repdip";
- 
+
  // Prototypes
  void sub2();
  void sub1(string stringParam1, string stringParam2, object objectParam3);
- 
+
  void sub2() {
  	int int1 = 0;
  	object oNPC = GetPartyMemberByIndex(int1);
@@ -180,7 +180,7 @@
  		oNPC = GetPartyMemberByIndex(int1);
  	}
  }
- 
+
  void sub1(string stringParam1, string stringParam2, object objectParam3) {
  	object object1 = GetObjectByTag(stringParam1, 0);
  	object oPC = GetFirstPC();
@@ -215,7 +215,7 @@
  		}
  	}
  }
- 
+
  void main() {
  	object oMan26_reparg = GetObjectByTag("man26_reparg", 0);
  	AssignCommand(oMan26_reparg, ActionWait(0.5));

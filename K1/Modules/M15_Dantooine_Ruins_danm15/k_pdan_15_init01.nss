@@ -165,12 +165,12 @@
  	string stringGLOB_5 = "g_w_lghtsbr03";
  	string stringGLOB_6 = "g_w_lghtsbr04";
  	string stringGLOB_7 = "dan_wanderhound";
- 
+
  // Prototypes
  void sub3(object objectParam1, int intParam2, int intParam3);
  int sub2(object objectParam1, int intParam2);
  object sub1();
- 
+
  void sub3(object objectParam1, int intParam2, int intParam3) {
  	int nLevel = GetHitDice(GetFirstPC());
  	if ((intParam3 == 1)) {
@@ -194,7 +194,7 @@
  		}
  	}
  }
- 
+
  int sub2(object objectParam1, int intParam2) {
  	int nLocalBool;
  	if ((((intParam2 >= 0) && (intParam2 <= 19)) && GetIsObjectValid(objectParam1))) {
@@ -205,11 +205,11 @@
  	}
  	return 0;
  }
- 
+
  object sub1() {
  	return GetObjectByTag(stringGLOB_1, 0);
  }
- 
+
  void main() {
  	object oEntering = GetEnteringObject();
  	object object3 = sub1();

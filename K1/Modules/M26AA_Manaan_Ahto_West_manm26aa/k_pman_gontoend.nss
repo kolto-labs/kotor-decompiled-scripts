@@ -3,9 +3,9 @@
 #include "k_inc_debug"
 
 void main() {
-	
+
 	Db_PostString("firing gonto conv", 5, 5, 5.0);
-	
+
 	if (GetIsObjectValid(GetObjectByTag("man26_gonto", 0)) == TRUE)
 		{
 			Db_PostString("gonto valid", 5, 6, 5.0);
@@ -14,7 +14,7 @@ void main() {
 			{
 				Db_PostString("not valid", 5, 6, 5.0);
 			}
-	
+
 	if (GetIsInConversation(GetObjectByTag("man26_gonto", 0)) == TRUE)
 		{
 			Db_PostString("is already in conversation", 5, 7, 5.0);

@@ -1,9 +1,9 @@
 // Byte code does not match. Original appears to use an earlier version of ActionStartConversation with one less input variable.
 
 #include "k_inc_kas"
- 
+
 void main() {
- 	
+
  	int nUser = GetUserDefinedEventNumber();
 
  	if (nUser == 1001) // HEARTBEAT
@@ -34,7 +34,7 @@ void main() {
  		{
  			object oThug01 = GetObjectByTag("kas_xor2", 0);
  			object oThug02 = GetObjectByTag("kas_xor3", 0);
- 			
+
  			if (!GetIsObjectValid(oThug01) || (GetIsDead(oThug01) && !GetIsObjectValid(oThug02)) || (GetIsDead(oThug02) && UT_GetTalkedToBooleanFlag(GetObjectByTag("kas_xor1", 0))))
  				{
  					CancelCombat(GetPartyMemberByIndex(0));

@@ -1,7 +1,7 @@
 // Byte code does not match. Original appears to use an earlier version of ActionStartConversation with one less input variable.
 
 void main() {
-	
+
 	object oDrain = GetNearestObjectByTag("sta_malak_drain", OBJECT_SELF, 1);
 	int nCurHP = GetCurrentHitPoints(OBJECT_SELF);
 	int nCurFP = GetCurrentForcePoints(OBJECT_SELF);
@@ -11,7 +11,7 @@ void main() {
 	object oInvis2 = GetObjectByTag("sta_invis_conv_2", 0);
 	string sName = GetName(oDrain);
 	object oCaptive = GetObjectByTag("sta_plc_captive" + sName, 0);
-	
+
 	if (GetIsObjectValid(oDrain))
 		{
 			if (GetDistanceToObject(oDrain) <= 5.0)

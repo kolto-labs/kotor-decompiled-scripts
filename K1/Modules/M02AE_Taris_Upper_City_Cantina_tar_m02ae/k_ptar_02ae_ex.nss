@@ -3,7 +3,7 @@
 #include "k_inc_tar"
 
 void main() {
-	
+
 	if (GetIsPC(GetExitingObject()))
 		{
 			TAR_EnableSithArmor();

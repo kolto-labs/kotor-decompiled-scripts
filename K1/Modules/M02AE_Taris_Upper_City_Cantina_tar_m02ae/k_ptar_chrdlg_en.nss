@@ -3,9 +3,9 @@
 #include "k_inc_utility"
 
 void main() {
-	
+
 	object oEntering = GetEnteringObject();
-	
+
 	if (oEntering == GetObjectByTag("christya021", 0) && !UT_GetPlotBooleanFlag(oEntering, SW_PLOT_BOOLEAN_01))
 		{
 			UT_SetPlotBooleanFlag(oEntering, SW_PLOT_BOOLEAN_01, TRUE);

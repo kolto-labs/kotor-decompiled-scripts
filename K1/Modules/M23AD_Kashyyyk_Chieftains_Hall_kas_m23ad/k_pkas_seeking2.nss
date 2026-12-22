@@ -20,11 +20,11 @@ void main() {
 	MusicBackgroundChangeDay(GetArea(OBJECT_SELF), 20);
 	MusicBackgroundChangeNight(GetArea(OBJECT_SELF), 20);
 	MusicBackgroundPlay(GetArea(OBJECT_SELF));
-	
+
 	AssignCommand(oPC, ClearAllActions());
 	AssignCommand(oPM1, ClearAllActions());
 	AssignCommand(oPM2, ClearAllActions());
-	
+
 	DelayCommand(1.0, AssignCommand(oPC, ActionMoveToObject(oPCEnd, FALSE, 1.0)));
 	DelayCommand(1.0, AssignCommand(oPM1, ActionMoveToObject(oPM1End, FALSE, 1.0)));
 	DelayCommand(1.0, AssignCommand(oPM2, ActionMoveToObject(oPM2End, FALSE, 1.0)));

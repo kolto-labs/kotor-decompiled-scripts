@@ -8,14 +8,14 @@ void SetSwordState(int nState) {
 }
 
 void main() {
-	
+
 	object oSpeaker = GetPCSpeaker();
 	object oPM1 = GetPartyMemberByIndex(1);
 	object oPM2 = GetPartyMemberByIndex(2);
 	object oSword_PC = GetItemPossessedBy(oSpeaker, "k37_itm_freedont");
 	object oSword_PM1 = GetItemPossessedBy(oPM1, "k37_itm_freedont");
 	object oSword_PM2 = GetItemPossessedBy(oPM2, "k37_itm_freedont");
-	
+
 	if (GetIsObjectValid(oSword_PC))
 		{
 			DestroyObject(oSword_PC);
@@ -28,8 +28,8 @@ void main() {
 				{
 					DestroyObject(oSword_PM2);
 				}
-	
+
 	SetSwordState(1);
-	
+
 	SoundPlay();
 }

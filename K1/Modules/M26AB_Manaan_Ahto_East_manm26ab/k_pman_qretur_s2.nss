@@ -163,11 +163,11 @@
  	string stringGLOB_1 = GetStringByStrRef(32289);
  	string stringGLOB_2 = "man27_visstm0";
  	string stringGLOB_3 = "man26_repdip";
- 
+
  // Prototypes
  void sub2(object objectParam1, int intParam2, int intParam3);
  void sub1(int intParam1);
- 
+
  void sub2(object objectParam1, int intParam2, int intParam3) {
  	int nLevel = GetHitDice(GetFirstPC());
  	if ((intParam3 == 1)) {
@@ -191,13 +191,13 @@
  		}
  	}
  }
- 
+
  void sub1(int intParam1) {
  	if (((intParam1 == 1) || (intParam1 == 0))) {
  		sub2(OBJECT_SELF, intGLOB_122, intParam1);
  	}
  }
- 
+
  void main() {
  	sub1(1);
  	object oPC = GetFirstPC();

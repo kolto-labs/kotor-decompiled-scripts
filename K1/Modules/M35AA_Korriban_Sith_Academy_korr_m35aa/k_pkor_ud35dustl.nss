@@ -1,7 +1,7 @@
 // Byte code does not match
 
 #include "k_inc_switch"
- 
+
  void main() {
  	int int1 = GetUserDefinedEventNumber();
  	if ((int1 == 1001)) {

@@ -1,7 +1,7 @@
 void main() {
-	
+
 	object oStampy = GetObjectByTag("tar05_stampy", 0);
-	
+
 	ActionPauseConversation();
 	ApplyEffectToObject(DURATION_TYPE_TEMPORARY, EffectChoke(), oStampy, 3.0);
 	// 1045 = VFX_PLOT_TAR_RANCOR_DEATH in visualeffects.2da

@@ -1,16 +1,16 @@
 // Byte code does not match
 
 #include "k_inc_kas"
- 
+
  void main() {
- 	
+
  	object oPC = GetFirstPC();
  	object oEntering = GetEnteringObject();
  	object oZaalbar = GetObjectByTag("Zaalbar", 0);
  	object oInvis = GetObjectByTag("kas22_zaalspeak1", 0);
  	object oWP_Zal = GetWaypointByTag("kas_zaalbar_wp");
  	object oWP_PC = GetWaypointByTag("kas_zaalbarpc_wp");
- 	
+
  	if (GetIsPC(oEntering) == TRUE)
  		{
  			if (GetChuundarTalkGlobal() == FALSE && GetZaalbarTalk1Local(OBJECT_SELF) == FALSE && IsNPCPartyMember(NPC_ZAALBAR) == TRUE) {

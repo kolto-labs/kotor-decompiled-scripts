@@ -154,11 +154,11 @@
  	int intGLOB_150 = 2470;
  	int intGLOB_151 = 2350;
  	string stringGLOB_1 = GetStringByStrRef(32289);
- 
+
  // Prototypes
  void sub2(object objectParam1, int intParam2, int intParam3);
  void sub1(int intParam1);
- 
+
  void sub2(object objectParam1, int intParam2, int intParam3) {
  	int nLevel = GetHitDice(GetFirstPC());
  	if ((intParam3 == 1)) {
@@ -182,14 +182,14 @@
  		}
  	}
  }
- 
+
  void sub1(int intParam1) {
  	if (((intParam1 == 1) || (intParam1 == 0))) {
  		sub2(OBJECT_SELF, intGLOB_5, intParam1);
  	}
  	return;
  }
- 
+
  void main() {
  	sub1(1);
  	PlayPazaak(1, "k_ptat_postpazz", 0, 0, OBJECT_INVALID);

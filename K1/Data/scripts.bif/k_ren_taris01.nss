@@ -3,7 +3,7 @@
      STUNT_06 is run with a cover from
      Render 5
 */
-//:: Created By: 
+//:: Created By:
 //:: Copyright (c) 2002 Bioware Corp.
 
 #include "k_inc_debug"

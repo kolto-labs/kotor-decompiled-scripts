@@ -1,16 +1,16 @@
 // Byte code does not match
 
 #include "k_inc_kas"
- 
+
  void main() {
- 	
+
  	object oPC = GetFirstPC();
  	object oParty;
  	object oEntering = GetEnteringObject();
  	object oTalker = GetObjectByTag("kas22_partspeak2", 0);
  	object oPMWP = GetWaypointByTag("kas_party_wp");
  	object oPCWP = GetWaypointByTag("kas_partypc_wp");
- 	
+
  	if (GetZaalbarTalk2Local(OBJECT_SELF) == TRUE || GetPartyTalk2Local(OBJECT_SELF) == TRUE)
  		{
  			DestroyObject(OBJECT_SELF);
@@ -20,7 +20,7 @@
  				if ((GetIsPC(oEntering) == TRUE && GetChuundarTalkGlobal() == FALSE && GetZaalbarTalk2Local(OBJECT_SELF) == FALSE && GetPartyTalk2Local(OBJECT_SELF) == FALSE && IsNPCPartyMember(NPC_ZAALBAR) == FALSE) && (IsNPCPartyMember(NPC_MISSION) == TRUE || IsNPCPartyMember(NPC_CARTH) == TRUE || IsNPCPartyMember(NPC_BASTILA) == TRUE || IsNPCPartyMember(NPC_JUHANI) == TRUE))
  					{
  						SetGlobalFadeOut();
- 						
+
  						if (IsNPCPartyMember(6) == TRUE)
  							{
  								oParty = GetObjectByTag("Mission", 0);
@@ -46,7 +46,7 @@
  														}
  											}
  								}
- 						
+
  						SetPartyLeader(NPC_PLAYER);
  						AssignCommand(oPC, ClearAllActions());
  						AssignCommand(oPC, DelayCommand(1.0, JumpToObject(oPCWP)));

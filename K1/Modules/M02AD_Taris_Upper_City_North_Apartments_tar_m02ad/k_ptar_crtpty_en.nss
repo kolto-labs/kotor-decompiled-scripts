@@ -1,12 +1,12 @@
 #include "k_inc_utility"
 
 void main() {
-	
+
 	object oNearestPtar_lockde;
-	
+
 	if (GetGlobalNumber("Tar_Sarna") == 99 && !UT_GetTalkedToBooleanFlag(OBJECT_SELF))
 		{
-			
+
 			SetMapPinEnabled(GetObjectByTag("sw_map_party", 0), TRUE);
 			UT_SetTalkedToBooleanFlag(OBJECT_SELF, TRUE);
 			SetMapPinEnabled(GetObjectByTag("tar02_mnsarnas", 0), TRUE);

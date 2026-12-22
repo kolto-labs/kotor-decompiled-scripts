@@ -53,7 +53,7 @@ void main()
 // DEFAULT GENERIC BEHAVIOR (DO NOT TOUCH) *****************************************************************************************
 
     GN_SetSpawnInCondition(SW_FLAG_WAYPOINT_DEACTIVATE);
-    
+
     GN_SetDayNightPresence(AMBIENT_PRESENCE_ALWAYS_PRESENT);
 
     GN_SetListeningPatterns();  //This function although poorly named sets up the listening patterns and other important data for the

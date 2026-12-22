@@ -3,9 +3,9 @@
 #include "k_inc_tar"
 
 void main() {
-	
+
 	SetGlobalBoolean("TAR_DUELINPROGRESS", FALSE);
-	
+
 	if (GetIsPC(GetExitingObject()))
 		{
 			TAR_EnableSithArmor();

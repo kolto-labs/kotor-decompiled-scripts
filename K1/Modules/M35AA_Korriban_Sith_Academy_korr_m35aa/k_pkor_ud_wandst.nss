@@ -1,7 +1,7 @@
 #include "k_inc_utility"
 
 void main() {
-	
+
 	int nUser = GetUserDefinedEventNumber();
 
 	if (nUser == 1001) // HEARTBEAT
@@ -10,7 +10,7 @@ void main() {
 				{
 					DestroyObject(OBJECT_SELF, 0.0, TRUE);
 				}
-			
+
 			if (GetGlobalBoolean("KOR_UTHAR_TALK"))
 				{
 					ClearAllActions();

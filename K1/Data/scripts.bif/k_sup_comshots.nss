@@ -10,7 +10,7 @@
 75	ITEM_ABILITY_COMBAT_SHOT_1
 76	ITEM_ABILITY_COMBAT_SHOT_2
 77	ITEM_ABILITY_COMBAT_SHOT_3
-    
+
 */
 //:: Created By: Preston Watamaniuk
 //:: Copyright (c) 2002 Bioware Corp.

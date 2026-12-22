@@ -6,10 +6,10 @@ void SpawnRubble(object oObject) {
 }
 
 void main() {
-	
+
 	object oRubble = GetNearestObjectByTag("tar08_ceilingfall", OBJECT_SELF, 1);
 	object oCalo = OBJECT_SELF;
-	
+
 	Db_PostString("DO CAND DIALOGUE", 5, 5, 5.0);
 	SetGlobalBoolean("TAR_ESTATEEXPLOSIONS", TRUE);
 	SpawnRubble(oRubble);

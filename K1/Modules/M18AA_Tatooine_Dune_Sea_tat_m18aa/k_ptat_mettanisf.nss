@@ -5,7 +5,7 @@
 int nPCGender = GetGender(GetFirstPC());
 
 int StartingConditional() {
-	
+
 	if (GetTalkTanisGlobal() == TRUE && nPCGender == GENDER_FEMALE)
 		{
 			return TRUE;

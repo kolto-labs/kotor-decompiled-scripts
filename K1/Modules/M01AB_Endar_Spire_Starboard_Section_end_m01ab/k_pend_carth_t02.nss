@@ -3,7 +3,7 @@
 #include "k_inc_end"
 
 void main() {
-	
+
 	if (HasNeverTriggered())
 		{
 			SetCarthState(1);

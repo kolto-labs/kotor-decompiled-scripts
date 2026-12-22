@@ -11,10 +11,10 @@ int GetPillarL() {
 }
 
 void Get_Token(int nToken) {
-	
+
 	int nGlobal;
 	string sTokenValue;
-	
+
 	if (nToken == 10)
 		{
 			nGlobal = GetPillarL();
@@ -27,7 +27,7 @@ void Get_Token(int nToken) {
 					{
 						nGlobal = GetPillarR();
 					}
-					
+
 	switch (nGlobal) {
 		case 0:
 			sTokenValue = "No systems active";
@@ -78,7 +78,7 @@ void Get_Token(int nToken) {
 			sTokenValue = "Base System, Mid-Lower System, Mid-Upper System, Top System";
 			break;
 	}
-	
+
 	SetCustomToken(nToken, sTokenValue);
 }
 
@@ -103,9 +103,9 @@ int GetPiillarStart() {
 }
 
 void main() {
-	
+
 	int int1;
-	
+
 	if (GetPiillarStart() == FALSE)
 		{
 			SetPillarL(24);
@@ -113,7 +113,7 @@ void main() {
 			SetPillarR(0);
 			SetPiillarStart(TRUE);
 		}
-	
+
 	Get_Token(10);
 	Get_Token(11);
 	Get_Token(12);

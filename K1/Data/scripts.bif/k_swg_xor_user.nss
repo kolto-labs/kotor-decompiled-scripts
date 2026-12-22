@@ -24,7 +24,7 @@ void main()
             DelayCommand(1.0, ActionStartConversation(GetFirstPC(), "", FALSE, CONVERSATION_TYPE_CINEMATIC, TRUE));
         }
         /*
-        
+
         if(GetLastPerceived() == GetFirstPC())
         {
             int nState = GetGlobalNumber("K_XOR_AMBUSH");
@@ -51,7 +51,7 @@ void main()
     else if(nUser == 1006) // DAMAGED
     {
         object oThug = GetObjectByTag("G_THUG01");
-        
+
         if(GetCurrentHitPoints(OBJECT_SELF) == 1 && !GetIsObjectValid(oThug))
         {
             ClearAllActions();

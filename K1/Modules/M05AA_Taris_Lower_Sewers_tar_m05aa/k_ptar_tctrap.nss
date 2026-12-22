@@ -28,7 +28,7 @@
  	int intGLOB_25 = (-2);
  	int intGLOB_26 = (-1);
  	int intGLOB_27 = 0;
- 
+
  void main() {
  	object oNPC;
  	object oTar05_wptrash2c;

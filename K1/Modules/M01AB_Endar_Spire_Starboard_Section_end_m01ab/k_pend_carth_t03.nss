@@ -3,7 +3,7 @@
 #include "k_inc_end"
 
 void main() {
-	
+
 	if (HasNeverTriggered() && GetSkillRank(SKILL_STEALTH, GetFirstPC()) > 0)
 		{
 			// ROOM3_DEAD = 3

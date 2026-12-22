@@ -1,4 +1,4 @@
-// Likely used a Korriban include that does not exist in the shipped game files. 
+// Likely used a Korriban include that does not exist in the shipped game files.
 
 #include "k_inc_utility"
 #include "k_inc_generic"
@@ -8,8 +8,8 @@ int GetKelDoubt() {
 }
 
 int StartingConditional() {
-	
+
 	int nGlobal = GetKelDoubt() == 1;
-	
+
 	return nGlobal;
 }

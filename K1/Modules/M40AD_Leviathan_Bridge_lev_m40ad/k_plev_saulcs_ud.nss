@@ -7,7 +7,7 @@ void Res_Heal(object oNPC) {
 }
 
 void main() {
-	
+
 	int nUser = GetUserDefinedEventNumber();
 
 	if (nUser == 1001) // HEARTBEAT
@@ -35,9 +35,9 @@ void main() {
 			if (GetCurrentHitPoints(OBJECT_SELF) == 1 && !UT_GetPlotBooleanFlag(OBJECT_SELF, SW_PLOT_BOOLEAN_08))
 				{
 					UT_SetPlotBooleanFlag(OBJECT_SELF, SW_PLOT_BOOLEAN_08, TRUE);
-					
+
 					ChangeToStandardFaction(OBJECT_SELF, STANDARD_FACTION_NEUTRAL);
-					
+
 					DelayCommand(0.3, ClearAllActions());
 					DelayCommand(0.4, SurrenderRetainBuffs());
 					DelayCommand(0.4, SetCommandable(0, OBJECT_SELF));
@@ -46,10 +46,10 @@ void main() {
 					DelayCommand(0.5, CancelCombat(GetPartyMemberByIndex(2)));
 					DelayCommand(0.5, CancelCombat(OBJECT_SELF));
 					DelayCommand(0.5, ClearAllEffects());
-					
+
 					UT_SetTalkedToBooleanFlag(OBJECT_SELF, TRUE);
 					UT_SetTalkedToBooleanFlag(GetObjectByTag("carth", 0), TRUE);
-					
+
 					DelayCommand(0.6, ActionPlayAnimation(ANIMATION_LOOPING_PRONE, 0.7, -1.0));
 					DelayCommand(1.0, SignalEvent(OBJECT_SELF, EventUserDefined(2000)));
 				}
@@ -101,30 +101,30 @@ void main() {
 											object oNPC;
 											object oInvis = GetObjectByTag("lev40_talker", 0);
 											int nCount;
-											
+
 											Db_PostString("SURRENDERING...", 5, 5, 5.0);
-											
+
 											ActionUnequipItem(GetItemInSlot(INVENTORY_SLOT_RIGHTWEAPON, OBJECT_SELF), TRUE);
-											
+
 											SetLocked(GetObjectByTag("lev40_bdgdoor", 0), FALSE);
-											
+
 											nCount = 0;
 											while (nCount < GetPartyMemberCount())
 												{
 													oNPC = GetPartyMemberByIndex(nCount);
-													
+
 													CancelCombat(oNPC);
-													
+
 													if (nCount > 0)
 														{
 															Res_Heal(oNPC);
 														}
-													
+
 													nCount++;
 												}
-											
+
 											NoClicksFor(0.3);
-											
+
 											DelayCommand(0.1, AssignCommand(oInvis, ActionStartConversation(oInvis, "", FALSE, CONVERSATION_TYPE_CINEMATIC, FALSE)));
 										}
 		}

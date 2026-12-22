@@ -154,12 +154,12 @@
  	int intGLOB_150 = 2470;
  	int intGLOB_151 = 2350;
  	string stringGLOB_1 = GetStringByStrRef(32289);
- 
+
  // Prototypes
  void sub3(object objectParam1, int intParam2);
  void sub2(object objectParam1, int intParam2, int intParam3);
  void sub1(int intParam1);
- 
+
  void sub3(object objectParam1, int intParam2) {
  	if (GetIsObjectValid(objectParam1)) {
  		if (((intParam2 == 1) || (intParam2 == 0))) {
@@ -167,7 +167,7 @@
  		}
  	}
  }
- 
+
  void sub2(object objectParam1, int intParam2, int intParam3) {
  	int nLevel = GetHitDice(GetFirstPC());
  	if ((intParam3 == 1)) {
@@ -191,14 +191,14 @@
  		}
  	}
  }
- 
+
  void sub1(int intParam1) {
  	if (((intParam1 == 1) || (intParam1 == 0))) {
  		sub2(GetArea(OBJECT_SELF), intGLOB_3, intParam1);
  	}
  	return;
  }
- 
+
  void main() {
  	sub1(1);
  	sub3(OBJECT_SELF, 1);

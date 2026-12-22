@@ -1,13 +1,13 @@
 #include "k_inc_generic"
 
 void main() {
-	
+
 	int nUser = GetUserDefinedEventNumber();
-	
+
 	if (nUser == 1001) // HEARTBEAT
 		{
 			object oSwoop = GetNearestObjectByTag("tar10_swoop", OBJECT_SELF, 1);
-			
+
 			if (!GetIsObjectValid(GetAttackTarget(OBJECT_SELF)))
 				{
 					SetFacingPoint(GetPosition(oSwoop));

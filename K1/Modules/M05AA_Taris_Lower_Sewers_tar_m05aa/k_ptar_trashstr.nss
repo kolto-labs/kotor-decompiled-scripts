@@ -28,11 +28,11 @@
  	int intGLOB_25 = (-2);
  	int intGLOB_26 = (-1);
  	int intGLOB_27 = 0;
- 
+
  // Prototypes
  void sub2(object objectParam1, int intParam2);
  int sub1(object objectParam1);
- 
+
  void sub2(object objectParam1, int intParam2) {
  	if (GetIsObjectValid(objectParam1)) {
  		if (((intParam2 == 1) || (intParam2 == 0))) {
@@ -40,7 +40,7 @@
  		}
  	}
  }
- 
+
  int sub1(object objectParam1) {
  	int nLocalBool;
  	if (GetIsObjectValid(objectParam1)) {
@@ -51,7 +51,7 @@
  	}
  	return 0;
  }
- 
+
  void main() {
  	object oEntering = GetEnteringObject();
  	if ((GetIsPC(oEntering) && (!sub1(OBJECT_SELF)))) {

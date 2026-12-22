@@ -3,7 +3,7 @@
     Determines whether the PC
     needs items from an NPC
     character
-    
+
     TRUE = Character does need equipment
     FALSE = Character does not need equipment
 */

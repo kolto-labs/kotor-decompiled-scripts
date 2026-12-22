@@ -154,20 +154,20 @@
  	int intGLOB_150 = 2470;
  	int intGLOB_151 = 2350;
  	string stringGLOB_1 = GetStringByStrRef(32289);
- 
+
  // Prototypes
  void sub2(int intParam1);
  int sub1();
- 
+
  void sub2(int intParam1) {
  	SetGlobalNumber("tat_JawaCaptive", intParam1);
  	return;
  }
- 
+
  int sub1() {
  	return GetGlobalNumber("tat_JawaCaptive");
  }
- 
+
  void main() {
  	if ((sub1() == 0)) {
  		sub2(1);

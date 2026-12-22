@@ -8,6 +8,6 @@ void SetTraskStateAlt(int nState) {
 }
 
 void main() {
-	
+
 	SetTraskStateAlt(TRASK_COMBAT_WARNING2);
 }

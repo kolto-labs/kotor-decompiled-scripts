@@ -1,14 +1,14 @@
 // Byte code does not match. Original appears to use an earlier version of ActionStartConversation with one less input variable.
 
 #include "k_inc_end"
- 
+
  void main() {
- 	
+
  	SetCommandable(TRUE, OBJECT_SELF);
- 	
+
  	int nUser = GetUserDefinedEventNumber();
  	int nState = GetTraskState();
- 	
+
  	switch (nUser) {
  		case 50:
  			ClearAllActions();

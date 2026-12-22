@@ -154,21 +154,21 @@
  	int intGLOB_150 = 2470;
  	int intGLOB_151 = 2350;
  	string stringGLOB_1 = GetStringByStrRef(32289);
- 
+
  // Prototypes
  void sub2(int intParam1);
  void sub1(int intParam1);
- 
+
  void sub2(int intParam1) {
  	SetGlobalNumber("tat_IzizCaptive", intParam1);
  	return;
  }
- 
+
  void sub1(int intParam1) {
  	SetGlobalNumber("tat_JawaCaptive", intParam1);
  	return;
  }
- 
+
  void main() {
  	object oTat20_jawaexit = GetWaypointByTag("tat20_jawaexit");
  	object oTat20_06jawa_02 = GetObjectByTag("tat20_06jawa_02", 0);

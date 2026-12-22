@@ -154,7 +154,7 @@
  	int intGLOB_150 = 2470;
  	int intGLOB_151 = 2350;
  	string stringGLOB_1 = GetStringByStrRef(32289);
- 
+
  void main() {
  	object oNearestTat_exit = GetNearestObjectByTag("tat_exit", OBJECT_SELF, 1);
  	SetGlobalFadeOut(0.0, 3.0, 0.0, 0.0, 0.0);

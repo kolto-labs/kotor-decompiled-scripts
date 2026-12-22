@@ -163,7 +163,7 @@
  	string stringGLOB_1 = GetStringByStrRef(32289);
  	string stringGLOB_2 = "man27_visstm0";
  	string stringGLOB_3 = "man26_repdip";
- 
+
  void main() {
  	int int1 = GetUserDefinedEventNumber();
  	switch (int1) {

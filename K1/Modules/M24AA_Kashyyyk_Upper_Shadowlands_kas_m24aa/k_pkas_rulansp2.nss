@@ -1,12 +1,12 @@
 #include "k_inc_kas"
 
 void main() {
-	
+
 	GN_SetSpawnInCondition(SW_FLAG_EVENT_ON_DAMAGED, TRUE);
 	GN_SetDayNightPresence(AMBIENT_PRESENCE_ALWAYS_PRESENT);
 	GN_SetListeningPatterns();
 	GN_WalkWayPoints();
-	
+
 	if (GetTag(OBJECT_SELF) == "rulan_ter")
 		{
 			DelayCommand(0.5, ApplyEffectToObject(DURATION_TYPE_INSTANT, EffectDamage(70, DAMAGE_TYPE_UNIVERSAL), OBJECT_SELF));

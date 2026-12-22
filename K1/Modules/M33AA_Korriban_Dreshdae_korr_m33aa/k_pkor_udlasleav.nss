@@ -1,7 +1,7 @@
 #include "k_inc_generic"
 
 void main() {
-	
+
 	int nUser = GetUserDefinedEventNumber();
 
 	if (nUser == 1001) // HEARTBEAT
@@ -49,7 +49,7 @@ void main() {
 			object oWP01 = GetObjectByTag("k33a_way_shaar3", 0);
 			object oWP02 = GetObjectByTag("k33a_way_shaar4", 0);
 			object oExit = GetObjectByTag("k33_way_yuthuraexit", 0);
-			
+
 			ActionMoveToObject(oWP01, TRUE);
 			ActionMoveToObject(oWP02, TRUE);
 			ActionMoveToObject(oExit, TRUE);

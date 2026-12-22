@@ -1,5 +1,5 @@
 void main() {
-	
+
 	DestroyObject(GetObjectByTag("unk41_rancor01", 0));
 	DestroyObject(GetObjectByTag("unk41_rancor02", 0));
 	DestroyObject(GetObjectByTag("unk41_rancord", 0));

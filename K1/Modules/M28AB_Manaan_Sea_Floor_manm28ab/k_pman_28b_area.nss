@@ -163,14 +163,14 @@
  	string stringGLOB_1 = GetStringByStrRef(32289);
  	string stringGLOB_2 = "man27_visstm0";
  	string stringGLOB_3 = "man26_repdip";
- 
+
  // Prototypes
  int sub1();
- 
+
  int sub1() {
  	return GetGlobalNumber("MAN_PLANET_PLOT");
  }
- 
+
  void main() {
  	if (GetIsPC(GetEnteringObject())) {
  		AssignCommand(GetObjectByTag("FirixaFish01", 0), ActionPlayAnimation(204, 1.0, 0.0));

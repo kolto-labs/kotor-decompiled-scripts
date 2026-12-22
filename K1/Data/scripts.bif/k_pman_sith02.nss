@@ -13,6 +13,6 @@ ExecuteScript("k_ai_master",GetObjectByTag("pman_sithwara"),3001);
 ExecuteScript("k_ai_master",GetObjectByTag("pman_sithwarb"),3001);
 ExecuteScript("k_ai_master",GetObjectByTag("pman_sithwarc"),3001);
 ExecuteScript("k_ai_master",GetObjectByTag("pman_sithward"),3001);
-	
+
     ExecuteScript("k_ai_master",OBJECT_SELF,3001);
 }

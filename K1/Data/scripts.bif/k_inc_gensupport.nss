@@ -2413,7 +2413,7 @@ talent GN_GetAOEForcePower(int nDroid = FALSE)
         nCnt++;
     }
 
-    
+
     //THIS SECTION DETERMINES WHICH POWER TO USE
     int nRoll;
     if(nCnt > 0)
@@ -2424,7 +2424,7 @@ talent GN_GetAOEForcePower(int nDroid = FALSE)
     {
         nRoll = 0;
     }
-    
+
     //Horror
     if(nHorror == 1 && nRoll == 1)
     {
@@ -2556,7 +2556,7 @@ talent GN_GetTargetedForcePower(int nDroid = FALSE)
     }
     //MODIFIED by Preston Watamaniuk on April 27, 2003
     //Removed Drain Life so that it would be used exlusively for Healing.
-    
+
     if(GetHasSpell(FORCE_POWER_CHOKE) && nDroid == FALSE)
     {
         nChoke = 1;
@@ -2806,7 +2806,7 @@ int GN_GetActivePartyMemberCount()
     will be targeted on the 0 Index as well as the
     other party members. Also if Drain = TRUE then
     no droids will be returned.
-    
+
     This function will return the nearest non-droid
     enemy if the party is freindly.
 */
@@ -2889,7 +2889,7 @@ object GN_GetActivePartyMember(int nDrainTarget = FALSE)
         else if(nRoll > 33 && nRoll <= 66) {oTarget = oNPC2;}
         else if(nRoll > 66 && nRoll <= 100) {oTarget = oNPC3;}
     }
-    
+
     //MODIFIED by Preston Watamaniuk on May 18, 2003
     //Changed the racial type to Human from Droid.
     if(!GetIsEnemy(oTarget, OBJECT_SELF) && nDrainTarget == TRUE)
@@ -2991,7 +2991,7 @@ object GN_ReturnActivePartyMember(int nDebil = FALSE)
         else if(nRoll > 33 && nRoll <= 66) {oTarget = oNPC2;}
         else if(nRoll > 66 && nRoll <= 100) {oTarget = oNPC3;}
     }
-    
+
     return oTarget;
 }
 

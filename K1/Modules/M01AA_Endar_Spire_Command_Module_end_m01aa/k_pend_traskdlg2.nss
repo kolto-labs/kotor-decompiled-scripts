@@ -1,9 +1,9 @@
 #include "k_inc_end"
 
 int StartingConditional() {
-	
+
 	int nState = FALSE;
-	
+
 	if (GetTraskState() == TRASK_TARGET_DONE)
 		{
 			if (GetHasEquippedSomething())
@@ -15,6 +15,6 @@ int StartingConditional() {
 						nState = TRUE;
 					}
 		}
-	
+
 	return nState;
 }

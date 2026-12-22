@@ -5,11 +5,11 @@
 
 string sCalo = "n_calonord001";
 string sBandon = "g_bandon001";
- 
+
  void SpawnMooks(string sBadGuy) {
  	string sMook1;
  	string sMook2;
- 	
+
 	if (sBadGuy == sCalo)
 		{
 			sMook1 = "calo_thug1";
@@ -27,10 +27,10 @@ string sBandon = "g_bandon001";
  }
 
  void main() {
- 	
+
 	object oBadGuy;
  	int nGlobal = GetGlobalNumber("K_KALO_BANDON");
- 	
+
 	if (IsObjectPartyMember(GetLastOpenedBy()))
 		{
 			if (GetManaanMainPlotVariable() >= PLOT_HARVEST_STOPPED)

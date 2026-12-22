@@ -163,14 +163,14 @@
  	string stringGLOB_1 = GetStringByStrRef(32289);
  	string stringGLOB_2 = "man27_visstm0";
  	string stringGLOB_3 = "man26_repdip";
- 
+
  // Prototypes
  void sub1(int intParam1, int intParam2);
- 
+
  void sub1(int intParam1, int intParam2) {
  	SetLocalBoolean(OBJECT_SELF, intParam1, intParam2);
  }
- 
+
  void main() {
  	ChangeToStandardFaction(OBJECT_SELF, 1);
  	sub1(intGLOB_103, 0);

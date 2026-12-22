@@ -13,7 +13,7 @@ void main()
 {
     SetCommandable(TRUE);
     int nRand = d4();
-    
+
     if (nRand == 1)
     {
         ClearAllActions();

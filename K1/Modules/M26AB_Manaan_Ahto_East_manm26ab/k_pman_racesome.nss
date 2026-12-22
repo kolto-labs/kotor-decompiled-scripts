@@ -163,14 +163,14 @@
  	string stringGLOB_1 = GetStringByStrRef(32289);
  	string stringGLOB_2 = "man27_visstm0";
  	string stringGLOB_3 = "man26_repdip";
- 
+
  // Prototypes
  int sub1();
- 
+
  int sub1() {
  	return GetGlobalNumber("man_ManaanRaceState");
  }
- 
+
  int StartingConditional() {
  	if (((sub1() > 0) && (sub1() < 3))) {
  		return 1;

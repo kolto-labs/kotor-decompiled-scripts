@@ -3,9 +3,9 @@
 #include "k_inc_end"
 
 void main() {
- 	
+
 	int nEvent = GetUserDefinedEventNumber();
- 	
+
 	switch (nEvent) {
  		case 10:
  			{

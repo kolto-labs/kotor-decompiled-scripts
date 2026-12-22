@@ -4,13 +4,13 @@
 #include "k_inc_utility"
 
 void main() {
-	
+
 	int nUser = GetUserDefinedEventNumber();
-	
+
 	if (nUser == 1001) //HEARTBEAT
 		{
 			int nRand = Random(4);
-			
+
 			if (GetIsInCombat(OBJECT_SELF) == FALSE && GetIsInConversation(OBJECT_SELF) == FALSE)
 				{
 					switch (nRand)
@@ -19,12 +19,12 @@ void main() {
 							ClearAllActions();
 							ActionRandomWalk();
 						break;
-						
+
 						case 2:
 							ClearAllActions();
 							ActionPlayAnimation(ANIMATION_FIREFORGET_HEAD_TURN_LEFT);
 						break;
-						
+
 						case 3:
 							ClearAllActions();
 							ActionPlayAnimation(ANIMATION_FIREFORGET_HEAD_TURN_RIGHT);

@@ -4,13 +4,13 @@
 #include "k_inc_utility"
 
 void main() {
-	
+
 	int nUser = GetUserDefinedEventNumber();
 
 	if (nUser == 1001) // HEARTBEAT
 		{
 			object oShaardan = GetObjectByTag("kor33_shaardan", 0);
-			
+
 			if (!UT_GetTalkedToBooleanFlag(OBJECT_SELF) && !GetIsInConversation(oShaardan))
 				{
 					ClearAllActions();
@@ -19,7 +19,7 @@ void main() {
 				else if (UT_GetTalkedToBooleanFlag(OBJECT_SELF) && !GetIsInConversation(oShaardan))
 					{
 						event eUser = EventUserDefined(101);
-						
+
 						SignalEvent(OBJECT_SELF, eUser);
 					}
 		}
@@ -62,7 +62,7 @@ void main() {
 	else if (nUser == 101)
 		{
 			object oWP = GetObjectByTag("k33a_way_shavic", 0);
-			
+
 			if (GetIsObjectValid(oWP))
 				{
 					ClearAllActions();
@@ -73,7 +73,7 @@ void main() {
 	else if (nUser == 102)
 		{
 			object oShaardan = GetObjectByTag("kor33_shaardan", 0);
-			
+
 			ActionAttack(oShaardan, FALSE);
 		}
 }

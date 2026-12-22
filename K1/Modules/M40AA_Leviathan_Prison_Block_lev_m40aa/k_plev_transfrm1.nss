@@ -1,10 +1,10 @@
 // DeNCS reported byte code does not match. Manual reconstruction. 100% binary match.
 
 #include "k_inc_lev"
- 
+
  void SwitchPlayer(int nChar) {
  	SwitchPlayerCharacter(nChar);
- 	
+
  	switch (nChar)
  		{
  			case 3:
@@ -24,7 +24,7 @@
  				break;
  		}
  }
- 
+
  void PlayerStart(object oWP) {
  	switch (GetGlobalNumber("lev_escape"))
  		{
@@ -47,17 +47,17 @@
  				SwitchPlayer(NPC_HK_47);
  				break;
  		}
- 	
+
  	AssignCommand(GetFirstPC(), ActionJumpToObject(oWP, FALSE));
  }
- 
+
  void main() {
- 	
+
  	object oStartWP;
  	object oSelf = OBJECT_SELF;
- 	
+
  	DelayCommand(10.0, DestroyObject(oSelf, 0.0, TRUE));
- 	
+
  	switch (GetGlobalNumber("lev_escape"))
  		{
  			case 1:
@@ -79,7 +79,7 @@
  				oStartWP = GetObjectByTag("lev40_wpescape6", 0);
  				break;
  		}
- 	
+
  	DelayCommand(0.2, PlayerStart(oStartWP));
  	DelayCommand(0.2, SetGlobalFadeIn(0.0, 1.0));
  }

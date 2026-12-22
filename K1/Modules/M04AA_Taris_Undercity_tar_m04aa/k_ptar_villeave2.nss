@@ -12,13 +12,13 @@ void Remove_NPC(object oNPC, float fDelay) {
 }
 
 void main() {
-	
+
 	object oSelf = OBJECT_SELF;
 	object oGendar = GetObjectByTag("gendar041", 0);
 	object oAreaObject;
 	int nCount;
 	float fDelay = 1.5;
-	
+
 	DestroyObject(GetObjectByTag("rakghoulvic00", 0), 0.0, TRUE);
 	DestroyObject(GetObjectByTag("rakghoulvic01", 0), 0.0, TRUE);
 	DestroyObject(GetObjectByTag("rakghoulvic02", 0), 0.0, TRUE);
@@ -27,17 +27,17 @@ void main() {
 	DestroyObject(GetObjectByTag("outcastwoman043", 0), 0.0, TRUE);
 	DestroyObject(GetObjectByTag("outcastman045", 0), 0.0, TRUE);
 	DestroyObject(GetObjectByTag("outcastman046", 0), 0.0, TRUE);
-	
+
 	SignalEvent(GetObjectByTag("tar04_maingate", 0), EventUserDefined(2000));
-	
+
 	ActionJumpToObject(GetObjectByTag("tar04_wprukil", 0), 1);
 	AssignCommand(oGendar, ActionJumpToObject(GetObjectByTag("tar04_wpgendar", 0), TRUE));
-	
+
 	SetGlobalFadeIn(1.0, 1.0);
-	
+
 	oAreaObject = GetFirstObjectInArea(OBJECT_INVALID, OBJECT_TYPE_CREATURE);
 	nCount = 0;
-	
+
 	while (GetIsObjectValid(oAreaObject))
 		{
 			if (FindSubString(GetTag(oAreaObject), "outcast") >= 0 || GetTag(oAreaObject) == "Igear")
@@ -45,10 +45,10 @@ void main() {
 					Remove_NPC(oAreaObject, 0.0);
 					nCount++;
 				}
-			
+
 			oAreaObject = GetNextObjectInArea(OBJECT_INVALID, OBJECT_TYPE_CREATURE);
 		}
-	
+
 	location lLoc1 = GetLocation(GetObjectByTag("tar_cut_actor1_wp", 0));
 	location lLoc2 = GetLocation(GetObjectByTag("tar_cut_actor2_wp", 0));
 	location lLoc3 = GetLocation(GetObjectByTag("tar_cut_actor3_wp", 0));
@@ -67,9 +67,9 @@ void main() {
 	location lLoc10 = GetLocation(GetObjectByTag("tar_cut_actor4_move_wp", 0));
 	location lLoc11 = GetLocation(GetObjectByTag("tar_cut_actor5_move_wp", 0));
 	location lLoc12 = GetLocation(GetObjectByTag("tar_cut_actor6_move_wp", 0));
-	
+
 	UT_ActionPauseConversation(7.0);
-	
+
 	DelayCommand(0.1, AssignCommand(oNPC1, ActionMoveToLocation(lLoc7)));
 	DelayCommand(0.2, AssignCommand(oNPC2, ActionMoveToLocation(lLoc8)));
 	DelayCommand(0.3, AssignCommand(oNPC3, ActionMoveToLocation(lLoc9)));

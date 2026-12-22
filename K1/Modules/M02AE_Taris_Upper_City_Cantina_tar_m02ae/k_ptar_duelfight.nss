@@ -1,9 +1,9 @@
 #include "k_inc_tar"
 
 void main() {
-	
+
 	object oOpponent;
-	
+
 	switch (GetGlobalNumber("tar_duel"))
 		{
 			case 0:
@@ -26,12 +26,12 @@ void main() {
 				oOpponent = GetObjectByTag("Bendakstar021", 0);
 				break;
 		}
-	
+
 	SetGlobalBoolean("Tar_DuelOver", FALSE);
-	
+
 	UT_SetPlotBooleanFlag(oOpponent, SW_PLOT_BOOLEAN_01, FALSE);
-	
+
 	NoClicksFor(0.75);
-	
+
 	DelayCommand(1.0, SignalEvent(oOpponent, EventUserDefined(6000)));
 }

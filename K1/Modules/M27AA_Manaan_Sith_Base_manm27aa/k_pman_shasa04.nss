@@ -3,14 +3,14 @@ void PostString(string stringParam1, int intParam2, int intParam3, float floatPa
 }
 
 void main() {
-	
+
 	PostString("setting to 3", 5, 5, 5.0);
-	
+
 	SetGlobalNumber("MAN_MISSING_PLOT", 3);
-	
+
 	ActionPauseConversation();
 	ActionWait(2.0);
 	ActionResumeConversation();
-	
+
 	ActionMoveToObject(GetObjectByTag("man27_wp_selleave", 0), TRUE);
 }

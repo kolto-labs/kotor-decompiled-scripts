@@ -2,19 +2,19 @@
 #include "k_inc_generic"
 
 void main() {
-	
+
 	object oDueler;
 	int nGlobal = GetGlobalNumber("tar_duel");
 	int nNum1;
 	object oObject1;
 	int nNum2;
 	string sString1;
-	
+
 	if (!GetGlobalBoolean("Tar_DuelLost"))
 		{
 			nGlobal--;
 		}
-	
+
 	switch (nGlobal)
 		{
 			case 0:
@@ -37,19 +37,19 @@ void main() {
 				oDueler = GetObjectByTag("Bendakstar021", 0);
 				break;
 		}
-	
+
 	if (nGlobal < 6)
 		{
 			SetCommandable(1, oDueler);
 			DelayCommand(0.5, SignalEvent(oDueler, EventUserDefined(5000)));
 		}
-	
+
 	ActionPauseConversation();
-	
+
 	SetGlobalFadeOut(0.0, 0.5);
-	
+
 	DelayCommand(4.0, SetGlobalFadeIn(0.0, 2.0));
-	
+
 	ActionWait(2.5);
 	ActionResumeConversation();
 }

@@ -1,8 +1,8 @@
 void main() {
-	
+
 	object oEntering = GetEnteringObject();
 	object oCand;
-	
+
 	if (!GetGlobalBoolean("TAR_CANDSPAWN") && GetGlobalBoolean("Tar_SwoopRace") && GetIsPC(oEntering))
 		{
 			SetGlobalBoolean("TAR_CANDSPAWN", TRUE);

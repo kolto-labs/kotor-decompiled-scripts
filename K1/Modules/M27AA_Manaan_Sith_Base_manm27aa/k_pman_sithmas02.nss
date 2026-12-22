@@ -163,7 +163,7 @@
  	string stringGLOB_1 = GetStringByStrRef(32289);
  	string stringGLOB_2 = "man27_visstm0";
  	string stringGLOB_3 = "man26_repdip";
- 
+
  void main() {
  	object oMan27_seljed4 = GetObjectByTag("man27_seljed4", 0);
  	object oMan27_seljed8 = GetObjectByTag("man27_seljed8", 0);
