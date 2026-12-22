@@ -1,4 +1,4 @@
-#include "k_inc_utility"
+#include "k_inc_util_spawn"
 
 void CreatePredator(string sPredatorTemplate, object oPrey,location lStart);
 
@@ -13,7 +13,7 @@ void main()
        IsObjectPartyMember(GetEnteringObject()))
     {
 
-        UT_SetPlotBooleanFlag(GetArea(OBJECT_SELF),SW_PLOT_BOOLEAN_09,TRUE);
+        UT_SetPlotBooleanFlagEarly(GetArea(OBJECT_SELF),SW_PLOT_BOOLEAN_09,TRUE);
         location lStart = GetLocation(GetNearestObjectByTag(sPreyStartWaypointTag));
         location lFinish = GetLocation(GetNearestObjectByTag(sPreyEndWaypointTag));
         object oPrey = CreateObject(OBJECT_TYPE_CREATURE,sPreyTemplate,lStart);

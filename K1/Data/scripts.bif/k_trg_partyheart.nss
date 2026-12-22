@@ -1,7 +1,7 @@
 ///increments the timer on tripped party init triggers
 
-#include "k_inc_generic"
-#include "k_inc_utility"
+#include "k_inc_gen_party"
+#include "k_inc_util_old"
 #include "k_inc_debug"
 
 void main()

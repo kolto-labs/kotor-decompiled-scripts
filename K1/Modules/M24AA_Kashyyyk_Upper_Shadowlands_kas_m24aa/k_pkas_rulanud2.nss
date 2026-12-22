@@ -1,11 +1,5 @@
-// Byte code does not match
-
+#include "k_inc_generic_v1"
 #include "k_inc_utility"
- #include "k_inc_generic"
-
- void CreateNPC(int nType, string sResRef, location lLocation) {
- 	object oSpwn = CreateObject(nType, sResRef, lLocation);
- }
 
  void PushParty(object oTarget) {
  	object oPC = GetPartyMemberByIndex(0);
@@ -62,16 +56,16 @@
  					SetGlobalNumber("k_Rulan_morph", 3);
  					ChangeToStandardFaction(OBJECT_SELF, STANDARD_FACTION_FRIENDLY_2);
  					PushParty(OBJECT_SELF);
+					PlaySound("c_terantank_bat1");
  					ActionUnequipItem(GetItemInSlot(INVENTORY_SLOT_LEFTWEAPON, OBJECT_SELF), TRUE);
  					ActionUnequipItem(GetItemInSlot(INVENTORY_SLOT_RIGHTWEAPON, OBJECT_SELF), TRUE);
  					ApplyEffectAtLocation(DURATION_TYPE_INSTANT, EffectVisualEffect(1046), GetLocation(OBJECT_SELF));
  					DelayCommand(0.1, ActionSurrenderToEnemies());
  					DelayCommand(0.2, ClearAllEffects());
- 					DelayCommand(0.2, DestroyObject(OBJECT_SELF));
+					DelayCommand(0.2, DestroyObject(OBJECT_SELF, 0.0, TRUE));
  					AssignCommand(GetModule(), DelayCommand(0.4, ApplyEffectToObject(DURATION_TYPE_INSTANT, EffectVisualEffect(VFX_IMP_SCREEN_SHAKE), GetFirstPC())));
- 					DelayCommand(0.1, PlaySound("v_pro_afflict"));
  					AssignCommand(GetModule(), DelayCommand(0.4, ApplyEffectAtLocation(DURATION_TYPE_INSTANT, EffectVisualEffect(1047), GetLocation(OBJECT_SELF))));
- 					AssignCommand(GetModule(), DelayCommand(0.4, CreateNPC(OBJECT_TYPE_CREATURE, "rulan_ter", lSelf)));
+					AssignCommand(GetModule(), DelayCommand(0.4, UT_CreateObject(OBJECT_TYPE_CREATURE, "rulan_ter", lSelf)));
  					AssignCommand(GetModule(), DelayCommand(0.90000004, ChangeToStandardFaction(GetObjectByTag("rulan_ter", 0), STANDARD_FACTION_HOSTILE_1)));
  					AssignCommand(GetModule(), DelayCommand(1.0, AssignCommand(GetObjectByTag("rulan_ter", 0), GN_DetermineCombatRound(OBJECT_INVALID))));
  				}
@@ -87,7 +81,7 @@
  						DelayCommand(0.2, DestroyObject(OBJECT_SELF, 0.0, TRUE));
  						AssignCommand(GetModule(), DelayCommand(0.4, ApplyEffectToObject(DURATION_TYPE_INSTANT, EffectVisualEffect(VFX_IMP_SCREEN_SHAKE), GetFirstPC())));
  						AssignCommand(GetModule(), DelayCommand(0.4, ApplyEffectAtLocation(DURATION_TYPE_INSTANT, EffectVisualEffect(1047), GetLocation(OBJECT_SELF))));
- 						AssignCommand(GetModule(), DelayCommand(1.4, CreateNPC(OBJECT_TYPE_CREATURE, "rulan004", lSelf)));
+						AssignCommand(GetModule(), DelayCommand(0.4, UT_CreateObject(OBJECT_TYPE_CREATURE, "rulan004", lSelf)));
  					}
  		}
  	else if (nUser == 1007) // DEATH
@@ -106,6 +100,9 @@
  		{
 
  		}
+	else if (nUser == 1011)
+		{
+		}
  	else if (nUser == HOSTILE_RETREAT)
  		{
  			UT_ReturnToBase("wp_homebase");

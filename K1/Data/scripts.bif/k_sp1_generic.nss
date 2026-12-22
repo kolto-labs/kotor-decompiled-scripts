@@ -6,7 +6,7 @@
 //:: Copyright (c) 2002 Bioware Corp.
 
 #include "k_inc_debug"
-#include "k_inc_force"
+#include "k_inc_force_early"
 void main()
 {
     Sp_RunForcePowers();

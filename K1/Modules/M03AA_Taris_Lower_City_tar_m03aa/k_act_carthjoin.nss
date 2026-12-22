@@ -2,5 +2,5 @@
 
 void main() {
 
-	AddPartyMember(NPC_CARTH, GetObjectByTag("Carth", 0));
+	AddPartyMember(GetObjectByTag("Carth", 0));
 }
