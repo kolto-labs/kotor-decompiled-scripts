@@ -1,3 +1,5 @@
+#include "k_inc_utility"
+
 void SetGlobal(int nGlobal) {
 	SetGlobalNumber("KOR_YUTHURA1", nGlobal);
 }

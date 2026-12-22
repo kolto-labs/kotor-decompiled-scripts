@@ -1,3 +1,5 @@
+#include "k_inc_utility"
+
 void SetState(int nGlobal) {
 	SetGlobalNumber("KOR_YUTHURA1", nGlobal);
 }
