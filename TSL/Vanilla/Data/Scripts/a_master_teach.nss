@@ -199,7 +199,7 @@ void main() {
 
                     ActionPauseConversation();
                     AssignCommand( oMaster, PlayAnimation( 10063, 1.0, -1.0 ) );
-                    DelayCommand( 0.33, ApplyEffectToObject( DURATION_TYPE_TEMPORARY, eBeam, oLightningPoint, 3.67 ) );
+                    DelayCommand( 0.33, ApplyEffectToObject( DURATION_TYPE_TEMPORARY, eBeam, oLightningPoint, 3.66999984 ) );
                     DelayCommand( 4.0, AssignCommand( oMaster, PlayAnimation( ANIMATION_LOOPING_READY, 1.0, -1.0 ) ) );
                     DelayCommand( 4.0, ActionResumeConversation() );
                     break;
