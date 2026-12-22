@@ -1,7 +1,5 @@
-// Byte code does not match. Original appears to use an earlier version of ActionStartConversation with one less input variable.
-
 #include "k_inc_utility"
-#include "k_inc_stunt"
+#include "k_inc_stunt_early"
 #include "k_inc_debug"
 
 void HawkEnter() {
