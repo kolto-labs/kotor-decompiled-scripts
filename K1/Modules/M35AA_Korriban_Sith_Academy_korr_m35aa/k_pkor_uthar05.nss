@@ -1,19 +1,4 @@
-// Likely used a Korriban include that does not exist in the shipped game files.
-
-#include "k_inc_utility"
-#include "k_inc_generic"
-
-void SetTestState(int nValue) {
-	SetGlobalNumber("KOR_SITHTEST", nValue);
-}
-
-void SetYuthuraState(int nValue) {
-	SetGlobalNumber("KOR_YUTHURA1", nValue);
-}
-
-void SetSithHostile(int nValue) {
-	SetGlobalNumber("KOR_SITH_HOSTILE", nValue);
-}
+#include "k_inc_kor35"
 
 void main() {
 
@@ -33,7 +18,7 @@ void main() {
 	SpeakString("I am dead!");
 	DestroyObject(oYuth);
 
-	SetYuthuraState(3);
+	SetYuthuraState1(3);
 	SetTestState(10);
 
 	DestroyObject(OBJECT_SELF);

@@ -1,33 +1,17 @@
-#include "k_inc_utility"
-#include "k_inc_generic"
+#include "k_inc_kor35"
 #include "k_inc_debug"
 
-void ToggleAI(int nIndex, int nState) {
-	SetLocalBoolean(OBJECT_SELF, nIndex, nState);
-}
-
-void SetFlag(int nIndex) {
-	UT_SetPlotBooleanFlag(OBJECT_SELF, SW_PLOT_BOOLEAN_01, nIndex);
-}
-
-int GetFlag() {
-	return UT_GetPlotBooleanFlag(OBJECT_SELF, SW_PLOT_BOOLEAN_01);
-}
-
-void PlaceObject(int nType, string sResRef, location sLocation) {
-	object oObject = CreateObject(nType, sResRef, sLocation, FALSE);
+void PlaceObject(int nType, string sResRef, location lLocation) {
+	object oObject = CreateObject(nType, sResRef, lLocation, FALSE);
 }
 
 void SpawnDustil() {
-
-	object oWP_Locker = GetObjectByTag("k35_way_locker", 0);
+	SetGlobalBoolean("KOR_DUSTIL_SPAWN", 1);
 	object oWP_Dustil = GetObjectByTag("k35_way_dustil", 0);
 	location lDustil = GetLocation(oWP_Dustil);
-	location lLocker = GetLocation(oWP_Locker);
-
-	SetGlobalBoolean("KOR_DUSTIL_SPAWN", 1);
-
 	PlaceObject(OBJECT_TYPE_CREATURE, "kor35_dustil", lDustil);
+	object oWP_Locker = GetObjectByTag("k35_way_locker", 0);
+	location lLocker = GetLocation(oWP_Locker);
 	PlaceObject(OBJECT_TYPE_PLACEABLE, "k35_uthar_ftlckr", lLocker);
 }
 
@@ -104,10 +88,10 @@ void main() {
 
 		int nGlobal = GetGlobalNumber("KOR_FINAL_TEST");
 
-		if (((nGlobal > 3) && (!GetFlag())))
+		if (((nGlobal > 3) && (!GetEncounterState())))
 		{
 			SetGlobalBoolean("KOR_ADD_PARTY", TRUE);
-			SetFlag(TRUE);
+			SetEncounterState(TRUE);
 
 			int nCount;
 			int nNPCID;
@@ -161,14 +145,14 @@ void main() {
 			location lPM1 = GetLocation(oWP_PM1);
 			location lPM2 = GetLocation(oWP_PM2);
 
-			AssignCommand(oPM1, ToggleAI(SW_FLAG_AI_OFF, TRUE));
-			AssignCommand(oPM2, ToggleAI(SW_FLAG_AI_OFF, TRUE));
+			AssignCommand(oPM1, GN_SetSpawnInCondition(SW_FLAG_AI_OFF, TRUE));
+			AssignCommand(oPM2, GN_SetSpawnInCondition(SW_FLAG_AI_OFF, TRUE));
 
 			UT_TeleportPartyMember(oPM1, lPM1);
 			UT_TeleportPartyMember(oPM2, lPM2);
 
-			AssignCommand(oPM1, ToggleAI(SW_FLAG_AI_OFF, FALSE));
-			AssignCommand(oPM2, ToggleAI(SW_FLAG_AI_OFF, FALSE));
+			AssignCommand(oPM1, GN_SetSpawnInCondition(SW_FLAG_AI_OFF, FALSE));
+			AssignCommand(oPM2, GN_SetSpawnInCondition(SW_FLAG_AI_OFF, FALSE));
 		}
 
 		if (((nGlobal == 4) || (nGlobal == 7)))

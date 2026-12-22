@@ -1,16 +1,7 @@
+#include "k_inc_kor35"
+
 // Byte code does not match
 // Likely used a Korriban include that does not exist in the shipped game files.
-
-#include "k_inc_utility"
-#include "k_inc_generic"
-
-void SetTestState(int nValue) {
-	SetGlobalNumber("KOR_SITHTEST", nValue);
-}
-
-void SetSithHostile(int nValue) {
-	SetGlobalNumber("KOR_SITH_HOSTILE", nValue);
-}
 
 void main() {
 

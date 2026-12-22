@@ -1,3 +1,5 @@
+#include "k_inc_debug"
+
 void main() {
 
 	object oPC = GetPartyMemberByIndex(0);
@@ -11,5 +13,6 @@ void main() {
 	AssignCommand(oPC, ActionMoveToObject(oPC_WP, TRUE));
 	ActionMoveToObject(oUthar_WP, TRUE);
 
+	ActionDoCommand(Db_PostString("Arrived", 5, 5, 10.0));
 	ActionResumeConversation();
 }

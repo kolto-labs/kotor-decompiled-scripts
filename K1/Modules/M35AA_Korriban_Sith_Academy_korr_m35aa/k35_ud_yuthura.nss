@@ -1,20 +1,7 @@
+#include "k_inc_kor35"
+
 // Byte code does not match
 // Likely used a Korriban include that does not exist in the shipped game files.
-
-#include "k_inc_utility"
-#include "k_inc_generic"
-
-void SetTestState(int nValue) {
-	SetGlobalNumber("KOR_SITHTEST", nValue);
-}
-
-void SetYuthuraState(int nValue) {
-	SetGlobalNumber("KOR_YUTHURA1", nValue);
-}
-
-int GetSithHostile() {
-	return GetGlobalNumber("KOR_SITH_HOSTILE");
-}
 
 void main() {
 
@@ -48,7 +35,7 @@ void main() {
 		{
 			if (GetSithHostile() == 3 && !GetIsObjectValid(GetObjectByTag("kor35_uthar", 0)))
 				{
-					SetYuthuraState(3);
+					SetYuthuraState1(3);
 					SetTestState(10);
 				}
 				else if (GetSithHostile() == 4)
