@@ -1,4 +1,9 @@
-// Reconstructed from k_oei_spawn_han.ncs using k_oei_spawn.nss as a reference.
+//:: k_oei_spawn
+/*
+    v1.0
+    Default On Spawn In
+*/
+//:: Created By: Anthony Davis
 #include "k_oei_hench_inc"
 //#include "k_inc_generic"
 #include "k_inc_debug"
