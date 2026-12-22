@@ -4,13 +4,12 @@
 
 void main() {
 
+	Db_PostString("Bastila Talk Script Firing v4.0", 5, 5, 4.0);
 	int nBast = GetGlobalNumber("K_SWG_BASTILA");		// Unused
 	int nMap = GetGlobalNumber("K_STAR_MAP");			// Unused
 	object oBastila = GetObjectByTag("Bastila", 0);		// Unused
 	object oPC = GetEnteringObject();					// Unused
-	int int5 = UT_GetTalkedToBooleanFlag(OBJECT_SELF);	// Unused
-
-	Db_PostString("Bastila Talk Script Firing v4.0", 5, 5, 4.0);
+	int bTalkedTo = UT_GetTalkedToBooleanFlag(OBJECT_SELF);	// Unused
 
 	if (EBO_ShouldBastilaStartConversation())
 		{
