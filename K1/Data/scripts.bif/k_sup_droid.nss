@@ -78,7 +78,7 @@ void main()
         effect eStuck;
         if(GetRacialType(oTarget) != RACIAL_TYPE_DROID)
         {
-            eStuck = EffectParalyze();
+            eStuck = EffectCutSceneParalyze();
         }
         else
         {
@@ -130,7 +130,7 @@ void CUSTOM_GravityGen(int nSpell, int nCounter)
         {
             if(!ReflexSave(oTarget, nDC))
             {
-                if(!GetHasSpellEffect(124) && !GetHasSpellEffect(125))
+                if(!GetHasSpellEffect(124, oTarget) && !GetHasSpellEffect(125, oTarget))
                 {
                     ApplyEffectToObject(DURATION_TYPE_TEMPORARY, eSlow, oTarget, 9.0);
                 }

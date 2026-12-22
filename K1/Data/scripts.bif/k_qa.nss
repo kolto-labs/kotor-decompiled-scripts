@@ -90,10 +90,13 @@
 
 #include "k_inc_debug"
 
+void QA_AddPartyMember(int nNPC);
+
 void main()
 {
     object oNPC;
     int nQA = GetRunScriptVar();
+    Db_PostString(IntToString(nQA), 10, 10, 4.0);
     //SHOW VARIABLE STATES
     switch(nQA)
     {
@@ -357,9 +360,7 @@ void main()
             object oPC = GetFirstPC();
             Db_PostString("Starting Bastila Messenger Plot", 10, 10, 7.0);
             SetGlobalBoolean("K_MESS_BASTILA", FALSE);
-            SetGlobalNumber("KOR_DANEL", 1);
-            oNPC = CreateObject(OBJECT_TYPE_CREATURE, "g_malare", GetLocation(oPC));
-            DelayCommand(2.0, AssignCommand(oNPC, ActionStartConversation(oPC)));
+            SetGlobalNumber("K_SWG_HELENA", 1);
         }
         break;
         case 1005:
@@ -370,9 +371,7 @@ void main()
             object oPC = GetFirstPC();
             Db_PostString("Starting Carth Messenger Plot", 10, 10, 7.0);
             SetGlobalBoolean("K_MESS_CARTH", FALSE);
-            SetGlobalNumber("K_SWG_HELENA", 1);
-            oNPC = CreateObject(OBJECT_TYPE_CREATURE, "g_jordo", GetLocation(oPC));
-            DelayCommand(2.0, AssignCommand(oNPC, ActionStartConversation(oPC)));
+            SetGlobalNumber("KOR_DANEL", 1);
         }
         break;
         case 1006:
@@ -383,8 +382,6 @@ void main()
             object oPC = GetFirstPC();
             Db_PostString("Starting Juhani Messenger Plot: Part 1", 10, 10, 7.0);
             SetGlobalNumber("G_JUHANIH_STATE", 7);
-            oNPC = CreateObject(OBJECT_TYPE_CREATURE, "g_xor", GetLocation(oPC));
-            DelayCommand(2.0, AssignCommand(oNPC, ActionStartConversation(oPC)));
         }
         break;
         case 1007:
@@ -396,8 +393,6 @@ void main()
             Db_PostString("Starting Juhani Messenger Plot: Part 2", 10, 10, 7.0);
             SetGlobalNumber("G_JUHANIH_STATE", 7);
             SetGlobalNumber("K_XOR_AMBUSH", 2);
-            oNPC = CreateObject(OBJECT_TYPE_CREATURE, "g_xor", GetLocation(oPC));
-            DelayCommand(2.0, AssignCommand(oNPC, ActionStartConversation(oPC)));
         }
         break;
         case 1008:
@@ -409,8 +404,7 @@ void main()
             Db_PostString("Starting Canderous Messenger Plot: Part 1", 10, 10, 7.0);
             SetGlobalNumber("G_CAND_STATE", 6);
             SetGlobalNumber("G_CAND_PLOT", 0);
-            oNPC = CreateObject(OBJECT_TYPE_CREATURE, "g_jagi", GetLocation(oPC));
-            DelayCommand(2.0, AssignCommand(oNPC, ActionStartConversation(oPC)));
+            SetGlobalBoolean("G_CAND_THING", TRUE);
         }
         break;
         case 1009:
@@ -422,8 +416,6 @@ void main()
             Db_PostString("Starting Canderous Messenger Plot: Part 2", 10, 10, 7.0);
             SetGlobalNumber("G_CAND_STATE", 6);
             SetGlobalNumber("G_CAND_PLOT", 1);
-            oNPC = CreateObject(OBJECT_TYPE_CREATURE, "g_jagi", GetLocation(oPC));
-            DelayCommand(2.0, AssignCommand(oNPC, ActionStartConversation(oPC)));
         }
         break;
         case 1010:
@@ -434,8 +426,6 @@ void main()
             object oPC = GetFirstPC();
             Db_PostString("Starting Mission Messenger Plot", 10, 10, 7.0);
             SetGlobalNumber("Mis_MissionTalk", 5);
-            oNPC = CreateObject(OBJECT_TYPE_CREATURE, "g_lena", GetLocation(oPC));
-            DelayCommand(2.0,  AssignCommand(oNPC, ActionStartConversation(oPC)));
         }
         break;
         case 1011:
@@ -523,7 +513,7 @@ void main()
                 1020: Dark Side Full
                 1021: Set To Neutral
             */
-            AdjustAlignment(GetFirstPC(), ALIGNMENT_LIGHT_SIDE, 100);
+            AdjustAlignment(GetFirstPC(), ALIGNMENT_LIGHT_SIDE, 10);
         }
         break;
         case 1020:
@@ -533,7 +523,7 @@ void main()
                 1020: Dark Side Full
                 1021: Set To Neutral
             */
-            AdjustAlignment(GetFirstPC(), ALIGNMENT_DARK_SIDE, 100);
+            AdjustAlignment(GetFirstPC(), ALIGNMENT_DARK_SIDE, 10);
         }
         break;
         case 1021:
@@ -547,221 +537,371 @@ void main()
         }
         break;
 
+        case 1022:
+        {
+            Db_PostString("All NPCs Added", 10, 10, 4.0);
+            QA_AddPartyMember(NPC_BASTILA);
+            QA_AddPartyMember(NPC_CANDEROUS);
+            QA_AddPartyMember(NPC_CARTH);
+            QA_AddPartyMember(NPC_HK_47);
+            QA_AddPartyMember(NPC_JOLEE);
+            QA_AddPartyMember(NPC_JUHANI);
+            QA_AddPartyMember(NPC_MISSION);
+            QA_AddPartyMember(NPC_T3_M4);
+            QA_AddPartyMember(NPC_ZAALBAR);
+        }
+        break;
+
+        case 1023:
+        {
+            object oSpike = GetItemPossessedBy(GetFirstPC(), "K_COMPUTER_SPIKE");
+            object oPart = GetItemPossessedBy(GetFirstPC(), "K_REPAIR_PART");
+            if (GetIsObjectValid(oSpike))
+            {
+                SetItemStackSize(oSpike, 99);
+            }
+            if (GetIsObjectValid(oPart))
+            {
+                SetItemStackSize(oPart, 99);
+            }
+        }
+        break;
+
+        case 1024:
+        {
+            int nExperience;
+            int nIndex = 0;
+            object oMember;
+            for (nIndex; nIndex <= 2; nIndex++)
+            {
+                oMember = GetPartyMemberByIndex(nIndex);
+                if (GetIsObjectValid(oMember))
+                {
+                    nExperience = 190000 - GetXP(oMember);
+                    GiveXPToCreature(oMember, nExperience);
+                }
+            }
+        }
+        break;
+
+        case 1025:
+        {
+            int nExperience;
+            int nIndex = 0;
+            object oMember;
+            for (nIndex; nIndex <= 2; nIndex++)
+            {
+                oMember = GetPartyMemberByIndex(nIndex);
+                if (GetIsObjectValid(oMember))
+                {
+                    nExperience = 450000 - GetXP(oMember);
+                    if (nExperience > 0)
+                    {
+                        GiveXPToCreature(oMember, nExperience);
+                    }
+                }
+            }
+        }
+        break;
+
         case 100:
         {
             Db_PostString("Play Movie: 01A", 10, 10, 7.0);
-            DelayCommand(2.0, PlayMovie("01A"));
+            PlayMovie("01A");
         }
+        break;
         case 101:
         {
             Db_PostString("Play Movie: 01C", 10, 10, 7.0);
-            DelayCommand(2.0, PlayMovie("01C"));
+            PlayMovie("01C");
         }
+        break;
         case 102:
         {
             Db_PostString("Play Movie: 01G ", 10, 10, 7.0);
-            DelayCommand(2.0, PlayMovie("01G"));
+            PlayMovie("01G");
         }
+        break;
         case 103:
         {
             Db_PostString("Play Movie: 02", 10, 10, 7.0);
-            DelayCommand(2.0, PlayMovie("02"));
+            PlayMovie("02");
         }
+        break;
         case 104:
         {
             Db_PostString("Play Movie: 03", 10, 10, 7.0);
-            DelayCommand(2.0, PlayMovie("03"));
+            PlayMovie("03");
         }
+        break;
         case 105:
         {
             Db_PostString("Play Movie: 05", 10, 10, 7.0);
-            DelayCommand(2.0, PlayMovie("05"));
+            PlayMovie("05");
         }
+        break;
         case 106:
         {
             Db_PostString("Play Movie: 5_1C", 10, 10, 7.0);
-            DelayCommand(2.0, PlayMovie("5_1C"));
+            PlayMovie("5_1C");
         }
+        break;
         case 107:
         {
             Db_PostString("Play Movie: 05_2A", 10, 10, 7.0);
-            DelayCommand(2.0, PlayMovie("05_2A"));
+            PlayMovie("05_2A");
         }
+        break;
         case 108:
         {
             Db_PostString("Play Movie: 05_2C", 10, 10, 7.0);
-            DelayCommand(2.0, PlayMovie("05_2C"));
+            PlayMovie("05_2C");
         }
+        break;
         case 109:
         {
             Db_PostString("Play Movie: 05_3A", 10, 10, 7.0);
-            DelayCommand(2.0, PlayMovie("05_3A"));
+            PlayMovie("05_3A");
         }
+        break;
         case 110:
         {
             Db_PostString("Play Movie: 05_3C", 10, 10, 7.0);
-            DelayCommand(2.0, PlayMovie("05_3C"));
+            PlayMovie("05_3C");
         }
+        break;
         case 111:
         {
             Db_PostString("Play Movie: 05_4A", 10, 10, 7.0);
-            DelayCommand(2.0, PlayMovie("05_4A"));
+            PlayMovie("05_4A");
         }
+        break;
         case 112:
         {
             Db_PostString("Play Movie: 05_4C", 10, 10, 7.0);
-            DelayCommand(2.0, PlayMovie("05_4C"));
+            PlayMovie("05_4C");
         }
+        break;
         case 113:
         {
             Db_PostString("Play Movie: 05_5A", 10, 10, 7.0);
-            DelayCommand(2.0, PlayMovie("05_5A"));
+            PlayMovie("05_5A");
         }
+        break;
         case 114:
         {
             Db_PostString("Play Movie: 05_5C", 10, 10, 7.0);
-            DelayCommand(2.0, PlayMovie("05_5C"));
+            PlayMovie("05_5C");
         }
+        break;
 
         case 115:
         {
             Db_PostString("Play Movie: 05_7A", 10, 10, 7.0);
-            DelayCommand(2.0, PlayMovie("05_7A"));
+            PlayMovie("05_7A");
         }
+        break;
         case 116:
         {
             Db_PostString("Play Movie: 05_7C", 10, 10, 7.0);
-            DelayCommand(2.0, PlayMovie("05_7C"));
+            PlayMovie("05_7C");
         }
+        break;
         case 117:
         {
             Db_PostString("Play Movie: 05_8A", 10, 10, 7.0);
-            DelayCommand(2.0, PlayMovie("05_8A"));
+            PlayMovie("05_8A");
         }
+        break;
         case 118:
         {
             Db_PostString("Play Movie: 05_9", 10, 10, 7.0);
-            DelayCommand(2.0, PlayMovie("05_9"));
+            PlayMovie("05_9");
         }
+        break;
         case 119:
         {
             Db_PostString("Play Movie: 07_1", 10, 10, 7.0);
-            DelayCommand(2.0, PlayMovie("07_1"));
+            PlayMovie("07_1");
         }
+        break;
         case 120:
         {
             Db_PostString("Play Movie: 07_2", 10, 10, 7.0);
-            DelayCommand(2.0, PlayMovie("07_2"));
+            PlayMovie("07_2");
         }
+        break;
         case 121:
         {
             Db_PostString("Play Movie: 07_3", 10, 10, 7.0);
-            DelayCommand(2.0, PlayMovie("07_3"));
+            PlayMovie("07_3");
         }
+        break;
         case 122:
         {
             Db_PostString("Play Movie: 07_4", 10, 10, 7.0);
-            DelayCommand(2.0, PlayMovie("07_4"));
+            PlayMovie("07_4");
         }
+        break;
         case 123:
         {
             Db_PostString("Play Movie: 08", 10, 10, 7.0);
-            DelayCommand(2.0, PlayMovie("08"));
+            PlayMovie("08");
         }
+        break;
         case 124:
         {
             Db_PostString("Play Movie: 09", 10, 10, 7.0);
-            DelayCommand(2.0, PlayMovie("09"));
+            PlayMovie("09");
         }
+        break;
         case 125:
         {
             Db_PostString("Play Movie: 17", 10, 10, 7.0);
-            DelayCommand(2.0, PlayMovie("17"));
+            PlayMovie("17");
         }
+        break;
         case 126:
         {
             Db_PostString("Play Movie: 17A", 10, 10, 7.0);
-            DelayCommand(2.0, PlayMovie("17A"));
+            PlayMovie("17A");
         }
+        break;
         case 127:
         {
             Db_PostString("Play Movie: 22A", 10, 10, 7.0);
-            DelayCommand(2.0, PlayMovie("22A"));
+            PlayMovie("22A");
         }
+        break;
         case 128:
         {
             Db_PostString("Play Movie: 22B", 10, 10, 7.0);
-            DelayCommand(2.0, PlayMovie("22B"));
+            PlayMovie("22B");
         }
+        break;
         case 129:
         {
             Db_PostString("Play Movie: 23A", 10, 10, 7.0);
-            DelayCommand(2.0, PlayMovie("23A"));
+            PlayMovie("23A");
         }
+        break;
         case 130:
         {
             Db_PostString("Play Movie: 23B", 10, 10, 7.0);
-            DelayCommand(2.0, PlayMovie("23B"));
+            PlayMovie("23B");
         }
+        break;
         case 131:
         {
             Db_PostString("Play Movie: 26A", 10, 10, 7.0);
-            DelayCommand(2.0, PlayMovie("26A"));
+            PlayMovie("26A");
         }
+        break;
         case 132:
         {
             Db_PostString("Play Movie: 26B", 10, 10, 7.0);
-            DelayCommand(2.0, PlayMovie("26B"));
+            PlayMovie("26B");
         }
+        break;
         case 133:
         {
             Db_PostString("Play Movie: 31A", 10, 10, 7.0);
-            DelayCommand(2.0, PlayMovie("31A"));
+            PlayMovie("31A");
         }
+        break;
         case 134:
         {
             Db_PostString("Play Movie: 33", 10, 10, 7.0);
-            DelayCommand(2.0, PlayMovie("33"));
+            PlayMovie("33");
         }
+        break;
         case 135:
         {
             Db_PostString("Play Movie: 43", 10, 10, 7.0);
-            DelayCommand(2.0, PlayMovie("43"));
+            PlayMovie("43");
         }
+        break;
         case 136:
         {
             Db_PostString("Play Movie: 50", 10, 10, 7.0);
-            DelayCommand(2.0, PlayMovie("50"));
+            PlayMovie("50");
         }
+        break;
         case 137:
         {
             Db_PostString("Play Movie: 51", 10, 10, 7.0);
-            DelayCommand(2.0, PlayMovie("51"));
+            PlayMovie("51");
         }
+        break;
         case 138:
         {
             Db_PostString("Play Movie: 54", 10, 10, 7.0);
-            DelayCommand(2.0, PlayMovie("54"));
+            PlayMovie("54");
         }
+        break;
         case 139:
         {
             Db_PostString("Play Movie: 54B", 10, 10, 7.0);
-            DelayCommand(2.0, PlayMovie(""));
+            PlayMovie("");
         }
+        break;
         case 140:
         {
             Db_PostString("Play Movie: 55", 10, 10, 7.0);
-            DelayCommand(2.0, PlayMovie("55"));
+            PlayMovie("55");
         }
+        break;
         case 141:
         {
             Db_PostString("Play Movie: 56", 10, 10, 7.0);
-            DelayCommand(2.0, PlayMovie("56"));
+            PlayMovie("56");
         }
+        break;
         case 142:
         {
             Db_PostString("Play Movie: 56B", 10, 10, 7.0);
-            DelayCommand(2.0, PlayMovie("56B"));
+            PlayMovie("56B");
         }
+        break;
    }
+}
+
+void QA_AddPartyMember(int nNPC)
+{
+    if (nNPC == NPC_BASTILA)
+    {
+        AddAvailableNPCByTemplate(NPC_BASTILA, "p_bastilla");
+    }
+    else if (nNPC == NPC_CANDEROUS)
+    {
+        AddAvailableNPCByTemplate(NPC_CANDEROUS, "p_cand");
+    }
+    else if (nNPC == NPC_CARTH)
+    {
+        AddAvailableNPCByTemplate(NPC_CARTH, "p_carth");
+    }
+    else if (nNPC == NPC_HK_47)
+    {
+        AddAvailableNPCByTemplate(NPC_HK_47, "p_hk47");
+    }
+    else if (nNPC == NPC_JOLEE)
+    {
+        AddAvailableNPCByTemplate(NPC_JOLEE, "p_jolee");
+    }
+    else if (nNPC == NPC_JUHANI)
+    {
+        AddAvailableNPCByTemplate(NPC_JUHANI, "p_juhani");
+    }
+    else if (nNPC == NPC_MISSION)
+    {
+        AddAvailableNPCByTemplate(NPC_MISSION, "p_mission");
+    }
+    else if (nNPC == NPC_T3_M4)
+    {
+        AddAvailableNPCByTemplate(NPC_T3_M4, "p_t3m4");
+    }
+    else if (nNPC == NPC_ZAALBAR)
+    {
+        AddAvailableNPCByTemplate(NPC_ZAALBAR, "p_zaalbar");
+    }
 }
