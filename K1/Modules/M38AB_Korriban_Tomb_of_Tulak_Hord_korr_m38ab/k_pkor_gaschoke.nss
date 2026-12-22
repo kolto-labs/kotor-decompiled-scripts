@@ -3,7 +3,6 @@ void main() {
 	object oPM0 = GetPartyMemberByIndex(0);
 	object oPM1 = GetPartyMemberByIndex(1);
 	object oPM2 = GetPartyMemberByIndex(2);
-	effect eVFX = EffectVisualEffect(VFX_PRO_DROID_DISABLE);
 
 	ActionPauseConversation();
 
@@ -22,6 +21,7 @@ void main() {
 				}
 			else
 				{
+					effect eVFX = EffectVisualEffect(VFX_PRO_DROID_DISABLE);
 					ApplyEffectToObject(DURATION_TYPE_INSTANT, eVFX, oPM1, 1.0);
 				}
 		}
@@ -35,6 +35,7 @@ void main() {
 				}
 			else
 				{
+					effect eVFX = EffectVisualEffect(VFX_PRO_DROID_DISABLE);
 					ApplyEffectToObject(DURATION_TYPE_INSTANT, eVFX, oPM2, 1.0);
 				}
 		}

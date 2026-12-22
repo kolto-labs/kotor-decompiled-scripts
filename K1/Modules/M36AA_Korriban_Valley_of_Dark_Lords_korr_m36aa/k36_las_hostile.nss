@@ -1,12 +1,12 @@
-#include "k_inc_generic"
+#include "k_inc_gen_early"
 #include "k_inc_debug"
 
 void main() {
 
+	ChangeToStandardFaction(OBJECT_SELF, STANDARD_FACTION_HOSTILE_1);
+
 	object oSaber = GetItemPossessedBy(OBJECT_SELF, "g_w_lghtsbr01");
 	object oPC = GetPartyMemberByIndex(0);
-
-	ChangeToStandardFaction(OBJECT_SELF, STANDARD_FACTION_HOSTILE_1);
 
 	if (GetIsObjectValid(oSaber))
 		{

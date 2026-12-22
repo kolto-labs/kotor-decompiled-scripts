@@ -7,14 +7,16 @@ void AIToggle(int nIndex, int nState) {
 void main() {
 
 	object oArea = GetArea(OBJECT_SELF);
+	MusicBackgroundStop(oArea);
+	DelayCommand(0.1, MusicBattlePlay(oArea));
+
+	effect eVFX = EffectVisualEffect(VFX_FNF_GRENADE_PLASMA);
 	object oTherObel = GetObjectByTag("kor37_therangen", 0);
+	location lTherObel = GetLocation(oTherObel);
 	object oPM0 = GetPartyMemberByIndex(0);
 	object oPM1 = GetPartyMemberByIndex(1);
 	object oPM2 = GetPartyMemberByIndex(2);
 	object oPartyWP = GetObjectByTag("k37_way_player1", 0);
-
-	MusicBackgroundStop(oArea);
-	DelayCommand(0.1, MusicBattlePlay(oArea));
 
 	SetPlotFlag(oTherObel, FALSE);
 

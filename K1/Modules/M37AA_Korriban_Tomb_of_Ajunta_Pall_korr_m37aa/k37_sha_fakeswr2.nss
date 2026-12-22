@@ -1,11 +1,4 @@
-void SoundPlay() {
-	object oSnd = GetObjectByTag("k37_snd_unsheath", 0);
-	SoundObjectPlay(oSnd);
-}
-
-void SetSwordState(int nState) {
-	SetGlobalNumber("KOR_SHAARDAN_SWORD", nState);
-}
+#include "k_inc_kor37"
 
 void main() {
 
@@ -20,14 +13,14 @@ void main() {
 		{
 			DestroyObject(oSword_PC);
 		}
-		else if (GetIsObjectValid(oSword_PM1))
-			{
-				DestroyObject(oSword_PM1);
-			}
-			else if (GetIsObjectValid(oSword_PM2))
-				{
-					DestroyObject(oSword_PM2);
-				}
+	if (GetIsObjectValid(oSword_PM1))
+		{
+			DestroyObject(oSword_PM1);
+		}
+	if (GetIsObjectValid(oSword_PM2))
+		{
+			DestroyObject(oSword_PM2);
+		}
 
 	SetSwordState(2);
 
