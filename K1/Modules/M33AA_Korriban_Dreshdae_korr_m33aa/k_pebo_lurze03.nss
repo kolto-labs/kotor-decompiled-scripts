@@ -1,3 +1,5 @@
+#include "k_inc_utility"
+
 void GoToExit() {
 	
 	object oWP_5th = GetObjectByTag("k33a_way_lurze", 0);

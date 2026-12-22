@@ -2,6 +2,7 @@
 // Likely used a Korriban include that does not exist in the shipped game files. 
 
 #include "k_inc_utility"
+#include "k_inc_generic"
  
  void SetTriggered(int nState) {
  	UT_SetPlotBooleanFlag(OBJECT_SELF, SW_PLOT_BOOLEAN_01, nState);
