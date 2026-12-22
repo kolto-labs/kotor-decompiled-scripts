@@ -163,11 +163,11 @@
  	string stringGLOB_1 = GetStringByStrRef(32289);
  	string stringGLOB_2 = "man27_visstm0";
  	string stringGLOB_3 = "man26_repdip";
- 
+
  // Prototypes
  void sub2(object objectParam1, int intParam2, int intParam3);
  void sub1(int intParam1, object objectParam2);
- 
+
  void sub2(object objectParam1, int intParam2, int intParam3) {
  	int nLevel = GetHitDice(GetFirstPC());
  	if ((intParam3 == 1)) {
@@ -191,7 +191,7 @@
  		}
  	}
  }
- 
+
  void sub1(int intParam1, object objectParam2) {
  	int int1 = 0;
  	object object1 = GetObjectByTag((stringGLOB_2 + GetStringRight(GetTag(objectParam2), 1)), int1);
@@ -207,7 +207,7 @@
  	}
  	sub2(objectParam2, intGLOB_121, intParam1);
  }
- 
+
  void main() {
  	SetGlobalBoolean("MAN_STEAM_OFF", 1);
  	SetGlobalBoolean("MAN_ST", 1);

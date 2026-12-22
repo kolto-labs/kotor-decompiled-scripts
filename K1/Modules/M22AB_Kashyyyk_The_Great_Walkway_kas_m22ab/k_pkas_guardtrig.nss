@@ -3,9 +3,9 @@
 #include "k_inc_kas"
 
 void main() {
-	
+
 	object oEntering = GetEnteringObject();
-	
+
 	if (IsObjectPartyMember(oEntering) == TRUE)
 		{
 			if (GetChuundarTalkGlobal() == TRUE)

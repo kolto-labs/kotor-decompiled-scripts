@@ -154,10 +154,10 @@
  	int intGLOB_150 = 2329;
  	int intGLOB_151 = 2251;
  	string stringGLOB_1 = GetStringByStrRef(32289);
- 
+
  // Prototypes
  void sub1(object objectParam1, int intParam2);
- 
+
  void sub1(object objectParam1, int intParam2) {
  	if (GetIsObjectValid(objectParam1)) {
  		if (((intParam2 == 1) || (intParam2 == 0))) {
@@ -165,7 +165,7 @@
  		}
  	}
  }
- 
+
  void main() {
  	object oPC = GetFirstPC();
  	object oTat17_race_wp_02 = GetWaypointByTag("tat17_race_wp_02");

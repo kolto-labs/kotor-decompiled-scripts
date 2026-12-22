@@ -1,7 +1,7 @@
 #include "k_inc_lev"
 
 void JailBreakerSpawn() {
-	
+
 	location lPC = GetLocation(GetFirstPC());
 	object oJailBreaker;
 	int nGlobal = GetGlobalNumber("Lev_Escape");
@@ -10,16 +10,16 @@ void JailBreakerSpawn() {
 	object oSlotHandR = GetObjectByTag("lev40_rhandslot", 0);
 	object oSlotHandL = GetObjectByTag("lev40_lhandslot", 0);
 	object oInvItem;
-	
+
 	GiveItem(GetItemInSlot(INVENTORY_SLOT_HEAD, GetFirstPC()), oSlotHead);
 	GiveItem(GetItemInSlot(INVENTORY_SLOT_BODY, GetFirstPC()), oSlotBody);
 	GiveItem(GetItemInSlot(INVENTORY_SLOT_RIGHTWEAPON, GetFirstPC()), oSlotHandR);
 	GiveItem(GetItemInSlot(INVENTORY_SLOT_LEFTWEAPON, GetFirstPC()), oSlotHandL);
-	
+
 	SwitchPlayerCharacter(NPC_PLAYER);
-	
+
 	AssignCommand(GetFirstPC(), ActionJumpToObject(GetObjectByTag("lev40_wppcesc", 0), 0));
-	
+
 	switch (nGlobal)
 		{
 			case 1:
@@ -41,9 +41,9 @@ void JailBreakerSpawn() {
 				oJailBreaker = CreateObject(OBJECT_TYPE_CREATURE, "p_hk47", lPC);
 				break;
 		}
-	
+
 	oInvItem = GetFirstItemInInventory(oSlotHead);
-	
+
 	if (GetIsObjectValid(oInvItem))
 		{
 			GiveItem(oInvItem, oJailBreaker);
@@ -53,9 +53,9 @@ void JailBreakerSpawn() {
 			{
 				AssignCommand(oJailBreaker, ActionDoCommand(ActionUnequipItem(GetItemInSlot(INVENTORY_SLOT_HEAD, oJailBreaker), FALSE)));
 			}
-	
+
 	oInvItem = GetFirstItemInInventory(oSlotBody);
-	
+
 	if (GetIsObjectValid(oInvItem))
 		{
 			GiveItem(oInvItem, oJailBreaker);
@@ -65,9 +65,9 @@ void JailBreakerSpawn() {
 			{
 				AssignCommand(oJailBreaker, ActionDoCommand(ActionUnequipItem(GetItemInSlot(INVENTORY_SLOT_BODY, oJailBreaker), FALSE)));
 			}
-	
+
 	oInvItem = GetFirstItemInInventory(oSlotHandR);
-	
+
 	if (GetIsObjectValid(oInvItem))
 		{
 			GiveItem(oInvItem, oJailBreaker);
@@ -77,9 +77,9 @@ void JailBreakerSpawn() {
 			{
 				AssignCommand(oJailBreaker, ActionDoCommand(ActionUnequipItem(GetItemInSlot(INVENTORY_SLOT_RIGHTWEAPON, oJailBreaker), FALSE)));
 			}
-	
+
 	oInvItem = GetFirstItemInInventory(oSlotHandL);
-	
+
 	if (GetIsObjectValid(oInvItem))
 		{
 			GiveItem(oInvItem, oJailBreaker);
@@ -92,27 +92,27 @@ void JailBreakerSpawn() {
 }
 
 void main() {
-	
+
 	object oPtyJnk = GetObjectByTag("lev40_partyjunk", 0);
 	object oPtyZone = GetObjectByTag("lev40_partyarea", 0);
 	object oNPC;
 	int nCnt;
-	
+
 	JailBreakerSpawn();
-	
+
 	nCnt = 0;
 	oNPC = GetFirstInPersistentObject(oPtyZone, OBJECT_TYPE_CREATURE, PERSISTENT_ZONE_ACTIVE);
-	
+
 	while (GetIsObjectValid(oNPC))
 		{
 			Db_PostString(("STRIPPING - " + GetTag(oNPC)), 5, (5 + nCnt), 5.0);
 			LEV_StripCharacter(oNPC, oPtyJnk);
-			
+
 			oNPC = GetNextInPersistentObject(oPtyZone, OBJECT_TYPE_CREATURE, PERSISTENT_ZONE_ACTIVE);
-			
+
 			nCnt++;
 		}
-	
+
 	ActionPauseConversation();
 	ActionWait(3.0);
 	ActionResumeConversation();

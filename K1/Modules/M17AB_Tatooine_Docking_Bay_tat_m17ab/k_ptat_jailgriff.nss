@@ -154,14 +154,14 @@
  	int intGLOB_150 = 2470;
  	int intGLOB_151 = 2350;
  	string stringGLOB_1 = GetStringByStrRef(32289);
- 
+
  // Prototypes
  int sub1();
- 
+
  int sub1() {
  	return GetGlobalNumber("tat_GriffCaptive");
  }
- 
+
  int StartingConditional() {
  	object oSpeaker = GetPCSpeaker();
  	object oTat18_tuskanfac = GetObjectByTag("tat18_tuskanfac", 0);

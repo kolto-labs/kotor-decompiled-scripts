@@ -154,10 +154,10 @@
  	int intGLOB_150 = 2470;
  	int intGLOB_151 = 2350;
  	string stringGLOB_1 = GetStringByStrRef(32289);
- 
+
  // Prototypes
  int sub1(object objectParam1);
- 
+
  int sub1(object objectParam1) {
  	int nLocalBool;
  	if (GetIsObjectValid(objectParam1)) {
@@ -168,7 +168,7 @@
  	}
  	return 0;
  }
- 
+
  int StartingConditional() {
  	if ((sub1(OBJECT_SELF) == 1)) {
  		return 1;

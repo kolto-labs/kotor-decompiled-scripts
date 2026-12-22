@@ -1,7 +1,7 @@
 #include "k_inc_generic"
 
 void main() {
-	
+
 	GN_SetSpawnInCondition(SW_FLAG_EVENT_ON_ATTACKED, TRUE);
 	GN_SetSpawnInCondition(SW_FLAG_EVENT_ON_DAMAGED, TRUE);
 	GN_SetSpawnInCondition(SW_FLAG_EVENT_ON_COMBAT_ROUND_END, TRUE);

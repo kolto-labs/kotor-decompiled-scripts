@@ -165,12 +165,12 @@
  	string stringGLOB_5 = "g_w_lghtsbr03";
  	string stringGLOB_6 = "g_w_lghtsbr04";
  	string stringGLOB_7 = "dan_wanderhound";
- 
+
  // Prototypes
  void sub3(object objectParam1, int intParam2, int intParam3);
  int sub2(object objectParam1, int intParam2);
  int sub1();
- 
+
  void sub3(object objectParam1, int intParam2, int intParam3) {
  	int nLevel = GetHitDice(GetFirstPC());
  	if ((intParam3 == 1)) {
@@ -194,7 +194,7 @@
  		}
  	}
  }
- 
+
  int sub2(object objectParam1, int intParam2) {
  	int nLocalBool;
  	if ((((intParam2 >= 0) && (intParam2 <= 19)) && GetIsObjectValid(objectParam1))) {
@@ -205,7 +205,7 @@
  	}
  	return 0;
  }
- 
+
  int sub1() {
  	int int1;
  	if ((sub2(OBJECT_SELF, intGLOB_118) == 0)) {
@@ -214,7 +214,7 @@
  	}
  	return int1;
  }
- 
+
  void main() {
  	object oNearestDan16_rahasia = GetNearestObjectByTag("dan16_rahasia", OBJECT_SELF, 1);
  	if (sub1()) {

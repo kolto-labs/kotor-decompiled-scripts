@@ -3,9 +3,9 @@
 #include "k_inc_utility"
 
 void main() {
-	
+
 	object oEntering = GetEnteringObject();
-	
+
 	if (GetIsPC(oEntering) && GetGender(GetFirstPC()) == GENDER_FEMALE && !UT_GetTalkedToBooleanFlag(OBJECT_SELF))
 		{
 			UT_SetTalkedToBooleanFlag(OBJECT_SELF, TRUE);

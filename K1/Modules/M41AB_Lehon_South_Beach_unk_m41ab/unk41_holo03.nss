@@ -1,12 +1,12 @@
 void main() {
-	
+
 	AssignCommand(GetObjectByTag("unk41_pillar1", 0), ClearAllEffects());
 	AssignCommand(GetObjectByTag("unk41_pillar2", 0), ClearAllEffects());
 	AssignCommand(GetObjectByTag("unk41_pillar3", 0), ClearAllEffects());
 	AssignCommand(GetObjectByTag("unk41_pillar4", 0), ClearAllEffects());
 	AssignCommand(GetObjectByTag("unk41_pillar5", 0), ClearAllEffects());
 	AssignCommand(GetObjectByTag("unk41_pillar6", 0), ClearAllEffects());
-	
+
 	DestroyObject(GetObjectByTag("blowtrig1", 0));
 	DestroyObject(GetObjectByTag("blowtrig2", 0));
 	DestroyObject(GetObjectByTag("blowtrig3", 0));

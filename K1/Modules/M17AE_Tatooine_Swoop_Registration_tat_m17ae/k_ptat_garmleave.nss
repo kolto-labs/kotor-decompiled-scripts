@@ -154,7 +154,7 @@
  	int intGLOB_150 = 2329;
  	int intGLOB_151 = 2251;
  	string stringGLOB_1 = GetStringByStrRef(32289);
- 
+
  void main() {
  	DestroyObject(OBJECT_SELF, 0.0, 0, 0.0);
  }

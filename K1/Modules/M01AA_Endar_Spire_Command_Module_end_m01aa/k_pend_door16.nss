@@ -191,7 +191,7 @@
  	int intGLOB_175 = 31;
  	string stringGLOB_13 = "end_locker01";
  	string stringGLOB_14 = "g_i_belt010";
- 
+
  // Prototypes
  void sub6(int intParam1);
  object sub5();
@@ -199,19 +199,19 @@
  void sub3(object objectParam1, int intParam2, int intParam3);
  int sub2(object objectParam1, int intParam2);
  int sub1();
- 
+
  void sub6(int intParam1) {
  	SetGlobalNumber("END_TRASK_DLG", intParam1);
  }
- 
+
  object sub5() {
  	return GetObjectByTag(stringGLOB_1, 0);
  }
- 
+
  void sub4(int intParam1) {
  	sub3(sub5(), intGLOB_3, intParam1);
  }
- 
+
  void sub3(object objectParam1, int intParam2, int intParam3) {
  	int nLevel = GetHitDice(GetFirstPC());
  	if ((intParam3 == 1)) {
@@ -235,7 +235,7 @@
  		}
  	}
  }
- 
+
  int sub2(object objectParam1, int intParam2) {
  	int nLocalBool;
  	if ((((intParam2 >= 0) && (intParam2 <= 19)) && GetIsObjectValid(objectParam1))) {
@@ -246,7 +246,7 @@
  	}
  	return 0;
  }
- 
+
  int sub1() {
  	int int1;
  	if ((sub2(OBJECT_SELF, intGLOB_10) == 0)) {
@@ -255,7 +255,7 @@
  	}
  	return int1;
  }
- 
+
  void main() {
  	if (sub1()) {
  		sub4(0);

@@ -154,7 +154,7 @@
  	int intGLOB_150 = 2470;
  	int intGLOB_151 = 2350;
  	string stringGLOB_1 = GetStringByStrRef(32289);
- 
+
  void main() {
  	object oPC = GetFirstPC();
  	object object3 = GetItemPossessedBy(OBJECT_SELF, "g_i_pazdeck");

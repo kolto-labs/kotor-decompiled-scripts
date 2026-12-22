@@ -28,13 +28,13 @@
  	int intGLOB_25 = (-2);
  	int intGLOB_26 = (-1);
  	int intGLOB_27 = 0;
- 
+
  // Prototypes
  void sub4();
  void sub3(string stringParam1, string stringParam2, object objectParam3);
  void sub2(object objectParam1, int intParam2);
  int sub1(object objectParam1);
- 
+
  void sub4() {
  	int int1 = 0;
  	object oNPC = GetPartyMemberByIndex(int1);
@@ -47,7 +47,7 @@
  		oNPC = GetPartyMemberByIndex(int1);
  	}
  }
- 
+
  void sub3(string stringParam1, string stringParam2, object objectParam3) {
  	object object1 = GetObjectByTag(stringParam1, 0);
  	object oPC = GetFirstPC();
@@ -82,7 +82,7 @@
  		}
  	}
  }
- 
+
  void sub2(object objectParam1, int intParam2) {
  	if (GetIsObjectValid(objectParam1)) {
  		if (((intParam2 == 1) || (intParam2 == 0))) {
@@ -90,7 +90,7 @@
  		}
  	}
  }
- 
+
  int sub1(object objectParam1) {
  	int nLocalBool;
  	if (GetIsObjectValid(objectParam1)) {
@@ -101,7 +101,7 @@
  	}
  	return 0;
  }
- 
+
  void main() {
  	object oEntering = GetEnteringObject();
  	if ((GetIsPC(oEntering) && (!sub1(OBJECT_SELF)))) {

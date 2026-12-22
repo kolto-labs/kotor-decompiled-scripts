@@ -3,9 +3,9 @@
 #include "k_inc_tar"
 
 void main() {
-	
+
 	int nUser = GetUserDefinedEventNumber();
-	
+
 	switch (nUser)
 		{
 			case 2000:
@@ -25,9 +25,9 @@ void main() {
 							{
 								int nPty;
 								object oPM;
-								
+
 								Db_PostString("CANDEROUS TALK", 5, 5, 5.0);
-								
+
 								ClearAllActions();
 								SurrenderToEnemies();
 								AssignCommand(GetObjectByTag("daviktroop041", 0), ClearAllActions());
@@ -36,19 +36,19 @@ void main() {
 								AssignCommand(GetObjectByTag("daviktroop042", 0), SurrenderToEnemies());
 								AssignCommand(GetObjectByTag("daviktroop043", 0), ClearAllActions());
 								AssignCommand(GetObjectByTag("daviktroop043", 0), SurrenderToEnemies());
-								
+
 								nPty = 0;
-								
+
 								while (nPty < GetPartyMemberCount())
 									{
 										oPM = GetPartyMemberByIndex(nPty);
-										
+
 										AssignCommand(oPM, ClearAllActions());
 										CancelCombat(oPM);
-										
+
 										nPty++;
 									}
-								
+
 								if (GetDistanceBetween(OBJECT_SELF, GetPartyMemberByIndex(0)) < 15.0)
 									{
 										NoClicksFor(3.3);
@@ -60,41 +60,41 @@ void main() {
 										}
 							}
 			break;
-			
+
 			case 3000:
 				ClearAllActions();
-				
+
 				TAR_MarkForCleanup(OBJECT_SELF);
-				
+
 				DelayCommand(24.0, DestroyObject(OBJECT_SELF));
-				
+
 				ChangeToStandardFaction(OBJECT_SELF, STANDARD_FACTION_NEUTRAL);
-				
+
 					{
 						object oCand = GetObjectByTag("canderous043", 0);
 						object oCanMook041 = GetObjectByTag("daviktroop041", 0);
 						object oCanMook042 = GetObjectByTag("daviktroop042", 0);
 						object oCanMook043 = GetObjectByTag("daviktroop043", 0);
-					
+
 						if (OBJECT_SELF == oCanMook041)
 							{
 								ActionWait(1.0);
 							}
-						
+
 						if (OBJECT_SELF == oCanMook042)
 							{
 								ActionWait(2.0);
 							}
-						
+
 						if (OBJECT_SELF == oCanMook043)
 							{
 								ActionWait(3.0);
 							}
-						
+
 						TAR_PlotMoveObject(GetObjectByTag("tar04_swcanext", 0), FALSE);
 					}
 			break;
-			
+
 			case 4000:
 				ClearAllActions();
 				ActionResumeConversation();

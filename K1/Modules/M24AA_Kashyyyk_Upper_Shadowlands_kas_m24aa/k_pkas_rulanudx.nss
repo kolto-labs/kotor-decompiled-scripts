@@ -2,11 +2,11 @@
 
 #include "k_inc_utility"
  #include "k_inc_generic"
- 
+
  void CreateNPC(int nType, string sResRef, location lLocation) {
  	object oSpwn = CreateObject(nType, sResRef, lLocation);
  }
- 
+
  void PushParty(object oTarget) {
  	object oPC = GetPartyMemberByIndex(0);
  	object oPM1 = GetPartyMemberByIndex(1);
@@ -25,23 +25,23 @@
  		}
  	CancelCombat(oTarget);
  }
- 
+
  void main() {
- 	
+
  	int nUser = GetUserDefinedEventNumber();
  	location lSelf = GetLocation(OBJECT_SELF);
- 
+
  	if (nUser == 1001) // HEARTBEAT
  		{
- 
+
  		}
  	else if (nUser == 1002) // PERCEIVE
  		{
- 
+
  		}
  	else if (nUser == 1003) // END OF COMBAT
  		{
- 
+
  		}
  	else if (nUser == 1004) // ON DIALOGUE
  		{
@@ -50,13 +50,13 @@
  		}
  	else if (nUser == 1005) // ATTACKED
  		{
- 
+
  		}
  	else if (nUser == 1006) // DAMAGED
  		{
  			int nHP = GetMaxHitPoints(OBJECT_SELF) / 2;
  			object oInvis = GetObjectByTag("invis_ter_conv", 0);
- 			
+
  			if (GetCurrentHitPoints(OBJECT_SELF) <= nHP && GetGlobalNumber("k_Rulan_morph") == 2)
  				{
  					SetGlobalNumber("k_Rulan_morph", 3);
@@ -104,15 +104,15 @@
  		}
  	else if (nUser == 1008) // DISTURBED
  		{
- 
+
  		}
  	else if (nUser == 1009) // BLOCKED
  		{
- 
+
  		}
  	else if (nUser == 1010) // SPELL CAST AT
  		{
- 
+
  		}
  	else if (nUser == HOSTILE_RETREAT)
  		{

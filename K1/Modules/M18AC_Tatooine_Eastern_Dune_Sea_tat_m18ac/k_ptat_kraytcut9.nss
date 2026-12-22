@@ -154,17 +154,17 @@
  	int intGLOB_150 = 2470;
  	int intGLOB_151 = 2350;
  	string stringGLOB_1 = GetStringByStrRef(32289);
- 
+
  // Prototypes
  void sub1(int intParam1);
- 
+
  void sub1(int intParam1) {
  	if (((intParam1 == 1) || (intParam1 == 0))) {
  		SetGlobalBoolean("tat_KraytDead", intParam1);
  	}
  	return;
  }
- 
+
  void main() {
  	object oPC = GetFirstPC();
  	object oTat18_kraytdrag = GetObjectByTag("tat18_kraytdrag", 0);

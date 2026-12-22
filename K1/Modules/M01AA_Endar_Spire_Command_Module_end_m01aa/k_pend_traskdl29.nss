@@ -1,7 +1,7 @@
 #include "k_inc_end"
 
 void main() {
-	
+
 	if (IsAvailableCreature(NPC_BASTILA) == FALSE)
 		{
 			AddAvailableNPCByTemplate(NPC_BASTILA, "end_trask");

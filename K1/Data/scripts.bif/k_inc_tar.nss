@@ -132,7 +132,7 @@ void TAR_WalkWaypoints()
   {
     sWPPath = "ptar_testwp6";
   }
-  
+
   if(UT_GetPlotBooleanFlag(OBJECT_SELF,SW_PLOT_BOOLEAN_06))
   {
     sWPPath = sWPPath + "_1";
@@ -143,9 +143,9 @@ void TAR_WalkWaypoints()
     sWPPath = sWPPath + "_0";
     UT_SetPlotBooleanFlag(OBJECT_SELF,SW_PLOT_BOOLEAN_06,TRUE);
   }
-  
+
   oNextWP = GetObjectByTag(sWPPath);
-  
+
   Db_PostString("MOVING TO " + GetTag(oNextWP),5,5,2.0);
   //ClearAllActions();
   ActionForceMoveToObject(oNextWP);
@@ -298,7 +298,7 @@ int TAR_GetNumberPromisedLandJournals()
 {
   object oInv;
   int iJournals = 0;
-  
+
   oInv = GetFirstItemInInventory(GetFirstPC());
   while(GetIsObjectValid(oInv))
   {
@@ -309,7 +309,7 @@ int TAR_GetNumberPromisedLandJournals()
     }
     oInv = GetNextItemInInventory(GetFirstPC());
   }
-  
+
   return(iJournals);
 }
 
@@ -328,13 +328,13 @@ void TAR_ToggleSithArmor()
 {
   int i;
   object obj;
-  
+
   obj = GetItemActivated();
   if(GetTag(obj) != "ptar_sitharmor")
   {
     return;
   }
-  
+
   i = 1;
   obj = GetNearestCreature(CREATURE_TYPE_RACIAL_TYPE,RACIAL_TYPE_ALL,GetFirstPC(),i);
   while(GetIsObjectValid(obj))
@@ -347,7 +347,7 @@ void TAR_ToggleSithArmor()
     i++;
     obj = GetNearestCreature(CREATURE_TYPE_RACIAL_TYPE,RACIAL_TYPE_ALL,GetFirstPC(),i);
   }
-  
+
   ActionStartConversation(GetFirstPC(),"ptar_armon_dlg");
   SetGlobalBoolean("TAR_SITHARMOR",!GetGlobalBoolean("TAR_SITHARMOR"));
 }
@@ -356,12 +356,12 @@ void TAR_ToggleSithArmor()
 void TAR_AddTreasureToContainer(object oContainer,int iTable,int iAmount)
 {
   int i;
-  
+
   if(!GetIsObjectValid(oContainer))
   {
     return;
   }
-  
+
   for(i = 0;i < iAmount;i++)
   {
     switch(iTable)
@@ -480,7 +480,7 @@ object TAR_StripSithArmor()
   for(i = 0;i < GetPartyMemberCount();i++)
   {
     oTarget = GetPartyMemberByIndex(i);
-    
+
     if(TAR_GetWearingSithArmor(oTarget))
     {
       Db_PostString("ARMOR STRIPPED",5,8,5.0);
@@ -515,7 +515,7 @@ void TAR_TeleportPartyMember(object oPartyMember, location lDest)
   {
     return;
   }
-  
+
   SetCommandable(TRUE,oPartyMember);
   AssignCommand(oPartyMember,ClearAllActions());
   AssignCommand(oPartyMember,ActionJumpToLocation(lDest));
@@ -527,7 +527,7 @@ void TAR_EnableSithArmor()
   int i;
   object obj;
   object oArmor;
-  
+
   for(i = 0;i < GetPartyMemberCount();i++)
   {
     obj = GetPartyMemberByIndex(i);

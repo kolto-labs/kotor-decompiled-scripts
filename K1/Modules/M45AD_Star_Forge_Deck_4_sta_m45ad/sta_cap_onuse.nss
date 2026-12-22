@@ -3,9 +3,9 @@
 #include "k_inc_utility"
 
 void main() {
-	
+
 	object oMalak = GetObjectByTag("sta_45darthMalak", 0);
-	
+
 	if (UT_GetTalkedToBooleanFlag(OBJECT_SELF) == FALSE)
 		{
 			UT_SetTalkedToBooleanFlag(OBJECT_SELF, TRUE);

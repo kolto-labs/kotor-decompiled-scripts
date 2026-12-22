@@ -154,12 +154,12 @@
  	int intGLOB_150 = 2470;
  	int intGLOB_151 = 2350;
  	string stringGLOB_1 = GetStringByStrRef(32289);
- 
+
  // Prototypes
  void sub3(string stringParam1);
  int sub2(object objectParam1, int intParam2);
  int sub1();
- 
+
  void sub3(string stringParam1) {
  	object object1 = OBJECT_SELF;
  	if (GetCommandable(object1)) {
@@ -170,7 +170,7 @@
  		SetCommandable(0, OBJECT_SELF);
  	}
  }
- 
+
  int sub2(object objectParam1, int intParam2) {
  	int nLocalBool;
  	if ((((intParam2 >= 0) && (intParam2 <= 19)) && GetIsObjectValid(objectParam1))) {
@@ -181,11 +181,11 @@
  	}
  	return 0;
  }
- 
+
  int sub1() {
  	return sub2(GetArea(OBJECT_SELF), intGLOB_1);
  }
- 
+
  void main() {
  	int int1 = GetUserDefinedEventNumber();
  	if ((int1 == 1001)) {

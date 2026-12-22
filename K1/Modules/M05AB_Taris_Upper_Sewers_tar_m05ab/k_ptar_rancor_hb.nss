@@ -1,15 +1,15 @@
 #include "k_inc_tar"
 
 void main() {
-	
+
 	int nUser = GetUserDefinedEventNumber();
-	
+
 	if (nUser == 1001) // HEARTBEAT
 		{
 			object oPile = GetObjectByTag("tar05_corpsepile", 0);
 			object oWP_Stampy = GetObjectByTag("tar05_wprancor", 0);
 			object object5;
-			
+
 			if (!GetIsObjectValid(GetAttackTarget(OBJECT_SELF)) && GetDistanceBetween(OBJECT_SELF, oWP_Stampy) > 6.0 && !GetGlobalBoolean("TAR_RANCOREATING"))
 				{
 					ActionMoveToObject(oWP_Stampy, 0, 1.0);

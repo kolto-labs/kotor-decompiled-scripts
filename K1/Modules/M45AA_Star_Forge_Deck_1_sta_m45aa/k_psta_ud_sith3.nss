@@ -4,7 +4,7 @@
 #include "k_inc_utility"
 
 void main() {
-	
+
 	int nUser = GetUserDefinedEventNumber();
 
 	if (nUser == 1001) // HEARTBEAT
@@ -12,7 +12,7 @@ void main() {
 			if (GetGlobalBoolean("STA_SITH_RUN"))
 				{
 					object oPC = GetFirstPC();
-					
+
 					ClearAllActions();
 					ActionMoveToObject(oPC, TRUE, 1.0);
 				}
@@ -27,19 +27,19 @@ void main() {
 				{
 					int nFP = (GetMaxForcePoints(OBJECT_SELF) - GetCurrentForcePoints(OBJECT_SELF));
 					effect nRegen = EffectHealForcePoints(nFP);
-					
+
 					ApplyEffectToObject(DURATION_TYPE_INSTANT, nRegen, OBJECT_SELF, 0.0);
 					ClearAllActions();
-					
+
 					GN_SetSpawnInCondition(SW_FLAG_AI_OFF, TRUE);
-					
+
 					object oJedi3 = GetObjectByTag("k_sta_lightjedi3", 0);
 					talent talSpell = TalentSpell(FORCE_POWER_LIGHTNING);
-					
+
 					ActionUseTalentOnObject(talSpell, oJedi3);
-					
+
 					event eUser = EventUserDefined(452);
-					
+
 					DelayCommand(5.0, SignalEvent(oJedi3, eUser));
 					DelayCommand(5.0, GN_SetSpawnInCondition(SW_FLAG_AI_OFF, FALSE));
 				}

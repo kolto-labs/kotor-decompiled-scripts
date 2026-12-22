@@ -1,7 +1,7 @@
 void main() {
-	
+
 	object oMando;
-	
+
 	if (GetTag(OBJECT_SELF) == "kas25_mandswoop")
 		{
 			oMando = GetObjectByTag("kas25_mandcomm", 0);
@@ -14,9 +14,9 @@ void main() {
 				{
 					oMando = GetObjectByTag("kas25_mandalor04", 0);
 				}
-	
+
 	effect efEffect = GetFirstEffect(oMando);
-	
+
 	while (GetIsEffectValid(efEffect) == TRUE)
 		{
 			RemoveEffect(oMando, efEffect);

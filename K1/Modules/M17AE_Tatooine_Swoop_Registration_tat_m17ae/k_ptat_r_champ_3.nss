@@ -154,14 +154,14 @@
  	int intGLOB_150 = 2329;
  	int intGLOB_151 = 2251;
  	string stringGLOB_1 = GetStringByStrRef(32289);
- 
+
  // Prototypes
  int sub1();
- 
+
  int sub1() {
  	return GetGlobalNumber("tat_RaceComplete");
  }
- 
+
  int StartingConditional() {
  	return ((Random(3) == 0) && (sub1() == 3));
  }

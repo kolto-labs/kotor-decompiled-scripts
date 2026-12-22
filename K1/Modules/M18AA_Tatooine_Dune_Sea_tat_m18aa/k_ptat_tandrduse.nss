@@ -154,7 +154,7 @@
  	int intGLOB_150 = 2470;
  	int intGLOB_151 = 2350;
  	string stringGLOB_1 = GetStringByStrRef(32289);
- 
+
  // Prototypes
  void sub8(object objectParam1, int intParam2, int intParam3);
  void sub7(int intParam1, object objectParam2);
@@ -164,7 +164,7 @@
  int sub3();
  int sub2(object objectParam1, int intParam2);
  int sub1();
- 
+
  void sub8(object objectParam1, int intParam2, int intParam3) {
  	int nLevel = GetHitDice(GetFirstPC());
  	if ((intParam3 == 1)) {
@@ -188,14 +188,14 @@
  		}
  	}
  }
- 
+
  void sub7(int intParam1, object objectParam2) {
  	if (((intParam1 == 1) || (intParam1 == 0))) {
  		sub8(objectParam2, intGLOB_5, intParam1);
  	}
  	return;
  }
- 
+
  int sub6(object objectParam1) {
  	int nLocalBool;
  	if (GetIsObjectValid(objectParam1)) {
@@ -206,19 +206,19 @@
  	}
  	return 0;
  }
- 
+
  int sub5() {
  	return sub2(GetArea(OBJECT_SELF), intGLOB_9);
  }
- 
+
  int sub4() {
  	return sub2(GetArea(OBJECT_SELF), intGLOB_8);
  }
- 
+
  int sub3() {
  	return sub2(GetArea(OBJECT_SELF), intGLOB_7);
  }
- 
+
  int sub2(object objectParam1, int intParam2) {
  	int nLocalBool;
  	if ((((intParam2 >= 0) && (intParam2 <= 19)) && GetIsObjectValid(objectParam1))) {
@@ -229,11 +229,11 @@
  	}
  	return 0;
  }
- 
+
  int sub1() {
  	return sub2(GetArea(OBJECT_SELF), intGLOB_6);
  }
- 
+
  void main() {
  	int int1 = GetUserDefinedEventNumber();
  	if ((int1 == 1001)) {

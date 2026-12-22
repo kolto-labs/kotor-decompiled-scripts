@@ -191,22 +191,22 @@
  	int intGLOB_175 = 31;
  	string stringGLOB_13 = "end_locker01";
  	string stringGLOB_14 = "g_i_belt010";
- 
+
  // Prototypes
  object sub5(int intParam1);
  void sub4();
  void sub3(object objectParam1, int intParam2, int intParam3);
  int sub2(object objectParam1, int intParam2);
  int sub1();
- 
+
  object sub5(int intParam1) {
  	return GetObjectByTag(("end01_sceneobj0" + IntToString(intParam1)), 0);
  }
- 
+
  void sub4() {
  	RemovePartyMember(0);
  }
- 
+
  void sub3(object objectParam1, int intParam2, int intParam3) {
  	int nLevel = GetHitDice(GetFirstPC());
  	if ((intParam3 == 1)) {
@@ -230,7 +230,7 @@
  		}
  	}
  }
- 
+
  int sub2(object objectParam1, int intParam2) {
  	int nLocalBool;
  	if ((((intParam2 >= 0) && (intParam2 <= 19)) && GetIsObjectValid(objectParam1))) {
@@ -241,7 +241,7 @@
  	}
  	return 0;
  }
- 
+
  int sub1() {
  	int int1;
  	if ((sub2(OBJECT_SELF, intGLOB_10) == 0)) {
@@ -250,7 +250,7 @@
  	}
  	return int1;
  }
- 
+
  void main() {
  	if ((IsObjectPartyMember(GetEnteringObject()) && sub1())) {
  		SetPartyLeader(0xFFFFFFFF);

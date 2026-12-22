@@ -1,10 +1,10 @@
 #include "k_inc_dan"
 
 void main() {
-	
+
 	int nUser = GetUserDefinedEventNumber();
 	string sAhlan = "dan13_wp_ahlan";
-	
+
 	switch (nUser)
 	{
 		case 0:

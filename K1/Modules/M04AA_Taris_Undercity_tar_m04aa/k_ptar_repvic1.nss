@@ -6,11 +6,11 @@ void sub1(object oObject) {
 }
 
 void main() {
-	
+
 	object oRepSol = GetObjectByTag("republicso", 0);
-	
+
 	sub1(oRepSol);
-	
+
 	ActionPauseConversation();
 	ActionWait(2.0);
 	ActionResumeConversation();

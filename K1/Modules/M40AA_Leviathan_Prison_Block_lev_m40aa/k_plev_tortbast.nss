@@ -17,8 +17,8 @@ void Torture(object oTarget, object oNPC, float fDuration) {
 }
 
 void main() {
-	
+
 	object oBastila = GetObjectByTag("bastila", 0);
-	
+
 	Torture(GetNearestObjectByTag("lev40_tortcage", oBastila, 1), oBastila, 3.0);
 }

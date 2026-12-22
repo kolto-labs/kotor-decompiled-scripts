@@ -13,9 +13,9 @@ int GetTriggered() {
 void StartConvo(string sNPC, string sDLG, object oWP1, object oWP2, object oWP3) {
 	object oNPC = GetObjectByTag(sNPC, 0);
 	object oPC = GetFirstPC();
-	
+
 	UT_RestorePartyToOneHealth();
-	
+
 	if (GetIsObjectValid(oNPC) == TRUE)
 		{
 			if (oPC == GetPartyMemberByIndex(0))
@@ -46,20 +46,20 @@ void StartConvo(string sNPC, string sDLG, object oWP1, object oWP2, object oWP3)
 }
 
 void main() {
-	
+
 	object oPC = GetPartyMemberByIndex(0);
-	
+
 	if (GetEnteringObject() == oPC && GetTriggered() == FALSE)
 		{
 			object oShaar = GetObjectByTag("kor33_shaardan", 0);
 			object oWP_PC = GetObjectByTag("KPC_PC_WAY", 0);
 			object oWP_PM1 = GetObjectByTag("KPC_NPC1_WAY", 0);
 			object oWP_PM2 = GetObjectByTag("KPC_NPC2_WAY", 0);
-			
+
 			AssignCommand(oShaar, ClearAllActions());
-			
+
 			StartConvo("kor33_shaardan", "", oWP_PC, oWP_PM1, oWP_PM2);
-			
+
 			SetTriggered(TRUE);
 		}
 }

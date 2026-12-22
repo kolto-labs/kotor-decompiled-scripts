@@ -163,14 +163,14 @@
  	string stringGLOB_1 = GetStringByStrRef(32289);
  	string stringGLOB_2 = "man27_visstm0";
  	string stringGLOB_3 = "man26_repdip";
- 
+
  // Prototypes
  void sub5();
  void sub4(string stringParam1, string stringParam2, object objectParam3);
  void sub3(object objectParam1, int intParam2, int intParam3);
  int sub2(object objectParam1, int intParam2);
  int sub1();
- 
+
  void sub5() {
  	int int1 = 0;
  	object oNPC = GetPartyMemberByIndex(int1);
@@ -183,7 +183,7 @@
  		oNPC = GetPartyMemberByIndex(int1);
  	}
  }
- 
+
  void sub4(string stringParam1, string stringParam2, object objectParam3) {
  	object object1 = GetObjectByTag(stringParam1, 0);
  	object oPC = GetFirstPC();
@@ -218,7 +218,7 @@
  		}
  	}
  }
- 
+
  void sub3(object objectParam1, int intParam2, int intParam3) {
  	int nLevel = GetHitDice(GetFirstPC());
  	if ((intParam3 == 1)) {
@@ -242,7 +242,7 @@
  		}
  	}
  }
- 
+
  int sub2(object objectParam1, int intParam2) {
  	int nLocalBool;
  	if ((((intParam2 >= 0) && (intParam2 <= 19)) && GetIsObjectValid(objectParam1))) {
@@ -253,7 +253,7 @@
  	}
  	return 0;
  }
- 
+
  int sub1() {
  	int int1;
  	if ((sub2(OBJECT_SELF, intGLOB_127) == 0)) {
@@ -262,7 +262,7 @@
  	}
  	return int1;
  }
- 
+
  void main() {
  	if ((IsObjectPartyMember(GetEnteringObject()) && sub1())) {
  		sub4("man26_sithyell", "", OBJECT_INVALID);

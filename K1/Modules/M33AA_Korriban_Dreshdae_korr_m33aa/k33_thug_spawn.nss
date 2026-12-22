@@ -1,4 +1,4 @@
-// Likely used a Korriban include that does not exist in the shipped game files. 
+// Likely used a Korriban include that does not exist in the shipped game files.
 
 #include "k_inc_utility"
 
@@ -15,13 +15,13 @@ int GetTriggered() {
 }
 
 void main() {
-	
+
 	object oPC = GetFirstPC();
-	
+
 	if (GetTriggered() == FALSE && GetEnteringObject() == oPC && GetNeedMedallion() == TRUE)
 		{
 			SetTriggered(TRUE);
-			
+
 			object oWP_Leader = GetObjectByTag("k33b_way_leader", 0);
 			object oWP_Thug01 = GetObjectByTag("k33b_way_thug1", 0);
 			object oWP_Thug02 = GetObjectByTag("k33b_way_thug2", 0);
@@ -32,7 +32,7 @@ void main() {
 			location lThug02 = GetLocation(oWP_Thug02);
 			location lThug03 = GetLocation(oWP_Thug03);
 			location lYuth = GetLocation(oWP_Yuth);
-			
+
 			CreateObject(OBJECT_TYPE_CREATURE, "k33b_sththuglead", lLeader);
 			CreateObject(OBJECT_TYPE_CREATURE, "k33b_siththug1", lThug01);
 			CreateObject(OBJECT_TYPE_CREATURE, "k33b_siththug2", lThug02);

@@ -2,7 +2,7 @@
 #include "k_inc_utility"
 
 void main() {
-	
+
 	int nUser = GetUserDefinedEventNumber();
 
 	if (nUser == 1001) // HEARTBEAT
@@ -52,7 +52,7 @@ void main() {
 	else if (nUser == 10) // CUSTOM EVENT
 		{
 			object oExit = GetObjectByTag("k33_way_yuthuraexit", 0);
-			
+
 			ActionMoveToObject(oExit, TRUE);
 			ActionDoCommand(DestroyObject(OBJECT_SELF));
 			SetCommandable(FALSE, OBJECT_SELF);

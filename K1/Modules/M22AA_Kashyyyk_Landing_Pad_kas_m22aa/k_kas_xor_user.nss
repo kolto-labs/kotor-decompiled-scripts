@@ -2,19 +2,19 @@
 
 #include "k_inc_utility"
  #include "k_inc_generic"
- 
+
  void main() {
-     
+
      int nUser = GetUserDefinedEventNumber();
- 
+
      if(nUser == 1001) //HEARTBEAT
  		{
- 
+
  		}
      else if(nUser == 1002) // PERCEIVE
          {
              int nGlobal = GetGlobalNumber("K_XOR_AMBUSH");
-             
+
              if (nGlobal == 1)
                  {
                      NoClicksFor(1.2);
@@ -23,21 +23,21 @@
          }
      else if(nUser == 1003) // END OF COMBAT
  		{
- 
+
  		}
      else if(nUser == 1004) // ON DIALOGUE
  		{
- 
+
  		}
      else if(nUser == 1005) // ATTACKED
  		{
- 
+
  		}
      else if(nUser == 1006) // DAMAGED
          {
              object oThugA = GetObjectByTag("kas_xor2", 0);
              object oThugB = GetObjectByTag("kas_xor3", 0);
-             
+
              if (GetCurrentHitPoints(OBJECT_SELF) <= 20 && !GetIsObjectValid(oThugA) && !GetIsObjectValid(oThugB))
                  {
                      ClearAllActions();
@@ -65,18 +65,18 @@
          }
      else if(nUser == 1007) // DEATH
  		{
- 
+
  		}
      else if(nUser == 1008) // DISTURBED
  		{
- 
+
  		}
      else if(nUser == 1009) // BLOCKED
  		{
- 
+
  		}
      else if(nUser == 1010) // SPELL CAST AT
  		{
- 
+
  		}
  }

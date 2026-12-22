@@ -1,16 +1,16 @@
 #include "k_inc_utility"
 
 void main() {
-	
+
 	object oInvis = GetObjectByTag("invis_easter_egg", 0);
 	object oSelf = OBJECT_SELF;
 	object oPC = GetFirstPC();
 	string sBlaster = "g_w_hvrptbltr002";
 	object oWP = GetObjectByTag("sta_way_party2", 0);
 	location lSelf = GetLocation(OBJECT_SELF);
-	
+
 	UT_ActionPauseConversation(17.6);
-	
+
 	SetGlobalBoolean("STA_MALAK_DRAIN", TRUE);
 	MusicBackgroundStop(GetArea(OBJECT_SELF));
 	MusicBackgroundChangeDay(GetArea(OBJECT_SELF), 27);

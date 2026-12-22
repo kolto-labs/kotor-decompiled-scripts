@@ -1,7 +1,7 @@
 #include "k_inc_utility"
 
 void main() {
-	
+
 	object oDoor = GetObjectByTag("unk44_massdoor", 0);
 	object oReset = GetObjectByTag("PanelReset", 0);
 	object oFloor101 = GetObjectByTag("FloorPanel01", 0);
@@ -13,7 +13,7 @@ void main() {
 	object oFloor107 = GetObjectByTag("FloorPanel07", 0);
 	object oFloor108 = GetObjectByTag("FloorPanel08", 0);
 	object oFloor109 = GetObjectByTag("FloorPanel09", 0);
-	
+
 	if (GetGlobalBoolean("UNK_TILES") == FALSE)
 		{
 			if (UT_GetTalkedToBooleanFlag(oFloor101) == TRUE)
@@ -26,7 +26,7 @@ void main() {
 						AssignCommand(oFloor101, ActionPlayAnimation(ANIMATION_PLACEABLE_DEACTIVATE));
 						UT_SetTalkedToBooleanFlag(oFloor101, TRUE);
 					}
-			
+
 			if (UT_GetTalkedToBooleanFlag(oFloor104) == TRUE)
 				{
 					AssignCommand(oFloor104, ActionPlayAnimation(ANIMATION_PLACEABLE_ACTIVATE));
@@ -37,7 +37,7 @@ void main() {
 						AssignCommand(oFloor104, ActionPlayAnimation(ANIMATION_PLACEABLE_DEACTIVATE));
 						UT_SetTalkedToBooleanFlag(oFloor104, TRUE);
 					}
-			
+
 			if (UT_GetTalkedToBooleanFlag(oFloor105) == TRUE)
 				{
 					AssignCommand(oFloor105, ActionPlayAnimation(ANIMATION_PLACEABLE_ACTIVATE));
@@ -48,7 +48,7 @@ void main() {
 						AssignCommand(oFloor105, ActionPlayAnimation(ANIMATION_PLACEABLE_DEACTIVATE));
 						UT_SetTalkedToBooleanFlag(oFloor105, TRUE);
 					}
-			
+
 			if (UT_GetTalkedToBooleanFlag(oFloor107) == TRUE)
 				{
 					AssignCommand(oFloor107, ActionPlayAnimation(ANIMATION_PLACEABLE_ACTIVATE));
@@ -60,7 +60,7 @@ void main() {
 						UT_SetTalkedToBooleanFlag(oFloor107, TRUE);
 					}
 		}
-	
+
 	if (UT_GetTalkedToBooleanFlag(oFloor101) == TRUE
 	&& UT_GetTalkedToBooleanFlag(oFloor102) == TRUE
 	&& UT_GetTalkedToBooleanFlag(oFloor103) == TRUE
@@ -73,7 +73,7 @@ void main() {
 	&& GetGlobalBoolean("UNK_TILES") == FALSE)
 		{
 			SetGlobalBoolean("UNK_TILES", TRUE);
-			
+
 			AssignCommand(oReset, ActionPlayAnimation(ANIMATION_PLACEABLE_DEACTIVATE));
 			PlaySound("cs_puzzledone");
 			ActionOpenDoor(oDoor);

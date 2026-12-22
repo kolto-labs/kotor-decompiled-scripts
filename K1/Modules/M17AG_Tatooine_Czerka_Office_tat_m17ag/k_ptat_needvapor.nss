@@ -154,12 +154,12 @@
  	int intGLOB_150 = 2470;
  	int intGLOB_151 = 2350;
  	string stringGLOB_1 = GetStringByStrRef(32289);
- 
+
  // Prototypes
  int sub3(object objectParam1, int intParam2);
  int sub2();
  int sub1();
- 
+
  int sub3(object objectParam1, int intParam2) {
  	int nLocalBool;
  	if ((((intParam2 >= 0) && (intParam2 <= 19)) && GetIsObjectValid(objectParam1))) {
@@ -170,15 +170,15 @@
  	}
  	return 0;
  }
- 
+
  int sub2() {
  	return sub3(OBJECT_SELF, intGLOB_3);
  }
- 
+
  int sub1() {
  	return GetGlobalBoolean("tat_TuskenJob");
  }
- 
+
  int StartingConditional() {
  	object oSpeaker = GetPCSpeaker();
  	object object3 = GetItemPossessedBy(oSpeaker, "tat17_vaporator");

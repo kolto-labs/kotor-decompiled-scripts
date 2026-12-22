@@ -1,9 +1,9 @@
 #include "k_inc_dan"
 
 void main() {
-	
+
 	int nEvent = GetUserDefinedEventNumber();
-	
+
 	switch (nEvent)
 		{
 			case 10:

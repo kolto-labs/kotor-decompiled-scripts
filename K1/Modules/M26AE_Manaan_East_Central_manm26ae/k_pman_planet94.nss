@@ -163,10 +163,10 @@
  	string stringGLOB_1 = GetStringByStrRef(32289);
  	string stringGLOB_2 = "man27_visstm0";
  	string stringGLOB_3 = "man26_repdip";
- 
+
  // Prototypes
  int sub1(object objectParam1);
- 
+
  int sub1(object objectParam1) {
  	int nLocalBool;
  	if (GetIsObjectValid(objectParam1)) {
@@ -177,7 +177,7 @@
  	}
  	return 0;
  }
- 
+
  int StartingConditional() {
  	return (((GetGlobalBoolean("MAN_REPDIQ_DONE") == 0) && (sub1(OBJECT_SELF) == 1)) && (GetGlobalNumber("MAN_PLANET_PLOT") == 2));
  }

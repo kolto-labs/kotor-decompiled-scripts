@@ -154,7 +154,7 @@
  	int intGLOB_150 = 2329;
  	int intGLOB_151 = 2251;
  	string stringGLOB_1 = GetStringByStrRef(32289);
- 
+
  int StartingConditional() {
  	if (((GetGlobalNumber("man_ManaanRaceState") > 0) || (GetGlobalBoolean("man_PlayerLostLast") == 1))) {
  		return 1;

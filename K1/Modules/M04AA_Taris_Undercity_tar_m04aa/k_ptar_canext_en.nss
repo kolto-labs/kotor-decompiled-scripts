@@ -1,7 +1,7 @@
 #include "k_inc_tar"
 
 void main() {
-	
+
 	object oEntering = GetEnteringObject();
 	if (oEntering == GetObjectByTag("Canderous043", 0)
 	|| oEntering == GetObjectByTag("Daviktroop041", 0)

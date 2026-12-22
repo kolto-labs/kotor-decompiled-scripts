@@ -154,10 +154,10 @@
  	int intGLOB_150 = 2470;
  	int intGLOB_151 = 2350;
  	string stringGLOB_1 = GetStringByStrRef(32289);
- 
+
  // Prototypes
  void sub1();
- 
+
  void sub1() {
  	object oPC = GetFirstPC();
  	object oNPC = GetPartyMemberByIndex(0);
@@ -190,7 +190,7 @@
  		oInvItem = GetNextItemInInventory(oPC);
  	}
  }
- 
+
  void main() {
  	object oEntering = GetEnteringObject();
  	object oPC = GetFirstPC();

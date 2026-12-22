@@ -4,13 +4,13 @@ void SpawnTrooper(object oWP) {
 }
 
 void main() {
-	
+
 	AddPartyMember(NPC_CARTH, GetObjectByTag("Carth", 0));
 	AddPartyMember(NPC_BASTILA, GetObjectByTag("Bastila", 0));
-	
+
 	DelayCommand(3.0, SpawnTrooper(GetObjectByTag("lev40_party0", 0)));
 	DelayCommand(6.0, SpawnTrooper(GetObjectByTag("lev40_party1", 0)));
 	DelayCommand(9.0, SpawnTrooper(GetObjectByTag("lev40_party2", 0)));
-	
+
 	SoundObjectPlay(GetObjectByTag("lev40_alarm", 0));
 }

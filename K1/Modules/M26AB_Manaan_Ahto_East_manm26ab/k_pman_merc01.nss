@@ -163,7 +163,7 @@
  	string stringGLOB_1 = GetStringByStrRef(32289);
  	string stringGLOB_2 = "man27_visstm0";
  	string stringGLOB_3 = "man26_repdip";
- 
+
  void main() {
  	ExecuteScript("k_pman_ww", GetObjectByTag("man26_merc2", 0), 0xFFFFFFFF);
  }

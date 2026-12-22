@@ -163,11 +163,11 @@
  	string stringGLOB_1 = GetStringByStrRef(32289);
  	string stringGLOB_2 = "man27_visstm0";
  	string stringGLOB_3 = "man26_repdip";
- 
+
  // Prototypes
  void sub2();
  void sub1();
- 
+
  void sub2() {
  	string sModule = GetModuleFileName();
  	if ((sModule == "manm28ad")) {
@@ -196,7 +196,7 @@
  		AddJournalQuestEntry("k_starforge", 50, 1);
  	}
  }
- 
+
  void sub1() {
  	int nGlobal = GetGlobalNumber("K_STAR_MAP");
  	int int3 = GetGlobalNumber("K_SWG_BASTILA");
@@ -232,7 +232,7 @@
  		AurPostString(("Tatooine Starmap = " + IntToString(GetGlobalBoolean("K_STAR_MAP_TATOOINE"))), 5, 15, 4.0);
  	}
  }
- 
+
  void main() {
  	sub1();
  	CreateItemOnObject("man_starmap", GetFirstPC(), 1);

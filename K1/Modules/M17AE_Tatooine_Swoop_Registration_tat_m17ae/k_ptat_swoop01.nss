@@ -154,14 +154,14 @@
  	int intGLOB_150 = 2329;
  	int intGLOB_151 = 2251;
  	string stringGLOB_1 = GetStringByStrRef(32289);
- 
+
  // Prototypes
  void sub1(int intParam1);
- 
+
  void sub1(int intParam1) {
  	SetGlobalNumber("TAT_SWOOP_OPP", intParam1);
  }
- 
+
  void main() {
  	sub1(intGLOB_146);
  }

@@ -163,14 +163,14 @@
  	string stringGLOB_1 = GetStringByStrRef(32289);
  	string stringGLOB_2 = "man27_visstm0";
  	string stringGLOB_3 = "man26_repdip";
- 
+
  // Prototypes
  void sub5();
  void sub4(string stringParam1, int intParam2);
  void sub3(string stringParam1, int intParam2);
  int sub2(string stringParam1);
  void sub1();
- 
+
  void sub5() {
  	object oAreaObject = GetFirstObjectInArea(GetArea(OBJECT_SELF), 8);
  	while (GetIsObjectValid(oAreaObject)) {
@@ -180,7 +180,7 @@
  		oAreaObject = GetNextObjectInArea(GetArea(OBJECT_SELF), 8);
  	}
  }
- 
+
  void sub4(string stringParam1, int intParam2) {
  	int int1 = 0;
  	object object1 = GetObjectByTag(("man27_waterlvl" + stringParam1), int1);
@@ -195,14 +195,14 @@
  		object1 = GetObjectByTag(("man27_waterlvl" + stringParam1), int1);
  	}
  }
- 
+
  void sub3(string stringParam1, int intParam2) {
  	if ((sub2(stringParam1) != intParam2)) {
  		SetGlobalBoolean(("MAN_WATER_" + stringParam1), intParam2);
  		sub4(stringParam1, intParam2);
  	}
  }
- 
+
  int sub2(string stringParam1) {
  	int int1 = 0;
  	if ((stringParam1 != "")) {
@@ -210,13 +210,13 @@
  	}
  	return int1;
  }
- 
+
  void sub1() {
  	string string1 = GetStringRight(GetTag(OBJECT_SELF), 1);
  	object object1 = GetObjectByTag(("man27_h2o0" + string1), 0);
  	AssignCommand(object1, ActionOpenDoor(object1));
  }
- 
+
  void main() {
  	sub1();
  	if (sub2("C")) {

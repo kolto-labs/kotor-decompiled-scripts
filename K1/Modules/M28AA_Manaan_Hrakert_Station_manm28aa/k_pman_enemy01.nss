@@ -165,11 +165,11 @@
  	string stringGLOB_3 = "man26_repdip";
  	string stringGLOB_4 = "n_calonord";
  	string stringGLOB_5 = "g_bandon";
- 
+
  // Prototypes
  void sub2(string stringParam1);
  void sub1();
- 
+
  void sub2(string stringParam1) {
  	string string1;
  	string string2;
@@ -184,13 +184,13 @@
  	CreateObject(1, string1, GetLocation(GetObjectByTag("wp_man28_enemy01", 0)), 0);
  	CreateObject(1, string2, GetLocation(GetObjectByTag("wp_man28_enemy02", 0)), 0);
  }
- 
+
  void sub1() {
  	object oMan28aa_door02 = GetObjectByTag("man28aa_door02", 0);
  	SetLocked(oMan28aa_door02, 0);
  	AssignCommand(oMan28aa_door02, ActionOpenDoor(oMan28aa_door02));
  }
- 
+
  void main() {
  	object object1;
  	int nGlobal = GetGlobalNumber("K_KALO_BANDON");

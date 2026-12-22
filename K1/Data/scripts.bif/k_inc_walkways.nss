@@ -3,7 +3,7 @@
     v1.0
     Walk Way Points Include
     used by k_inc_generic
-    
+
     NOTE - To get these functions
     use k_inc_generic
 */
@@ -192,7 +192,7 @@ void GN_WalkWayPoints()
             //MODIFIED by Preston Watamaniuk on March 13
             //Took out the clear all actions. It was mucking up the chain of commands.
             //ActionDoCommand(ClearAllActions());
-            
+
             int nRand;
             if(GN_GetSpawnInCondition(SW_FLAG_WAYPOINT_WALK_STOP))
             {

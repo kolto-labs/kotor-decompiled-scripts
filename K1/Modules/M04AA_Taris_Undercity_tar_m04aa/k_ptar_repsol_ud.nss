@@ -8,12 +8,12 @@ void PlayInjured() {
 		{
 			ActionPlayAnimation(ANIMATION_LOOPING_LISTEN_INJURED, 1.0, 6.0);
 		}
-	
+
 	ActionDoCommand(PlayInjured());
 }
 
 void main() {
-	
+
 	int nUser = GetUserDefinedEventNumber();
 
 	if (nUser == 1001) // HEARTBEAT
@@ -21,7 +21,7 @@ void main() {
 			if (!UT_GetPlotBooleanFlag(OBJECT_SELF, SW_PLOT_BOOLEAN_06))
 				{
 					UT_SetPlotBooleanFlag(OBJECT_SELF, SW_PLOT_BOOLEAN_06, TRUE);
-					
+
 					ActionDoCommand(PlayInjured());
 				}
 		}
@@ -49,15 +49,15 @@ void main() {
 		{
 			object oRak = GetObjectByTag("tar04_repsolrg", 0);
 			int nCnt = 0;
-			
+
 			while (GetIsObjectValid(oRak = GetObjectByTag("tar04_repsolrg", nCnt)))
 				{
 					SetPlotFlag(oRak, FALSE);
 					ChangeToStandardFaction(oRak, STANDARD_FACTION_HOSTILE_1);
-					
+
 					nCnt++;
 				}
-			
+
 			AssignCommand(GetObjectByTag("tar04_reptalker", 0), ActionWait(2.0));
 			AssignCommand(GetObjectByTag("tar04_reptalker", 0), ActionResumeConversation());
 		}

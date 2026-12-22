@@ -1,11 +1,11 @@
 #include "k_inc_debug"
 
 void main() {
-	
+
 	int nGlobal = GetGlobalNumber("K_CURRENT_PLANET");
-	
+
 	Db_PostString("On Planet " + IntToString(nGlobal), 10, 10, 4.0);
-	
+
 	if (nGlobal == 5)
 		{
 			StartNewModule("", "k_end_ebon_hawk_transition");

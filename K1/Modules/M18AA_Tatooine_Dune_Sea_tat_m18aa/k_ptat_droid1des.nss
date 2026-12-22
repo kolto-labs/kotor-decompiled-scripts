@@ -154,7 +154,7 @@
  	int intGLOB_150 = 2470;
  	int intGLOB_151 = 2350;
  	string stringGLOB_1 = GetStringByStrRef(32289);
- 
+
  int StartingConditional() {
  	object oTat18_10droid_01 = GetObjectByTag("tat18_10droid_01", 0);
  	if ((GetIsObjectValid(oTat18_10droid_01) == 0)) {

@@ -1,7 +1,7 @@
 #include "k_inc_tar"
 
 void main() {
-	
+
 	int nUser = GetUserDefinedEventNumber();
 
 	if (nUser == 1001) // HEARTBEAT
@@ -49,18 +49,18 @@ void main() {
 			if (!UT_GetPlotBooleanFlag(OBJECT_SELF, SW_PLOT_BOOLEAN_01))
 				{
 					UT_SetPlotBooleanFlag(OBJECT_SELF, SW_PLOT_BOOLEAN_01, TRUE);
-					
+
 					ActionAttack(GetObjectByTag("rodian036", 0));
 				}
 				else
 					{
 						object oSelf = OBJECT_SELF;
-						
+
 						SurrenderToEnemies();
 						ClearAllActions();
-						
+
 						ActionResumeConversation();
-						
+
 						TAR_MarkForCleanup(OBJECT_SELF);
 					}
 		}

@@ -1,7 +1,7 @@
 #include "k_inc_end"
 
 void main() {
-	
+
 	if (GetIsPC(GetEnteringObject()))
 		{
 			if (HasNeverTriggered())

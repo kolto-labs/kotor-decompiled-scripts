@@ -7,9 +7,9 @@ void JumpAnim() {
 }
 
 void main() {
-	
+
 	AssignCommand(GetFirstPC(), JumpAnim());
-	
+
 	ActionPauseConversation();
 	ActionWait(2.0);
 	ActionResumeConversation();

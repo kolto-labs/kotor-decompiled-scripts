@@ -903,7 +903,7 @@ void UT_AdjustCharacterAlignment(object oTarget, int nScale)
         nHit = 1;
     }
     AurPostString("Hit = " + IntToString(nHit), 5, 5, 4.0);
-    
+
     AdjustAlignment(oTarget, nAlignType, nHit);
 }
 
@@ -1301,7 +1301,7 @@ void UT_JumpPartyToLocation(location lTarget)
     Mission: Mis_MissionTalk == 5  Messenger = Lena
     Canderous: G_CAND_STATE == 8, G_CAND_PLOT == 0, K_CURRENT_PLANET != 35.  Messenger = Jagi
     Juhani: G_JUHANIH_STATE == 7, G_JUHANI_PLOT == 0. Messenger = Xor
-    
+
     Endar Spire     5
     Taris           10
     Dantooine       15
@@ -1902,7 +1902,7 @@ void UT_NPC_InitConversation(string sNPCTag,string sDlg = "",object oEntered = O
 
             object oParty1 = GetPartyMemberByIndex(1);
             object oParty2 = GetPartyMemberByIndex(2);
-            
+
             //P.W. (June 7) - Put this in to terminate any player input during the fade.
             NoClicksFor(0.7);
             AssignCommand(oPC, ClearAllActions());

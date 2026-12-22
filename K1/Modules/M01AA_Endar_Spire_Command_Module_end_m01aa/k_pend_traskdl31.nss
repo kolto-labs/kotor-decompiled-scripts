@@ -3,7 +3,7 @@
 #include "k_inc_end"
 
 void main() {
-	
+
 	if (HealingDone())
 		{
 			// TRASK_BRIDGE_DONE = 11

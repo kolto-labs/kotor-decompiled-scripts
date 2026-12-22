@@ -5,15 +5,15 @@ void AnimPlay() {
 }
 
 void main() {
-	
+
 	object oTechA = GetObjectByTag("lev40_hktech0", 0);
 	object oTechB = GetObjectByTag("lev40_hktech1", 0);
 	object oWeldingDroid = GetObjectByTag("WeldingDroid", 0);
-	
+
 	SoundObjectStop(oWeldingDroid);
-	
+
 	AssignCommand(oTechA, AnimPlay());
-	
+
 	ActionPauseConversation();
 	ActionWait(4.0);
 	ActionResumeConversation();

@@ -163,10 +163,10 @@
  	string stringGLOB_1 = GetStringByStrRef(32289);
  	string stringGLOB_2 = "man27_visstm0";
  	string stringGLOB_3 = "man26_repdip";
- 
+
  // Prototypes
  void sub1();
- 
+
  void sub1() {
  	object object1;
  	int nPartyCount = GetPartyMemberCount();
@@ -178,7 +178,7 @@
  		(int3++);
  	}
  }
- 
+
  void main() {
  	if (GetIsPC(GetEnteringObject())) {
  		DelayCommand(0.1, sub1());

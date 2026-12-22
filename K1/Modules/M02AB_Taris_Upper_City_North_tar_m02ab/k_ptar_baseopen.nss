@@ -5,18 +5,18 @@ void PlayAnim() {
 }
 
 void main() {
-	
+
 	object oDoor = GetObjectByTag("tar02_sithdoor", 0);
 	object oSFX = GetObjectByTag("weldingdroid", 0);
-	
+
 	SetCommandable(TRUE, GetFirstPC());
 	AssignCommand(GetPartyMemberByIndex(0), PlayAnim());
-	
+
 	SoundObjectPlay(oSFX);
 	DelayCommand(3.0, SoundObjectStop(oSFX));
-	
+
 	DelayCommand(3.0, AssignCommand(oDoor, ActionOpenDoor(oDoor)));
-	
+
 	ActionPauseConversation();
 	ActionWait(4.0);
 	ActionResumeConversation();

@@ -2,7 +2,7 @@
 #include "k_inc_tar"
 
 void main() {
-	
+
 	int nUser = GetUserDefinedEventNumber();
 
 	if (nUser == 1001) // HEARTBEAT
@@ -49,18 +49,18 @@ void main() {
 	else if (nUser == 2000)
 		{
 			effect eEffect;
-			
+
 			SetGlobalBoolean("Tar_SithDroid", TRUE);
-			
+
 			if (GetIsConversationActive())
 				{
 					ChangeToStandardFaction(OBJECT_SELF, STANDARD_FACTION_NEUTRAL);
 				}
-			
+
 			ClearAllActions();
 			ClearAllEffects();
 			PlaySound("gen_shieldredoff");
-			
+
 			if (GetIsConversationActive())
 				{
 					ActionPlayAnimation(ANIMATION_LOOPING_SPASM, 1.0, 4.0);

@@ -1,20 +1,20 @@
 void main() {
-	
+
 	int nLevel;
-	
+
 	ActionPauseConversation();
-	
+
 	SetGlobalNumber("G_FinalChoice", 1);
-	
+
 	SetGlobalFadeOut();
-	
+
 	RemovePartyMember(NPC_JOLEE);
 	RemoveAvailableNPC(NPC_JOLEE);
 	RemovePartyMember(NPC_JUHANI);
 	RemoveAvailableNPC(NPC_JUHANI);
-	
+
 	nLevel = (GetLevelByPosition(1, OBJECT_SELF) + GetLevelByPosition(2, OBJECT_SELF) + GetLevelByPosition(3, OBJECT_SELF));
-	
+
 	if (nLevel <= 15)
 		{
 			AddAvailableNPCByTemplate(NPC_BASTILA, "p_bastilla001");
@@ -39,10 +39,10 @@ void main() {
 							{
 								AddAvailableNPCByTemplate(NPC_BASTILA, "p_bastilla006");
 							}
-	
+
 	SpawnAvailableNPC(NPC_BASTILA, GetLocation(GetObjectByTag("bastend", 0)));
 	ActionJumpToLocation(GetLocation(GetObjectByTag("main", 0)));
-	
+
 	ActionWait(1.0);
 	SetGlobalFadeIn(1.0, 1.0);
 	ActionResumeConversation();

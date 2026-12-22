@@ -5,9 +5,9 @@ void sub1(int intParam1) {
 }
 
 void main() {
-	
+
 	sub1(1);
-	
+
 	SetLockOrientationInDialog(OBJECT_SELF, TRUE);
 	SetLockHeadFollowInDialog(OBJECT_SELF, TRUE);
 }

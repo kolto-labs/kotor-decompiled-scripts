@@ -26,7 +26,7 @@ void main()
         CUSTOM_PrintClosestTargets();
         bValid = TRUE;
     }
-    
+
     object oFollower = GetNearestCreature(CREATURE_TYPE_REPUTATION, REPUTATION_TYPE_FRIEND, OBJECT_SELF, nCnt);
     while(GetIsObjectValid(oFollower))
     {

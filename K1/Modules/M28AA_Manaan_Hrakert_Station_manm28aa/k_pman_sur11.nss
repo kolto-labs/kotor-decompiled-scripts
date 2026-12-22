@@ -163,11 +163,11 @@
  	string stringGLOB_1 = GetStringByStrRef(32289);
  	string stringGLOB_2 = "man27_visstm0";
  	string stringGLOB_3 = "man26_repdip";
- 
+
  // Prototypes
  void sub2(object objectParam1, int intParam2);
  void sub1(object objectParam1);
- 
+
  void sub2(object objectParam1, int intParam2) {
  	int nAlign = GetGoodEvilValue(objectParam1);
  	int int3;
@@ -218,11 +218,11 @@
  	AurPostString(("Hit = " + IntToString(int4)), 5, 5, 4.0);
  	AdjustAlignment(objectParam1, int3, int4);
  }
- 
+
  void sub1(object objectParam1) {
  	sub2(objectParam1, intGLOB_141);
  }
- 
+
  void main() {
  	sub1(GetFirstPC());
  	SetGlobalFadeOut(0.0, 0.0, 0.0, 0.0, 0.0);

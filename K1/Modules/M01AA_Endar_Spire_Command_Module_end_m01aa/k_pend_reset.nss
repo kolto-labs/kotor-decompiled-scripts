@@ -3,7 +3,7 @@
 #include "k_inc_end"
 
 void main() {
- 	
+
 	SetAreaUnescapable(TRUE);
  	SetTraskState(TRASK_MUST_SWITCH);
  	AssignCommand(GetPartyMemberByIndex(1), ClearAllActions());

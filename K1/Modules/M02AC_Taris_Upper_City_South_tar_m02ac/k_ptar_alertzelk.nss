@@ -1,21 +1,21 @@
 // Byte code does not match
 
 #include "k_inc_tar"
- 
+
  void main() {
- 	
+
  	object oOpener = GetLastOpenedBy();
  	object oZelka = GetObjectByTag("Zelka021", 0);
- 	
+
  	Db_PostString("FAILED TO OPEN", 5, 5, 5.0);
- 	
+
  	if (!UT_GetTalkedToBooleanFlag(OBJECT_SELF))
  		{
  			if (!TAR_GetWearingSithArmor(OBJECT_INVALID))
  				{
  					UT_SetTalkedToBooleanFlag(OBJECT_SELF, TRUE);
  				}
- 			
+
  			if (GetGlobalNumber("tar_zelkarm") < 2)
  				{
  					SetGlobalNumber("Tar_ZelkaRm", 1);
@@ -29,7 +29,7 @@
  								SetGlobalNumber("tar_zelkarm", 99);
  							}
  					}
- 			
+
  			if (GetTag(oOpener) == "Zelka021")
  			{
  				AssignCommand(oOpener, ActionResumeConversation());

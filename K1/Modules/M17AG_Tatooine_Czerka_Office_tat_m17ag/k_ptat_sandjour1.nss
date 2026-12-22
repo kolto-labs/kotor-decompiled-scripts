@@ -154,14 +154,14 @@
  	int intGLOB_150 = 2470;
  	int intGLOB_151 = 2350;
  	string stringGLOB_1 = GetStringByStrRef(32289);
- 
+
  // Prototypes
  int sub1();
- 
+
  int sub1() {
  	return GetGlobalBoolean("tat_talkconserve");
  }
- 
+
  void main() {
  	if ((sub1() == 1)) {
  		AddJournalQuestEntry("tat17ag_sandbounty", 15, 0);

@@ -1,7 +1,7 @@
 void main() {
-	
+
 	int nAlign = GetGoodEvilValue(GetFirstPC());
-	
+
 	if (nAlign >= 0 && nAlign <= 20)
 	{
 		AdjustAlignment(GetFirstPC(), ALIGNMENT_DARK_SIDE, 5);

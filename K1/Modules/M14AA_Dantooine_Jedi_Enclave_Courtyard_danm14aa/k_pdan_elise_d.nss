@@ -19,7 +19,7 @@ void sub1(string stringParam1, int intParam2, int intParam3, int intParam4) {
  	ActionDoCommand(DestroyObject(OBJECT_SELF, 0.0, 0, 0.0));
  	SetCommandable(0, OBJECT_SELF);
  }
- 
+
  void main() {
  	int int1 = GetUserDefinedEventNumber();
  	switch (int1) {

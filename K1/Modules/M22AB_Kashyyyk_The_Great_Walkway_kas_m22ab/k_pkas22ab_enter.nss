@@ -19,14 +19,14 @@ void Spawn_Gorwook() {
 }
 
 void main() {
-	
+
 	object oBasket = GetObjectByTag("kas22_basketdown", 0);
 	object oGorwook = GetObjectByTag("kas22_gorwook_01", 0);
 	object oChorraw = GetObjectByTag("kas22_chorraw_01", 0);
 	object oWookcho1 = GetObjectByTag("kas22_wookcho_01", 0);
 	object oWookcho2 = GetObjectByTag("kas22_wookcho_01", 1);
 	object oWookg2 = GetObjectByTag("kas22_wookg2_01", 0);
-	
+
 	if (GetFreyyrDeadGlobal() == TRUE)
 		{
 			DelayCommand(1.0, Spawn_Gorwook());
@@ -38,7 +38,7 @@ void main() {
 					{
 						DestroyObject(oGorwook, 0.0, TRUE);
 					}
-				
+
 				if (GetIsObjectValid(oChorraw) == TRUE)
 					{
 						DestroyObject(oChorraw, 0.0, TRUE);
@@ -53,11 +53,11 @@ void main() {
 						{
 							DestroyObject(oGorwook, 0.0, TRUE);
 						}
-					
+
 					if (GetIsObjectValid(oWookg2) == TRUE)
 						{
 							object oDoor = GetObjectByTag("kas22_towndoor", 0);
-							
+
 							DestroyObject(oWookg2, 0.0, TRUE);
 							DelayCommand(1.0, Spawn_Czerka());
 							AssignCommand(oDoor, ActionLockObject(oDoor));
@@ -74,12 +74,12 @@ void main() {
 			object oCzerka01 = GetObjectByTag("kas22_czguard_01", 0);
 			object oCzerka02 = GetObjectByTag("kas22_czguard_02", 0);
 			object oDehno = GetObjectByTag("kas22_dehno_01", 0);
-			
+
 			DestroyObject(oCzerka01, 0.0, TRUE);
 			DestroyObject(oCzerka02, 0.0, TRUE);
 			DestroyObject(oDehno, 0.0, TRUE);
 			DestroyObject(oCorpse, 0.0, TRUE);
-			
+
 			SetWookieRebels2Local(TRUE, OBJECT_SELF);
 		}
 }

@@ -1,9 +1,9 @@
 // Byte code does not match
 
 #include "k_inc_utility"
- 
+
 void main() {
-	
+
 	int nUser = GetUserDefinedEventNumber();
 
 	if (nUser == 1001) // HEARTBEAT
@@ -33,16 +33,16 @@ void main() {
 	else if (nUser == 1007) // DEATH
 		{
 			object oTukMook1 = GetObjectByTag("kor36_tukatahen1", 0);
-			
+
 			if (GetIsDead(oTukMook1) && GetGlobalBoolean("KOR_TUKATAQUEEN") == TRUE)
 				{
 					object oLash = GetObjectByTag("kor36_lashowe", 0);
 					object oPC = GetFirstPC();
-					
+
 					SetGlobalBoolean("KOR_TUKATA_GONE", TRUE);
 					CancelCombat(oLash);
 					ChangeToStandardFaction(oLash, STANDARD_FACTION_NEUTRAL);
-					
+
 					UT_NPC_InitConversation("kor36_lashowe", "", OBJECT_INVALID);
 				}
 		}

@@ -1,12 +1,12 @@
 #include "k_inc_tar"
 
 void main() {
-	
+
 	object oDueler;
 	int nGlobal = GetGlobalNumber("tar_duel");
 	object oPC = GetFirstPC();
 	float fDelay;
-	
+
 	switch (nGlobal)
 		{
 			case 0:
@@ -35,12 +35,12 @@ void main() {
 				fDelay = 12.0;
 				break;
 		}
-	
+
 	Db_PostString("WAVING - " + GetTag(oDueler), 5, 5, 5.0);
-	
+
 	AssignCommand(oDueler, ClearAllActions());
 	DelayCommand(fDelay, AssignCommand(oDueler, ActionPlayAnimation(ANIMATION_FIREFORGET_VICTORY1, 0.5)));
-	
+
 	ActionPauseConversation();
 	ActionWait(fDelay);
 	ActionResumeConversation();

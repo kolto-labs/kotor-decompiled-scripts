@@ -5,7 +5,7 @@
 //:://////////////////////////////////////////////
 /*
     Returns TRUE is player has won 1 game
-    PazzakGame1WonLocal TRUE 
+    PazzakGame1WonLocal TRUE
 */
 //:://////////////////////////////////////////////
 //:: Created By: Lukas Kristjanson

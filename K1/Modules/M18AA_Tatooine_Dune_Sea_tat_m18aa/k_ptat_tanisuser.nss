@@ -154,11 +154,11 @@
  	int intGLOB_150 = 2470;
  	int intGLOB_151 = 2350;
  	string stringGLOB_1 = GetStringByStrRef(32289);
- 
+
  // Prototypes
  int sub2(object objectParam1);
  object sub1(object objectParam1);
- 
+
  int sub2(object objectParam1) {
  	int nLocalBool;
  	if (GetIsObjectValid(objectParam1)) {
@@ -169,11 +169,11 @@
  	}
  	return 0;
  }
- 
+
  object sub1(object objectParam1) {
  	return GetNearestCreature(1, 1, objectParam1, 1, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF);
  }
- 
+
  void main() {
  	int int1 = GetUserDefinedEventNumber();
  	object object1 = sub1(OBJECT_SELF);

@@ -154,16 +154,16 @@
  	int intGLOB_150 = 2329;
  	int intGLOB_151 = 2251;
  	string stringGLOB_1 = GetStringByStrRef(32289);
- 
+
  // Prototypes
  int sub3();
  int sub2(object objectParam1, int intParam2);
  int sub1();
- 
+
  int sub3() {
  	return sub2(OBJECT_SELF, intGLOB_1);
  }
- 
+
  int sub2(object objectParam1, int intParam2) {
  	int nLocalBool;
  	if ((((intParam2 >= 0) && (intParam2 <= 19)) && GetIsObjectValid(objectParam1))) {
@@ -174,11 +174,11 @@
  	}
  	return 0;
  }
- 
+
  int sub1() {
  	return sub2(GetArea(OBJECT_SELF), intGLOB_1);
  }
- 
+
  int StartingConditional() {
  	if (((sub1() == 1) && (sub3() == 0))) {
  		return 1;

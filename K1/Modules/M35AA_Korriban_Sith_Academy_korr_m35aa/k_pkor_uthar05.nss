@@ -1,4 +1,4 @@
-// Likely used a Korriban include that does not exist in the shipped game files. 
+// Likely used a Korriban include that does not exist in the shipped game files.
 
 #include "k_inc_utility"
 #include "k_inc_generic"
@@ -16,25 +16,25 @@ void SetSithHostile(int nValue) {
 }
 
 void main() {
-	
+
 	AdjustAlignment(GetPCSpeaker(), ALIGNMENT_DARK_SIDE, 10);
-	
+
 	SetSithHostile(3);
-	
+
 	object oYuth = GetObjectByTag("kor35_yuthura", 0);
 	object oPC = GetFirstPC();
-	
+
 	if (GetIsObjectValid(GetItemPossessedBy(oPC, "k35_itm_sithpass")))
 		{
 			DestroyObject(GetItemPossessedBy(oPC, "k35_itm_sithpass"));
 		}
-	
+
 	AssignCommand(oYuth, SpeakString("I am dead!"));
 	SpeakString("I am dead!");
 	DestroyObject(oYuth);
-	
+
 	SetYuthuraState(3);
 	SetTestState(10);
-	
+
 	DestroyObject(OBJECT_SELF);
 }

@@ -2,9 +2,9 @@
 #include "k_inc_tar"
 
 void main() {
-	
+
 	int nUser = GetUserDefinedEventNumber();
-	
+
 	if (nUser == 1001) // HEARTBEAT
 		{
 
@@ -50,21 +50,21 @@ void main() {
 			object oGuard = GetObjectByTag("tar03_bastguard", 0);
 			object oVulkar = GetObjectByTag("tar03_vulkguard", 0);
 			object oSword;
-			
+
 			ClearAllActions();
-			
+
 			ActionUseTalentOnObject(TalentSpell(FORCE_POWER_SLOW), oGuard);
 			DelayCommand(0.5, ApplyEffectToObject(DURATION_TYPE_TEMPORARY, EffectForcePushTargeted(GetLocation(OBJECT_SELF)), oGuard, 0.5));
 			DelayCommand(0.5, ApplyEffectToObject(DURATION_TYPE_TEMPORARY, EffectForcePushTargeted(GetLocation(OBJECT_SELF)), oVulkar, 0.5));
 			DelayCommand(0.5, DestroyObject(GetItemInSlot(INVENTORY_SLOT_RIGHTWEAPON, oGuard), 0.0, TRUE));
-			
+
 			oSword = CreateObject(OBJECT_TYPE_ITEM, "G_w_Vbroshort01", GetLocation(GetObjectByTag("tar03_wpsword", 0)));
-			
+
 			if (GetIsObjectValid(oSword))
 				{
 					Db_PostString("PICKING UP SWORD", 5, 5, 5.0);
 				}
-			
+
 			ActionPlayAnimation(ANIMATION_LOOPING_GET_LOW, 1.0, 3.0);
 			DelayCommand(1.0, SetDialogPlaceableCamera(9));
 			DelayCommand(3.0, DestroyObject(oSword));

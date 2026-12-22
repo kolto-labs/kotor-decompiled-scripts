@@ -1,5 +1,5 @@
 void main() {
-    
+
 	int nUser = GetUserDefinedEventNumber();
 
 	if (nUser == 1001) // HEARTBEAT
@@ -30,9 +30,9 @@ void main() {
 		{
 			object oGate = GetObjectByTag("tar04_maingate", 0);
 			object oRakghoul = GetObjectByTag("hendarsfate", 0);
-			
+
 			SetGlobalNumber("TAR_HENDAR", 2);
-			
+
 			ChangeToStandardFaction(oRakghoul, 1);
 		}
     else if (nUser == 1008) // DISTURBED

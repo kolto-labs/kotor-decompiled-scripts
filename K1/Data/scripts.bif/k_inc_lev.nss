@@ -135,7 +135,7 @@ void LEV_StripCharacter(object oTarget,object oDest)
   {
     return;
   }
-  
+
   if(GetIsObjectValid(oItem = GetItemInSlot(INVENTORY_SLOT_BELT,oTarget)))
   {
     GiveItem(oItem,oDest);
@@ -172,7 +172,7 @@ void LEV_StripCharacter(object oTarget,object oDest)
   {
     GiveItem(oItem,oDest);
   }
-  
+
   oItem = GetFirstItemInInventory(oTarget);
   while(GetIsObjectValid(oItem))
   {

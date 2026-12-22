@@ -1,7 +1,7 @@
 #include "k_inc_utility"
 
 void main() {
-	
+
 	object oPC = GetFirstPC();
 	object oBastila = GetObjectByTag("Bastila", 0);
 	object oMalak = GetObjectByTag("DarthMalak400", 0);
@@ -9,9 +9,9 @@ void main() {
 	object oTarget = GetObjectByTag("malak_attack_target", 0);
 	int int1;
 	talent talSpell = TalentSpell(3);
-	
+
 	UT_ActionPauseConversation(2.0);
-	
+
 	DelayCommand(0.1, AssignCommand(oMalak, ClearAllActions()));
 	DelayCommand(0.3, AssignCommand(oMalak, ActionCastFakeSpellAtLocation(FORCE_POWER_DRAIN_LIFE, GetLocation(oTarget))));
 	DelayCommand(0.6, PlaySound("p_carth_hit2"));

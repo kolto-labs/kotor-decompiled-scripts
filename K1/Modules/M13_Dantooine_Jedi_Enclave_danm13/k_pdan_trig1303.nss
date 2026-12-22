@@ -1,13 +1,13 @@
 #include "k_inc_dan"
 
 void main() {
-	
+
 	object oEntering = GetEnteringObject();
-	
+
 	if (oEntering == GetFirstPC())
 		{
 			object oWP = GetNearestObjectByTag("dan13_WP_council", OBJECT_SELF, 1);
-			
+
 			if (GetGlobalNumber("DAN_JEDI_PLOT") == 0)
 				{
 					UT_NPC_InitConversation("dan13_zhar", "", OBJECT_INVALID);

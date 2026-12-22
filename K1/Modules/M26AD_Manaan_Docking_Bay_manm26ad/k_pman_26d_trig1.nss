@@ -3,7 +3,7 @@
 #include "k_inc_dan"
 
 void main() {
-	
+
 	if (IsObjectPartyMember(GetEnteringObject()) && HasNeverTriggered())
 		{
 			UT_NPC_InitConversation("man26_sitharg", "", OBJECT_INVALID);

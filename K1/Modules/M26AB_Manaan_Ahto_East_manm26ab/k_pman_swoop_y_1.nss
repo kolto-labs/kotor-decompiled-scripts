@@ -163,14 +163,14 @@
  	string stringGLOB_1 = GetStringByStrRef(32289);
  	string stringGLOB_2 = "man27_visstm0";
  	string stringGLOB_3 = "man26_repdip";
- 
+
  // Prototypes
  void sub5(object objectParam1, int intParam2, int intParam3);
  void sub4(int intParam1);
  int sub3(object objectParam1, int intParam2);
  int sub2();
  int sub1();
- 
+
  void sub5(object objectParam1, int intParam2, int intParam3) {
  	int nLevel = GetHitDice(GetFirstPC());
  	if ((intParam3 == 1)) {
@@ -194,13 +194,13 @@
  		}
  	}
  }
- 
+
  void sub4(int intParam1) {
  	if (((intParam1 == 1) || (intParam1 == 0))) {
  		sub5(OBJECT_SELF, intGLOB_119, intParam1);
  	}
  }
- 
+
  int sub3(object objectParam1, int intParam2) {
  	int nLocalBool;
  	if ((((intParam2 >= 0) && (intParam2 <= 19)) && GetIsObjectValid(objectParam1))) {
@@ -211,15 +211,15 @@
  	}
  	return 0;
  }
- 
+
  int sub2() {
  	return sub3(OBJECT_SELF, intGLOB_119);
  }
- 
+
  int sub1() {
  	return GetGlobalNumber("man_ManaanRaceState");
  }
- 
+
  int StartingConditional() {
  	if (((sub1() > 0) && (sub2() == 0))) {
  		sub4(1);

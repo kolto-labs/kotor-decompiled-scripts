@@ -1,7 +1,7 @@
 // Original could not recompile. DeNCS failed to declare EventUserDefined as an event.
 
 void main() {
-	
+
 	object oWarDroid = GetObjectByTag("k45_plc_wardroid", 0);
 	object oAssDroid = GetObjectByTag("k45_plc_assdroid", 0);
 	object oMk2Droid = GetObjectByTag("k45_plc_mk2droid", 0);
@@ -9,17 +9,17 @@ void main() {
 	object oPrbDroid = GetObjectByTag("k45_plc_prbdroid", 0);
 	object oExcharge = GetObjectByTag("k45_plc_excharge", 0);
 	event eUser = EventUserDefined(445);
-	
+
 	SignalEvent(oWarDroid, eUser);
 	SignalEvent(oAssDroid, eUser);
 	SignalEvent(oMk2Droid, eUser);
 	SignalEvent(oMk4Droid, eUser);
 	SignalEvent(oPrbDroid, eUser);
 	SignalEvent(oExcharge, eUser);
-	
+
 	SetGlobalBoolean("STA_GEN_DESTROYED", TRUE);
-	
+
 	object oDoor = GetObjectByTag("sta45c_sta45d", 0);
-	
+
 	SetLocked(oDoor, FALSE);
 }

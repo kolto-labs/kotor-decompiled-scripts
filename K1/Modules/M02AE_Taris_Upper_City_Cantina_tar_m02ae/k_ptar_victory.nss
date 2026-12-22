@@ -5,11 +5,11 @@ void PlayCrowdSFX() {
 }
 
 void main() {
-	
+
 	PlayCrowdSFX();
-	
+
 	AssignCommand(GetFirstPC(), ActionPlayAnimation(ANIMATION_FIREFORGET_VICTORY1));
-	
+
 	ActionPauseConversation();
 	ActionWait(3.0);
 	ActionResumeConversation();

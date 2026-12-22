@@ -165,14 +165,14 @@
  	string stringGLOB_5 = "g_w_lghtsbr03";
  	string stringGLOB_6 = "g_w_lghtsbr04";
  	string stringGLOB_7 = "dan_wanderhound";
- 
+
  // Prototypes
  object sub1();
- 
+
  object sub1() {
  	return GetObjectByTag(stringGLOB_1, 0);
  }
- 
+
  void main() {
  	object object1 = sub1();
  	object oPC = GetFirstPC();

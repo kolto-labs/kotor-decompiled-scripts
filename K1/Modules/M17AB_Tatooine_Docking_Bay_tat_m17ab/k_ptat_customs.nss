@@ -154,11 +154,11 @@
  	int intGLOB_150 = 2470;
  	int intGLOB_151 = 2350;
  	string stringGLOB_1 = GetStringByStrRef(32289);
- 
+
  // Prototypes
  int sub2(object objectParam1, int intParam2);
  int sub1(object objectParam1);
- 
+
  int sub2(object objectParam1, int intParam2) {
  	int nLocalBool;
  	if ((((intParam2 >= 0) && (intParam2 <= 19)) && GetIsObjectValid(objectParam1))) {
@@ -169,11 +169,11 @@
  	}
  	return 0;
  }
- 
+
  int sub1(object objectParam1) {
  	return sub2(objectParam1, intGLOB_1);
  }
- 
+
  void main() {
  	object oEntering = GetEnteringObject();
  	object oTat17_01cust_01 = GetObjectByTag("tat17_01cust_01", 0);

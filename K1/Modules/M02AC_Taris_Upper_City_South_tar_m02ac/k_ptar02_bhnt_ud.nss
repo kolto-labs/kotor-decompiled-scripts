@@ -5,9 +5,9 @@
 #include "k_inc_debug"
 
 void main() {
-	
+
 	int nUser = GetUserDefinedEventNumber();
-	
+
 	switch (nUser) {
 		case 1001: // ON_HEARTBEAT
 			{
@@ -15,7 +15,7 @@ void main() {
 					{
 						return;
 					}
-				
+
 				switch (Random(4)) {
 					case 0:
 					case 1:

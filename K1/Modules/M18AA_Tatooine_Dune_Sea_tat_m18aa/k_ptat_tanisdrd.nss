@@ -154,12 +154,12 @@
  	int intGLOB_150 = 2470;
  	int intGLOB_151 = 2350;
  	string stringGLOB_1 = GetStringByStrRef(32289);
- 
+
  // Prototypes
  void sub3(object objectParam1, int intParam2, int intParam3);
  void sub2(int intParam1, object objectParam2);
  int sub1(object objectParam1);
- 
+
  void sub3(object objectParam1, int intParam2, int intParam3) {
  	int nLevel = GetHitDice(GetFirstPC());
  	if ((intParam3 == 1)) {
@@ -183,14 +183,14 @@
  		}
  	}
  }
- 
+
  void sub2(int intParam1, object objectParam2) {
  	if (((intParam1 == 1) || (intParam1 == 0))) {
  		sub3(objectParam2, intGLOB_5, intParam1);
  	}
  	return;
  }
- 
+
  int sub1(object objectParam1) {
  	int nLocalBool;
  	if (GetIsObjectValid(objectParam1)) {
@@ -201,7 +201,7 @@
  	}
  	return 0;
  }
- 
+
  void main() {
  	object oPC = GetFirstPC();
  	object oTat18_10tanis_01 = GetObjectByTag("tat18_10tanis_01", 0);

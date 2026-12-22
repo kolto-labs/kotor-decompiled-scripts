@@ -146,12 +146,12 @@
  	int intGLOB_142 = (-2);
  	int intGLOB_143 = (-1);
  	int intGLOB_144 = 0;
- 
+
  // Prototypes
  void sub3(string stringParam1);
  void sub2();
  void sub1(string stringParam1, string stringParam2, object objectParam3);
- 
+
  void sub3(string stringParam1) {
  	object object1 = OBJECT_SELF;
  	if (GetCommandable(object1)) {
@@ -162,7 +162,7 @@
  		SetCommandable(0, OBJECT_SELF);
  	}
  }
- 
+
  void sub2() {
  	int int1 = 0;
  	object oNPC = GetPartyMemberByIndex(int1);
@@ -175,7 +175,7 @@
  		oNPC = GetPartyMemberByIndex(int1);
  	}
  }
- 
+
  void sub1(string stringParam1, string stringParam2, object objectParam3) {
  	object object1 = GetObjectByTag(stringParam1, 0);
  	object oPC = GetFirstPC();
@@ -210,7 +210,7 @@
  		}
  	}
  }
- 
+
  void main() {
  	int int1 = GetUserDefinedEventNumber();
  	if ((int1 == 1001)) {

@@ -12,22 +12,22 @@ void main() {
 	location location5 = GetLocation(GetNearestObjectByTag("STA_MOVE2_WP", OBJECT_SELF, 1));
 	object oDoor = GetNearestObjectByTag("sta_door_unlock1", OBJECT_SELF, 1);
 	float fDirection = 90.0;
-	
+
 	CancelCombat(oPM1);
 	CancelCombat(oPM2);
-	
+
 	UT_ActionPauseConversation(4.5);
 	UT_TeleportWholeParty(oJUMP0_WP, oJUMP1_WP, oJUMP2_WP);
-	
+
 	CancelCombat(oPM1);
 	CancelCombat(oPM2);
-	
+
 	DelayCommand(0.3, AssignCommand(oPM0, SetFacing(fDirection)));
 	DelayCommand(1.0, AssignCommand(oDoor, ActionCloseDoor(oDoor)));
 	DelayCommand(2.2, SetLocked(oDoor, TRUE));
-	
+
 	DelayCommand(1.4, SetDialogPlaceableCamera(19));
-	
+
 	DelayCommand(2.3, DestroyObject(GetObjectByTag("sta_Jedi001", 0), 0.0, 0, 0.0));
 	DelayCommand(2.3, DestroyObject(GetObjectByTag("sta_Jedi002", 0), 0.0, 0, 0.0));
 	DelayCommand(2.3, DestroyObject(GetObjectByTag("sta_Jedi003", 0), 0.0, 0, 0.0));

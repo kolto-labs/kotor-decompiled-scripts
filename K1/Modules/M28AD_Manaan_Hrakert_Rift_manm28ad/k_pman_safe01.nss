@@ -163,13 +163,13 @@
  	string stringGLOB_1 = GetStringByStrRef(32289);
  	string stringGLOB_2 = "man27_visstm0";
  	string stringGLOB_3 = "man26_repdip";
- 
+
  // Prototypes
  void sub4(object objectParam1, int intParam2, int intParam3);
  int sub3(object objectParam1, int intParam2);
  int sub2();
  int sub1();
- 
+
  void sub4(object objectParam1, int intParam2, int intParam3) {
  	int nLevel = GetHitDice(GetFirstPC());
  	if ((intParam3 == 1)) {
@@ -193,7 +193,7 @@
  		}
  	}
  }
- 
+
  int sub3(object objectParam1, int intParam2) {
  	int nLocalBool;
  	if ((((intParam2 >= 0) && (intParam2 <= 19)) && GetIsObjectValid(objectParam1))) {
@@ -204,7 +204,7 @@
  	}
  	return 0;
  }
- 
+
  int sub2() {
  	int int1;
  	if ((sub3(OBJECT_SELF, intGLOB_127) == 0)) {
@@ -213,11 +213,11 @@
  	}
  	return int1;
  }
- 
+
  int sub1() {
  	return GetGlobalNumber("MAN_PLANET_PLOT");
  }
- 
+
  void main() {
  	if (((IsObjectPartyMember(GetEnteringObject()) && (sub1() == intGLOB_156)) && sub2())) {
  		AssignCommand(GetObjectByTag("man28_safe", 0), ActionStartConversation(GetFirstPC(), "", 0, 0, 0, "", "", "", "", "", ""));

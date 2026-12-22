@@ -154,11 +154,11 @@
  	int intGLOB_150 = 2470;
  	int intGLOB_151 = 2350;
  	string stringGLOB_1 = GetStringByStrRef(32289);
- 
+
  // Prototypes
  void sub2(object objectParam1, int intParam2, int intParam3);
  void sub1(int intParam1);
- 
+
  void sub2(object objectParam1, int intParam2, int intParam3) {
  	int nLevel = GetHitDice(GetFirstPC());
  	if ((intParam3 == 1)) {
@@ -182,14 +182,14 @@
  		}
  	}
  }
- 
+
  void sub1(int intParam1) {
  	if (((intParam1 == 1) || (intParam1 == 0))) {
  		sub2(GetArea(OBJECT_SELF), intGLOB_1, intParam1);
  	}
  	return;
  }
- 
+
  void main() {
  	object oTat18_kraytdrag = GetObjectByTag("tat18_kraytdrag", 0);
  	object oTat18_huntertalk = GetObjectByTag("tat18_huntertalk", 0);

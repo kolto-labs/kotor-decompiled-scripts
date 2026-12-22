@@ -154,7 +154,7 @@
  	int intGLOB_150 = 2470;
  	int intGLOB_151 = 2350;
  	string stringGLOB_1 = GetStringByStrRef(32289);
- 
+
  int StartingConditional() {
  	object oSpeaker = GetPCSpeaker();
  	object object3 = GetItemPossessedBy(oSpeaker, "tat20_gaffichief");

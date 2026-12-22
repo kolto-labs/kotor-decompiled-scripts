@@ -1,7 +1,7 @@
 void main() {
-	
+
 	int nUser = GetUserDefinedEventNumber();
-	
+
 	if (nUser == 10)
 		{
 			ActionMoveToObject(GetObjectByTag("cut_man26_cutsel02", 0), 0, 1.0);

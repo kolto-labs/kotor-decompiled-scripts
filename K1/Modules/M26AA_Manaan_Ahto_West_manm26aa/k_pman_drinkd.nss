@@ -1,11 +1,11 @@
 // GetStringByStrRef hotfix
 
 #include "k_inc_man"
- 
+
 void main() {
- 	
+
 	int nGlobal = GetGlobalNumber("MAN_DUAN_STATE");
- 	
+
 	if (Random(3) == 0)
 		{
 			if (Random(2) == 0)
@@ -17,7 +17,7 @@ void main() {
 						ActionPlayAnimation(ANIMATION_FIREFORGET_HEAD_TURN_LEFT);
 					}
 		}
- 	
+
 	if (nGlobal == 0)
 		{
 			ActionPlayAnimation(ANIMATION_LOOPING_LISTEN, 1.0, 7.0);

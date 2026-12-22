@@ -1,15 +1,15 @@
 #include "k_inc_kas"
 
 void main() {
-	
+
 	int nUser = GetUserDefinedEventNumber();
-	
+
 	if (nUser == 100)
 		{
 			if (GetMandalorianPlotGlobal() > 0)
 				{
 					object oDatapad = GetItemPossessedBy(OBJECT_SELF, "kas25_datapad1");
-					
+
 					ClearAllActions();
 					DestroyObject(oDatapad);
 				}
@@ -44,7 +44,7 @@ void main() {
 				{
 					SetMandalorianPlotGlobal(1);
 				}
-			
+
 			SignalEvent(GetNearestObjectByTag("kas25_mandalor01", OBJECT_SELF, 1), EventUserDefined(100));
 			SignalEvent(GetNearestObjectByTag("kas25_mandalor01", OBJECT_SELF, 2), EventUserDefined(100));
 		}

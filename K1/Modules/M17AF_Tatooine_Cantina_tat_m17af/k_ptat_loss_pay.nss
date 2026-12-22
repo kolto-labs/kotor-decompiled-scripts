@@ -154,7 +154,7 @@
  	int intGLOB_150 = 2470;
  	int intGLOB_151 = 2350;
  	string stringGLOB_1 = GetStringByStrRef(32289);
- 
+
  // Prototypes
  int sub7();
  int sub6();
@@ -163,15 +163,15 @@
  void sub3(int intParam1);
  void sub2(object objectParam1, int intParam2, int intParam3);
  void sub1(int intParam1);
- 
+
  int sub7() {
  	return sub5(OBJECT_SELF, intGLOB_4);
  }
- 
+
  int sub6() {
  	return sub5(OBJECT_SELF, intGLOB_3);
  }
- 
+
  int sub5(object objectParam1, int intParam2) {
  	int nLocalBool;
  	if ((((intParam2 >= 0) && (intParam2 <= 19)) && GetIsObjectValid(objectParam1))) {
@@ -182,18 +182,18 @@
  	}
  	return 0;
  }
- 
+
  int sub4() {
  	return sub5(OBJECT_SELF, intGLOB_2);
  }
- 
+
  void sub3(int intParam1) {
  	if (((intParam1 == 1) || (intParam1 == 0))) {
  		sub2(OBJECT_SELF, intGLOB_5, intParam1);
  	}
  	return;
  }
- 
+
  void sub2(object objectParam1, int intParam2, int intParam3) {
  	int nLevel = GetHitDice(GetFirstPC());
  	if ((intParam3 == 1)) {
@@ -217,14 +217,14 @@
  		}
  	}
  }
- 
+
  void sub1(int intParam1) {
  	if (((intParam1 == 1) || (intParam1 == 0))) {
  		sub2(OBJECT_SELF, intGLOB_1, intParam1);
  	}
  	return;
  }
- 
+
  void main() {
  	object oPC = GetFirstPC();
  	sub1(1);

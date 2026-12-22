@@ -7,11 +7,11 @@ void StartModule() {
 }
 
 void main() {
-	
+
 	SetGlobalBoolean("STA_MALAK_DEAD", TRUE);
-	
+
 	object oPC = GetFirstPC();
-	
+
 	if (GetGlobalNumber("G_FinalChoice") == 1 && GetGlobalNumber("K_SWG_CARTH") != 16)
 		{
 			StartModule();

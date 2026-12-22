@@ -14,11 +14,11 @@ void sub1(object objectParam1, int intParam2) {
 }
 
 void main() {
-	
+
 	int int1;
 	object object1;
 	int1 = 0;
-	
+
 	while ((int1 < 3)) {
 		object1 = GetObjectByTag(("tar03_bekcs" + IntToString(int1)), 0);
 		sub1(object1, 2);

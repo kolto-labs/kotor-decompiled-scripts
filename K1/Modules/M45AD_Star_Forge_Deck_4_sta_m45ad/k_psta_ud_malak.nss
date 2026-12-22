@@ -5,7 +5,7 @@
 #include "k_inc_debug"
 
 void main() {
-	
+
 	int nUser = GetUserDefinedEventNumber();
 
 	if (nUser == 1001) // HEARTBEAT
@@ -39,7 +39,7 @@ void main() {
 			object oCaptive7 = GetNearestObjectByTag("sta_plc_captive7", OBJECT_SELF, 1);
 			object oCaptive8 = GetNearestObjectByTag("sta_plc_captive8", OBJECT_SELF, 1);
 			int nCurHP = GetCurrentHitPoints(OBJECT_SELF);
-			
+
 			if (GetGlobalNumber("STA_MALAK_TALK") == 2 && nCurHP <= 100)
 				{
 					if (GetIsObjectValid(oCaptive2) && GetGlobalNumber("STA_MALAK_JEDI") <= 1)
@@ -123,17 +123,17 @@ void main() {
 	else if (nUser == 1007) // DEATH
 		{
 			SetGlobalBoolean("STA_MALAK_DEAD", TRUE);
-			
+
 			object oDoor1 = GetObjectByTag("k45_door_malak", 0);
-			
+
 			SetLocked(oDoor1, FALSE);
-			
+
 			object oDoor2 = GetObjectByTag("k45_door_end", 0);
-			
+
 			SetLocked(oDoor2, FALSE);
-			
+
 			object oPC = GetFirstPC();
-			
+
 			if (GetGlobalNumber("G_FinalChoice") == 1 && GetGender(oPC) != GENDER_FEMALE)
 				{
 					DelayCommand(0.5, StartNewModule("STUNT_54a", "", "54"));

@@ -154,7 +154,7 @@
  	int intGLOB_150 = 2329;
  	int intGLOB_151 = 2251;
  	string stringGLOB_1 = GetStringByStrRef(32289);
- 
+
  void main() {
  	object oTat17_garmexit = GetWaypointByTag("tat17_garmexit");
  	SetGlobalFadeOut(0.0, 2.0, 0.0, 0.0, 0.0);

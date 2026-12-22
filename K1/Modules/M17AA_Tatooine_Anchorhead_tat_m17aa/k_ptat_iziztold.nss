@@ -154,15 +154,15 @@
  	int intGLOB_150 = 2470;
  	int intGLOB_151 = 2350;
  	string stringGLOB_1 = GetStringByStrRef(32289);
- 
+
  // Prototypes
  void sub1(int intParam1);
- 
+
  void sub1(int intParam1) {
  	SetGlobalNumber("tat_IzizCaptive", intParam1);
  	return;
  }
- 
+
  void main() {
  	sub1(1);
  }

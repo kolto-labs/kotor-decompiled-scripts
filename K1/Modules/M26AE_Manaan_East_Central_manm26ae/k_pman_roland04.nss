@@ -163,11 +163,11 @@
  	string stringGLOB_1 = GetStringByStrRef(32289);
  	string stringGLOB_2 = "man27_visstm0";
  	string stringGLOB_3 = "man26_repdip";
- 
+
  // Prototypes
  int sub2(object objectParam1, int intParam2);
  int sub1();
- 
+
  int sub2(object objectParam1, int intParam2) {
  	int nLocalBool;
  	if ((((intParam2 >= 0) && (intParam2 <= 19)) && GetIsObjectValid(objectParam1))) {
@@ -178,7 +178,7 @@
  	}
  	return 0;
  }
- 
+
  int sub1() {
  	object object1 = GetObjectByTag(stringGLOB_3, 0);
  	int int1;
@@ -190,7 +190,7 @@
  	}
  	return int1;
  }
- 
+
  int StartingConditional() {
  	return sub1();
  }

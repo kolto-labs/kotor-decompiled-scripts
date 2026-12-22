@@ -2,19 +2,19 @@
 #include "k_inc_generic"
 
 void main() {
-	
+
 	object oDueler;
 	int nGlobal = GetGlobalNumber("tar_duel");
 	int nCnt;
 	object oObject1;
 	int nNPCID;
 	string sTag;
-	
+
 	if (!GetGlobalBoolean("Tar_DuelLost"))
 		{
 			nGlobal--;
 		}
-	
+
 	switch (nGlobal)
 		{
 			case 0:
@@ -37,26 +37,26 @@ void main() {
 				oDueler = GetObjectByTag("Bendakstar021", 0);
 				break;
 		}
-	
+
 	SetGlobalBoolean("TAR_DUELINPROGRESS", FALSE);
-	
+
 	SetMinOneHP(GetFirstPC(), FALSE);
-	
+
 	if (nGlobal < 6)
 		{
 			SetCommandable(TRUE, oDueler);
 			SignalEvent(oDueler, EventUserDefined(5000));
 		}
-	
+
 	AssignCommand(GetFirstPC(), ClearAllActions());
 	AssignCommand(GetFirstPC(), ActionJumpToObject(GetObjectByTag("tar02_spbendak", 0), 0));
-	
+
 	nCnt = 0;
-	
+
 	while (nCnt < GetGlobalNumber("TAR_ARENANPCS"))
 		{
 			nNPCID = GetGlobalNumber("TAR_ARENANPC" + IntToString(nCnt));
-			
+
 			switch (nNPCID)
 				{
 					case 0:
@@ -87,9 +87,9 @@ void main() {
 						sTag = "zaalbar";
 						break;
 				}
-			
+
 			AddPartyMember(nNPCID, GetObjectByTag(sTag, 0));
-			
+
 			nCnt++;
 		}
 }

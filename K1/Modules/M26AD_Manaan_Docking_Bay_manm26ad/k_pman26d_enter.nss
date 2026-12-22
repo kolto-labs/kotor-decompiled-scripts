@@ -16,36 +16,36 @@ void SpawnIthorak() {
 }
 
 void main() {
-	
+
 	if (GetEnteringObject() == GetFirstPC() && GetLoadFromSaveGame() == FALSE)
 		{
 			RevealMap();
-			
+
 			if (GetManaanMainPlotVariable() == 4 && HasNeverTriggered())
 				{
 					SetGlobalBoolean("MAN_PORT_ZONE", TRUE);
 				}
-			
+
 			if (GetGlobalNumber("K_Geno_Ithorak") == 10 && GetGlobalBoolean("K_IthorakSpawn") == FALSE)
 				{
 					SetGlobalBoolean("K_IthorakSpawn", TRUE);
 					SetGlobalBoolean("K_SithDestroy", TRUE);
 					DelayCommand(0.2, SpawnIthorak());
-					
+
 					AssignCommand(GetObjectByTag("IthorakDoor1", 0), ActionCloseDoor(GetObjectByTag("IthorakDoor1", 0)));
 					AssignCommand(GetObjectByTag("IthorakDoor2", 0), ActionCloseDoor(GetObjectByTag("IthorakDoor2", 0)));
 				}
-			
+
 			if (GetGlobalNumber("K_Geno_Ithorak") > 10 && GetGlobalBoolean("K_SithDestroy") == TRUE)
 				{
 					SetGlobalBoolean("K_SithDestroy", FALSE);
 					DelayCommand(0.2, SpawnSith());
 				}
-			
+
 			if (GetGlobalBoolean("MAN_EXILED"))
 				{
 					object oHawkDoor = GetObjectByTag("man26ad_door30", 0);
-					
+
 					SetLocked(oHawkDoor, TRUE);
 					AssignCommand(oHawkDoor, ActionCloseDoor(oHawkDoor));
 				}

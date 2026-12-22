@@ -2,7 +2,7 @@
 #include "k_inc_utility"
 
 void main() {
-	
+
 	int nUser = GetUserDefinedEventNumber();
 
 	if (nUser == 1001) // HEARTBEAT
@@ -32,12 +32,12 @@ void main() {
 	else if (nUser == 1007) // DEATH
 		{
 			SetGlobalNumber("Tar_LargoBoun", 30);
-			
+
 			if (GetGlobalBoolean("Tar_ZaxBounty") == TRUE)
 				{
 					AddJournalQuestEntry("tar_largobounty", 66);
 				}
-			
+
 			if (GetGlobalBoolean("Tar_ZaxBounty") == FALSE)
 				{
 					AddJournalQuestEntry("tar_largobounty", 65);

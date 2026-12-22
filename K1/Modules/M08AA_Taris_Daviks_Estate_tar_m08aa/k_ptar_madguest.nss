@@ -28,7 +28,7 @@
  	int intGLOB_25 = (-2);
  	int intGLOB_26 = (-1);
  	int intGLOB_27 = 0;
- 
+
  void main() {
  	object object1 = GetLastOpenedBy();
  	AssignCommand(GetObjectByTag("tar08_davikguest03", 0), ActionStartConversation(object1, "", 0, 0, 1, "", "", "", "", "", ""));

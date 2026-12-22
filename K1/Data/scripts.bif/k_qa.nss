@@ -39,7 +39,7 @@
     1019: Light Side Full
     1020: Dark Side Full
     1021: Set To Neutral
-    
+
     PLAY MOVIE = 3 Digits
     100: Movie 01A, Text crawl and space battle above Taris
     101: Movie 01C, Escape Pod
@@ -112,7 +112,7 @@ void main()
             Db_PostString("K_KOTOR_MASTER = " + IntToString(GetGlobalNumber("K_KOTOR_MASTER")), 10, 10, 7.0);
         }
         break;
-        
+
         case 2: //K_CURRENT_PLANET state
         {
             /*
@@ -229,7 +229,7 @@ void main()
             Db_PostString("MAN_MURDER_PLOT (0) = " + IntToString(GetGlobalNumber("MAN_MURDER_PLOT")), 10, 18, 7.0);
         }
         break;
-        
+
         case 9:
         {
             /*
@@ -276,7 +276,7 @@ void main()
             Db_PostString("K_KALO_BANDON    = " + IntToString(GetGlobalNumber("K_KALO_BANDON")), 10, 18, 7.0);
         }
         break;
-        
+
         case 12:
         {
             /*
@@ -329,7 +329,7 @@ void main()
             Db_PostString("KOR_DANEL set to 1", 10, 16, 7.0);
         }
         break;
-        
+
         case 1002:
         {
             /*
@@ -337,7 +337,7 @@ void main()
             */
             Db_PostString("K_XOR_AMBUSH now equals 1", 10, 16, 7.0);
             SetGlobalNumber("K_XOR_AMBUSH", 1);
-        
+
         }
         break;
         case 1003:
@@ -546,7 +546,7 @@ void main()
             AdjustAlignment(GetFirstPC(), ALIGNMENT_NEUTRAL, 100);
         }
         break;
-        
+
         case 100:
         {
             Db_PostString("Play Movie: 01A", 10, 10, 7.0);

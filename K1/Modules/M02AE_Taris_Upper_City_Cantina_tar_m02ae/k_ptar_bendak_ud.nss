@@ -1,7 +1,7 @@
 #include "k_inc_generic"
 
 void main() {
-	
+
 	int nUser = GetUserDefinedEventNumber();
 
 	if(nUser == 1001) //HEARTBEAT
@@ -31,14 +31,14 @@ void main() {
 	else if(nUser == 1007) // DEATH
 	{
 		object oInvis = GetObjectByTag("k_ptar_invis_speaker", 0);
-		
+
 		if (GetGlobalNumber("tar_duel") == 6)
 			{
 				if (GetGlobalBoolean("Tar_ZaxBounty") == TRUE)
 					{
 						AddJournalQuestEntry("tar_bendakbounty", 66);
 					}
-				
+
 				SetGlobalNumber("tar_duel", 7);
 				SetGlobalBoolean("TAR_DUELOVER", TRUE);
 				SetGlobalBoolean("TAR_DUELLOST", FALSE);

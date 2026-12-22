@@ -13,7 +13,7 @@ void Holster_Weapon(object oObject) {
 }
 
 void main() {
-    
+
 	int nUser = GetUserDefinedEventNumber();
 
 	if (nUser == 1001) // HEARTBEAT
@@ -47,31 +47,31 @@ void main() {
 			object oGate = GetObjectByTag("tar04_maingate", 0);
 			object oNPC;
 			int nCount;
-			
+
 			Db_PostString("HENDAR SAFE", 5, 5, 1.0);
-			
+
 			GivePlotXP("tar_misc", 10);
 			SetLocked(oGate, FALSE);
 			ChangeToStandardFaction(oHendar, STANDARD_FACTION_NEUTRAL);
-			
+
 			UT_SetPlotBooleanFlag(GetObjectByTag("tar04_miscrt", 0), SW_PLOT_BOOLEAN_01, TRUE);
-			
+
 			if (!GetIsObjectValid(oHendar))
 				{
 					Db_PostString("HENDAR BAD", 5, 5, 5.0);
 				}
-			
+
 			if (!GetIsObjectValid(oHester))
 				{
 					Db_PostString("HESTER BAD", 5, 5, 5.0);
 				}
-			
+
 			if (GetGlobalNumber("TAR_HENDAR") != 2)
 				{
 					SetGlobalNumber("TAR_HENDAR", 98);
 					AssignCommand(oHendar, Holster_Weapon(oHester));
 				}
-			
+
 			nCount = 0;
 			while (nCount < GetPartyMemberCount())
 				{
@@ -95,13 +95,13 @@ void main() {
 		}
     else if (nUser == 1011) // DIALOGUE END
 		{
-		
+
 		}
     else if (nUser == 2000) // PLAYER REFUSES TO HELP HENDAR
 		{
 			object oHendar = GetObjectByTag("OutcastMan046", 0);
 			object oSelf = OBJECT_SELF;
-			
+
 			SetPlotFlag(OBJECT_SELF, FALSE);
 			ChangeToStandardFaction(oHendar, STANDARD_FACTION_FRIENDLY_1);
 			ChangeToStandardFaction(OBJECT_SELF, STANDARD_FACTION_FRIENDLY_2);
@@ -112,7 +112,7 @@ void main() {
 		{
 			object oHendar = GetObjectByTag("OutcastMan046", 0);
 			object oSelf = OBJECT_SELF;
-			
+
 			SetPlotFlag(OBJECT_SELF, FALSE);
 			ChangeToStandardFaction(oHendar, STANDARD_FACTION_FRIENDLY_1);
 			ChangeToStandardFaction(OBJECT_SELF, STANDARD_FACTION_HOSTILE_1);

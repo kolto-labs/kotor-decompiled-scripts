@@ -1,20 +1,20 @@
 // DeNCS failed to decompile. Manual reconstruction. 100% binary match.
 
 void main() {
-	
+
 	object oKreia = GetObjectByTag("KreiaEvil", 0);
 	object oSion = GetObjectByTag("DarthSion", 0);
 	int nParam = GetScriptParameter(1);
-	
+
 	switch(nParam)
 		{
 			case 0:
 				{
 					SetGlobalFadeIn(1.0, 2.0);
-					
+
 					object oWP_Kreia = GetWaypointByTag("wp_kreia_start");
 					location lKreia = Location(Vector(-0.000700, -1.515020, 2.257900), GetFacingFromLocation(GetLocation(oWP_Kreia)));
-					
+
 					AssignCommand(oSion, ClearAllActions());
 					SetLightsaberPowered(oSion, TRUE, FALSE, TRUE);
 					AssignCommand(oSion, ActionMoveToLocation(lKreia));

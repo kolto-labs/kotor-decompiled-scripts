@@ -12,7 +12,7 @@ int GetTriggered() {
 }
 
 void main() {
-	
+
 	object oPM0 = GetPartyMemberByIndex(0);
 	object oDampening = GetItemPossessedBy(oPM0, "G_I_BELT006");
 	object oAdvanced = GetItemPossessedBy(oPM0, "G_I_BELT007");
@@ -21,7 +21,7 @@ void main() {
 	object oBelt = GetItemInSlot(INVENTORY_SLOT_BELT, oPM0);
 	string sBelt = GetTag(oBelt);
 	object oDroid = GetNearestObjectByTag("kor38a_wardroid", OBJECT_SELF, 1);
-	
+
 	if (GetEnteringObject() == oPM0 && GetTriggered() == FALSE)
 		{
 			if (sBelt != GetTag(oDampening) && sBelt != GetTag(oAdvanced) && sBelt != GetTag(oEriadu) && sBelt != GetTag(oGeno))
@@ -30,7 +30,7 @@ void main() {
 						{
 							AssignCommand(oDroid, ClearAllActions());
 							AssignCommand(oPM0, ClearAllActions());
-							
+
 							if (d100(1) < Random(11))
 								{
 									BarkString(OBJECT_INVALID, 15832);
@@ -43,7 +43,7 @@ void main() {
 										{
 											BarkString(OBJECT_INVALID, 15834);
 										}
-							
+
 							SetTriggered(TRUE);
 						}
 						else

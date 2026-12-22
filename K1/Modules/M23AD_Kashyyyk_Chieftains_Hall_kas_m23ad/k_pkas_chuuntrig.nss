@@ -146,20 +146,20 @@
  	int intGLOB_142 = 2;
  	int intGLOB_143 = 3;
  	int intGLOB_144 = 4;
- 
+
  // Prototypes
  int sub3();
  int sub2();
  int sub1(object objectParam1);
- 
+
  int sub3() {
  	return GetGlobalBoolean("kas_FreyyrDead");
  }
- 
+
  int sub2() {
  	return GetGlobalBoolean("kas_HelpedFreyyr");
  }
- 
+
  int sub1(object objectParam1) {
  	int nLocalBool;
  	if (GetIsObjectValid(objectParam1)) {
@@ -170,7 +170,7 @@
  	}
  	return 0;
  }
- 
+
  void main() {
  	object oEntering = GetEnteringObject();
  	object oKas23_chuunda_01 = GetObjectByTag("kas23_chuunda_01", 0);

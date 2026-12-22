@@ -26,14 +26,14 @@ void main()
                     float fDelay = GetDistanceBetween(OBJECT_SELF, oPerceived);
                     fDelay = fDelay/10.0;
                     DelayCommand(fDelay/2.0, SetFacingPoint(GetPosition(oPerceived)));
-                    
+
                     //MODIFIED by Preston Watamaniuk on April 10, 2003
                     //Put in the agitation flag so that re-encountered monsters do not delay.
                     if(GN_GetSpawnInCondition(SW_FLAG_STATE_AGITATED) == TRUE)
                     {
                         fDelay = 0.0;
                     }
-                    
+
                     SpeakString("GEN_I_WAS_ATTACKED", TALKVOLUME_SILENT_TALK);
                     GN_MyPrintString("GENERIC DEBUG *************** Determine Combat Round from On Perception 2");
                     DelayCommand(fDelay, GN_DetermineCombatRound());
@@ -53,7 +53,7 @@ void main()
             {
                ClearAllActions();
                GN_DetermineCombatRound();
-               
+
                if(!GetIsObjectValid(GetAttemptedAttackTarget()) ||
                   !GetIsObjectValid(GetAttemptedSpellTarget()) ||
                   !GetIsObjectValid(GetAttackTarget()))
@@ -74,7 +74,7 @@ void main()
                     float fDelay = GetDistanceBetween(OBJECT_SELF, oPerceived);
                     fDelay = fDelay/10.0;
                     DelayCommand(fDelay/2.0, SetFacingPoint(GetPosition(oPerceived)));
-                    
+
                     SpeakString("GEN_I_WAS_ATTACKED", TALKVOLUME_SILENT_TALK);
                     GN_MyPrintString("GENERIC DEBUG *************** Determine Combat Round from On Perception 2");
                     DelayCommand(fDelay, GN_DetermineCombatRound());

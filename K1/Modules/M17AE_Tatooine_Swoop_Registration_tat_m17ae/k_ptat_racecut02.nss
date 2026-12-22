@@ -154,14 +154,14 @@
  	int intGLOB_150 = 2329;
  	int intGLOB_151 = 2251;
  	string stringGLOB_1 = GetStringByStrRef(32289);
- 
+
  // Prototypes
  void sub1(int intParam1, int intParam2);
- 
+
  void sub1(int intParam1, int intParam2) {
  	SetLocalBoolean(OBJECT_SELF, intParam1, intParam2);
  }
- 
+
  void main() {
  	object oTat17_04sfanf_01 = GetObjectByTag("tat17_04sfanf_01", 0);
  	object oTat17_04swoop_01 = GetObjectByTag("tat17_04swoop_01", 0);

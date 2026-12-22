@@ -6,9 +6,9 @@ void StampyMove() {
 }
 
 void main() {
-	
+
 	object oStampy = GetObjectByTag("tar05_stampy", 0);
-	
+
 	SetGlobalBoolean("TAR_RANCOREATING", FALSE);
 	DelayCommand(1.0, AssignCommand(oStampy, StampyMove()));
 }

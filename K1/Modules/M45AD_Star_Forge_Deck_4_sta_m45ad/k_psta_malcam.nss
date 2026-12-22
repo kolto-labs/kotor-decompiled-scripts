@@ -1,12 +1,12 @@
 void main() {
-	
+
 	object oDrain = GetNearestObjectByTag("sta_malak_drain", OBJECT_SELF, 1);
 	string sName = GetName(oDrain);
 	int nCaptive = StringToInt(sName);
 	int StaticCam3;
 	int StaticCam4;
 	object oCaptive;
-	
+
 	if (nCaptive == 1)
 		{
 			StaticCam3 = 13;
@@ -55,6 +55,6 @@ void main() {
 			StaticCam4 = 84;
 			oCaptive = GetObjectByTag("sta_plc_captive8", 0);
 		}
-	
+
 	SetDialogPlaceableCamera(StaticCam4);
 }

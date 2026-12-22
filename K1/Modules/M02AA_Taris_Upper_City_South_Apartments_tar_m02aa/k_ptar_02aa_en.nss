@@ -1,13 +1,13 @@
 #include "k_inc_tar"
 
 void main() {
-	
+
 	object oTrooper = GetObjectByTag("Trooper1", 0);
 	object oDroid1 = GetObjectByTag("droid1", 0);
 	object oDroid2 = GetObjectByTag("droid2", 0);
 	object oBith = GetObjectByTag("Bith", 0);
 	object oDuros = GetObjectByTag("Duros", 0);
-	
+
 	if (((!GetIsObjectValid(oTrooper) && !GetIsObjectValid(oDroid1) && !GetIsObjectValid(oDroid2))
 	|| (GetIsDead(oTrooper) && GetIsDead(oDroid1) && GetIsDead(oDroid2)))
 	&& !GetLoadFromSaveGame())
@@ -21,7 +21,7 @@ void main() {
 			DestroyObject(oDroid2, 0.0, TRUE);
 			DestroyObject(oBith, 0.0, TRUE);
 			DestroyObject(oDuros, 0.0, TRUE);
-			
+
 			TAR_CleanupDeadObjects(OBJECT_SELF);
 		}
 }

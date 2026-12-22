@@ -3,9 +3,9 @@
 #include "k_inc_kas"
 
 void main() {
-	
+
 	object oEntering = GetEnteringObject();
-	
+
 	if (GetIsPC(oEntering) == TRUE)
 		{
 			UT_NPC_InitConversation("kas22_xxpost_01");

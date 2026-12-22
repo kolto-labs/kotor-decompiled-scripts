@@ -28,12 +28,12 @@
  	int intGLOB_25 = (-2);
  	int intGLOB_26 = (-1);
  	int intGLOB_27 = 0;
- 
+
  // Prototypes
  void sub3();
  void sub2(string stringParam1, string stringParam2, object objectParam3);
  void sub1(string stringParam1, int intParam2, int intParam3, float floatParam4);
- 
+
  void sub3() {
  	int int1 = 0;
  	object oNPC = GetPartyMemberByIndex(int1);
@@ -46,7 +46,7 @@
  		oNPC = GetPartyMemberByIndex(int1);
  	}
  }
- 
+
  void sub2(string stringParam1, string stringParam2, object objectParam3) {
  	object object1 = GetObjectByTag(stringParam1, 0);
  	object oPC = GetFirstPC();
@@ -81,13 +81,13 @@
  		}
  	}
  }
- 
+
  void sub1(string stringParam1, int intParam2, int intParam3, float floatParam4) {
  	if ((!ShipBuild())) {
  		AurPostString(stringParam1, intParam2, intParam3, floatParam4);
  	}
  }
- 
+
  void main() {
  	int int1;
  	object object1;
