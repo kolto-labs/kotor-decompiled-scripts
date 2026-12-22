@@ -1,4 +1,5 @@
-#include "k_inc_utility"
+#include "k_inc_tat"
+#include "k_inc_map_old"
 
 void main() {
 
@@ -22,5 +23,5 @@ void main() {
 
 	AssignCommand(oStarMap, PlaySound("pl_starmap_open"));
 
-	AssignCommand(oStarMap, UT_StarMap4RunStarMap());
+	AssignCommand(oStarMap, UT_StarMap4RunStarMapEarly());
 }
