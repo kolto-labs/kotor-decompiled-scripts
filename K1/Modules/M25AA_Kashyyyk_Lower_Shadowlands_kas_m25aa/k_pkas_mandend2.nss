@@ -1,4 +1,4 @@
-#include "k_inc_generic"
+#include "k_inc_gen_early"
 
 void main() {
 
