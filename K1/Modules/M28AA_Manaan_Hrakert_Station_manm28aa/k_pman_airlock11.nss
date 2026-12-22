@@ -1,30 +1,28 @@
 #include "k_inc_man"
 
 void main() {
-	
+
 	int nIndex;
-	int int2;
+	int nReserved;
 	object oNPC;
-	//nIndex;
-	
-	while (nIndex < 3)
+
+	for (nIndex; nIndex < 3; nIndex++)
 		{
 			oNPC = GetPartyMemberByIndex(nIndex);
 			if (GetFirstPC() != oNPC)
 				{
 					int nIdx = UT_GetNPCCode(oNPC);
-					if (nIdx != NPC_PLAYER)
+					if (nIdx != -1)
 						{
 							SaveNPCState(nIdx);
 						}
 				}
-			
-			nIndex++;
+
 		}
-	
+
 	UT_StoreParty();
 	DonSuits();
-	
+
 	if (GetTag(OBJECT_SELF) == "28d")
 		{
 			StartNewModule("manm28ad", ("from" + GetTag(OBJECT_SELF)));

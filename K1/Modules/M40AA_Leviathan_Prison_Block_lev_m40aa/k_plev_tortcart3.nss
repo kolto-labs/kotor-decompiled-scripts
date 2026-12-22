@@ -1,3 +1,5 @@
+#include "k_inc_utility"
+
 void PrisonerAnim(float fLength) {
 	ActionPlayAnimation(ANIMATION_LOOPING_SPASM, 1.0, fLength / 3.0);
 	ActionPlayAnimation(ANIMATION_LOOPING_HORROR, 1.0, fLength / 3.0);

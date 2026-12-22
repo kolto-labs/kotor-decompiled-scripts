@@ -2,5 +2,5 @@ void main() {
 	
 	ActionPauseConversation();
 	
-	ExecuteScript("k_pman_player31", GetFirstPC(), -1);
+	ExecuteScript("k_pman_player31", GetFirstPC());
 }

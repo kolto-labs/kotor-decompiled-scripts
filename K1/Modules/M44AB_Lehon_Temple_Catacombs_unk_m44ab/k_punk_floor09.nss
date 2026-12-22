@@ -1,70 +1,58 @@
 #include "k_inc_utility"
 
 void main() {
-	
-	object oDoor = GetObjectByTag("unk44_massdoor", 0);
-	object oReset = GetObjectByTag("PanelReset", 0);
-	object oFloor101 = GetObjectByTag("FloorPanel01", 0);
-	object oFloor102 = GetObjectByTag("FloorPanel02", 0);
-	object oFloor103 = GetObjectByTag("FloorPanel03", 0);
-	object oFloor104 = GetObjectByTag("FloorPanel04", 0);
-	object oFloor105 = GetObjectByTag("FloorPanel05", 0);
-	object oFloor106 = GetObjectByTag("FloorPanel06", 0);
-	object oFloor107 = GetObjectByTag("FloorPanel07", 0);
-	object oFloor108 = GetObjectByTag("FloorPanel08", 0);
-	object oFloor109 = GetObjectByTag("FloorPanel09", 0);
-	
+
 	if (GetGlobalBoolean("UNK_TILES") == FALSE)
 		{
-			if (UT_GetTalkedToBooleanFlag(oFloor106) == TRUE)
+			if (UT_GetTalkedToBooleanFlag(GetObjectByTag("FloorPanel06", 0)) == TRUE)
 				{
-					AssignCommand(oFloor106, ActionPlayAnimation(ANIMATION_PLACEABLE_ACTIVATE));
-					UT_SetTalkedToBooleanFlag(oFloor106, FALSE);
+					AssignCommand(GetObjectByTag("FloorPanel06", 0), ActionPlayAnimation(ANIMATION_PLACEABLE_ACTIVATE));
+					UT_SetTalkedToBooleanFlag(GetObjectByTag("FloorPanel06", 0), FALSE);
 				}
 				else
 					{
-						AssignCommand(oFloor106, ActionPlayAnimation(ANIMATION_PLACEABLE_DEACTIVATE));
-						UT_SetTalkedToBooleanFlag(oFloor106, TRUE);
+						AssignCommand(GetObjectByTag("FloorPanel06", 0), ActionPlayAnimation(ANIMATION_PLACEABLE_DEACTIVATE));
+						UT_SetTalkedToBooleanFlag(GetObjectByTag("FloorPanel06", 0), TRUE);
 					}
-			
-			if (UT_GetTalkedToBooleanFlag(oFloor108) == TRUE)
+
+			if (UT_GetTalkedToBooleanFlag(GetObjectByTag("FloorPanel08", 0)) == TRUE)
 				{
-					AssignCommand(oFloor108, ActionPlayAnimation(ANIMATION_PLACEABLE_ACTIVATE));
-					UT_SetTalkedToBooleanFlag(oFloor108, FALSE);
+					AssignCommand(GetObjectByTag("FloorPanel08", 0), ActionPlayAnimation(ANIMATION_PLACEABLE_ACTIVATE));
+					UT_SetTalkedToBooleanFlag(GetObjectByTag("FloorPanel08", 0), FALSE);
 				}
 				else
 					{
-						AssignCommand(oFloor108, ActionPlayAnimation(ANIMATION_PLACEABLE_DEACTIVATE));
-						UT_SetTalkedToBooleanFlag(oFloor108, TRUE);
+						AssignCommand(GetObjectByTag("FloorPanel08", 0), ActionPlayAnimation(ANIMATION_PLACEABLE_DEACTIVATE));
+						UT_SetTalkedToBooleanFlag(GetObjectByTag("FloorPanel08", 0), TRUE);
 					}
-			
-			if (UT_GetTalkedToBooleanFlag(oFloor109) == TRUE)
+
+			if (UT_GetTalkedToBooleanFlag(GetObjectByTag("FloorPanel09", 0)) == TRUE)
 				{
-					AssignCommand(oFloor109, ActionPlayAnimation(ANIMATION_PLACEABLE_ACTIVATE));
-					UT_SetTalkedToBooleanFlag(oFloor109, FALSE);
+					AssignCommand(GetObjectByTag("FloorPanel09", 0), ActionPlayAnimation(ANIMATION_PLACEABLE_ACTIVATE));
+					UT_SetTalkedToBooleanFlag(GetObjectByTag("FloorPanel09", 0), FALSE);
 				}
 				else
 					{
-						AssignCommand(oFloor109, ActionPlayAnimation(ANIMATION_PLACEABLE_DEACTIVATE));
-						UT_SetTalkedToBooleanFlag(oFloor109, TRUE);
+						AssignCommand(GetObjectByTag("FloorPanel09", 0), ActionPlayAnimation(ANIMATION_PLACEABLE_DEACTIVATE));
+						UT_SetTalkedToBooleanFlag(GetObjectByTag("FloorPanel09", 0), TRUE);
 					}
 		}
-	
-	if (UT_GetTalkedToBooleanFlag(oFloor101) == TRUE
-	&& UT_GetTalkedToBooleanFlag(oFloor102) == TRUE
-	&& UT_GetTalkedToBooleanFlag(oFloor103) == TRUE
-	&& UT_GetTalkedToBooleanFlag(oFloor104) == TRUE
-	&& UT_GetTalkedToBooleanFlag(oFloor105) == TRUE
-	&& UT_GetTalkedToBooleanFlag(oFloor106) == TRUE
-	&& UT_GetTalkedToBooleanFlag(oFloor107) == TRUE
-	&& UT_GetTalkedToBooleanFlag(oFloor108) == TRUE
-	&& UT_GetTalkedToBooleanFlag(oFloor109) == TRUE
+
+	if (UT_GetTalkedToBooleanFlag(GetObjectByTag("FloorPanel01", 0)) == TRUE
+	&& UT_GetTalkedToBooleanFlag(GetObjectByTag("FloorPanel02", 0)) == TRUE
+	&& UT_GetTalkedToBooleanFlag(GetObjectByTag("FloorPanel03", 0)) == TRUE
+	&& UT_GetTalkedToBooleanFlag(GetObjectByTag("FloorPanel04", 0)) == TRUE
+	&& UT_GetTalkedToBooleanFlag(GetObjectByTag("FloorPanel05", 0)) == TRUE
+	&& UT_GetTalkedToBooleanFlag(GetObjectByTag("FloorPanel06", 0)) == TRUE
+	&& UT_GetTalkedToBooleanFlag(GetObjectByTag("FloorPanel07", 0)) == TRUE
+	&& UT_GetTalkedToBooleanFlag(GetObjectByTag("FloorPanel08", 0)) == TRUE
+	&& UT_GetTalkedToBooleanFlag(GetObjectByTag("FloorPanel09", 0)) == TRUE
 	&& GetGlobalBoolean("UNK_TILES") == FALSE)
 		{
 			SetGlobalBoolean("UNK_TILES", TRUE);
-			
-			AssignCommand(oReset, ActionPlayAnimation(ANIMATION_PLACEABLE_DEACTIVATE));
+
+			AssignCommand(GetObjectByTag("PanelReset", 0), ActionPlayAnimation(ANIMATION_PLACEABLE_DEACTIVATE));
 			PlaySound("cs_puzzledone");
-			ActionOpenDoor(oDoor);
+			ActionOpenDoor(GetObjectByTag("unk44_massdoor", 0));
 		}
 }

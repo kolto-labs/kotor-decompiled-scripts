@@ -1,3 +1,5 @@
+#include "k_inc_utility"
+
 void main() {
 	
 	object oStampy = GetObjectByTag("tar05_stampy", 0);

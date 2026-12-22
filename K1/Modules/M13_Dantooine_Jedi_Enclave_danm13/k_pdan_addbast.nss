@@ -11,7 +11,7 @@ void main() {
 		{
 			SetNPCSelectability(NPC_BASTILA, TRUE);
 			SetGlobalBoolean("DAN_BASTILA_AT_JEDI", FALSE);
-			AssignCommand(GetFirstPC(), ShowPartySelectionGUI("k_pdan_alhan02", NPC_BASTILA, -1));
+			AssignCommand(GetFirstPC(), ShowPartySelectionGUI("k_pdan_alhan02", NPC_BASTILA));
 			DestroyObject(GetBastila(), 0.0, TRUE);
 		}
 	

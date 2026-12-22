@@ -1,3 +1,5 @@
+#include "k_inc_utility"
+
 void main() {
 	
 	object oEntering = GetEnteringObject();

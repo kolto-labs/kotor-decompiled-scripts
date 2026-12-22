@@ -1,5 +1,7 @@
+#include "k_inc_man"
+
 void main() {
-	
+
 	if (GetPartyMemberByIndex(0) == GetFirstPC())
 		{
 			ActionStartConversation(GetFirstPC(), "", FALSE, CONVERSATION_TYPE_CINEMATIC, TRUE);

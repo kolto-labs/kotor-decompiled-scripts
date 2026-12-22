@@ -1,4 +1,4 @@
 void main() {
 	
-	RevealMap(GetPosition(GetFirstPC()), -1);
+	RevealMap(GetPosition(GetFirstPC()));
 }

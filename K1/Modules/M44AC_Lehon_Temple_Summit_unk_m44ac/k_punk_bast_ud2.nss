@@ -1,5 +1,4 @@
-// Byte code does not match
-
+#include "k_inc_generic"
 #include "k_inc_unk"
 
 void FakeForcePush(object oNPC) {
@@ -15,7 +14,7 @@ void FakeForcePush(object oNPC) {
 }
 
 void ClearParty() {
-	SetPartyLeader(NPC_PLAYER);
+	SetPartyLeader(-1);
 	AssignCommand(GetFirstPC(), ClearAllEffects());
 	AssignCommand(GetObjectByTag("Jolee", 0), ClearAllEffects());
 	AssignCommand(GetObjectByTag("Juhani", 0), ClearAllEffects());
@@ -24,7 +23,7 @@ void ClearParty() {
 }
 
 void main() {
-	
+
 	int nUser = GetUserDefinedEventNumber();
 
 	if (nUser == 1001) // HEARTBEAT
@@ -52,22 +51,22 @@ void main() {
 			if ((GetMaxHitPoints(OBJECT_SELF) - GetCurrentHitPoints(OBJECT_SELF)) > 150)
 				{
 					ApplyEffectToObject(DURATION_TYPE_INSTANT, EffectResurrection(), GetFirstPC(), 0.0);
-					
+
 					NoClicksFor(5.0);
-					
+
 					object oAttacker = GetLastAttacker(OBJECT_SELF);
-					
+
 					ClearAllActions();
 					DelayCommand(0.3, ClearParty());
-					
+
 					ChangeToStandardFaction(OBJECT_SELF, STANDARD_FACTION_NEUTRAL);
-					
+
 					DelayCommand(0.5, CancelCombat(GetFirstPC()));
 					DelayCommand(0.5, CancelCombat(GetObjectByTag("Jolee", 0)));
 					DelayCommand(0.5, CancelCombat(GetObjectByTag("Juhani", 0)));
 					DelayCommand(0.5, CancelCombat(OBJECT_SELF));
 					DelayCommand(0.5, ClearAllEffects());
-					
+
 					DelayCommand(0.6, FakeForcePush(oAttacker));
 				}
 		}
