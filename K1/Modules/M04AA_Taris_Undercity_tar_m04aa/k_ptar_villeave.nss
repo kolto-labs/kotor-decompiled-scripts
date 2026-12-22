@@ -3,7 +3,7 @@
 void NPC_Move(object oWP, float fDelay) {
 	object oSelf = OBJECT_SELF;
 	DelayCommand(fDelay, DestroyObject(oSelf, 0.0, TRUE));
-	ActionJumpToObject(oWP);
+	ActionJumpToObject(oWP, FALSE);
 	TAR_PlotMoveObject(GetObjectByTag("tar04_swcanext", 0), 0);
 }
 

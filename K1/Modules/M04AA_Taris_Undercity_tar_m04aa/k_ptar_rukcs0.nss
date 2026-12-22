@@ -1,3 +1,5 @@
+#include "k_inc_utility"
+
 void main() {
 
 	SetGlobalFadeOut(0.0, 0.5);
