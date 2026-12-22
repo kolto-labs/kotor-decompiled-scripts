@@ -10,7 +10,7 @@ void main() {
 	object oCalo = GetObjectByTag("calo031", 0);
 
 	UT_SetTalkedToBooleanFlag(oCalo, TRUE);
-	AssignCommand(oCalo, UT_SetPlotBooleanFlag(62, TRUE)); // 62 = SW_FLAG_AI_OFF. Function assigned incorrectly, should be UT_SetPlotBooleanFlag(oCalo, 62, TRUE)
+	AssignCommand(oCalo, GN_SetSpawnInCondition(SW_FLAG_AI_OFF, TRUE));
 
 	ActionPauseConversation();
 
