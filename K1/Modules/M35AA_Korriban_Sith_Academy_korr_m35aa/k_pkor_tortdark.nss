@@ -2,7 +2,7 @@
 
 void main() {
 
-	ExecuteScript("k_pkor_injectsnd", OBJECT_SELF, -1);
+	ExecuteScript("k_pkor_injectsnd", OBJECT_SELF);
 
 	if (!UT_GetPlotBooleanFlag(OBJECT_SELF, SW_PLOT_BOOLEAN_01))
 		{

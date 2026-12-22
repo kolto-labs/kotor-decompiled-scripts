@@ -2,7 +2,6 @@ void main() {
 
 	object oPC = GetFirstPC();
 	object oDatapad = GetItemPossessedBy(oPC, "k35_itm_sithdata");
-	object oExitWP = GetObjectByTag("k35_way_entrance", 0);
 
 	if (GetIsObjectValid(oDatapad))
 		{
@@ -10,6 +9,7 @@ void main() {
 
 			ActionTakeItem(oDatapad, oPC);
 
+			object oExitWP = GetObjectByTag("k35_way_entrance", 0);
 			ActionMoveToObject(oExitWP, TRUE);
 
 			ActionDoCommand(DestroyObject(OBJECT_SELF));

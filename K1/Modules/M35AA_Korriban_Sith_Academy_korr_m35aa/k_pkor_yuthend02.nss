@@ -1,7 +1,4 @@
-// Likely used a Korriban include that does not exist in the shipped game files.
-
-#include "k_inc_utility"
-#include "k_inc_generic"
+#include "k_inc_kor35"
 
 void SetYuthuraState(int intParam1) {
 	SetGlobalNumber("KOR_YUTHURA1", intParam1);

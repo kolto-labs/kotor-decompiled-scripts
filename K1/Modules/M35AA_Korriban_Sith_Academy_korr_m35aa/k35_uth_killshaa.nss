@@ -1,13 +1,15 @@
+#include "k_inc_kor35"
+
 void main() {
 
 	object oShaardan = GetObjectByTag("kor35_shaardan", 0);
-	effect eVFX = EffectVisualEffect(VFX_IMP_CHOKE);
 
 	ActionPauseConversation();
 
 	AssignCommand(oShaardan, ClearAllActions());
 	ActionCastFakeSpellAtObject(FORCE_POWER_LIGHTNING, oShaardan);
 
+	effect eVFX = EffectVisualEffect(VFX_IMP_CHOKE);
 	DelayCommand(1.0, AssignCommand(oShaardan, ActionPlayAnimation(ANIMATION_LOOPING_CHOKE, 1.0, 3.0)));
 	DelayCommand(1.0, ApplyEffectToObject(DURATION_TYPE_INSTANT, eVFX, oShaardan, 0.0));
 
