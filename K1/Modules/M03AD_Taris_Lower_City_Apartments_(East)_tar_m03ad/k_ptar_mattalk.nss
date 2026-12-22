@@ -4,7 +4,7 @@
 
  void main() {
 
- 	SetPartyLeader(NPC_PLAYER);
+	SetPartyLeader(-1);
 
  	UT_TeleportWholeParty(GetObjectByTag("tar03_wpparty0", 0), GetObjectByTag("tar03_wpparty1", 0), GetObjectByTag("tar03_wpparty2", 0));
 
