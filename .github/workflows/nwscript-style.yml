@@ -2,7 +2,7 @@ name: NWScript style
 
 on:
   pull_request:
-    types: [opened, synchronize, reopened, labeled]
+    types: [opened, synchronize, reopened, labeled, unlabeled]
   merge_group:
   push:
     branches: [master]
@@ -24,7 +24,7 @@ defaults:
 jobs:
   style:
     name: Check NWScript formatting and hygiene
-    if: ${{ github.event.action != 'labeled' || github.event.label.name == 'nwscript-style-all' }}
+    if: ${{ (github.event.action != 'labeled' && github.event.action != 'unlabeled') || github.event.label.name == 'nwscript-style-all' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
