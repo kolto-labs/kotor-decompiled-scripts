@@ -7,7 +7,7 @@ void main() {
 				object oP_atton = SpawnAvailableNPC(0, GetLocation(GetObjectByTag("sp_atton", 0)));
 				if ((!GetIsObjectValid(oP_atton))) {
 					AurPostString("Atton not in party table, WTF.", 5, 18, 10.0);
-				oP_atton = CreateObject(1, "p_atton", GetLocation(GetObjectByTag("sp_atton", 0)), 0);
+					oP_atton = CreateObject(1, "p_atton", GetLocation(GetObjectByTag("sp_atton", 0)), 0);
 					IncrementGlobalNumber("711KOR_Party_Count", 1);
 				}
 				AssignCommand(oP_atton, ClearAllActions());
@@ -26,7 +26,7 @@ void main() {
 				object oP_baodur = SpawnAvailableNPC(1, GetLocation(GetObjectByTag("sp_baodur", 0)));
 				if ((!GetIsObjectValid(oP_baodur))) {
 					AurPostString("Bao-Dur not in party table, WTF.", 5, 18, 10.0);
-				oP_baodur = CreateObject(1, "p_baodur", GetLocation(GetObjectByTag("sp_baodur", 0)), 0);
+					oP_baodur = CreateObject(1, "p_baodur", GetLocation(GetObjectByTag("sp_baodur", 0)), 0);
 					IncrementGlobalNumber("711KOR_Party_Count", 1);
 				}
 				AssignCommand(oP_baodur, ClearAllActions());
@@ -40,7 +40,7 @@ void main() {
 				object oP_t3m4 = SpawnAvailableNPC(8, GetLocation(GetObjectByTag("sp_t3m4", 0)));
 				if ((!GetIsObjectValid(oP_t3m4))) {
 					AurPostString("T3 not in party table, WTF.", 5, 18, 10.0);
-				oP_t3m4 = CreateObject(1, "p_t3m4", GetLocation(GetObjectByTag("sp_t3m4", 0)), 0);
+					oP_t3m4 = CreateObject(1, "p_t3m4", GetLocation(GetObjectByTag("sp_t3m4", 0)), 0);
 					IncrementGlobalNumber("711KOR_Party_Count", 1);
 				}
 				AssignCommand(oP_t3m4, ClearAllActions());
@@ -52,29 +52,15 @@ void main() {
 			SetGlobalFadeOut(0.0, 0.0, 0.0, 0.0, 0.0);
 			SetGlobalFadeIn(0.5, 1.5, 0.0, 0.0, 0.0);
 			ActionPauseConversation();
-			{
-				int nValid = 0;
-				object object22 = OBJECT_INVALID;
-				object22 = SpawnAvailableNPC(4, GetLocation(GetObjectByTag("wp_handmaiden", 0)));
-				nValid = GetIsObjectValid(object22);
-				if ((!nValid)) {
-				object22 = SpawnAvailableNPC(11, GetLocation(GetObjectByTag("wp_disciple", 0)));
-				nValid = GetIsObjectValid(object22);
-				}
-				if ((!nValid)) {
-				object22 = SpawnAvailableNPC(9, GetLocation(GetObjectByTag("wp_visas", 0)));
-				nValid = GetIsObjectValid(object22);
-				}
-				if ((!nValid)) {
-				object22 = SpawnAvailableNPC(7, GetLocation(GetObjectByTag("wp_mira", 0)));
-				nValid = GetIsObjectValid(object22);
-				}
-				if ((!nValid)) {
-				object22 = SpawnAvailableNPC(2, GetLocation(GetObjectByTag("wp_mandalore", 0)));
-				nValid = GetIsObjectValid(object22);
-				}
-				DelayCommand(2.0, ActionResumeConversation());
-			}
+			SpawnAvailableNPC(4, GetLocation(GetObjectByTag("wp_handmaiden", 0)));
+			SpawnAvailableNPC(11, GetLocation(GetObjectByTag("wp_disciple", 0)));
+			SpawnAvailableNPC(9, GetLocation(GetObjectByTag("wp_visas", 0)));
+			SpawnAvailableNPC(7, GetLocation(GetObjectByTag("wp_mira", 0)));
+			SpawnAvailableNPC(2, GetLocation(GetObjectByTag("wp_mandalore", 0)));
+			SpawnAvailableNPC(3, GetLocation(GetObjectByTag("wp_goto", 0)));
+			SpawnAvailableNPC(5, GetLocation(GetObjectByTag("wp_hk47", 0)));
+			SpawnAvailableNPC(10, GetLocation(GetObjectByTag("wp_hanharr", 0)));
+			DelayCommand(2.0, ActionResumeConversation());
 			break;
 		case 5:
 			DelayCommand(1.0, CreatureFlourishWeapon(GetObjectByTag("BaoDur", 0)));
@@ -89,6 +75,9 @@ void main() {
 			ChangeToStandardFaction(GetObjectByTag("Mand", 0), 2);
 			ChangeToStandardFaction(GetObjectByTag("BaoDur", 0), 2);
 			ChangeToStandardFaction(GetObjectByTag("VisasMarr", 0), 2);
+			ChangeToStandardFaction(GetObjectByTag("g0t0", 0), 2);
+			ChangeToStandardFaction(GetObjectByTag("hk47", 0), 2);
+			ChangeToStandardFaction(GetObjectByTag("hanharr", 0), 2);
 			break;
 		case 7:
 			ChangeToStandardFaction(GetObjectByTag("KreiaEvil", 0), 2);
@@ -100,6 +89,9 @@ void main() {
 			ChangeToStandardFaction(GetObjectByTag("Mand", 0), 1);
 			ChangeToStandardFaction(GetObjectByTag("BaoDur", 0), 1);
 			ChangeToStandardFaction(GetObjectByTag("VisasMarr", 0), 1);
+			ChangeToStandardFaction(GetObjectByTag("g0t0", 0), 1);
+			ChangeToStandardFaction(GetObjectByTag("hk47", 0), 1);
+			ChangeToStandardFaction(GetObjectByTag("hanharr", 0), 1);
 			break;
 		case 8:
 			ChangeToStandardFaction(GetObjectByTag("KreiaEvil", 0), 1);
@@ -111,6 +103,9 @@ void main() {
 			ChangeToStandardFaction(GetObjectByTag("Mand", 0), 1);
 			ChangeToStandardFaction(GetObjectByTag("BaoDur", 0), 1);
 			ChangeToStandardFaction(GetObjectByTag("VisasMarr", 0), 1);
+			ChangeToStandardFaction(GetObjectByTag("g0t0", 0), 1);
+			ChangeToStandardFaction(GetObjectByTag("hk47", 0), 1);
+			ChangeToStandardFaction(GetObjectByTag("hanharr", 0), 1);
 			break;
 	}
 }

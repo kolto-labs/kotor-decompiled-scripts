@@ -1,5 +1,3 @@
-// Byte code does not match
-
 void main() {
 	object oAttacker = GetLastAttacker(OBJECT_SELF);
 	object object3 = GetLastWeaponUsed(oAttacker);

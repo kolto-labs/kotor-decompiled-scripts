@@ -1,23 +1,21 @@
-// Byte code does not match
-
 void main() {
-	int int1 = 2;
-	int int2 = 6;
-	int int3 = 12;
-	int nParam1 = GetScriptParameter(1);
-	int nParam2 = GetScriptParameter(2);
-	int int8;
-	switch (nParam2) {
+	int nInfluenceLow = 2;
+	int nInfluenceMedium = 6;
+	int nInfluenceHigh = 12;
+	int nNPC = GetScriptParameter(1);
+	int nImpact = GetScriptParameter(2);
+	int nInfluenceChange;
+	switch (nImpact) {
 		case 1:
-			int8 = int1;
+			nInfluenceChange = nInfluenceLow;
 			break;
 		case 2:
-			int8 = int2;
+			nInfluenceChange = nInfluenceMedium;
 			break;
 		case 3:
-			int8 = int3;
+			nInfluenceChange = nInfluenceHigh;
 			break;
-			nParam2 = int3;
+			nInfluenceChange = nInfluenceMedium;
 	}
-	ModifyInfluence(nParam1, int8);
+	ModifyInfluence(nNPC, nInfluenceChange);
 }

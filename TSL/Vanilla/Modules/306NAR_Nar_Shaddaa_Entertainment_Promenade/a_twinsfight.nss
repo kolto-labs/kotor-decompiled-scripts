@@ -22,21 +22,21 @@ void main() {
 				AssignCommand(oTwinSun2, ActionMoveToObject(oWP_TWIN2_ROLL, 1, 1.0));
 				DelayCommand(0.2, PlayOverlayAnimation(oTwinSun1, 123));
 				DelayCommand(0.2, PlayOverlayAnimation(oTwinSun2, 123));
-				object object13 = GetItemPossessedBy(oTwinSun1, "w_melee_x02");
-				object object15 = GetItemPossessedBy(oTwinSun1, "w_melee_01");
-				object object17 = GetItemPossessedBy(oTwinSun2, "w_melee_x03");
-				object object19 = GetItemPossessedBy(oTwinSun2, "w_melee_01");
-				AssignCommand(oTwinSun1, ActionEquipItem(object13, 4, 1));
-				AssignCommand(oTwinSun1, ActionEquipItem(object15, 5, 1));
-				AssignCommand(oTwinSun2, ActionEquipItem(object17, 4, 1));
-				AssignCommand(oTwinSun2, ActionEquipItem(object19, 5, 1));
+				object oMainHand1 = GetItemPossessedBy(oTwinSun1, "w_melee_x02");
+				object oOffHand1 = GetItemPossessedBy(oTwinSun1, "w_melee_01");
+				object oMainHand2 = GetItemPossessedBy(oTwinSun2, "w_melee_x03");
+				object oOffHand2 = GetItemPossessedBy(oTwinSun2, "w_melee_01");
+				AssignCommand(oTwinSun1, ActionEquipItem(oMainHand1, 4, 1));
+				AssignCommand(oTwinSun1, ActionEquipItem(oOffHand1, 5, 1));
+				AssignCommand(oTwinSun2, ActionEquipItem(oMainHand2, 4, 1));
+				AssignCommand(oTwinSun2, ActionEquipItem(oOffHand2, 5, 1));
 				AssignCommand(oTwinSun1, ActionDoCommand(SetFacingPoint(GetPosition(oAtton))));
 				AssignCommand(oTwinSun2, ActionDoCommand(SetFacingPoint(GetPosition(oAtton))));
 			}
 			break;
 		case 2:
-			AssignCommand(oTwinSun1, ActionDoCommand(ChangeToStandardFaction(oTwinSun1, 1)));
-			AssignCommand(oTwinSun2, ActionDoCommand(ChangeToStandardFaction(oTwinSun2, 1)));
+			ChangeToStandardFaction(oTwinSun1, 1);
+			ChangeToStandardFaction(oTwinSun2, 1);
 			ExecuteScript("a_force_combat", oTwinSun1, 0xFFFFFFFF);
 			ExecuteScript("a_force_combat", oTwinSun2, 0xFFFFFFFF);
 			break;

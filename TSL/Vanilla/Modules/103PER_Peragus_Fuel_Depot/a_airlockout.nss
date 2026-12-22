@@ -1,8 +1,6 @@
-// Byte code does not match
-
 void main() {
-	object object1 = GetItemPossessedBy(GetFirstPC(), "spacesuit");
-	if ((!GetIsObjectValid(object1))) {
+	object oItem = GetItemPossessedBy(GetFirstPC(), "spacesuit");
+	if ((!GetIsObjectValid(oItem))) {
 		BarkString(OBJECT_SELF, 48577);
 		return;
 	}

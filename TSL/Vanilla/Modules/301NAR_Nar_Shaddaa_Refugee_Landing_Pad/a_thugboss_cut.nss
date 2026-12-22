@@ -1,33 +1,35 @@
-// Byte code does not match
-
 void main() {
 	object oSquik = GetObjectByTag("squik", 0);
 	object oThugboss = GetObjectByTag("thugboss", 0);
 	object oTranthug = GetObjectByTag("tranthug", 0);
-	object object7 = GetObjectByTag("tranthug", 1);
+	object oTranthug2 = GetObjectByTag("tranthug", 1);
 	object oGranthug = GetObjectByTag("granthug", 0);
 	int nParam1 = GetScriptParameter(1);
 	switch (nParam1) {
 		case 0:
-			SetGlobalFadeIn(0.0, 1.0, 0.0, 0.0, 0.0);
-			vector struct2 = GetPositionFromLocation(GetLocation(GetFirstPC()));
-			AssignCommand(oGranthug, SetFacingPoint(struct2));
-			SetLockOrientationInDialog(oGranthug, 1);
-			struct2 = GetPositionFromLocation(GetLocation(oThugboss));
-			AssignCommand(oSquik, SetFacingPoint(struct2));
-			SetLockOrientationInDialog(oSquik, 1);
-			struct2 = GetPositionFromLocation(GetLocation(oSquik));
-			AssignCommand(oTranthug, SetFacingPoint(struct2));
-			SetLockOrientationInDialog(oTranthug, 1);
-			AssignCommand(object7, SetFacingPoint(struct2));
-			SetLockOrientationInDialog(object7, 1);
-			AssignCommand(oThugboss, SetFacingPoint(struct2));
-			SetLockOrientationInDialog(oThugboss, 1);
+			{
+				SetGlobalFadeIn(0.0, 1.0, 0.0, 0.0, 0.0);
+				vector vFacingPoint = GetPositionFromLocation(GetLocation(GetFirstPC()));
+				AssignCommand(oGranthug, SetFacingPoint(vFacingPoint));
+				SetLockOrientationInDialog(oGranthug, 1);
+				vFacingPoint = GetPositionFromLocation(GetLocation(oThugboss));
+				AssignCommand(oSquik, SetFacingPoint(vFacingPoint));
+				SetLockOrientationInDialog(oSquik, 1);
+				vFacingPoint = GetPositionFromLocation(GetLocation(oSquik));
+				AssignCommand(oTranthug, SetFacingPoint(vFacingPoint));
+				SetLockOrientationInDialog(oTranthug, 1);
+				AssignCommand(oTranthug2, SetFacingPoint(vFacingPoint));
+				SetLockOrientationInDialog(oTranthug2, 1);
+				AssignCommand(oThugboss, SetFacingPoint(vFacingPoint));
+				SetLockOrientationInDialog(oThugboss, 1);
+			}
 			break;
 		case 1:
-			vector struct6 = GetPositionFromLocation(GetLocation(oThugboss));
-			AssignCommand(oGranthug, SetFacingPoint(struct6));
-			SetLockOrientationInDialog(oGranthug, 1);
+			{
+				vector vFacingPoint = GetPositionFromLocation(GetLocation(oThugboss));
+				AssignCommand(oGranthug, SetFacingPoint(vFacingPoint));
+				SetLockOrientationInDialog(oGranthug, 1);
+			}
 			break;
 		case 2:
 			{
@@ -47,11 +49,11 @@ void main() {
 		case 4:
 			ChangeToStandardFaction(oThugboss, 1);
 			ChangeToStandardFaction(oTranthug, 1);
-			ChangeToStandardFaction(object7, 1);
+			ChangeToStandardFaction(oTranthug2, 1);
 			ChangeToStandardFaction(oGranthug, 1);
 			ExecuteScript("a_force_combat", oThugboss, 0xFFFFFFFF);
 			ExecuteScript("a_force_combat", oTranthug, 0xFFFFFFFF);
-			ExecuteScript("a_force_combat", object7, 0xFFFFFFFF);
+			ExecuteScript("a_force_combat", oTranthug2, 0xFFFFFFFF);
 			ExecuteScript("a_force_combat", oGranthug, 0xFFFFFFFF);
 			break;
 		case 5:

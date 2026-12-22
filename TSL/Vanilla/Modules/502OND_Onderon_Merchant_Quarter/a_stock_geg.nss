@@ -1,5 +1,3 @@
-// Byte code does not match
-
 // Globals
 	int intGLOB_1 = 0;
 	int intGLOB_2 = 1;
@@ -474,7 +472,7 @@ void main() {
 			else {
 				string1 = sub1(int2, 0);
 			}
-			if ((int3 = FindSubString(string1, "[") >= 0)) {
+			if (((int3 = FindSubString(string1, "[")) >= 0)) {
 				int4 = StringToInt(GetSubString(string1, (int3 + 1), 4));
 				string2 = GetSubString(string1, 0, int3);
 			}
