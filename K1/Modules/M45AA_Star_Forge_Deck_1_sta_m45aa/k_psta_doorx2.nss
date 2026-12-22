@@ -3,6 +3,7 @@
 void main() {
 
 	object oDoor = GetObjectByTag("sta_door_x2", 0);
+	location lDoor = GetLocation(oDoor);
 	object oPM1 = GetPartyMemberByIndex(1);
 	object oPM2 = GetPartyMemberByIndex(2);
 	object oDroid3 = GetObjectByTag("sta45_droid_cut3", 0);
@@ -11,7 +12,6 @@ void main() {
 	object oDroid4_WP = GetObjectByTag("STA_DROID4_WP", 0);
 	object oSmoke3 = GetObjectByTag("sta_smoke3", 0);
 	object oSmoke4 = GetObjectByTag("sta_smoke4", 0);
-	location lDoor = GetLocation(oDoor);
 
 	UT_ActionPauseConversation(5.3);
 

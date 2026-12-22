@@ -1,7 +1,6 @@
 // Original could not recompile. DeNCS failed to declare EventUserDefined as an event.
 
 #include "k_inc_generic"
-#include "k_inc_utility"
 
 void main() {
 

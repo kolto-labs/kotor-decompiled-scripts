@@ -1,6 +1,6 @@
-// Byte code does not match. Original appears to use an earlier version of ActionStartConversation with one less input variable.
+// Original appears to use an earlier version of ActionStartConversation with one less input variable.
 
-#include "k_inc_generic"
+#include "k_inc_gen_mid"
 #include "k_inc_utility"
 #include "k_inc_debug"
 
