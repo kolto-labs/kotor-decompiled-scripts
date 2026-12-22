@@ -1,3 +1,5 @@
+#include "k_inc_glob_party"
+
 // Globals
 	int intGLOB_1 = 1;
 	int intGLOB_2 = 2;
@@ -131,7 +133,6 @@
 
 // Prototypes
 void sub4();
-string sub3(int intParam1);
 object sub2(int intParam1);
 void sub1();
 
@@ -141,48 +142,6 @@ void sub4() {
 	SetLocalBoolean(oHandmaiden, 28, 0);
 	SetLocalBoolean(oHandmaiden, 26, 1);
 	oHandmaiden = sub2(0);
-}
-
-string sub3(int intParam1) {
-	switch (intParam1) {
-		case 0:
-			return "atton";
-			break;
-		case 1:
-			return "baodur";
-			break;
-		case 2:
-			return "mand";
-			break;
-		case 11:
-			return "disciple";
-			break;
-		case 3:
-			return "g0t0";
-			break;
-		case 4:
-			return "handmaiden";
-			break;
-		case 10:
-			return "hanharr";
-			break;
-		case 5:
-			return "hk47";
-			break;
-		case 6:
-			return "kreia";
-			break;
-		case 7:
-			return "mira";
-			break;
-		case 8:
-			return "t3m4";
-			break;
-		case 9:
-			return "visasmarr";
-			break;
-	}
-	return "ERROR";
 }
 
 object sub2(int intParam1) {
@@ -209,7 +168,7 @@ object sub2(int intParam1) {
 	int int5 = 0;
 	int5 = 0;
 	while ((int5 < 12)) {
-		ChangeToStandardFaction(GetObjectByTag(sub3(int5), 0), 2);
+		ChangeToStandardFaction(GetObjectByTag(GetNPCTag(int5), 0), 2);
 		(int5++);
 	}
 	AurPostString(("Hand Fights = " + IntToString(GetGlobalNumber("003EBO_Hand_Fight"))), 10, 10, 6.0);
