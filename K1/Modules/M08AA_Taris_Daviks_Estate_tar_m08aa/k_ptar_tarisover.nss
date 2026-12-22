@@ -34,7 +34,7 @@ void main() {
 			AddJournalQuestEntry("tar_planetinfo", 99);
 			GivePlotXP("tar_main", 20);
 
-			SetPartyLeader(NPC_PLAYER);
+			SetPartyLeader(-1);
 
 			ApplyEffectToObject(DURATION_TYPE_INSTANT, EffectResurrection(), GetFirstPC());
 			UT_HealParty();
