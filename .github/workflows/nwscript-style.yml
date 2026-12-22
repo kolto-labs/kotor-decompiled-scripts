@@ -1,0 +1,47 @@
+name: NWScript style
+
+on:
+  pull_request:
+  merge_group:
+  push:
+    branches: [master]
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  style:
+    name: Check NWScript formatting and hygiene
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check added NWScript lines
+        env:
+          EVENT: ${{ github.event_name }}
+          MERGE_GROUP_BASE: ${{ github.event.merge_group.base_sha }}
+          PUSH_BASE: ${{ github.event.before }}
+        run: |
+          case "$EVENT" in
+            pull_request) base=$(git rev-parse HEAD^1) ;;
+            merge_group) base="$MERGE_GROUP_BASE" ;;
+            push)
+              base="$PUSH_BASE"
+              if [[ "$base" =~ ^0+$ ]]; then
+                base=$(git hash-object -t tree -w /dev/null)
+              fi
+              ;;
+          esac
+
+          # Match the tab width and trailing-whitespace rules in .editorconfig.
+          # Accept the CRLF checkout specified for NSS in .gitattributes.
+          set -x
+          git -c core.whitespace=blank-at-eol,space-before-tab,indent-with-non-tab,tabwidth=4,cr-at-eol \
+            diff --check --find-renames "$base" HEAD -- ':(icase,glob)**/*.nss'
