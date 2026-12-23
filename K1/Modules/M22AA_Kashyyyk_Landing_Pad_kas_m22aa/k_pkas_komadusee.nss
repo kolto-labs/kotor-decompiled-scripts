@@ -1,38 +1,38 @@
 #include "k_inc_generic"
 
 void main() {
-	int int1 = GetUserDefinedEventNumber();
-	if (int1 == 1001) {
+	int nUser = GetUserDefinedEventNumber();
+	if (nUser == 1001) {
 		if (GetGlobalBoolean("kas_FreyyrDead") || GetGlobalBoolean("kas_ChuundarDead")) {
 			DestroyObject(OBJECT_SELF, 0.0, 0, 0.0);
 		}
 	}
 	else {
-		if (int1 == 1002) {
+		if (nUser == 1002) {
 		}
 		else {
-			if (int1 == 1003) {
+			if (nUser == 1003) {
 			}
 			else {
-				if (int1 == 1004) {
+				if (nUser == 1004) {
 				}
 				else {
-					if (int1 == 1005) {
+					if (nUser == 1005) {
 					}
 					else {
-						if (int1 == 1006) {
+						if (nUser == 1006) {
 						}
 						else {
-							if (int1 == 1007) {
+							if (nUser == 1007) {
 							}
 							else {
-								if (int1 == 1008) {
+								if (nUser == 1008) {
 								}
 								else {
-									if (int1 == 1009) {
+									if (nUser == 1009) {
 									}
 									else {
-										if (int1 == 1010) {
+										if (nUser == 1010) {
 										}
 									}
 								}
