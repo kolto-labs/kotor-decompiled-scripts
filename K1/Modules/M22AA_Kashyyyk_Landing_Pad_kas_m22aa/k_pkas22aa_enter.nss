@@ -18,6 +18,8 @@ void Spawn_Cage_Guard() {
 
 void Spawn_LS_Ending_NPCs() {
 
+	object oWP_NPC16 = GetWaypointByTag("kas22_wookguard1");
+	object oWP_NPC17 = GetWaypointByTag("kas22_wookguard2");
 	object oWP_NPC01 = GetWaypointByTag("kas22_wp_reb_01");
 	object oWP_NPC02 = GetWaypointByTag("kas22_wp_reb_02");
 	object oWP_NPC03 = GetWaypointByTag("kas22_wp_reb_03");
@@ -30,8 +32,8 @@ void Spawn_LS_Ending_NPCs() {
 	object oWP_NPC13 = GetWaypointByTag("kas22_wp_reb_13");
 	object oWP_NPC14 = GetWaypointByTag("kas22_wp_reb_14");
 	object oWP_NPC15 = GetWaypointByTag("kas22_wp_reb_15");
-	object oWP_NPC16 = GetWaypointByTag("kas22_wookguard1");
-	object oWP_NPC17 = GetWaypointByTag("kas22_wookguard2");
+	location lNPC13 = GetLocation(oWP_NPC16);
+	location lNPC14 = GetLocation(oWP_NPC17);
 	location lNPC01 = GetLocation(oWP_NPC01);
 	location lNPC02 = GetLocation(oWP_NPC02);
 	location lNPC03 = GetLocation(oWP_NPC03);
@@ -44,9 +46,9 @@ void Spawn_LS_Ending_NPCs() {
 	location lNPC10 = GetLocation(oWP_NPC13);
 	location lNPC11 = GetLocation(oWP_NPC14);
 	location lNPC12 = GetLocation(oWP_NPC15);
-	location lNPC13 = GetLocation(oWP_NPC16);
-	location lNPC14 = GetLocation(oWP_NPC17);
 
+	CreateObject(OBJECT_TYPE_CREATURE, "kas22_wookgrd_01", lNPC13, 0);
+	CreateObject(OBJECT_TYPE_CREATURE, "kas22_wookgrd_01", lNPC14, 0);
 	CreateObject(OBJECT_TYPE_CREATURE, "kas22_rebczer_01", lNPC01, 0);
 	CreateObject(OBJECT_TYPE_CREATURE, "kas22_rebczer_02", lNPC02, 0);
 	CreateObject(OBJECT_TYPE_CREATURE, "kas22_rebczer_03", lNPC03, 0);
@@ -59,8 +61,6 @@ void Spawn_LS_Ending_NPCs() {
 	CreateObject(OBJECT_TYPE_CREATURE, "kas22_rebczer_10", lNPC10, 0);
 	CreateObject(OBJECT_TYPE_CREATURE, "kas22_rebczer_11", lNPC11, 0);
 	CreateObject(OBJECT_TYPE_CREATURE, "kas22_rebczer_12", lNPC12, 0);
-	CreateObject(OBJECT_TYPE_CREATURE, "kas22_wookgrd_01", lNPC13, 0);
-	CreateObject(OBJECT_TYPE_CREATURE, "kas22_wookgrd_01", lNPC14, 0);
 }
 
 void main() {
