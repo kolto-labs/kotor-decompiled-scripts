@@ -1,9 +1,11 @@
+#include "k_inc_utility"
+
 void main() {
 
-	object oLash = GetObjectByTag("kor33_lashowe", 0);
 	object oMook1 = GetObjectByTag("kor33_lasfriend1", 0);
 	object oMook2 = GetObjectByTag("kor33_lasfriend2", 0);
 	object oWP_Lash = GetObjectByTag("k33a_way_lashowe", 0);
+	object oLash = GetObjectByTag("kor33_lashowe", 0);
 	object oWP_Mook1 = GetObjectByTag("k33a_way_lashhn1", 0);
 	object oWP_Mook2 = GetObjectByTag("k33a_way_lashhn2", 0);
 	object oWP_Exit = GetObjectByTag("k33_way_yuthuraexit", 0);
