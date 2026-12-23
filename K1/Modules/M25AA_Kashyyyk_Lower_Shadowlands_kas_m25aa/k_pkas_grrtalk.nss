@@ -1,3 +1,5 @@
+// Byte code does not match
+
 struct structtype1 {
 	int int1;
 	int int3;
