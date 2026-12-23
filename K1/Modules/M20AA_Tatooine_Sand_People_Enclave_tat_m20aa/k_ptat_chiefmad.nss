@@ -1,6 +1,6 @@
-// DeNCS failed to decompile. Manual reconstruction. Bytecode match for main function, mismatch in include functions due to changes in k_inc_generic during development.
+// DeNCS failed to decompile. Manual reconstruction.
 
-#include "k_inc_tat"
+#include "k_inc_tat_mid"
 
 void main() {
 

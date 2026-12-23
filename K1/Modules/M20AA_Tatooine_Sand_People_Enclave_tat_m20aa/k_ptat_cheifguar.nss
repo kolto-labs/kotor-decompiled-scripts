@@ -1,6 +1,4 @@
-// GetStringByStrRef hotfix
-
-#include "k_inc_utility"
+#include "k_inc_tat"
 
 void main() {
 
