@@ -5,7 +5,7 @@ void main() {
 	int nIndex;
 	int int2;
 	object oNPC;
-	//nIndex;
+	nIndex;
 
 	while (nIndex < 3)
 		{
@@ -13,7 +13,7 @@ void main() {
 			if (GetFirstPC() != oNPC)
 				{
 					int nIdx = UT_GetNPCCode(oNPC);
-					if (nIdx != NPC_PLAYER)
+					if (nIdx != -1)
 						{
 							SaveNPCState(nIdx);
 						}
