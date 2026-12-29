@@ -1,4 +1,4 @@
-#include "k_inc_kas"
+#include "k_inc_generic"
 
 void SetWalkNumber(int nNum) {
 	SetLocalNumber(OBJECT_SELF, WALKWAYS_SERIES_NUMBER, nNum);
