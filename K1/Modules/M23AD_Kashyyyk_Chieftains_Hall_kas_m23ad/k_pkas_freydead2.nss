@@ -158,7 +158,7 @@ int sub1() {
 }
 
 int StartingConditional() {
-	if (((sub1() == 1) && (sub2() == 1))) {
+	if ((sub1() == 1) && (sub2() == 1)) {
 		return 1;
 	}
 	else {

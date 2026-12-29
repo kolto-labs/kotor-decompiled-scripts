@@ -153,7 +153,7 @@ int sub1() {
 }
 
 int StartingConditional() {
-	if (((IsAvailableCreature(4) && (IsNPCPartyMember(4) == 0)) || (sub1() == 1))) {
+	if ((IsAvailableCreature(4) && (IsNPCPartyMember(4) == FALSE)) || (sub1() == 1)) {
 		return 1;
 	}
 	else {

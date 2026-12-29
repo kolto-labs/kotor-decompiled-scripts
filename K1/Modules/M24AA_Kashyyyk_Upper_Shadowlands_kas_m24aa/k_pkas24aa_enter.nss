@@ -145,7 +145,6 @@
 	int intGLOB_143 = 3;
 	int intGLOB_144 = 4;
 
-// Prototypes
 void sub7(int intParam1, string stringParam2, location locationParam3);
 int sub6();
 void sub5(object objectParam1, int intParam2, int intParam3);
@@ -164,30 +163,30 @@ int sub6() {
 
 void sub5(object objectParam1, int intParam2, int intParam3) {
 	int nLevel = GetHitDice(GetFirstPC());
-	if ((intParam3 == 1)) {
-		if (((((intParam2 == intGLOB_12) || (intParam2 == intGLOB_17)) || (intParam2 == intGLOB_18)) || (intParam2 == intGLOB_19))) {
+	if (intParam3 == 1) {
+		if ((((intParam2 == intGLOB_12) || (intParam2 == intGLOB_17)) || (intParam2 == intGLOB_18)) || (intParam2 == intGLOB_19)) {
 			GiveXPToCreature(GetFirstPC(), (nLevel * 15));
 		}
 		else {
-			if ((((intParam2 == intGLOB_13) || (intParam2 == intGLOB_20)) || (intParam2 == intGLOB_16))) {
+			if (((intParam2 == intGLOB_13) || (intParam2 == intGLOB_20)) || (intParam2 == intGLOB_16)) {
 				GiveXPToCreature(GetFirstPC(), (nLevel * 20));
 			}
 			else {
-				if (((intParam2 == intGLOB_14) || (intParam2 == intGLOB_15))) {
+				if ((intParam2 == intGLOB_14) || (intParam2 == intGLOB_15)) {
 					GiveXPToCreature(GetFirstPC(), (nLevel * 10));
 				}
 			}
 		}
 	}
-	if ((((intParam2 >= 0) && (intParam2 <= 19)) && GetIsObjectValid(objectParam1))) {
-		if (((intParam3 == 1) || (intParam3 == 0))) {
+	if (((intParam2 >= 0) && (intParam2 <= 19)) && GetIsObjectValid(objectParam1)) {
+		if ((intParam3 == 1) || (intParam3 == 0)) {
 			SetLocalBoolean(objectParam1, intParam2, intParam3);
 		}
 	}
 }
 
 void sub4(int intParam1, object objectParam2) {
-	if (((intParam1 == 1) || (intParam1 == 0))) {
+	if ((intParam1 == 1) || (intParam1 == 0)) {
 		sub5(objectParam2, intGLOB_8, intParam1);
 	}
 	return;
@@ -195,9 +194,9 @@ void sub4(int intParam1, object objectParam2) {
 
 int sub3(object objectParam1, int intParam2) {
 	int nLocalBool;
-	if ((((intParam2 >= 0) && (intParam2 <= 19)) && GetIsObjectValid(objectParam1))) {
+	if (((intParam2 >= 0) && (intParam2 <= 19)) && GetIsObjectValid(objectParam1)) {
 		nLocalBool = GetLocalBoolean(objectParam1, intParam2);
-		if ((nLocalBool > 0)) {
+		if (nLocalBool > 0) {
 			return 1;
 		}
 	}
@@ -209,7 +208,7 @@ int sub2(object objectParam1) {
 }
 
 void sub1() {
-	if (((GetGlobalBoolean("RulanSpawn") == 0) && (GetGlobalNumber("K_Geno_Rulan") == 1))) {
+	if ((GetGlobalBoolean("RulanSpawn") == FALSE) && (GetGlobalNumber("K_Geno_Rulan") == 1)) {
 		SetGlobalBoolean("RulanSpawn", 1);
 		CreateObject(1, "Rulan", GetLocation(GetObjectByTag("wp_rulanspawn", 0)), 0);
 		CreateObject(64, "plc_firepit", GetLocation(GetObjectByTag("wp_rulanfirespawn", 0)), 0);
@@ -226,22 +225,22 @@ void main() {
 	object oKas24_baskettalk = GetObjectByTag("kas24_baskettalk", 0);
 	object oKas24_gormove_1 = GetWaypointByTag("kas24_gormove_1");
 	object oKas24_basketspwn = GetWaypointByTag("kas24_basketspwn");
-	location location1 = GetLocation(oKas24_basketspwn);
+	location lLoc = GetLocation(oKas24_basketspwn);
 	DelayCommand(0.2, sub1());
-	if ((sub2(OBJECT_SELF) == 0)) {
+	if (sub2(OBJECT_SELF) == 0) {
 		object oAreaObject = GetFirstObjectInArea(OBJECT_SELF, 256);
 		while (GetIsObjectValid(oAreaObject)) {
-			if ((GetTag(oAreaObject) == "kas24_tachenc")) {
+			if (GetTag(oAreaObject) == "kas24_tachenc") {
 				SetEncounterActive(0, oAreaObject);
 			}
 			oAreaObject = GetNextObjectInArea(OBJECT_SELF, 32767);
 		}
 		sub4(1, OBJECT_SELF);
 	}
-	if (((sub6() == 1) && (GetIsObjectValid(oKas24_baskettalk) == 0))) {
+	if ((sub6() == 1) && (GetIsObjectValid(oKas24_baskettalk) == FALSE)) {
 		AssignCommand(oKas24_gorwook_01, JumpToObject(oKas24_gormove_1, 1));
 		DestroyObject(oKas24_basketup, 0.0, 0, 0.0);
-		sub7(64, "kas24_baskettalk", location1);
+		sub7(64, "kas24_baskettalk", lLoc);
 	}
 	AddJournalQuestEntry("kas23_mainwookplot", 25, 0);
 	object oForcefieldloop = GetObjectByTag("forcefieldloop", 0);

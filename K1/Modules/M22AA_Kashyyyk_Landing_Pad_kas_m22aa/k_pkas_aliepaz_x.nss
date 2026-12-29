@@ -145,7 +145,6 @@
 	int intGLOB_143 = 3;
 	int intGLOB_144 = 4;
 
-// Prototypes
 void sub2(int intParam1);
 int sub1();
 
@@ -159,7 +158,7 @@ int sub1() {
 }
 
 void main() {
-	if ((GetLastPazaakResult() == 1)) {
+	if (GetLastPazaakResult() == 1) {
 		int int2 = sub1();
 		sub2((int2 + 1));
 	}

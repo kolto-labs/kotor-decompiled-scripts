@@ -145,7 +145,6 @@
 	int intGLOB_143 = 3;
 	int intGLOB_144 = 4;
 
-// Prototypes
 void sub3(string stringParam1);
 int sub2(object objectParam1, int intParam2);
 int sub1(object objectParam1);
@@ -163,9 +162,9 @@ void sub3(string stringParam1) {
 
 int sub2(object objectParam1, int intParam2) {
 	int nLocalBool;
-	if ((((intParam2 >= 0) && (intParam2 <= 19)) && GetIsObjectValid(objectParam1))) {
+	if (((intParam2 >= 0) && (intParam2 <= 19)) && GetIsObjectValid(objectParam1)) {
 		nLocalBool = GetLocalBoolean(objectParam1, intParam2);
-		if ((nLocalBool > 0)) {
+		if (nLocalBool > 0) {
 			return 1;
 		}
 	}
@@ -178,9 +177,9 @@ int sub1(object objectParam1) {
 
 void main() {
 	int int1 = GetUserDefinedEventNumber();
-	if ((int1 == 1001)) {
+	if (int1 == 1001) {
 		object oKas22_wookf_trig = GetObjectByTag("kas22_wookf_trig", 0);
-		if ((((sub1(OBJECT_SELF) == 1) && (GetObjectSeen(GetNearestCreature(3, 1, OBJECT_SELF, 1, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF), OBJECT_SELF) == 0)) && (GetIsObjectValid(oKas22_wookf_trig) == 0))) {
+		if (((sub1(OBJECT_SELF) == 1) && (GetObjectSeen(GetNearestCreature(3, 1, OBJECT_SELF, 1, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF), OBJECT_SELF) == 0)) && (GetIsObjectValid(oKas22_wookf_trig) == FALSE)) {
 			object oNearestKas24aa_kas22ab = GetNearestObjectByTag("kas24aa_kas22ab", OBJECT_SELF, 1);
 			ClearAllActions();
 			CancelCombat(OBJECT_SELF);
@@ -190,34 +189,34 @@ void main() {
 		}
 	}
 	else {
-		if ((int1 == 1002)) {
+		if (int1 == 1002) {
 		}
 		else {
-			if ((int1 == 1003)) {
+			if (int1 == 1003) {
 			}
 			else {
-				if ((int1 == 1004)) {
+				if (int1 == 1004) {
 				}
 				else {
-					if ((int1 == 1005)) {
+					if (int1 == 1005) {
 					}
 					else {
-						if ((int1 == 1006)) {
+						if (int1 == 1006) {
 						}
 						else {
-							if ((int1 == 1007)) {
+							if (int1 == 1007) {
 							}
 							else {
-								if ((int1 == 1008)) {
+								if (int1 == 1008) {
 								}
 								else {
-									if ((int1 == 1009)) {
+									if (int1 == 1009) {
 									}
 									else {
-										if ((int1 == 1010)) {
+										if (int1 == 1010) {
 										}
 										else {
-											if ((int1 == intGLOB_21)) {
+											if (int1 == intGLOB_21) {
 												sub3("wp_homebase");
 											}
 										}

@@ -145,36 +145,35 @@
 	int intGLOB_143 = 3;
 	int intGLOB_144 = 4;
 
-// Prototypes
 void sub2(object objectParam1, int intParam2, int intParam3);
 void sub1(int intParam1, object objectParam2);
 
 void sub2(object objectParam1, int intParam2, int intParam3) {
 	int nLevel = GetHitDice(GetFirstPC());
-	if ((intParam3 == 1)) {
-		if (((((intParam2 == intGLOB_12) || (intParam2 == intGLOB_17)) || (intParam2 == intGLOB_18)) || (intParam2 == intGLOB_19))) {
+	if (intParam3 == 1) {
+		if ((((intParam2 == intGLOB_12) || (intParam2 == intGLOB_17)) || (intParam2 == intGLOB_18)) || (intParam2 == intGLOB_19)) {
 			GiveXPToCreature(GetFirstPC(), (nLevel * 15));
 		}
 		else {
-			if ((((intParam2 == intGLOB_13) || (intParam2 == intGLOB_20)) || (intParam2 == intGLOB_16))) {
+			if (((intParam2 == intGLOB_13) || (intParam2 == intGLOB_20)) || (intParam2 == intGLOB_16)) {
 				GiveXPToCreature(GetFirstPC(), (nLevel * 20));
 			}
 			else {
-				if (((intParam2 == intGLOB_14) || (intParam2 == intGLOB_15))) {
+				if ((intParam2 == intGLOB_14) || (intParam2 == intGLOB_15)) {
 					GiveXPToCreature(GetFirstPC(), (nLevel * 10));
 				}
 			}
 		}
 	}
-	if ((((intParam2 >= 0) && (intParam2 <= 19)) && GetIsObjectValid(objectParam1))) {
-		if (((intParam3 == 1) || (intParam3 == 0))) {
+	if (((intParam2 >= 0) && (intParam2 <= 19)) && GetIsObjectValid(objectParam1)) {
+		if ((intParam3 == 1) || (intParam3 == 0)) {
 			SetLocalBoolean(objectParam1, intParam2, intParam3);
 		}
 	}
 }
 
 void sub1(int intParam1, object objectParam2) {
-	if (((intParam1 == 1) || (intParam1 == 0))) {
+	if ((intParam1 == 1) || (intParam1 == 0)) {
 		sub2(GetArea(objectParam2), intGLOB_2, intParam1);
 	}
 	return;
@@ -189,32 +188,32 @@ void main() {
 	object oHK47 = GetObjectByTag("HK47", 0);
 	object oKas_party_wp2 = GetWaypointByTag("kas_party_wp2");
 	sub1(1, OBJECT_SELF);
-	if ((GetIsObjectValid(oMission) == 1)) {
+	if (GetIsObjectValid(oMission) == TRUE) {
 		AssignCommand(oMission, ClearAllActions());
 		AssignCommand(oMission, JumpToObject(oKas_party_wp2, 1));
 	}
 	else {
-		if ((GetIsObjectValid(oCarth) == 1)) {
+		if (GetIsObjectValid(oCarth) == TRUE) {
 			AssignCommand(oCarth, ClearAllActions());
 			AssignCommand(oCarth, JumpToObject(oKas_party_wp2, 1));
 		}
 		else {
-			if ((GetIsObjectValid(oBastila) == 1)) {
+			if (GetIsObjectValid(oBastila) == TRUE) {
 				AssignCommand(oBastila, ClearAllActions());
 				AssignCommand(oBastila, JumpToObject(oKas_party_wp2, 1));
 			}
 			else {
-				if ((GetIsObjectValid(oJuhani) == 1)) {
+				if (GetIsObjectValid(oJuhani) == TRUE) {
 					AssignCommand(oJuhani, ClearAllActions());
 					AssignCommand(oJuhani, JumpToObject(oKas_party_wp2, 1));
 				}
 				else {
-					if ((GetIsObjectValid(oCand) == 1)) {
+					if (GetIsObjectValid(oCand) == TRUE) {
 						AssignCommand(oCand, ClearAllActions());
 						AssignCommand(oCand, JumpToObject(oKas_party_wp2, 1));
 					}
 					else {
-						if ((GetIsObjectValid(oHK47) == 1)) {
+						if (GetIsObjectValid(oHK47) == TRUE) {
 							AssignCommand(oHK47, ClearAllActions());
 							AssignCommand(oHK47, JumpToObject(oKas_party_wp2, 1));
 						}

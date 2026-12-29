@@ -1,6 +1,6 @@
 int StartingConditional() {
 	int int1 = 9;
-	if ((GetGlobalNumber("man_ManaanRaceState") == 3)) {
+	if (GetGlobalNumber("man_ManaanRaceState") == 3) {
 		int1 = (int1 + 2);
 	}
 	if (GetGlobalBoolean("Kas_ChuundarDead")) {

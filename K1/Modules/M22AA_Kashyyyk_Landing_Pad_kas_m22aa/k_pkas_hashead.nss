@@ -1,7 +1,7 @@
 int StartingConditional() {
 	object oPC = GetFirstPC();
 	object object3 = GetItemPossessedBy(oPC, "kas24_droidhead");
-	if ((GetIsObjectValid(object3) == 1)) {
+	if (GetIsObjectValid(object3) == TRUE) {
 		return 1;
 	}
 	else {

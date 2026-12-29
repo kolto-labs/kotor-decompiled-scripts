@@ -145,11 +145,10 @@
 	int intGLOB_143 = 3;
 	int intGLOB_144 = 4;
 
-// Prototypes
 void sub1(int intParam1);
 
 void sub1(int intParam1) {
-	if (((intParam1 == 1) || (intParam1 == 0))) {
+	if ((intParam1 == 1) || (intParam1 == 0)) {
 		SetGlobalBoolean("kas_JaarakConfessed", intParam1);
 	}
 	return;

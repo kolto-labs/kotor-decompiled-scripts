@@ -145,7 +145,6 @@
 	int intGLOB_143 = 3;
 	int intGLOB_144 = 4;
 
-// Prototypes
 void sub4(object objectParam1, int intParam2);
 void sub3(object objectParam1);
 void sub2(object objectParam1, int intParam2, int intParam3);
@@ -154,7 +153,7 @@ void sub1(int intParam1);
 void sub4(object objectParam1, int intParam2) {
 	int nAlign = GetGoodEvilValue(objectParam1);
 	int int3;
-	if ((((intParam2 == intGLOB_22) || (intParam2 == intGLOB_23)) || (intParam2 == intGLOB_24))) {
+	if (((intParam2 == intGLOB_22) || (intParam2 == intGLOB_23)) || (intParam2 == intGLOB_24)) {
 		int3 = 3;
 	}
 	else {
@@ -162,19 +161,19 @@ void sub4(object objectParam1, int intParam2) {
 	}
 	int int4;
 	int int5;
-	if ((nAlign >= 85)) {
+	if (nAlign >= 85) {
 		int5 = 1;
 	}
 	else {
-		if (((nAlign < 85) && (nAlign > 60))) {
+		if ((nAlign < 85) && (nAlign > 60)) {
 			int5 = 2;
 		}
 		else {
-			if (((nAlign <= 60) && (nAlign >= 40))) {
+			if ((nAlign <= 60) && (nAlign >= 40)) {
 				int5 = 3;
 			}
 			else {
-				if (((nAlign < 40) && (nAlign >= 15))) {
+				if ((nAlign < 40) && (nAlign >= 15)) {
 					int5 = 4;
 				}
 				else {
@@ -184,17 +183,17 @@ void sub4(object objectParam1, int intParam2) {
 		}
 	}
 	int4 = ((int5 + intParam2) * 2);
-	if ((int4 < 0)) {
+	if (int4 < 0) {
 		int4 = (int4 * (-1));
 	}
-	if ((int4 == 0)) {
+	if (int4 == 0) {
 		int4 = 1;
 	}
-	if (((int5 == 1) && (intParam2 == intGLOB_25))) {
+	if ((int5 == 1) && (intParam2 == intGLOB_25)) {
 		int4 = 1;
 	}
 	else {
-		if (((int5 == 5) && (intParam2 == intGLOB_24))) {
+		if ((int5 == 5) && (intParam2 == intGLOB_24)) {
 			int4 = 1;
 		}
 	}
@@ -208,30 +207,30 @@ void sub3(object objectParam1) {
 
 void sub2(object objectParam1, int intParam2, int intParam3) {
 	int nLevel = GetHitDice(GetFirstPC());
-	if ((intParam3 == 1)) {
-		if (((((intParam2 == intGLOB_12) || (intParam2 == intGLOB_17)) || (intParam2 == intGLOB_18)) || (intParam2 == intGLOB_19))) {
+	if (intParam3 == 1) {
+		if ((((intParam2 == intGLOB_12) || (intParam2 == intGLOB_17)) || (intParam2 == intGLOB_18)) || (intParam2 == intGLOB_19)) {
 			GiveXPToCreature(GetFirstPC(), (nLevel * 15));
 		}
 		else {
-			if ((((intParam2 == intGLOB_13) || (intParam2 == intGLOB_20)) || (intParam2 == intGLOB_16))) {
+			if (((intParam2 == intGLOB_13) || (intParam2 == intGLOB_20)) || (intParam2 == intGLOB_16)) {
 				GiveXPToCreature(GetFirstPC(), (nLevel * 20));
 			}
 			else {
-				if (((intParam2 == intGLOB_14) || (intParam2 == intGLOB_15))) {
+				if ((intParam2 == intGLOB_14) || (intParam2 == intGLOB_15)) {
 					GiveXPToCreature(GetFirstPC(), (nLevel * 10));
 				}
 			}
 		}
 	}
-	if ((((intParam2 >= 0) && (intParam2 <= 19)) && GetIsObjectValid(objectParam1))) {
-		if (((intParam3 == 1) || (intParam3 == 0))) {
+	if (((intParam2 >= 0) && (intParam2 <= 19)) && GetIsObjectValid(objectParam1)) {
+		if ((intParam3 == 1) || (intParam3 == 0)) {
 			SetLocalBoolean(objectParam1, intParam2, intParam3);
 		}
 	}
 }
 
 void sub1(int intParam1) {
-	if (((intParam1 == 1) || (intParam1 == 0))) {
+	if ((intParam1 == 1) || (intParam1 == 0)) {
 		sub2(GetArea(OBJECT_SELF), intGLOB_4, intParam1);
 	}
 	return;

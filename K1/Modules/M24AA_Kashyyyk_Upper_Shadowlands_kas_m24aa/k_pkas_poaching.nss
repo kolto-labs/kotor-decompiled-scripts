@@ -145,11 +145,10 @@
 	int intGLOB_143 = 3;
 	int intGLOB_144 = 4;
 
-// Prototypes
 void sub1(int intParam1);
 
 void sub1(int intParam1) {
-	if (((intParam1 == 1) || (intParam1 == 0))) {
+	if ((intParam1 == 1) || (intParam1 == 0)) {
 		SetGlobalBoolean("kas_PoacherJob", intParam1);
 	}
 	return;
@@ -159,7 +158,7 @@ void main() {
 	object oAreaObject = GetFirstObjectInArea(OBJECT_INVALID, 1);
 	sub1(1);
 	while (GetIsObjectValid(oAreaObject)) {
-		if ((GetTag(oAreaObject) == "kas24_tach")) {
+		if (GetTag(oAreaObject) == "kas24_tach") {
 			ChangeToStandardFaction(oAreaObject, 1);
 		}
 		oAreaObject = GetNextObjectInArea(OBJECT_INVALID, 1);

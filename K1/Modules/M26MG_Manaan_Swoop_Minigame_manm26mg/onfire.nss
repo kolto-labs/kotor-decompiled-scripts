@@ -13,12 +13,12 @@ int StartingConditional() {
 	int nGlobal = GetGlobalNumber("MIN_RACE_GEAR");
 	float float11 = SWMG_GetPlayerSpeed();
 	int int3 = nGlobal;
-	if ((nGlobal == (-1))) {
+	if (nGlobal == (-1)) {
 		oEngine05 = GetObjectByTag("Penalty", 0);
 		SoundObjectPlay(oEngine05);
 	}
 	else {
-		if ((nGlobal == 0)) {
+		if (nGlobal == 0) {
 			nGlobal = (nGlobal + 1);
 			SWMG_SetPlayerMinSpeed(float1);
 			SWMG_SetPlayerMaxSpeed((float1 * 2));
@@ -31,8 +31,8 @@ int StartingConditional() {
 			SWMG_SetPlayerTunnelNeg(struct1);
 		}
 		else {
-			if ((nGlobal == 1)) {
-				if ((float11 > float2)) {
+			if (nGlobal == 1) {
+				if (float11 > float2) {
 					nGlobal = (nGlobal + 1);
 					SWMG_SetPlayerMinSpeed(float2);
 					SWMG_SetPlayerMaxSpeed((float2 * 2));
@@ -40,8 +40,8 @@ int StartingConditional() {
 				}
 			}
 			else {
-				if ((nGlobal == 2)) {
-					if ((float11 > float3)) {
+				if (nGlobal == 2) {
+					if (float11 > float3) {
 						nGlobal = (nGlobal + 1);
 						SWMG_SetPlayerMinSpeed(float3);
 						SWMG_SetPlayerMaxSpeed((float3 * 1.9));
@@ -49,8 +49,8 @@ int StartingConditional() {
 					}
 				}
 				else {
-					if ((nGlobal == 3)) {
-						if ((float11 > float4)) {
+					if (nGlobal == 3) {
+						if (float11 > float4) {
 							nGlobal = (nGlobal + 1);
 							SWMG_SetPlayerMinSpeed(float4);
 							SWMG_SetPlayerMaxSpeed((float4 * 1.5));
@@ -58,8 +58,8 @@ int StartingConditional() {
 						}
 					}
 					else {
-						if ((nGlobal == 4)) {
-							if ((float11 > float5)) {
+						if (nGlobal == 4) {
+							if (float11 > float5) {
 								nGlobal = (nGlobal + 1);
 								SWMG_SetPlayerMinSpeed(float5);
 								SWMG_SetPlayerMaxSpeed((float5 * 2));
@@ -72,8 +72,8 @@ int StartingConditional() {
 		}
 	}
 	SetGlobalNumber("MIN_RACE_GEAR", nGlobal);
-	if ((int3 != nGlobal)) {
-		if ((nGlobal == 1)) {
+	if (int3 != nGlobal) {
+		if (nGlobal == 1) {
 			oEngine05 = GetObjectByTag("Idle", 0);
 			SoundObjectFadeAndStop(oEngine05, 0.5);
 			oEngine05 = GetObjectByTag("Shift1", 0);
@@ -83,7 +83,7 @@ int StartingConditional() {
 			SWMG_PlayAnimation(OBJECT_SELF, "gear1", 0, 0, 1);
 			SWMG_PlayAnimation(OBJECT_SELF, "gear1l", 1, 0, 1);
 		}
-		if ((nGlobal == 2)) {
+		if (nGlobal == 2) {
 			oEngine05 = GetObjectByTag("Engine01", 0);
 			SoundObjectFadeAndStop(oEngine05, 0.5);
 			oEngine05 = GetObjectByTag("Shift2", 0);
@@ -93,7 +93,7 @@ int StartingConditional() {
 			SWMG_PlayAnimation(OBJECT_SELF, "gear2", 0, 0, 1);
 			SWMG_PlayAnimation(OBJECT_SELF, "gear2l", 1, 0, 1);
 		}
-		if ((nGlobal == 3)) {
+		if (nGlobal == 3) {
 			oEngine05 = GetObjectByTag("Engine02", 0);
 			SoundObjectFadeAndStop(oEngine05, 0.5);
 			oEngine05 = GetObjectByTag("Shift3", 0);
@@ -103,7 +103,7 @@ int StartingConditional() {
 			SWMG_PlayAnimation(OBJECT_SELF, "gear3", 0, 0, 1);
 			SWMG_PlayAnimation(OBJECT_SELF, "gear3l", 1, 0, 1);
 		}
-		if ((nGlobal == 4)) {
+		if (nGlobal == 4) {
 			oEngine05 = GetObjectByTag("Engine03", 0);
 			SoundObjectFadeAndStop(oEngine05, 0.5);
 			oEngine05 = GetObjectByTag("Shift4", 0);
@@ -113,7 +113,7 @@ int StartingConditional() {
 			SWMG_PlayAnimation(OBJECT_SELF, "gear4", 0, 0, 1);
 			SWMG_PlayAnimation(OBJECT_SELF, "gear4l", 1, 0, 1);
 		}
-		if ((nGlobal == 5)) {
+		if (nGlobal == 5) {
 			oEngine05 = GetObjectByTag("Engine04", 0);
 			SoundObjectFadeAndStop(oEngine05, 0.5);
 			oEngine05 = GetObjectByTag("Shift5", 0);
