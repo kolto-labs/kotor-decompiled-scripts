@@ -1,6 +1,6 @@
 void main() {
 	int nGlobal = GetGlobalNumber("101PER_Kreia_Spawn");
-	if ((nGlobal != 1)) {
+	if (nGlobal != 1) {
 		return;
 	}
 	SetGlobalNumber("101PER_Kreia_Spawn", 2);

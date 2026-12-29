@@ -19,7 +19,7 @@ int StartingConditional() {
 	else {
 		int10 = nParam1;
 	}
-	if ((!nParam4)) {
+	if (!nParam4) {
 		nParam4 = nParam1;
 	}
 	SetCustomToken(nParam4, IntToString(int10));

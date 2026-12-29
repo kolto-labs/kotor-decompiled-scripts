@@ -167,7 +167,7 @@ object sub2(int intParam1) {
 	AssignCommand(oCargoDoor, ActionOpenDoor(oCargoDoor));
 	int int5 = 0;
 	int5 = 0;
-	while ((int5 < 12)) {
+	while (int5 < 12) {
 		ChangeToStandardFaction(GetObjectByTag(GetNPCTag(int5), 0), 2);
 		(int5++);
 	}
@@ -186,7 +186,7 @@ void sub1() {
 
 void main() {
 	int int1 = GetRunScriptVar();
-	if ((int1 == 0)) {
+	if (int1 == 0) {
 		sub1();
 	}
 	else {

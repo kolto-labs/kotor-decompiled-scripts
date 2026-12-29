@@ -8,7 +8,7 @@ void main() {
 		case 1:
 			{
 				int nGlobal = GetGlobalNumber("107PER_MG_LEFT");
-				if ((nGlobal <= 0)) {
+				if (nGlobal <= 0) {
 				return;
 				}
 				oWP_TARGET_ENTER = GetWaypointByTag("WP_TARGET_ENTER");
@@ -20,16 +20,16 @@ void main() {
 			break;
 		case 2:
 			{
-				int int4 = GetGlobalNumber("107PER_MG_DEAD");
-				int int6 = GetGlobalNumber("107PER_MG_EBON");
-				int int8 = GetGlobalNumber("107PER_MG_FINISHED");
-				if (((int8 == 0) && ((int4 + int6) >= intGLOB_1))) {
+				int nGlobal2 = GetGlobalNumber("107PER_MG_DEAD");
+				int nGlobal3 = GetGlobalNumber("107PER_MG_EBON");
+				int nGlobal4 = GetGlobalNumber("107PER_MG_FINISHED");
+				if ((nGlobal4 == 0) && ((nGlobal2 + nGlobal3) >= intGLOB_1)) {
 					SetGlobalNumber("107PER_MG_FINISHED", 1);
-				if ((int4 < intGLOB_1)) {
+				if (nGlobal2 < intGLOB_1) {
 					AssignCommand(GetObjectByTag("atton", 0), ActionStartConversation(GetFirstPC(), "turend", 0, 0, 1, "", "", "", "", "", "", 0, 0xFFFFFFFF, 0xFFFFFFFF, 0));
 				}
 				else {
-					if ((int4 >= intGLOB_1)) {
+					if (nGlobal2 >= intGLOB_1) {
 						AssignCommand(GetObjectByTag("atton", 0), ActionStartConversation(GetFirstPC(), "turend", 0, 0, 1, "", "", "", "", "", "", 0, 0xFFFFFFFF, 0xFFFFFFFF, 0));
 					}
 					else {

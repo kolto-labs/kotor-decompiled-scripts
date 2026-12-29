@@ -50,12 +50,12 @@ void main() {
 				string string1 = "WP_mine_0";
 				int int3 = 4;
 				int int4 = 1;
-				while ((int4 <= int3)) {
+				while (int4 <= int3) {
 					AurPostString(("a_hk50_cs: " + IntToString(int4)), int4, int4, 2.0);
 				{
 					string string3 = (string1 + IntToString(int4));
-					object object23 = GetObjectByTag(string3, 0);
-					object oG_floatingmin002 = CreateObject(1, "g_floatingmin002", GetLocation(object23), 1);
+					object oTarget = GetObjectByTag(string3, 0);
+					object oG_floatingmin002 = CreateObject(1, "g_floatingmin002", GetLocation(oTarget), 1);
 				}
 					(int4++);
 				}

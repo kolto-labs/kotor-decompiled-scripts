@@ -7,7 +7,7 @@ void main() {
 			{
 				object oHandmaiden = GetObjectByTag("Handmaiden", 0);
 				object oPC = GetFirstPC();
-				if ((!GetIsObjectValid(oHandmaiden))) {
+				if (!GetIsObjectValid(oHandmaiden)) {
 				return;
 				}
 				SetLocalBoolean(oHandmaiden, 28, 0);

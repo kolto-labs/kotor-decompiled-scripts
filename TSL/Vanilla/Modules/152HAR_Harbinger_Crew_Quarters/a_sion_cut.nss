@@ -2,9 +2,9 @@
 void sub1(string stringParam1);
 
 void sub1(string stringParam1) {
-	object object1 = GetObjectByTag(stringParam1, 0);
-	if (GetIsObjectValid(object1)) {
-		DestroyObject(object1, 0.0, 1, 0.0, 0);
+	object oTarget = GetObjectByTag(stringParam1, 0);
+	if (GetIsObjectValid(oTarget)) {
+		DestroyObject(oTarget, 0.0, 1, 0.0, 0);
 	}
 }
 
@@ -21,19 +21,19 @@ void main() {
 			break;
 		case 2:
 			{
-				object object4 = GetObjectByTag("doc", 0);
-				if (GetIsObjectValid(object4)) {
-					AssignCommand(object4, ActionForceMoveToLocation(GetLocation(GetObjectByTag("WP_doc_watch", 0)), 1, 30.0));
+				object oTarget2 = GetObjectByTag("doc", 0);
+				if (GetIsObjectValid(oTarget2)) {
+					AssignCommand(oTarget2, ActionForceMoveToLocation(GetLocation(GetObjectByTag("WP_doc_watch", 0)), 1, 30.0));
 					vector struct2 = GetPositionFromLocation(GetLocation(GetObjectByTag("darthsion", 0)));
-					AssignCommand(object4, ActionDoCommand(SetFacingPoint(struct2)));
+					AssignCommand(oTarget2, ActionDoCommand(SetFacingPoint(struct2)));
 				}
 			}
 			break;
 		case 3:
 			{
-				object object8 = GetObjectByTag("doc", 0);
-				if (GetIsObjectValid(object8)) {
-					AssignCommand(object8, ActionPlayAnimation(102, 1.0, 0.0));
+				object oTarget3 = GetObjectByTag("doc", 0);
+				if (GetIsObjectValid(oTarget3)) {
+					AssignCommand(oTarget3, ActionPlayAnimation(102, 1.0, 0.0));
 				}
 			}
 			break;
@@ -45,10 +45,10 @@ void main() {
 				DelayCommand(5.0, PlayRoomAnimation(string1, int5));
 				DelayCommand(8.0, SoundObjectPlay(GetObjectByTag("ShatteredGlass", 0)));
 				DelayCommand(8.6, SoundObjectPlay(GetObjectByTag("SionLanding", 0)));
-				object object12 = GetObjectByTag("doc", 0);
-				if (GetIsObjectValid(object12)) {
-					DelayCommand(2.0, AssignCommand(object12, ActionPlayAnimation(18, 1.0, 3.0)));
-					DelayCommand(5.0, AssignCommand(object12, ActionForceMoveToLocation(GetLocation(GetObjectByTag("WP_doc_flee", 0)), 1, 30.0)));
+				object oTarget4 = GetObjectByTag("doc", 0);
+				if (GetIsObjectValid(oTarget4)) {
+					DelayCommand(2.0, AssignCommand(oTarget4, ActionPlayAnimation(18, 1.0, 3.0)));
+					DelayCommand(5.0, AssignCommand(oTarget4, ActionForceMoveToLocation(GetLocation(GetObjectByTag("WP_doc_flee", 0)), 1, 30.0)));
 				}
 				int5 = 3;
 				DelayCommand(10.3, PlayRoomAnimation(string1, int5));

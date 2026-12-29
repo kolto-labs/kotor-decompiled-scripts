@@ -46,7 +46,7 @@ void sub1() {
 
 void main() {
 	object oEntering = GetEnteringObject();
-	if ((oEntering == GetFirstPC())) {
+	if (oEntering == GetFirstPC()) {
 		sub1();
 		if (GetLoadFromSaveGame()) {
 			return;

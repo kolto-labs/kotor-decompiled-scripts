@@ -43,11 +43,11 @@ void sub1() {
 		default:
 			string1 = "ERROR";
 	}
-	if ((string1 == "ERROR")) {
+	if (string1 == "ERROR") {
 		AurPostString("EBO ERROR: No module sepcified!", 5, 15, 10.0);
 	}
 	else {
-		if ((string1 == "IN_TRANSIT")) {
+		if (string1 == "IN_TRANSIT") {
 			AurPostString("Flying through space, wooooooooo!", 5, 15, 10.0);
 		}
 		else {
@@ -59,7 +59,7 @@ void sub1() {
 void main() {
 	SetGlobalFadeIn(0.0, 0.0, 0.0, 0.0, 0.0);
 	int int1 = GetRunScriptVar();
-	if ((!int1)) {
+	if (!int1) {
 		object oPC = GetFirstPC();
 		AssignCommand(oPC, ClearAllActions());
 		AssignCommand(oPC, ActionJumpToLocation(GetLocation(GetObjectByTag("WP_from_outside", 0))));

@@ -42,7 +42,7 @@ void main() {
 	if (GetIsObjectValid(oHologram)) {
 		DestroyObject(oHologram, 0.0, 0, 0.0, 0);
 	}
-	if ((string1 != "")) {
+	if (string1 != "") {
 		object object3 = CreateObject(64, string1, GetLocation(GetObjectByTag("WP_hologram", 0)), 0);
 		if (GetIsObjectValid(object3)) {
 			DelayCommand(1.0, AssignCommand(object3, ActionPlayAnimation(204, 1.0, 0.0)));

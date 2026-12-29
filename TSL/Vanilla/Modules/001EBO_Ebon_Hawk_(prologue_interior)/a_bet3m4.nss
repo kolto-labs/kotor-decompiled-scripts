@@ -22,7 +22,7 @@ void sub2() {
 }
 
 void sub1() {
-	if ((GetGlobalNumber("001EBO_Rumble") == 0)) {
+	if (GetGlobalNumber("001EBO_Rumble") == 0) {
 		DelayCommand(IntToFloat((Random(10) + 10)), sub1());
 		AurPostString("Rumbling", 5, 5, 5.0);
 		PlaySound("MetalStrain");
@@ -35,7 +35,7 @@ void main() {
 		return;
 	}
 	if (GetIsPC(GetEnteringObject())) {
-		if ((!GetLocalBoolean(OBJECT_SELF, 30))) {
+		if (!GetLocalBoolean(OBJECT_SELF, 30)) {
 			SetLocalBoolean(OBJECT_SELF, 30, 1);
 			sub1();
 			RevealMap([0.0,0.0,0.0], 0xFFFFFFFF);
@@ -45,17 +45,17 @@ void main() {
 			AssignCommand(oStar_dorm, ActionOpenDoor(oStar_dorm));
 		}
 		int nGlobal = GetGlobalNumber("001EBO_BEEN_T3_M4");
-		if ((!nGlobal)) {
-			if ((0 == GetGender(GetFirstPC()))) {
+		if (!nGlobal) {
+			if (0 == GetGender(GetFirstPC())) {
 				SetGlobalBoolean("000_PLAYER_GENDER", 1);
 			}
 			SetGlobalNumber("001EBO_BEEN_T3_M4", 1);
 			DelayCommand(0.2, sub2());
 			object oC_medbaypc = GetObjectByTag("MEDBAY_PC", 0);
-			if ((!GetIsObjectValid(oC_medbaypc))) {
+			if (!GetIsObjectValid(oC_medbaypc)) {
 				object oInvisibleLocationMarker = GetObjectByTag("InvisibleLocationMarker", 0);
-				location location1 = GetLocation(oInvisibleLocationMarker);
-				oC_medbaypc = CreateObject(1, "c_medbaypc", location1, 0);
+				location lLoc = GetLocation(oInvisibleLocationMarker);
+				oC_medbaypc = CreateObject(1, "c_medbaypc", lLoc, 0);
 				int int9 = GetAppearanceType(GetEnteringObject());
 				effect effect1 = EffectDisguise(int9);
 				ApplyEffectToObject(2, effect1, oC_medbaypc, 0.0);
@@ -63,7 +63,7 @@ void main() {
 			}
 		}
 		SetGlobalNumber("GBL_MAIN_SITH_LORD", 0);
-		if ((GetGlobalNumber("001EBO_Movie") == 0)) {
+		if (GetGlobalNumber("001EBO_Movie") == 0) {
 			SetGlobalNumber("001EBO_Movie", 1);
 			PlayMovie("permov01", 0);
 			SetGlobalFadeOut(0.0, 0.0, 0.0, 0.0, 0.0);

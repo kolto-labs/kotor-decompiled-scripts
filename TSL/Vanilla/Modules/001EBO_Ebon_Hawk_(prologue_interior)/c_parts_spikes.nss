@@ -19,7 +19,7 @@ int StartingConditional() {
 		int8 = nParam1;
 	}
 	AurPostString(((("Spikes = " + IntToString(UT_ReturnSpikePartAmount(int7))) + " Cost = ") + IntToString(int8)), 5, 5, 5.0);
-	if ((UT_ReturnSpikePartAmount(int7) >= int8)) {
+	if (UT_ReturnSpikePartAmount(int7) >= int8) {
 		return 1;
 	}
 	return 0;

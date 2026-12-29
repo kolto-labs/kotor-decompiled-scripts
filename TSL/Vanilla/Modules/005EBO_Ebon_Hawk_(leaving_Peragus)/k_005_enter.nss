@@ -48,7 +48,7 @@ void sub1() {
 
 void main() {
 	object oEntering = GetEnteringObject();
-	if ((oEntering == GetFirstPC())) {
+	if (oEntering == GetFirstPC()) {
 		sub1();
 		if (GetLoadFromSaveGame()) {
 			return;
@@ -56,7 +56,7 @@ void main() {
 		ClearPlayerParty();
 		SetPlayerParty(0, 8);
 	}
-	if ((!GetGlobalBoolean("005_FIRST_ENTER"))) {
+	if (!GetGlobalBoolean("005_FIRST_ENTER")) {
 		SetGlobalBoolean("005_FIRST_ENTER", 1);
 		ExecuteScript("a_sith_spawn", GetObjectByTag("security", 0), 0xFFFFFFFF);
 	}

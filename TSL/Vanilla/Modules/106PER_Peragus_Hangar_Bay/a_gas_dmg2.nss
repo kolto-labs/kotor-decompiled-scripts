@@ -21,11 +21,11 @@ void sub1() {
 }
 
 void main() {
-	if ((GetGlobalNumber("106PER_Decon_Door") != 2)) {
+	if (GetGlobalNumber("106PER_Decon_Door") != 2) {
 		return;
 	}
-	if ((GetGlobalNumber("106PER_Poison_Gas") != 1)) {
-		if ((!GetLocalBoolean(OBJECT_SELF, 32))) {
+	if (GetGlobalNumber("106PER_Poison_Gas") != 1) {
+		if (!GetLocalBoolean(OBJECT_SELF, 32)) {
 			SetLocalBoolean(OBJECT_SELF, 32, 1);
 			DelayCommand(0.5, sub1());
 			DelayCommand(0.8, sub2());
@@ -36,7 +36,7 @@ void main() {
 		object object1 = GetFirstInPersistentObject(OBJECT_SELF, 1, 0);
 		while (GetIsObjectValid(object1)) {
 			AurPostString(GetTag(object1), 5, 6, 1.0);
-			if (((GetRacialType(object1) != 5) && (GetIsNeutral(object1, OBJECT_SELF) == 0))) {
+			if ((GetRacialType(object1) != 5) && (GetIsNeutral(object1, OBJECT_SELF) == FALSE)) {
 				ApplyEffectToObject(2, efPoison, object1, 0.0);
 			}
 			object1 = GetNextInPersistentObject(OBJECT_SELF, 1, 0);

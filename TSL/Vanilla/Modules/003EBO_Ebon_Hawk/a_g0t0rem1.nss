@@ -6,21 +6,21 @@ void main() {
 	switch (nParam1) {
 		case 1:
 			{
-				location location1 = GetLocation(GetObjectByTag("WP_remote_cut_1_01", 0));
-				location location3 = GetLocation(GetObjectByTag("WP_remote_cut_1_02", 0));
+				location lLoc = GetLocation(GetObjectByTag("WP_remote_cut_1_01", 0));
+				location lLoc2 = GetLocation(GetObjectByTag("WP_remote_cut_1_02", 0));
 				AssignCommand(oRemote, ClearAllActions());
 				AssignCommand(oRemote, ActionWait(0.1));
-				AssignCommand(oRemote, ActionMoveToLocation(location1, 0));
+				AssignCommand(oRemote, ActionMoveToLocation(lLoc, 0));
 				AssignCommand(oRemote, ActionWait(1.0));
-				AssignCommand(oRemote, ActionMoveToLocation(location3, 0));
+				AssignCommand(oRemote, ActionMoveToLocation(lLoc2, 0));
 				AssignCommand(oRemote, ActionWait(1.0));
-				AssignCommand(oRemote, ActionMoveToLocation(location1, 0));
+				AssignCommand(oRemote, ActionMoveToLocation(lLoc, 0));
 				AssignCommand(oRemote, ActionWait(1.0));
-				AssignCommand(oRemote, ActionMoveToLocation(location3, 0));
+				AssignCommand(oRemote, ActionMoveToLocation(lLoc2, 0));
 				AssignCommand(oRemote, ActionWait(1.0));
-				AssignCommand(oRemote, ActionMoveToLocation(location1, 0));
+				AssignCommand(oRemote, ActionMoveToLocation(lLoc, 0));
 				AssignCommand(oRemote, ActionWait(1.0));
-				AssignCommand(oRemote, ActionMoveToLocation(location3, 0));
+				AssignCommand(oRemote, ActionMoveToLocation(lLoc2, 0));
 			}
 			break;
 		case 2:
