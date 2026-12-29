@@ -190,7 +190,6 @@
 	string stringGLOB_13 = "end_locker01";
 	string stringGLOB_14 = "g_i_belt010";
 
-// Prototypes
 void sub6(object objectParam1, int intParam2, int intParam3);
 void sub5(int intParam1);
 int sub4(object objectParam1, int intParam2);
@@ -200,23 +199,23 @@ void sub1(int intParam1);
 
 void sub6(object objectParam1, int intParam2, int intParam3) {
 	int nLevel = GetHitDice(GetFirstPC());
-	if ((intParam3 == 1)) {
-		if (((((intParam2 == intGLOB_12) || (intParam2 == intGLOB_17)) || (intParam2 == intGLOB_18)) || (intParam2 == intGLOB_19))) {
+	if (intParam3 == 1) {
+		if ((((intParam2 == intGLOB_12) || (intParam2 == intGLOB_17)) || (intParam2 == intGLOB_18)) || (intParam2 == intGLOB_19)) {
 			GiveXPToCreature(GetFirstPC(), (nLevel * 15));
 		}
 		else {
-			if ((((intParam2 == intGLOB_13) || (intParam2 == intGLOB_20)) || (intParam2 == intGLOB_16))) {
+			if (((intParam2 == intGLOB_13) || (intParam2 == intGLOB_20)) || (intParam2 == intGLOB_16)) {
 				GiveXPToCreature(GetFirstPC(), (nLevel * 20));
 			}
 			else {
-				if (((intParam2 == intGLOB_14) || (intParam2 == intGLOB_15))) {
+				if ((intParam2 == intGLOB_14) || (intParam2 == intGLOB_15)) {
 					GiveXPToCreature(GetFirstPC(), (nLevel * 10));
 				}
 			}
 		}
 	}
-	if ((((intParam2 >= 0) && (intParam2 <= 19)) && GetIsObjectValid(objectParam1))) {
-		if (((intParam3 == 1) || (intParam3 == 0))) {
+	if (((intParam2 >= 0) && (intParam2 <= 19)) && GetIsObjectValid(objectParam1)) {
+		if ((intParam3 == 1) || (intParam3 == 0)) {
 			SetLocalBoolean(objectParam1, intParam2, intParam3);
 		}
 	}
@@ -228,9 +227,9 @@ void sub5(int intParam1) {
 
 int sub4(object objectParam1, int intParam2) {
 	int nLocalBool;
-	if ((((intParam2 >= 0) && (intParam2 <= 19)) && GetIsObjectValid(objectParam1))) {
+	if (((intParam2 >= 0) && (intParam2 <= 19)) && GetIsObjectValid(objectParam1)) {
 		nLocalBool = GetLocalBoolean(objectParam1, intParam2);
-		if ((nLocalBool > 0)) {
+		if (nLocalBool > 0) {
 			return 1;
 		}
 	}
@@ -252,7 +251,7 @@ void sub1(int intParam1) {
 void main() {
 	object object1 = OBJECT_SELF;
 	sub1(intGLOB_151);
-	if ((sub2() == 0)) {
+	if (sub2() == 0) {
 		sub5(1);
 		DelayCommand(20.0, SignalEvent(object1, EventUserDefined(110)));
 	}

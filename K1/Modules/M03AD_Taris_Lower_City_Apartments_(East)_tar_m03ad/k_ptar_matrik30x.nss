@@ -1,4 +1,3 @@
-// Prototypes
 void sub3(object objectParam1);
 void sub2();
 void sub1(object objectParam1);

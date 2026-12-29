@@ -4,7 +4,6 @@
 	int intGLOB_3 = 2;
 	int intGLOB_4 = 3;
 
-// Prototypes
 void sub5();
 void sub4();
 void sub3();
@@ -14,7 +13,7 @@ void sub1(int intParam1);
 void sub5() {
 	int nRandom = Random(100);
 	object oNearest = GetNearestCreature(3, 0, OBJECT_SELF, 1, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF);
-	if ((nRandom < 40)) {
+	if (nRandom < 40) {
 		SetFacingPoint(GetPosition(oNearest));
 		ActionPlayAnimation(108, 1.0, 0.0);
 	}
@@ -31,22 +30,22 @@ void sub4() {
 	float float7 = (Random(6) + 7.0);
 	object oNearestTar04_alphaghoul = GetNearestObjectByTag("tar04_alphaghoul", OBJECT_SELF, 1);
 	float fDistance = GetDistanceBetween(OBJECT_SELF, oNearestTar04_alphaghoul);
-	if (((GetIsObjectValid(oNearestTar04_alphaghoul) && (fDistance > 10.0)) && (fDistance < 30.0))) {
+	if ((GetIsObjectValid(oNearestTar04_alphaghoul) && (fDistance > 10.0)) && (fDistance < 30.0)) {
 		ActionMoveToObject(oNearestTar04_alphaghoul, 0, 1.0);
 	}
 	else {
-		if ((nRandom < 50)) {
+		if (nRandom < 50) {
 			struct4 = Vector(((Random(201) - 100) * 0.01), ((Random(201) - 100) * 0.01), 0.0);
 			struct4 = VectorNormalize(struct4);
 			struct4 = Vector(((struct4.x * float7) + vPosition.x), ((struct4.y * float7) + vPosition.y), 0.0);
 			ActionRandomWalk();
 		}
 		else {
-			if ((nRandom < 65)) {
+			if (nRandom < 65) {
 				ActionPlayAnimation(108, 1.0, 0.0);
 			}
 			else {
-				if ((nRandom < 80)) {
+				if (nRandom < 80) {
 					ActionPlayAnimation(107, 1.0, 0.0);
 				}
 				else {
@@ -60,11 +59,11 @@ void sub4() {
 void sub3() {
 	int nRandom = Random(100);
 	object oNearest = GetNearestCreature(3, 0, OBJECT_SELF, 1, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF);
-	if ((nRandom < 30)) {
+	if (nRandom < 30) {
 		SetFacingPoint(GetPosition(oNearest));
 		ActionPlayAnimation(108, 1.0, 0.0);
 	}
-	if ((nRandom < 45)) {
+	if (nRandom < 45) {
 		SetFacingPoint(GetPosition(oNearest));
 		ActionPlayAnimation(5, 1.0, 3.0);
 	}
@@ -81,18 +80,18 @@ void sub2() {
 	float float7 = (Random(6) + 7.0);
 	object oNearestTar04_gamraidleader = GetNearestObjectByTag("tar04_gamraidleader", OBJECT_SELF, 1);
 	float fDistance = GetDistanceBetween(OBJECT_SELF, oNearestTar04_gamraidleader);
-	if (((GetIsObjectValid(oNearestTar04_gamraidleader) && (fDistance > 10.0)) && (fDistance < 30.0))) {
+	if ((GetIsObjectValid(oNearestTar04_gamraidleader) && (fDistance > 10.0)) && (fDistance < 30.0)) {
 		ActionMoveToObject(oNearestTar04_gamraidleader, 0, 1.0);
 	}
 	else {
-		if ((nRandom < 0)) {
+		if (nRandom < 0) {
 			struct4 = Vector(((Random(201) - 100) * 0.01), ((Random(201) - 100) * 0.01), 0.0);
 			struct4 = VectorNormalize(struct4);
 			struct4 = Vector(((struct4.x * float7) + vPosition.x), ((struct4.y * float7) + vPosition.y), 0.0);
 			ActionRandomWalk();
 		}
 		else {
-			if (((nRandom < 70) && (GetDistanceBetween(OBJECT_SELF, oNearestTar05_wploot) < 10.0))) {
+			if ((nRandom < 70) && (GetDistanceBetween(OBJECT_SELF, oNearestTar05_wploot) < 10.0)) {
 				SetFacingPoint(GetPosition(oNearestTar05_wploot));
 				ActionPlayAnimation(107, 1.0, 0.0);
 			}

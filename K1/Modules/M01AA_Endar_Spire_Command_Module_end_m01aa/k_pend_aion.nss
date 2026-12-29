@@ -190,7 +190,6 @@
 	string stringGLOB_13 = "end_locker01";
 	string stringGLOB_14 = "g_i_belt010";
 
-// Prototypes
 void sub1(int intParam1, int intParam2);
 
 void sub1(int intParam1, int intParam2) {

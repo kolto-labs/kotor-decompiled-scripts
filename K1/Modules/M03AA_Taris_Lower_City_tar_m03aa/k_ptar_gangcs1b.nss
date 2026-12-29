@@ -145,7 +145,6 @@
 	int intGLOB_143 = 3;
 	int intGLOB_144 = 4;
 
-// Prototypes
 void sub4(object objectParam1, talent talentParam2, int intParam3);
 void sub3(object objectParam1, object objectParam2, talent talentParam3, int intParam4);
 void sub2(object objectParam1, int intParam2);
@@ -161,7 +160,7 @@ void sub4(object objectParam1, talent talentParam2, int intParam3) {
 }
 
 void sub3(object objectParam1, object objectParam2, talent talentParam3, int intParam4) {
-	if (((!GetIsObjectValid(objectParam1)) || (!GetIsObjectValid(objectParam2)))) {
+	if ((!GetIsObjectValid(objectParam1)) || (!GetIsObjectValid(objectParam2))) {
 		return;
 	}
 	AssignCommand(objectParam1, ActionDoCommand(sub4(objectParam2, talentParam3, intParam4)));
@@ -180,7 +179,7 @@ void sub2(object objectParam1, int intParam2) {
 }
 
 void sub1(object objectParam1, object objectParam2, int intParam3) {
-	if (((!GetIsObjectValid(objectParam1)) || (!GetIsObjectValid(objectParam2)))) {
+	if ((!GetIsObjectValid(objectParam1)) || (!GetIsObjectValid(objectParam2))) {
 		return;
 	}
 	AssignCommand(objectParam1, ActionDoCommand(sub2(objectParam2, intParam3)));

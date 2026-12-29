@@ -190,7 +190,6 @@
 	string stringGLOB_13 = "end_locker01";
 	string stringGLOB_14 = "g_i_belt010";
 
-// Prototypes
 void sub4(string stringParam1);
 void sub3();
 void sub2(int intParam1);
@@ -209,7 +208,7 @@ void sub4(string stringParam1) {
 
 void sub3() {
 	object object1 = sub1();
-	if ((GetPartyMemberByIndex(0) == object1)) {
+	if (GetPartyMemberByIndex(0) == object1) {
 		SetPartyLeader(0xFFFFFFFF);
 	}
 	NoClicksFor(0.5);
@@ -226,25 +225,25 @@ object sub1() {
 
 void main() {
 	int int1 = GetUserDefinedEventNumber();
-	if ((int1 == 1001)) {
+	if (int1 == 1001) {
 	}
 	else {
-		if ((int1 == 1002)) {
+		if (int1 == 1002) {
 		}
 		else {
-			if ((int1 == 1003)) {
+			if (int1 == 1003) {
 			}
 			else {
-				if ((int1 == 1004)) {
+				if (int1 == 1004) {
 				}
 				else {
-					if ((int1 == 1005)) {
+					if (int1 == 1005) {
 					}
 					else {
-						if ((int1 == 1006)) {
+						if (int1 == 1006) {
 						}
 						else {
-							if ((int1 == 1007)) {
+							if (int1 == 1007) {
 								int nGlobal = GetGlobalNumber("END_ROOM3_DEAD");
 								object object1 = sub1();
 								object oPC = GetFirstPC();
@@ -252,10 +251,10 @@ void main() {
 								int nMaxHP = GetMaxHitPoints(oPC);
 								int int9 = GetCurrentHitPoints(object1);
 								int int11 = GetMaxHitPoints(object1);
-								if ((nGlobal >= 1)) {
+								if (nGlobal >= 1) {
 									sub2(intGLOB_163);
 									SetLocked(GetObjectByTag("end_door05", 0), 0);
-									if (((int9 < int11) || (nCurHP < nMaxHP))) {
+									if ((int9 < int11) || (nCurHP < nMaxHP)) {
 										CancelCombat(sub1());
 										CancelCombat(GetFirstPC());
 										DelayCommand(1.0, sub3());
@@ -264,16 +263,16 @@ void main() {
 								SetGlobalNumber("END_ROOM3_DEAD", (nGlobal + 1));
 							}
 							else {
-								if ((int1 == 1008)) {
+								if (int1 == 1008) {
 								}
 								else {
-									if ((int1 == 1009)) {
+									if (int1 == 1009) {
 									}
 									else {
-										if ((int1 == 1010)) {
+										if (int1 == 1010) {
 										}
 										else {
-											if ((int1 == intGLOB_21)) {
+											if (int1 == intGLOB_21) {
 												sub4("wp_homebase");
 											}
 										}

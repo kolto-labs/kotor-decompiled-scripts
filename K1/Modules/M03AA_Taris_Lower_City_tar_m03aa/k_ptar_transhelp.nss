@@ -1,16 +1,16 @@
 #include "k_inc_utility"
 
 void main() {
-	if ((GetLocalBoolean(OBJECT_SELF, SW_PLOT_HAS_TALKED_TO) == 0)) {
-		if ((GetGlobalBoolean("TAR_FIRST_SWOOP_USE") == 0)) {
+	if (GetLocalBoolean(OBJECT_SELF, SW_PLOT_HAS_TALKED_TO) == FALSE) {
+		if (GetGlobalBoolean("TAR_FIRST_SWOOP_USE") == FALSE) {
 			int int3 = 1;
 			object oNearest = GetNearestCreature(3, 1, GetFirstPC(), 1, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF);
 			if (GetIsObjectValid(oNearest)) {
-				if ((GetDistanceBetween(OBJECT_SELF, oNearest) < 30.0)) {
+				if (GetDistanceBetween(OBJECT_SELF, oNearest) < 30.0) {
 					int3 = 0;
 				}
 			}
-			if ((int3 == 1)) {
+			if (int3 == 1) {
 				ShowTutorialWindow(1);
 			}
 		}

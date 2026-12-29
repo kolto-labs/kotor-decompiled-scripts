@@ -1,3 +1,5 @@
+#include "k_inc_debug"
+
 // Globals
 	int intGLOB_1 = 0;
 	int intGLOB_2 = 1;
@@ -145,11 +147,9 @@
 	int intGLOB_143 = 3;
 	int intGLOB_144 = 4;
 
-// Prototypes
 void sub4(int intParam1, int intParam2);
 void sub3(object objectParam1, int intParam2, int intParam3);
 void sub2(object objectParam1);
-void sub1(string stringParam1, int intParam2, int intParam3, float floatParam4);
 
 void sub4(int intParam1, int intParam2) {
 	SetLocalBoolean(OBJECT_SELF, intParam1, intParam2);
@@ -157,23 +157,23 @@ void sub4(int intParam1, int intParam2) {
 
 void sub3(object objectParam1, int intParam2, int intParam3) {
 	int nLevel = GetHitDice(GetFirstPC());
-	if ((intParam3 == 1)) {
-		if (((((intParam2 == intGLOB_12) || (intParam2 == intGLOB_17)) || (intParam2 == intGLOB_18)) || (intParam2 == intGLOB_19))) {
+	if (intParam3 == 1) {
+		if ((((intParam2 == intGLOB_12) || (intParam2 == intGLOB_17)) || (intParam2 == intGLOB_18)) || (intParam2 == intGLOB_19)) {
 			GiveXPToCreature(GetFirstPC(), (nLevel * 15));
 		}
 		else {
-			if ((((intParam2 == intGLOB_13) || (intParam2 == intGLOB_20)) || (intParam2 == intGLOB_16))) {
+			if (((intParam2 == intGLOB_13) || (intParam2 == intGLOB_20)) || (intParam2 == intGLOB_16)) {
 				GiveXPToCreature(GetFirstPC(), (nLevel * 20));
 			}
 			else {
-				if (((intParam2 == intGLOB_14) || (intParam2 == intGLOB_15))) {
+				if ((intParam2 == intGLOB_14) || (intParam2 == intGLOB_15)) {
 					GiveXPToCreature(GetFirstPC(), (nLevel * 10));
 				}
 			}
 		}
 	}
-	if ((((intParam2 >= 0) && (intParam2 <= 19)) && GetIsObjectValid(objectParam1))) {
-		if (((intParam3 == 1) || (intParam3 == 0))) {
+	if (((intParam2 >= 0) && (intParam2 <= 19)) && GetIsObjectValid(objectParam1)) {
+		if ((intParam3 == 1) || (intParam3 == 0)) {
 			SetLocalBoolean(objectParam1, intParam2, intParam3);
 		}
 	}
@@ -183,18 +183,12 @@ void sub2(object objectParam1) {
 	sub3(objectParam1, intGLOB_10, 1);
 }
 
-void sub1(string stringParam1, int intParam2, int intParam3, float floatParam4) {
-	if ((!ShipBuild())) {
-		AurPostString(stringParam1, intParam2, intParam3, floatParam4);
-	}
-}
-
 void main() {
 	object oCalo031 = GetObjectByTag("calo031", 0);
 	int int1 = GetUserDefinedEventNumber();
 	switch (int1) {
 		case 2000:
-			sub1("CALO LEAVE", 5, 5, 5.0);
+			Db_PostString("CALO LEAVE", 5, 5, 5.0);
 			ActionResumeConversation();
 			CancelCombat(oCalo031);
 			sub2(oCalo031);

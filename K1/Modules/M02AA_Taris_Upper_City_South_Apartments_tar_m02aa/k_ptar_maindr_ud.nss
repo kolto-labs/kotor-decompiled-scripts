@@ -4,7 +4,7 @@
 
 void main() {
 	int int1 = GetUserDefinedEventNumber();
-	if ((int1 == 1001)) {
+	if (int1 == 1001) {
 		object oNearestTar02_wpsweep = GetNearestObjectByTag("tar02_wpsweep", OBJECT_SELF, 1);
 		if (UT_GetPlotBooleanFlag(OBJECT_SELF, SW_PLOT_BOOLEAN_02)) {
 			UT_SetPlotBooleanFlag(OBJECT_SELF, SW_PLOT_BOOLEAN_02, 0);
@@ -16,7 +16,7 @@ void main() {
 				UT_SetPlotBooleanFlag(OBJECT_SELF, SW_PLOT_BOOLEAN_01, 0);
 			}
 			else {
-				if ((GetDistanceBetween(OBJECT_SELF, oNearestTar02_wpsweep) < 4.0)) {
+				if (GetDistanceBetween(OBJECT_SELF, oNearestTar02_wpsweep) < 4.0) {
 					Db_PostString("SWEEPING", 5, 5, 5.0);
 					ClearAllActions();
 					ActionMoveToObject(oNearestTar02_wpsweep, 0, 1.0);
@@ -29,34 +29,34 @@ void main() {
 		}
 	}
 	else {
-		if ((int1 == 1002)) {
+		if (int1 == 1002) {
 		}
 		else {
-			if ((int1 == 1003)) {
+			if (int1 == 1003) {
 			}
 			else {
-				if ((int1 == 1004)) {
+				if (int1 == 1004) {
 				}
 				else {
-					if ((int1 == 1005)) {
+					if (int1 == 1005) {
 					}
 					else {
-						if ((int1 == 1006)) {
+						if (int1 == 1006) {
 						}
 						else {
-							if ((int1 == 1007)) {
+							if (int1 == 1007) {
 							}
 							else {
-								if ((int1 == 1008)) {
+								if (int1 == 1008) {
 								}
 								else {
-									if ((int1 == 1009)) {
+									if (int1 == 1009) {
 									}
 									else {
-										if ((int1 == 1010)) {
+										if (int1 == 1010) {
 										}
 										else {
-											if ((int1 == HOSTILE_RETREAT)) {
+											if (int1 == HOSTILE_RETREAT) {
 												UT_ReturnToBase("wp_homebase");
 											}
 										}
