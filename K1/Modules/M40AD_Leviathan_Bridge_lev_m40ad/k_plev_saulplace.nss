@@ -4,7 +4,7 @@ void main() {
 	object oLev40_bdgdoor = GetObjectByTag("lev40_bdgdoor", 0);
 	object oNPC;
 	int int1 = 0;
-	while ((int1 < GetPartyMemberCount())) {
+	while (int1 < GetPartyMemberCount()) {
 		oNPC = GetPartyMemberByIndex(int1);
 		UT_TeleportPartyMember(GetPartyMemberByIndex(int1), GetLocation(GetObjectByTag("WP_PartyLeader", 0)));
 		(int1++);

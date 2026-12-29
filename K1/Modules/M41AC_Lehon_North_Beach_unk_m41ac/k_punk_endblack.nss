@@ -2,6 +2,6 @@
 #include "k_inc_generic"
 
 int StartingConditional() {
-	int int1 = ((((GetGlobalBoolean("Unk_Black_repair") == 1) && (GetGlobalBoolean("Unk_Black_RedRak") == 1)) && (GetGlobalBoolean("Unk_Black_ship") == 1)) && (GetGlobalBoolean("Unk_Black_Temple") == 1));
+	int int1 = ((((GetGlobalBoolean("Unk_Black_repair") == TRUE) && (GetGlobalBoolean("Unk_Black_RedRak") == TRUE)) && (GetGlobalBoolean("Unk_Black_ship") == TRUE)) && (GetGlobalBoolean("Unk_Black_Temple") == TRUE));
 	return int1;
 }

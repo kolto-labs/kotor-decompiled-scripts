@@ -1,3 +1,5 @@
+#include "k_inc_debug"
+
 // Globals
 	int intGLOB_1 = 0;
 	int intGLOB_2 = 1;
@@ -145,25 +147,23 @@
 	int intGLOB_143 = 3;
 	int intGLOB_144 = 4;
 
-// Prototypes
 void sub2(string stringParam1, float floatParam2, int intParam3);
-void sub1(string stringParam1, int intParam2, int intParam3, float floatParam4);
 
 void sub2(string stringParam1, float floatParam2, int intParam3) {
-	object object1 = GetObjectByTag(stringParam1, 0);
-	if (GetIsObjectValid(object1)) {
+	object oTarget = GetObjectByTag(stringParam1, 0);
+	if (GetIsObjectValid(oTarget)) {
 		effect efVisual = EffectVisualEffect(3011, 0);
 		effect effect3 = EffectVisualEffect(1021, 0);
-		effect efBeam = EffectBeam(2038, object1, 1, 0);
+		effect efBeam = EffectBeam(2038, oTarget, 1, 0);
 		effect efDeath;
-		object oNearest = GetNearestObject(1, object1, 1);
+		object oNearest = GetNearestObject(1, oTarget, 1);
 		int int2 = 1;
 		int int3 = 1000;
 		float float1 = 0.3;
-		AssignCommand(object1, ActionPlayAnimation(202, 1.0, 0.0));
-		DelayCommand(0.3, ApplyEffectAtLocation(0, efVisual, GetLocation(object1), 0.0));
-		while ((GetIsObjectValid(oNearest) && (GetDistanceBetween(oNearest, object1) <= floatParam2))) {
-			if (((intParam3 == 1) || GetIsEnemy(oNearest, GetFirstPC()))) {
+		AssignCommand(oTarget, ActionPlayAnimation(202, 1.0, 0.0));
+		DelayCommand(0.3, ApplyEffectAtLocation(0, efVisual, GetLocation(oTarget), 0.0));
+		while (GetIsObjectValid(oNearest) && (GetDistanceBetween(oNearest, oTarget) <= floatParam2)) {
+			if ((intParam3 == 1) || GetIsEnemy(oNearest, GetFirstPC())) {
 				efDeath = EffectDamage(int3, 8, 0);
 				DelayCommand(float1, ApplyEffectToObject(0, efDeath, oNearest, 0.0));
 				efDeath = EffectDeath(0, 1);
@@ -173,22 +173,16 @@ void sub2(string stringParam1, float floatParam2, int intParam3) {
 				float1 = (float1 + 0.17);
 			}
 			(int2++);
-			oNearest = GetNearestObject(1, object1, int2);
+			oNearest = GetNearestObject(1, oTarget, int2);
 		}
-		ApplyEffectToObject(0, EffectVisualEffect(1008, 0), object1, 0.0);
-	}
-}
-
-void sub1(string stringParam1, int intParam2, int intParam3, float floatParam4) {
-	if ((!ShipBuild())) {
-		AurPostString(stringParam1, intParam2, intParam3, floatParam4);
+		ApplyEffectToObject(0, EffectVisualEffect(1008, 0), oTarget, 0.0);
 	}
 }
 
 void main() {
 	object oEntering = GetEnteringObject();
-	if ((GetIsObjectValid(oEntering) == 1)) {
-		sub1("object valid", 5, 5, 5.0);
+	if (GetIsObjectValid(oEntering) == TRUE) {
+		Db_PostString("object valid", 5, 5, 5.0);
 	}
 	AssignCommand(GetObjectByTag("bb4", 0), ApplyEffectToObject(0, EffectForcePushed(), oEntering, 0.0));
 	sub2("unk41_dpillar4", 10.0, 1);

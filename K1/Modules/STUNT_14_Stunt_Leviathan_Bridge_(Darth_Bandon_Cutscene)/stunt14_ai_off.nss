@@ -111,7 +111,6 @@
 	int intGLOB_109 = 3;
 	int intGLOB_110 = 4;
 
-// Prototypes
 void sub14();
 int sub13(int intParam1, int intParam2);
 int sub12(int intParam1);
@@ -129,26 +128,26 @@ void sub1(int intParam1, int intParam2);
 
 void sub14() {
 	int nRandom = d8(1);
-	if ((nRandom == 1)) {
+	if (nRandom == 1) {
 		ActionPlayAnimation(103, 1.0, 0.0);
 	}
 	else {
-		if ((nRandom == 2)) {
+		if (nRandom == 2) {
 			ActionPlayAnimation(102, 1.0, 0.0);
 		}
 		else {
-			if ((nRandom == 3)) {
+			if (nRandom == 3) {
 				ActionPlayAnimation(1, 1.0, 3.0);
 			}
 			else {
-				if ((((nRandom == 4) || (nRandom == 5)) && (GetRacialType(OBJECT_SELF) != 5))) {
-					if ((GetGender(OBJECT_SELF) == 0)) {
+				if (((nRandom == 4) || (nRandom == 5)) && (GetRacialType(OBJECT_SELF) != 5)) {
+					if (GetGender(OBJECT_SELF) == 0) {
 						sub1(intGLOB_43, 0);
 						ActionPlayAnimation(24, 1.0, 20.4);
 						ActionDoCommand(sub1(intGLOB_43, 1));
 					}
 					else {
-						if ((GetGender(OBJECT_SELF) == 1)) {
+						if (GetGender(OBJECT_SELF) == 1) {
 							sub1(intGLOB_43, 0);
 							ActionPlayAnimation(24, 1.0, 13.3);
 							ActionDoCommand(sub1(intGLOB_43, 1));
@@ -156,15 +155,15 @@ void sub14() {
 					}
 				}
 				else {
-					if ((((nRandom == 6) || (nRandom == 4)) || (nRandom == 5))) {
+					if (((nRandom == 6) || (nRandom == 4)) || (nRandom == 5)) {
 						ActionPlayAnimation(100, 1.0, 0.0);
 					}
 					else {
-						if ((nRandom == 7)) {
+						if (nRandom == 7) {
 							ActionPlayAnimation(101, 1.0, 0.0);
 						}
 						else {
-							if ((nRandom == 8)) {
+							if (nRandom == 8) {
 								sub1(intGLOB_43, 0);
 								ActionPlayAnimation(1, 1.0, 5.0);
 								ActionDoCommand(sub1(intGLOB_43, 1));
@@ -180,21 +179,21 @@ void sub14() {
 int sub13(int intParam1, int intParam2) {
 	int int1;
 	int int2 = sub12(intGLOB_51);
-	if (((intParam1 == intParam2) && (int2 == 0))) {
+	if ((intParam1 == intParam2) && (int2 == 0)) {
 		int1 = (-1);
 		sub1(intGLOB_51, 1);
 	}
 	else {
-		if (((intParam2 == 1) && (int2 == 1))) {
+		if ((intParam2 == 1) && (int2 == 1)) {
 			int1 = 1;
 			sub1(intGLOB_51, 0);
 		}
 		else {
-			if ((int2 == 0)) {
+			if (int2 == 0) {
 				int1 = 1;
 			}
 			else {
-				if ((int2 == 1)) {
+				if (int2 == 1) {
 					int1 = (-1);
 				}
 			}
@@ -205,28 +204,28 @@ int sub13(int intParam1, int intParam2) {
 
 int sub12(int intParam1) {
 	int nLocalBool = GetLocalBoolean(OBJECT_SELF, intParam1);
-	if ((nLocalBool > 0)) {
+	if (nLocalBool > 0) {
 		return 1;
 	}
 	return 0;
 }
 
 void sub11() {
-	if ((!sub12(intGLOB_52))) {
+	if (!sub12(intGLOB_52)) {
 		string string1 = "POST_";
 		string string2 = "WP_";
 		string string3;
 		int nLocal = GetLocalNumber(OBJECT_SELF, intGLOB_40);
-		int int4 = GetLocalNumber(OBJECT_SELF, intGLOB_41);
-		int int6 = GetLocalNumber(OBJECT_SELF, intGLOB_42);
-		if (((nLocal < 10) && (nLocal > 0))) {
+		int nLocal2 = GetLocalNumber(OBJECT_SELF, intGLOB_41);
+		int nLocal3 = GetLocalNumber(OBJECT_SELF, intGLOB_42);
+		if ((nLocal < 10) && (nLocal > 0)) {
 			string3 = ("0" + IntToString(nLocal));
 		}
 		else {
-			if ((nLocal == 0)) {
+			if (nLocal == 0) {
 				if (sub12(intGLOB_49)) {
-					nLocal = (Random(int4) + 1);
-					if ((nLocal < 10)) {
+					nLocal = (Random(nLocal2) + 1);
+					if (nLocal < 10) {
 						string3 = ("0" + IntToString(nLocal));
 					}
 					else {
@@ -238,7 +237,7 @@ void sub11() {
 				}
 			}
 			else {
-				if ((nLocal < 10)) {
+				if (nLocal < 10) {
 					string3 = ("0" + IntToString(nLocal));
 				}
 				else {
@@ -248,13 +247,13 @@ void sub11() {
 		}
 		string string9;
 		string string10;
-		if ((int6 > 0)) {
+		if (nLocal3 > 0) {
 			string string11;
-			if ((int6 < 10)) {
-				string11 = ("0" + IntToString(int6));
+			if (nLocal3 < 10) {
+				string11 = ("0" + IntToString(nLocal3));
 			}
 			else {
-				string11 = IntToString(int6);
+				string11 = IntToString(nLocal3);
 			}
 			string10 = ((string2 + string11) + "_02");
 		}
@@ -262,7 +261,7 @@ void sub11() {
 			string10 = ((string2 + GetTag(OBJECT_SELF)) + "_02");
 		}
 		object oWP = GetWaypointByTag(string10);
-		if (((int4 == 0) && GetIsObjectValid(oWP))) {
+		if ((nLocal2 == 0) && GetIsObjectValid(oWP)) {
 		}
 		if (GetIsObjectValid(oWP)) {
 			int nLen = GetStringLength(string10);
@@ -274,19 +273,19 @@ void sub11() {
 		}
 		object object3 = GetWaypointByTag(string9);
 		int int14 = sub12(intGLOB_50);
-		if ((GetDistanceToObject2D(object3) <= 2.5)) {
+		if (GetDistanceToObject2D(object3) <= 2.5) {
 			int int16;
 			if (sub12(intGLOB_49)) {
-				nLocal = (Random(int4) + 1);
+				nLocal = (Random(nLocal2) + 1);
 			}
 			else {
-				if (((nLocal < int4) && (!sub12(intGLOB_49)))) {
-					int16 = sub13(int4, nLocal);
+				if ((nLocal < nLocal2) && (!sub12(intGLOB_49))) {
+					int16 = sub13(nLocal2, nLocal);
 					nLocal = (nLocal + int16);
 				}
 				else {
-					if ((nLocal == int4)) {
-						int16 = sub13(int4, nLocal);
+					if (nLocal == nLocal2) {
+						int16 = sub13(nLocal2, nLocal);
 						if (sub12(intGLOB_45)) {
 							sub1(intGLOB_52, 1);
 						}
@@ -317,7 +316,7 @@ void sub11() {
 						nRandom = d12(1);
 					}
 					else {
-						if ((nRandom > 0)) {
+						if (nRandom > 0) {
 							PrintString("Wait being added to stack");
 							ActionWait(IntToFloat(nRandom));
 						}
@@ -326,7 +325,7 @@ void sub11() {
 			}
 			object3 = GetWaypointByTag(string9);
 			float float3 = (GetDistanceBetween2D(GetWaypointByTag(string9), OBJECT_SELF) / 1.25);
-			if ((float3 < 30.0)) {
+			if (float3 < 30.0) {
 				float3 = 30.0;
 			}
 			ActionForceMoveToObject(object3, sub12(intGLOB_50), 2.5, float3);
@@ -334,7 +333,7 @@ void sub11() {
 				ActionDoCommand(sub14());
 			}
 			SetLocalNumber(OBJECT_SELF, intGLOB_40, nLocal);
-			if ((string2 != "UNKNOWN")) {
+			if (string2 != "UNKNOWN") {
 				ActionDoCommand(sub11());
 			}
 		}
@@ -499,38 +498,38 @@ void sub7() {
 
 void sub6(object objectParam1) {
 	int nLevel = GetHitDice(objectParam1);
-	if ((nLevel > intGLOB_55)) {
+	if (nLevel > intGLOB_55) {
 		sub7();
-		if ((Random(2) == 0)) {
+		if (Random(2) == 0) {
 			sub7();
 		}
-		if ((Random(2) == 0)) {
+		if (Random(2) == 0) {
 			sub8();
 		}
 	}
 	else {
-		if (((nLevel <= intGLOB_55) && (nLevel > intGLOB_56))) {
+		if ((nLevel <= intGLOB_55) && (nLevel > intGLOB_56)) {
 			sub8();
-			if ((Random(3) == 0)) {
+			if (Random(3) == 0) {
 				sub7();
 			}
-			if ((Random(2) == 0)) {
+			if (Random(2) == 0) {
 				sub8();
 			}
 		}
 		else {
-			if (((nLevel <= intGLOB_56) && (nLevel > intGLOB_57))) {
+			if ((nLevel <= intGLOB_56) && (nLevel > intGLOB_57)) {
 				sub8();
-				if ((Random(2) == 0)) {
+				if (Random(2) == 0) {
 					sub10();
 				}
 			}
 			else {
 				sub10();
-				if ((Random(3) == 0)) {
+				if (Random(3) == 0) {
 					sub10();
 				}
-				if ((Random(4) == 0)) {
+				if (Random(4) == 0) {
 					sub8();
 				}
 			}
@@ -542,7 +541,7 @@ int sub5(object objectParam1) {
 	int nRace = GetRacialType(objectParam1);
 	int int3 = GetStandardFaction(objectParam1);
 	int int5 = GetSubRace(objectParam1);
-	if ((((Random(4) == 0) && (nRace != 5)) && (int5 != intGLOB_58))) {
+	if (((Random(4) == 0) && (nRace != 5)) && (int5 != intGLOB_58)) {
 		sub6(objectParam1);
 		return 1;
 	}
@@ -552,9 +551,9 @@ int sub5(object objectParam1) {
 void sub4() {
 	string string1;
 	int nLocal = GetLocalNumber(OBJECT_SELF, intGLOB_42);
-	if ((nLocal > 0)) {
+	if (nLocal > 0) {
 		string string2;
-		if ((nLocal < 10)) {
+		if (nLocal < 10) {
 			string2 = ("0" + IntToString(nLocal));
 		}
 		else {
@@ -570,7 +569,7 @@ void sub4() {
 	object oWP = GetWaypointByTag(string6);
 	while (GetIsObjectValid(oWP)) {
 		(int3++);
-		if ((int3 < 10)) {
+		if (int3 < 10) {
 			string6 = ((string1 + "_0") + IntToString(int3));
 		}
 		else {
@@ -579,7 +578,7 @@ void sub4() {
 		oWP = GetWaypointByTag(string6);
 	}
 	int3 = (int3 - 1);
-	if ((int3 > 0)) {
+	if (int3 > 0) {
 		SetLocalNumber(OBJECT_SELF, intGLOB_41, int3);
 	}
 }
@@ -589,7 +588,7 @@ void sub3() {
 	SetListenPattern(OBJECT_SELF, "GEN_I_WAS_ATTACKED", 1);
 	SetListenPattern(OBJECT_SELF, "GEN_I_AM_DEAD", 3);
 	SetListenPattern(OBJECT_SELF, "GEN_CALL_TO_ARMS", 6);
-	if ((GetHasSpell(48, OBJECT_SELF) || GetHasSpell(19, OBJECT_SELF))) {
+	if (GetHasSpell(48, OBJECT_SELF) || GetHasSpell(19, OBJECT_SELF)) {
 		SetListenPattern(OBJECT_SELF, "GEN_SUPRESS_FORCE", 9);
 	}
 	SetListenPattern(OBJECT_SELF, "GEN_GRENADE_TOSSED", 12);

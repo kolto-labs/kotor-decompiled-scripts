@@ -8,8 +8,8 @@ void main() {
 	object oSta45c_malak = GetObjectByTag("sta45c_malak", 0);
 	object oNearestSta_bastila = GetNearestObjectByTag("sta_bastila", OBJECT_SELF, 1);
 	object oSta_way_bastwait = GetObjectByTag("sta_way_bastwait", 0);
-	location location1 = GetLocation(GetObjectByTag("STA_BAST_JUMP", 0));
-	AssignCommand(oSta45c_malak, ActionMoveToLocation(location1, 0));
+	location lLoc = GetLocation(GetObjectByTag("STA_BAST_JUMP", 0));
+	AssignCommand(oSta45c_malak, ActionMoveToLocation(lLoc, 0));
 	ActionPauseConversation();
 	AssignCommand(oSta_sith1, ActionMoveToObject(oSta_way_wait, 0, 1.0));
 	AssignCommand(oSta_sith2, ActionMoveToObject(oSta_way_wait2, 0, 1.0));

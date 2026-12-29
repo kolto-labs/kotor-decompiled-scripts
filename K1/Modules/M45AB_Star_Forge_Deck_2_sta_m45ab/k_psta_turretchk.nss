@@ -3,9 +3,9 @@ int StartingConditional() {
 	int int2;
 	object object1;
 	int2 = 1;
-	while ((int2 < 17)) {
+	while (int2 < 17) {
 		object1 = GetObjectByTag(("sta_turret" + IntToString(int2)), 0);
-		if ((GetStandardFaction(object1) == 5)) {
+		if (GetStandardFaction(object1) == 5) {
 			return 0;
 		}
 		else {
@@ -15,7 +15,7 @@ int StartingConditional() {
 		}
 		(int2++);
 	}
-	if ((int1 == 0)) {
+	if (int1 == 0) {
 		return 0;
 	}
 	else {

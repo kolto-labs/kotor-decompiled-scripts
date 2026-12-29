@@ -8,7 +8,7 @@ void main() {
 	SetGlobalFadeOut(0.0, 1.0, 0.0, 0.0, 0.0);
 	DelayCommand(1.0, AssignCommand(OBJECT_SELF, ActionJumpToObject(GetObjectByTag("lev40_wpoffhelp", 0), 0)));
 	int1 = 0;
-	while ((int1 < GetPartyMemberCount())) {
+	while (int1 < GetPartyMemberCount()) {
 		oNPC = GetPartyMemberByIndex(int1);
 		switch (int1) {
 			case 0:

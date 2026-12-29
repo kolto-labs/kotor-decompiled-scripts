@@ -3,44 +3,44 @@
 
 void main() {
 	int int1 = GetUserDefinedEventNumber();
-	location location1 = GetLocation(GetObjectByTag("sta_way_assdroid", 0));
-	location location3 = GetLocation(GetObjectByTag("sta_way_mk2droid", 0));
-	location location5 = GetLocation(GetObjectByTag("sta_way_mk4droid", 0));
-	location location7 = GetLocation(GetObjectByTag("sta_way_prbdroid", 0));
-	location location9 = GetLocation(GetObjectByTag("k45c_way_explosi", 0));
-	location location11 = GetLocation(GetObjectByTag("sta_way_wardroid", 0));
-	if ((int1 == 1001)) {
+	location lLoc = GetLocation(GetObjectByTag("sta_way_assdroid", 0));
+	location lLoc2 = GetLocation(GetObjectByTag("sta_way_mk2droid", 0));
+	location lLoc3 = GetLocation(GetObjectByTag("sta_way_mk4droid", 0));
+	location lLoc4 = GetLocation(GetObjectByTag("sta_way_prbdroid", 0));
+	location lLoc5 = GetLocation(GetObjectByTag("k45c_way_explosi", 0));
+	location lLoc6 = GetLocation(GetObjectByTag("sta_way_wardroid", 0));
+	if (int1 == 1001) {
 	}
 	else {
-		if ((int1 == 1002)) {
+		if (int1 == 1002) {
 		}
 		else {
-			if ((int1 == 1003)) {
+			if (int1 == 1003) {
 			}
 			else {
-				if ((int1 == 1004)) {
+				if (int1 == 1004) {
 				}
 				else {
-					if ((int1 == 1005)) {
+					if (int1 == 1005) {
 					}
 					else {
-						if ((int1 == 1006)) {
+						if (int1 == 1006) {
 						}
 						else {
-							if ((int1 == 1007)) {
+							if (int1 == 1007) {
 							}
 							else {
-								if ((int1 == 1008)) {
+								if (int1 == 1008) {
 								}
 								else {
-									if ((int1 == 1009)) {
+									if (int1 == 1009) {
 									}
 									else {
-										if ((int1 == 1010)) {
+										if (int1 == 1010) {
 										}
 										else {
-											if ((int1 == 145)) {
-												if ((!UT_GetPlotBooleanFlag(OBJECT_SELF, SW_PLOT_BOOLEAN_01))) {
+											if (int1 == 145) {
+												if (!UT_GetPlotBooleanFlag(OBJECT_SELF, SW_PLOT_BOOLEAN_01)) {
 													object oNearestSta_invis_beam1 = GetNearestObjectByTag("sta_invis_beam1", OBJECT_SELF, 1);
 													object oNearestSta_invis_beam2 = GetNearestObjectByTag("sta_invis_beam2", OBJECT_SELF, 1);
 													object oNearestSta_invis_beam3 = GetNearestObjectByTag("sta_invis_beam3", OBJECT_SELF, 1);
@@ -53,21 +53,21 @@ void main() {
 													DelayCommand(4.8, ApplyEffectToObject(1, EffectBeam(2037, oNearestSta_invis_beam1, 1, 0), oNearestSta_invis_beam4, 1.2));
 													DelayCommand(4.8, ApplyEffectToObject(1, EffectBeam(2037, oNearestSta_invis_beam1, 1, 0), oNearestSta_invis_beam5, 1.2));
 													DelayCommand(4.8, ApplyEffectToObject(1, EffectBeam(2037, oNearestSta_invis_beam1, 1, 0), oNearestSta_invis_beam6, 1.2));
-													DelayCommand(5.5, ApplyEffectAtLocation(2, efVisual, location7, 0.0));
-													DelayCommand(5.5, UT_CreateObject(1, "k45_gen_prbdroid", location7));
+													DelayCommand(5.5, ApplyEffectAtLocation(2, efVisual, lLoc4, 0.0));
+													DelayCommand(5.5, UT_CreateObject(1, "k45_gen_prbdroid", lLoc4));
 												}
 											}
 											else {
-												if ((int1 == 245)) {
+												if (int1 == 245) {
 													UT_SetPlotBooleanFlag(OBJECT_SELF, SW_PLOT_BOOLEAN_01, 1);
 													object oK45_gen_prbdroid = GetObjectByTag("k45_gen_prbdroid", 0);
 													effect effect8 = EffectVisualEffect(3010, 0);
-													location location13 = GetLocation(oK45_gen_prbdroid);
-													ApplyEffectAtLocation(0, effect8, location13, 0.0);
+													location lLoc7 = GetLocation(oK45_gen_prbdroid);
+													ApplyEffectAtLocation(0, effect8, lLoc7, 0.0);
 													DestroyObject(oK45_gen_prbdroid, 0.0, 0, 0.0);
 												}
 												else {
-													if ((int1 == 345)) {
+													if (int1 == 345) {
 														UT_SetPlotBooleanFlag(OBJECT_SELF, SW_PLOT_BOOLEAN_01, 1);
 														object object21 = GetNearestObjectByTag("sta_invis_beam1", OBJECT_SELF, 1);
 														object object23 = GetNearestObjectByTag("sta_invis_beam2", OBJECT_SELF, 1);
@@ -77,21 +77,21 @@ void main() {
 														object object31 = GetNearestObjectByTag("sta_invis_beam6", OBJECT_SELF, 1);
 														effect effect10 = EffectVisualEffect(3008, 0);
 														object oSta_way_prbdroid = GetObjectByTag("sta_way_prbdroid", 0);
-														location location15 = GetLocation(oSta_way_prbdroid);
+														location lLoc8 = GetLocation(oSta_way_prbdroid);
 														DelayCommand(0.8, ApplyEffectToObject(1, EffectBeam(2049, object21, 1, 0), object23, 1.2));
 														DelayCommand(0.8, ApplyEffectToObject(1, EffectBeam(2049, object21, 1, 0), object25, 1.2));
 														DelayCommand(0.8, ApplyEffectToObject(1, EffectBeam(2049, object21, 1, 0), object27, 1.2));
 														DelayCommand(0.8, ApplyEffectToObject(1, EffectBeam(2049, object21, 1, 0), object29, 1.2));
 														DelayCommand(0.8, ApplyEffectToObject(1, EffectBeam(2049, object21, 1, 0), object31, 1.2));
-														DelayCommand(1.5, ApplyEffectAtLocation(2, effect10, location7, 0.0));
-														DelayCommand(2.45, UT_CreateObject(1, "k45_gen_newdroid", location7));
-														location location17 = GetLocation(object31);
+														DelayCommand(1.5, ApplyEffectAtLocation(2, effect10, lLoc4, 0.0));
+														DelayCommand(2.45, UT_CreateObject(1, "k45_gen_newdroid", lLoc4));
+														location lLoc9 = GetLocation(object31);
 														effect effect17 = EffectVisualEffect(3003, 0);
-														DelayCommand(2.5, ApplyEffectAtLocation(0, effect17, location17, 0.0));
-														DelayCommand(2.6, UT_CreateObject(64, "sta_smoke", location17));
+														DelayCommand(2.5, ApplyEffectAtLocation(0, effect17, lLoc9, 0.0));
+														DelayCommand(2.6, UT_CreateObject(64, "sta_smoke", lLoc9));
 													}
 													else {
-														if ((int1 == 445)) {
+														if (int1 == 445) {
 															DestroyObject(OBJECT_SELF, 0.0, 0, 0.0);
 														}
 													}

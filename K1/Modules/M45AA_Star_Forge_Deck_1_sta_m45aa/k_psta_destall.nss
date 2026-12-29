@@ -10,10 +10,10 @@ void main() {
 	object oSta45_droid_cut2 = GetObjectByTag("sta45_droid_cut2", 0);
 	object oSta45_droid_cut3 = GetObjectByTag("sta45_droid_cut3", 0);
 	object oSta45_droid_cut4 = GetObjectByTag("sta45_droid_cut4", 0);
-	location location1 = GetLocation(GetObjectByTag("STA_DROID1_JUMP_WP", 0));
-	location location3 = GetLocation(GetObjectByTag("STA_DROID2_JUMP_WP", 0));
-	location location5 = GetLocation(GetObjectByTag("STA_DROID3_JUMP_WP", 0));
-	location location7 = GetLocation(GetObjectByTag("STA_DROID4_JUMP_WP", 0));
+	location lLoc = GetLocation(GetObjectByTag("STA_DROID1_JUMP_WP", 0));
+	location lLoc2 = GetLocation(GetObjectByTag("STA_DROID2_JUMP_WP", 0));
+	location lLoc3 = GetLocation(GetObjectByTag("STA_DROID3_JUMP_WP", 0));
+	location lLoc4 = GetLocation(GetObjectByTag("STA_DROID4_JUMP_WP", 0));
 
 	SetGlobalFadeOut(0.5, 1.0);
 
@@ -23,10 +23,10 @@ void main() {
 
 	SetGlobalFadeIn(1.0, 1.0);
 
-	AssignCommand(oSta45_droid_cut1, JumpToLocation(location1));
-	AssignCommand(oSta45_droid_cut2, JumpToLocation(location3));
-	AssignCommand(oSta45_droid_cut3, JumpToLocation(location5));
-	AssignCommand(oSta45_droid_cut4, JumpToLocation(location7));
+	AssignCommand(oSta45_droid_cut1, JumpToLocation(lLoc));
+	AssignCommand(oSta45_droid_cut2, JumpToLocation(lLoc2));
+	AssignCommand(oSta45_droid_cut3, JumpToLocation(lLoc3));
+	AssignCommand(oSta45_droid_cut4, JumpToLocation(lLoc4));
 
 	UT_RunCombatEncounter("a_sta_darkjed001", "STA_SPAWN1_WP", 1, 1.5, 1);
 	UT_RunCombatEncounter("b_sta_darkjed002", "STA_SPAWN2_WP", 1, 1.5, 1);

@@ -5,7 +5,7 @@ void main() {
 	object oZaalbar;
 	object oLev40_partyesc = GetObjectByTag("lev40_partyesc", 0);
 	int int1 = 0;
-	while ((int1 < 7)) {
+	while (int1 < 7) {
 		switch (int1) {
 			case 0:
 				oZaalbar = GetObjectByTag("cand", 0);

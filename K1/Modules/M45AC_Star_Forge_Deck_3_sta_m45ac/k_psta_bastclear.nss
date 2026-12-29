@@ -2,11 +2,11 @@
 
 void main() {
 	object oNPC = GetPartyMemberByIndex(1);
-	object object3 = GetPartyMemberByIndex(2);
+	object oMember = GetPartyMemberByIndex(2);
 	if (GetIsObjectValid(oNPC)) {
 		AssignCommand(oNPC, ClearAllEffects());
 	}
-	if (GetIsObjectValid(object3)) {
+	if (GetIsObjectValid(oMember)) {
 		AssignCommand(oNPC, ClearAllEffects());
 	}
 }

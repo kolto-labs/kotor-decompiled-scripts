@@ -1,4 +1,4 @@
 int StartingConditional() {
-	int int1 = (GetIsInCombat(GetPCSpeaker()) == 0);
+	int int1 = (GetIsInCombat(GetPCSpeaker()) == FALSE);
 	return int1;
 }

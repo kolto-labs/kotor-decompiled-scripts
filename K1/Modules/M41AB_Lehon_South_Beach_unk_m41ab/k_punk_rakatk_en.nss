@@ -156,7 +156,7 @@ int sub3() {
 
 void sub2(object objectParam1, int intParam2) {
 	if (GetIsObjectValid(objectParam1)) {
-		if (((intParam2 == 1) || (intParam2 == 0))) {
+		if ((intParam2 == 1) || (intParam2 == 0)) {
 			SetLocalBoolean(objectParam1, intGLOB_11, intParam2);
 		}
 	}
@@ -166,7 +166,7 @@ int sub1(object objectParam1) {
 	int nLocalBool;
 	if (GetIsObjectValid(objectParam1)) {
 		nLocalBool = GetLocalBoolean(objectParam1, intGLOB_11);
-		if ((nLocalBool > 0)) {
+		if (nLocalBool > 0) {
 			return 1;
 		}
 	}
@@ -176,11 +176,11 @@ int sub1(object objectParam1) {
 void main() {
 	object oEntering = GetEnteringObject();
 	object oAreaObject;
-	if ((GetIsPC(oEntering) && (!sub1(OBJECT_SELF)))) {
+	if (GetIsPC(oEntering) && (!sub1(OBJECT_SELF))) {
 		sub2(OBJECT_SELF, 1);
 		oAreaObject = GetFirstObjectInArea(OBJECT_INVALID, 1);
 		while (GetIsObjectValid(oAreaObject)) {
-			if (((GetTag(oAreaObject) == "RedRakata421") && (!sub3()))) {
+			if ((GetTag(oAreaObject) == "RedRakata421") && (!sub3())) {
 				ChangeToStandardFaction(oAreaObject, 2);
 			}
 			oAreaObject = GetNextObjectInArea(OBJECT_INVALID, 1);
