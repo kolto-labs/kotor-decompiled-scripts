@@ -1,4 +1,4 @@
-#include "k_inc_generic"
+#include "k_inc_dan"
 
 void main() {
 	ClearAllActions();
