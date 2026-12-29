@@ -1,6 +1,7 @@
-// Byte code does not match. Original appears to use an earlier version of ActionStartConversation with one less input variable.
+// Retail bytecode matches the K1 conversation-11 ActionStartConversation declaration.
 
-#include "k_inc_kas"
+#include "k_inc_generic"
+#include "k_inc_utility"
 
 void main() {
 
@@ -35,7 +36,7 @@ void main() {
  			object oThug01 = GetObjectByTag("kas_xor2", 0);
  			object oThug02 = GetObjectByTag("kas_xor3", 0);
 
- 			if (!GetIsObjectValid(oThug01) || (GetIsDead(oThug01) && !GetIsObjectValid(oThug02)) || (GetIsDead(oThug02) && UT_GetTalkedToBooleanFlag(GetObjectByTag("kas_xor1", 0))))
+			if ((!GetIsObjectValid(oThug01) || GetIsDead(oThug01)) && (!GetIsObjectValid(oThug02) || GetIsDead(oThug02)) && UT_GetTalkedToBooleanFlag(GetObjectByTag("kas_xor1", 0)))
  				{
  					CancelCombat(GetPartyMemberByIndex(0));
  					CancelCombat(GetPartyMemberByIndex(1));
@@ -55,6 +56,10 @@ void main() {
  		{
 
  		}
+	else if (nUser == 1011)
+		{
+
+		}
  	else if (nUser == HOSTILE_RETREAT)
  		{
  			UT_ReturnToBase("wp_homebase");
