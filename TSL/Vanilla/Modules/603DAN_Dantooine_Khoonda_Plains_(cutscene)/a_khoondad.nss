@@ -27,15 +27,15 @@ void sub5() {
 }
 
 string sub4() {
-	if ((GetGlobalNumber("601DAN_1Squad") == 2)) {
+	if (GetGlobalNumber("601DAN_1Squad") == 2) {
 		return "g_militia004";
 	}
 	else {
-		if ((GetGlobalNumber("601DAN_2Squad") == 2)) {
+		if (GetGlobalNumber("601DAN_2Squad") == 2) {
 			return "g_militia006";
 		}
 		else {
-			if ((GetGlobalNumber("601DAN_3Squad") == 2)) {
+			if (GetGlobalNumber("601DAN_3Squad") == 2) {
 				return "g_militia005";
 			}
 			else {
@@ -46,15 +46,15 @@ string sub4() {
 }
 
 string sub3() {
-	if ((GetGlobalNumber("601DAN_1Squad") == 1)) {
+	if (GetGlobalNumber("601DAN_1Squad") == 1) {
 		return "g_militia004";
 	}
 	else {
-		if ((GetGlobalNumber("601DAN_2Squad") == 1)) {
+		if (GetGlobalNumber("601DAN_2Squad") == 1) {
 			return "g_militia006";
 		}
 		else {
-			if ((GetGlobalNumber("601DAN_3Squad") == 1)) {
+			if (GetGlobalNumber("601DAN_3Squad") == 1) {
 				return "g_militia005";
 			}
 			else {
@@ -65,15 +65,15 @@ string sub3() {
 }
 
 string sub2() {
-	if ((GetGlobalNumber("601DAN_1Squad") == 2)) {
+	if (GetGlobalNumber("601DAN_1Squad") == 2) {
 		return "g_militia";
 	}
 	else {
-		if ((GetGlobalNumber("601DAN_2Squad") == 2)) {
+		if (GetGlobalNumber("601DAN_2Squad") == 2) {
 			return "g_militia4";
 		}
 		else {
-			if ((GetGlobalNumber("601DAN_3Squad") == 2)) {
+			if (GetGlobalNumber("601DAN_3Squad") == 2) {
 				return "g_militia2";
 			}
 			else {
@@ -84,15 +84,15 @@ string sub2() {
 }
 
 string sub1() {
-	if ((GetGlobalNumber("601DAN_1Squad") == 1)) {
+	if (GetGlobalNumber("601DAN_1Squad") == 1) {
 		return "g_militia";
 	}
 	else {
-		if ((GetGlobalNumber("601DAN_2Squad") == 1)) {
+		if (GetGlobalNumber("601DAN_2Squad") == 1) {
 			return "g_militia4";
 		}
 		else {
-			if ((GetGlobalNumber("601DAN_3Squad") == 1)) {
+			if (GetGlobalNumber("601DAN_3Squad") == 1) {
 				return "g_militia2";
 			}
 			else {
@@ -126,15 +126,15 @@ void main() {
 			{
 				int nParam2 = GetScriptParameter(2);
 				string string1;
-				if ((nParam2 & 1)) {
+				if (nParam2 & 1) {
 				string1 = "601DAN_1Squad";
 				}
 				else {
-				if ((nParam2 & 2)) {
+				if (nParam2 & 2) {
 					string1 = "601DAN_2Squad";
 				}
 				else {
-					if ((nParam2 & 4)) {
+					if (nParam2 & 4) {
 						string1 = "601DAN_3Squad";
 					}
 					else {
@@ -143,17 +143,17 @@ void main() {
 				}
 				}
 				int int6;
-				if ((nParam2 & 8)) {
+				if (nParam2 & 8) {
 					SetLocalBoolean(GetObjectByTag("npc_zherron", 0), 50, 1);
 				int6 = 1;
 				}
 				else {
-				if ((nParam2 & 16)) {
+				if (nParam2 & 16) {
 					SetLocalBoolean(GetObjectByTag("npc_zherron", 0), 51, 1);
 					int6 = 2;
 				}
 				else {
-					if ((nParam2 & 32)) {
+					if (nParam2 & 32) {
 						SetLocalBoolean(GetObjectByTag("npc_zherron", 0), 53, 1);
 						int6 = 4;
 					}
@@ -162,7 +162,7 @@ void main() {
 					}
 				}
 				}
-				if (((string1 == "ERROR") || (int6 == 0))) {
+				if ((string1 == "ERROR") || (int6 == 0)) {
 					AurPostString("ERROR: Setting squads!", 5, 15, 10.0);
 				}
 				else {
@@ -184,7 +184,7 @@ void main() {
 				int int9;
 				int int10 = 0;
 				int9 = 1;
-				while ((int9 < 4)) {
+				while (int9 < 4) {
 				object6 = GetObjectByTag(string2, int10);
 					(int10++);
 					AssignCommand(object6, ClearAllActions());
@@ -197,7 +197,7 @@ void main() {
 				}
 				int10 = 0;
 				int9 = 4;
-				while ((int9 < 7)) {
+				while (int9 < 7) {
 				object6 = GetObjectByTag(string4, int10);
 					(int10++);
 					AssignCommand(object6, ClearAllActions());
@@ -218,11 +218,11 @@ void main() {
 				int int11;
 				int int12 = 0;
 				int11 = 1;
-				while ((int11 < 4)) {
+				while (int11 < 4) {
 				object9 = GetObjectByTag(string6, int12);
 					(int12++);
 					AssignCommand(object9, ClearAllActions());
-				if ((int11 < 2)) {
+				if (int11 < 2) {
 					AssignCommand(object9, ActionPlayAnimation(108, 1.0, 0.0));
 				}
 				{
@@ -233,11 +233,11 @@ void main() {
 				}
 				int12 = 0;
 				int11 = 4;
-				while ((int11 < 7)) {
+				while (int11 < 7) {
 				object9 = GetObjectByTag(string8, int12);
 					(int12++);
 					AssignCommand(object9, ClearAllActions());
-				if ((int11 < 6)) {
+				if (int11 < 6) {
 					AssignCommand(object9, ActionPlayAnimation(108, 1.0, 0.0));
 				}
 				{
@@ -256,7 +256,7 @@ void main() {
 				int int13;
 				int int14 = 0;
 				int13 = 1;
-				while ((int13 < 4)) {
+				while (int13 < 4) {
 				object12 = GetObjectByTag(string10, int14);
 					(int14++);
 					AssignCommand(object12, ClearAllActions());
@@ -265,7 +265,7 @@ void main() {
 				}
 				int14 = 0;
 				int13 = 4;
-				while ((int13 < 7)) {
+				while (int13 < 7) {
 				object12 = GetObjectByTag(string12, int14);
 					(int14++);
 					AssignCommand(object12, ClearAllActions());
@@ -282,14 +282,14 @@ void main() {
 				int int15;
 				int int16 = 0;
 				int15 = 1;
-				while ((int15 < 4)) {
+				while (int15 < 4) {
 				object15 = GetObjectByTag(string14, int16);
 					(int16++);
 					AssignCommand(object15, ClearAllActions());
 				{
 					float float1;
 					int int17 = d2(1);
-					if ((int17 == 1)) {
+					if (int17 == 1) {
 					float1 = 0.1;
 					}
 					else {
@@ -303,14 +303,14 @@ void main() {
 				}
 				int16 = 0;
 				int15 = 4;
-				while ((int15 < 7)) {
+				while (int15 < 7) {
 				object15 = GetObjectByTag(string16, int16);
 					(int16++);
 					AssignCommand(object15, ClearAllActions());
 				{
 					float float2;
 					int int19 = d2(1);
-					if ((int19 == 1)) {
+					if (int19 == 1) {
 					float2 = 0.1;
 					}
 					else {
@@ -329,16 +329,16 @@ void main() {
 				string string18 = sub3();
 				string string20 = sub4();
 				int int21 = 1;
-				while ((int21 < 7)) {
+				while (int21 < 7) {
 				{
 					string string22 = ("sp_g_militia" + IntToString(int21));
-					object object18 = GetObjectByTag(string22, 0);
-					if (GetIsObjectValid(object18)) {
-					if ((int21 < 4)) {
-						CreateObject(1, string18, GetLocation(object18), 0);
+					object oTarget = GetObjectByTag(string22, 0);
+					if (GetIsObjectValid(oTarget)) {
+					if (int21 < 4) {
+						CreateObject(1, string18, GetLocation(oTarget), 0);
 					}
 					else {
-						CreateObject(1, string20, GetLocation(object18), 0);
+						CreateObject(1, string20, GetLocation(oTarget), 0);
 					}
 					}
 					else {
@@ -361,46 +361,46 @@ void main() {
 				int int23;
 				int int24 = 0;
 				int23 = 21;
-				while ((int23 < 24)) {
+				while (int23 < 24) {
 				{
 					string string28 = ("wp_g_militia" + IntToString(int23));
-					object object23 = GetObjectByTag(string28, 0);
+					object oTarget2 = GetObjectByTag(string28, 0);
 					object22 = GetObjectByTag(string24, int24);
 					(int24++);
 					AssignCommand(object22, ClearAllActions());
-					AssignCommand(object22, ActionJumpToLocation(GetLocation(object23)));
+					AssignCommand(object22, ActionJumpToLocation(GetLocation(oTarget2)));
 				}
 					(int23++);
 				}
 				int24 = 0;
 				int23 = 11;
-				while ((int23 < 14)) {
+				while (int23 < 14) {
 				{
 					string string30 = ("wp_g_militia" + IntToString(int23));
-					object object26 = GetObjectByTag(string30, 0);
+					object oTarget3 = GetObjectByTag(string30, 0);
 					object22 = GetObjectByTag(string26, int24);
 					(int24++);
 					AssignCommand(object22, ClearAllActions());
-					AssignCommand(object22, ActionJumpToLocation(GetLocation(object26)));
+					AssignCommand(object22, ActionJumpToLocation(GetLocation(oTarget3)));
 				}
 					(int23++);
 				}
 				sub5();
 				int23 = 11;
-				while ((int23 < 17)) {
+				while (int23 < 17) {
 				{
 					string string32 = ("sp_g_merc_az" + IntToString(int23));
-					object object29 = GetObjectByTag(string32, 0);
-					CreateObject(1, "g_merc_az", GetLocation(object29), 0);
+					object oTarget4 = GetObjectByTag(string32, 0);
+					CreateObject(1, "g_merc_az", GetLocation(oTarget4), 0);
 				}
 					(int23++);
 				}
 				int23 = 21;
-				while ((int23 < 27)) {
+				while (int23 < 27) {
 				{
 					string string34 = ("sp_g_merc_az" + IntToString(int23));
-					object object32 = GetObjectByTag(string34, 0);
-					CreateObject(1, "g_merc_az001", GetLocation(object32), 0);
+					object oTarget5 = GetObjectByTag(string34, 0);
+					CreateObject(1, "g_merc_az001", GetLocation(oTarget5), 0);
 				}
 					(int23++);
 				}

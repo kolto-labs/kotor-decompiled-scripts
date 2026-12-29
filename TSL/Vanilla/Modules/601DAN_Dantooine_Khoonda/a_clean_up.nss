@@ -12,7 +12,7 @@ void sub7(string stringParam1) {
 	object object1;
 	object object2;
 	int1 = 1;
-	while ((int1 < 5)) {
+	while (int1 < 5) {
 		{
 			string string1 = ("WP_winner_" + IntToString(int1));
 			object1 = GetObjectByTag(string1, 0);
@@ -54,7 +54,7 @@ void sub3() {
 	AurPostString("Clearing mines", 5, 20, 5.0);
 	object oAreaObject = GetFirstObjectInArea(OBJECT_INVALID, 32767);
 	while (GetIsObjectValid(oAreaObject)) {
-		if (((GetObjectType(oAreaObject) == 4) && GetIsTrapped(oAreaObject))) {
+		if ((GetObjectType(oAreaObject) == 4) && GetIsTrapped(oAreaObject)) {
 			DestroyObject(oAreaObject, 0.0, 0, 0.0, 0);
 		}
 		oAreaObject = GetNextObjectInArea(OBJECT_INVALID, 32767);
@@ -81,17 +81,17 @@ void sub1() {
 
 void main() {
 	sub1();
-	if (((GetGlobalNumber("601DAN_Battle_Mili") == 4) && (!GetGlobalBoolean("601DAN_Winners")))) {
+	if ((GetGlobalNumber("601DAN_Battle_Mili") == 4) && (!GetGlobalBoolean("601DAN_Winners"))) {
 		sub3();
 		sub4();
 		sub5();
 		int nGlobal = GetGlobalNumber("602DAN_End");
-		if ((nGlobal == 2)) {
+		if (nGlobal == 2) {
 			sub6();
 			sub7("merc_winner");
 		}
 		else {
-			if ((nGlobal == 1)) {
+			if (nGlobal == 1) {
 				sub7("militia_winner");
 			}
 			else {

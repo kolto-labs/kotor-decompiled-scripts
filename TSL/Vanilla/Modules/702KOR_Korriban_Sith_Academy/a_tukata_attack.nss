@@ -3,7 +3,7 @@
 void main() {
 	object oCaged_tukata;
 	int int1 = 0;
-	while ((int1 <= 6)) {
+	while (int1 <= 6) {
 		oCaged_tukata = GetObjectByTag("caged_tukata", int1);
 		if (GetIsObjectValid(oCaged_tukata)) {
 			DelayCommand(0.5, ChangeToStandardFaction(oCaged_tukata, 1));

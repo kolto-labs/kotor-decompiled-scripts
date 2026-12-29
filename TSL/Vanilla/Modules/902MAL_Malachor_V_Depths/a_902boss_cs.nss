@@ -18,19 +18,19 @@ void main() {
 			break;
 		case 3:
 			{
-				object object7 = GetObjectByTag("StormBeastGBoss", 0);
-				AssignCommand(object7, ClearAllActions());
-				AssignCommand(object7, PlayAnimation(10279, 1.0, 0.0));
+				object oTarget = GetObjectByTag("StormBeastGBoss", 0);
+				AssignCommand(oTarget, ClearAllActions());
+				AssignCommand(oTarget, PlayAnimation(10279, 1.0, 0.0));
 				SoundObjectPlay(GetObjectByTag("BossRoar", 0));
 			}
 			break;
 		case 4:
 			{
-				object object10 = GetObjectByTag("StormBeastGBoss", 0);
-				AssignCommand(object10, ActionDoCommand(ChangeToStandardFaction(object10, 1)));
-				AssignCommand(object10, ActionMoveToObject(GetFirstPC(), 1, 1.0));
-				AssignCommand(object10, ActionAttack(GetFirstPC(), 0));
-				AssignCommand(object10, ActionDoCommand(GN_OldDetermineCombatRound(OBJECT_INVALID)));
+				object oTarget2 = GetObjectByTag("StormBeastGBoss", 0);
+				AssignCommand(oTarget2, ActionDoCommand(ChangeToStandardFaction(oTarget2, 1)));
+				AssignCommand(oTarget2, ActionMoveToObject(GetFirstPC(), 1, 1.0));
+				AssignCommand(oTarget2, ActionAttack(GetFirstPC(), 0));
+				AssignCommand(oTarget2, ActionDoCommand(GN_OldDetermineCombatRound(OBJECT_INVALID)));
 			}
 	}
 }

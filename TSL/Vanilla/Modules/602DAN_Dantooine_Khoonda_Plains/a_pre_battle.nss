@@ -4,10 +4,10 @@ void sub1();
 
 void sub2(string stringParam1) {
 	int int1 = 0;
-	object object1 = GetObjectByTag(stringParam1, int1);
-	while (GetIsObjectValid(object1)) {
-		DestroyObject(object1, 0.0, 0, 0.0, 0);
-		object1 = GetObjectByTag(stringParam1, (int1++));
+	object oTarget = GetObjectByTag(stringParam1, int1);
+	while (GetIsObjectValid(oTarget)) {
+		DestroyObject(oTarget, 0.0, 0, 0.0, 0);
+		oTarget = GetObjectByTag(stringParam1, (int1++));
 	}
 }
 
@@ -21,7 +21,7 @@ void sub1() {
 	sub2("npc_adum");
 	sub2("g_staff_f");
 	sub2("g_militia");
-	if ((GetGlobalNumber("000_Disciple_Joined") == 0)) {
+	if (GetGlobalNumber("000_Disciple_Joined") == 0) {
 		sub2("disciple");
 	}
 }

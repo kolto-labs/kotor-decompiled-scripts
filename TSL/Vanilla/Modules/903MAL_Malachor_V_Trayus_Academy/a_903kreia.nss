@@ -1,13 +1,13 @@
 void main() {
 	int nParam1 = GetScriptParameter(1);
-	if ((nParam1 == 1)) {
+	if (nParam1 == 1) {
 		SetGlobalFadeIn(0.1, 2.0, 0.0, 0.0, 0.0);
 		AssignCommand(GetObjectByTag("DarthSion", 0), ActionMoveToObject(GetObjectByTag("wp_sioncut_1", 0), 0, 1.0));
 		AssignCommand(GetFirstPC(), ActionJumpToObject(GetObjectByTag("wp_903kreia_sp", 0), 1));
 		SetLockOrientationInDialog(GetObjectByTag("DarthSion", 0), 1);
 	}
 	else {
-		if ((nParam1 == 2)) {
+		if (nParam1 == 2) {
 			CreateObject(1, "sithasscut1", GetLocation(GetObjectByTag("wp_sithass1_1", 0)), 0);
 			CreateObject(1, "sithasscut2", GetLocation(GetObjectByTag("wp_sithass2_1", 0)), 0);
 			CreateObject(1, "sithasscut3", GetLocation(GetObjectByTag("wp_sithass3_1", 0)), 0);
@@ -22,7 +22,7 @@ void main() {
 			AssignCommand(GetObjectByTag("SithAssassinCut6", 0), ActionMoveToObject(GetObjectByTag("wp_sithass6_2", 0), 0, 1.0));
 		}
 		else {
-			if ((nParam1 == 3)) {
+			if (nParam1 == 3) {
 				object oPC = GetFirstPC();
 				object oD_entrance = GetObjectByTag("d_entrance", 0);
 				SetLightsaberPowered(oPC, 1, 1, 0);
@@ -30,7 +30,7 @@ void main() {
 				DelayCommand(4.0, AssignCommand(oD_entrance, ActionOpenDoor(oD_entrance)));
 			}
 			else {
-				if ((nParam1 == 4)) {
+				if (nParam1 == 4) {
 					effect efVisual = EffectVisualEffect(8001, 0);
 					object oSithAssassinCut1 = GetObjectByTag("SithAssassinCut1", 0);
 					object oSithAssassinCut2 = GetObjectByTag("SithAssassinCut2", 0);
@@ -70,7 +70,7 @@ void main() {
 					DelayCommand(4.0, DestroyObject(oSithAssassinCut6, 0.0, 1, 0.0, 0));
 				}
 				else {
-					if ((nParam1 == 5)) {
+					if (nParam1 == 5) {
 						SetLightsaberPowered(GetFirstPC(), 0, 1, 0);
 						DelayCommand(5.0, DestroyObject(GetObjectByTag("DarthSion", 0), 0.0, 0, 0.0, 0));
 					}

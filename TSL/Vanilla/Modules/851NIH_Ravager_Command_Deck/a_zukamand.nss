@@ -46,7 +46,7 @@ void main() {
 		case 3:
 			{
 				object oP_visas = SpawnAvailableNPC(9, GetLocation(GetObjectByTag("sp_visas", 0)));
-				if ((!GetIsObjectValid(oP_visas))) {
+				if (!GetIsObjectValid(oP_visas)) {
 				oP_visas = CreateObject(1, "p_visas", GetLocation(GetObjectByTag("sp_visas", 0)), 0);
 				}
 				DelayCommand(1.0, AssignCommand(oP_visas, ActionMoveToObject(GetObjectByTag("wp_visas", 0), 0, 1.0)));

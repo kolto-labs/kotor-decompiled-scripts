@@ -8,9 +8,9 @@ void main() {
 	object oPC = GetFirstPC();
 	object oNpc_zherron = GetObjectByTag("npc_zherron", 0);
 	object oNPC = GetPartyMemberByIndex(1);
-	object object7 = GetPartyMemberByIndex(2);
+	object oMember = GetPartyMemberByIndex(2);
 	object oWP_back_door = GetObjectByTag("WP_back_door", 0);
-	object object11 = GetObjectByTag("WP_back_door", 0);
+	object oTarget = GetObjectByTag("WP_back_door", 0);
 	int nParam1 = GetScriptParameter(1);
 	switch (nParam1) {
 		case 1:
@@ -23,14 +23,14 @@ void main() {
 			break;
 		case 3:
 			AssignCommand(oPC, ClearAllActions());
-			AssignCommand(oPC, ActionForceMoveToLocation(GetLocation(object11), 1, 30.0));
+			AssignCommand(oPC, ActionForceMoveToLocation(GetLocation(oTarget), 1, 30.0));
 			if (GetIsObjectValid(oNPC)) {
 				AssignCommand(oNPC, ClearAllActions());
-				AssignCommand(oNPC, ActionForceMoveToLocation(GetLocation(object11), 1, 30.0));
+				AssignCommand(oNPC, ActionForceMoveToLocation(GetLocation(oTarget), 1, 30.0));
 			}
-			if (GetIsObjectValid(object7)) {
-				AssignCommand(object7, ClearAllActions());
-				AssignCommand(object7, ActionForceMoveToLocation(GetLocation(object11), 1, 30.0));
+			if (GetIsObjectValid(oMember)) {
+				AssignCommand(oMember, ClearAllActions());
+				AssignCommand(oMember, ActionForceMoveToLocation(GetLocation(oTarget), 1, 30.0));
 			}
 			break;
 		case 4:
@@ -40,15 +40,15 @@ void main() {
 				AssignCommand(oNPC, ClearAllActions());
 				AssignCommand(oNPC, ActionForceMoveToLocation(GetLocation(oWP_back_door), 1, 30.0));
 			}
-			if (GetIsObjectValid(object7)) {
-				AssignCommand(object7, ClearAllActions());
-				AssignCommand(object7, ActionForceMoveToLocation(GetLocation(oWP_back_door), 1, 30.0));
+			if (GetIsObjectValid(oMember)) {
+				AssignCommand(oMember, ClearAllActions());
+				AssignCommand(oMember, ActionForceMoveToLocation(GetLocation(oWP_back_door), 1, 30.0));
 			}
 			break;
 		case 5:
 			AssignCommand(oNpc_zherron, ClearAllActions());
-			AssignCommand(oNpc_zherron, ActionForceMoveToLocation(GetLocation(object11), 1, 30.0));
-			sub1(object11);
+			AssignCommand(oNpc_zherron, ActionForceMoveToLocation(GetLocation(oTarget), 1, 30.0));
+			sub1(oTarget);
 			break;
 		case 6:
 			if (GetGlobalBoolean("601DAN_PC_DOOR_DEFEND")) {

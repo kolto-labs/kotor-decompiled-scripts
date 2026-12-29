@@ -6,13 +6,13 @@ void main() {
 	object oArea = GetArea(GetFirstPC());
 	object oAreaObject = GetFirstObjectInArea(oArea, 1);
 	while (GetIsObjectValid(oAreaObject)) {
-		if ((GetStandardFaction(oAreaObject) == 1)) {
+		if (GetStandardFaction(oAreaObject) == 1) {
 			(int1++);
 		}
 		oAreaObject = GetNextObjectInArea(oArea, 1);
 	}
 	AurPostString(("mercs remaining: " + IntToString(int1)), 5, 5, 5.0);
-	if ((int1 == 0)) {
+	if (int1 == 0) {
 		SetGlobalNumber("602DAN_End", 1);
 		SetGlobalNumber("601DAN_Battle_Mili", 4);
 		object oPC = GetFirstPC();

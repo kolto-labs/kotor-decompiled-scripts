@@ -1,17 +1,17 @@
 void main() {
 	object oEntering = GetEnteringObject();
-	if ((!GetIsPartyLeader(oEntering))) {
+	if (!GetIsPartyLeader(oEntering)) {
 		return;
 	}
 	if (GetLocalBoolean(OBJECT_SELF, 40)) {
 		return;
 	}
 	SetLocalBoolean(OBJECT_SELF, 40, 1);
-	if ((GetGlobalNumber("506OND_Slicer_Dead") != 0)) {
+	if (GetGlobalNumber("506OND_Slicer_Dead") != 0) {
 		return;
 	}
 	string string1 = "xterm2";
-	if ((GetTag(OBJECT_SELF) == "tr_boom_1")) {
+	if (GetTag(OBJECT_SELF) == "tr_boom_1") {
 		string1 = "xterm1";
 	}
 	float float1 = 10.0;
@@ -29,8 +29,8 @@ void main() {
 		float float2 = 0.3;
 		AssignCommand(object4, ActionPlayAnimation(202, 1.0, 0.0));
 		DelayCommand(0.3, ApplyEffectAtLocation(0, efVisual, GetLocation(object4), 0.0));
-		while ((GetIsObjectValid(oNearest) && (GetDistanceBetween(oNearest, object4) <= float1))) {
-			if (((int4 == 1) || GetIsEnemy(oNearest, GetFirstPC()))) {
+		while (GetIsObjectValid(oNearest) && (GetDistanceBetween(oNearest, object4) <= float1)) {
+			if ((int4 == 1) || GetIsEnemy(oNearest, GetFirstPC())) {
 				efDamage = EffectDamage(int7, 128, 0);
 				DelayCommand(float2, ApplyEffectToObject(0, efDamage, oNearest, 0.0));
 				DelayCommand(float2, ApplyEffectToObject(1, efBeam, oNearest, 1.0));

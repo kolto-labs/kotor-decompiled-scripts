@@ -1,11 +1,11 @@
 #include "k_inc_utility"
 
 void main() {
-	if ((GetGlobalNumber("711KOR_Vision_Track") <= 5)) {
+	if (GetGlobalNumber("711KOR_Vision_Track") <= 5) {
 		return;
 	}
 	object oEntering = GetEnteringObject();
-	if ((!GetIsPartyLeader(oEntering))) {
+	if (!GetIsPartyLeader(oEntering)) {
 		return;
 	}
 	if (GetLocalBoolean(OBJECT_SELF, 34)) {
@@ -17,11 +17,11 @@ void main() {
 	object oWp_pcfoil = GetObjectByTag("wp_pcfoil", 0);
 	int int4 = ((GetLevelByPosition(1, GetFirstPC()) + GetLevelByPosition(2, GetFirstPC())) - 10);
 	effect efHeal;
-	if ((!IsDarkHigh())) {
+	if (!IsDarkHigh()) {
 		SetMinOneHP(oEntering, 1);
 	}
 	SetGlobalNumber("711KOR_Vision_Track", 9);
-	if ((GetGender(oEntering) == 1)) {
+	if (GetGender(oEntering) == 1) {
 		oG_darkpc_male = CreateObject(1, "g_darkpc", GetLocation(oWp_pcfoil), 0);
 	}
 	else {

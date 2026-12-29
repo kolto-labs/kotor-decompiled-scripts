@@ -1,31 +1,4 @@
-// Globals
-	int intGLOB_1 = 0;
-	int intGLOB_2 = 1;
-	int intGLOB_3 = 2;
-	int intGLOB_4 = 3;
-	int intGLOB_5 = 4;
-	int intGLOB_6 = 5;
-	int intGLOB_7 = 6;
-	int intGLOB_8 = 7;
-	int intGLOB_9 = 8;
-	int intGLOB_10 = 9;
-	int intGLOB_11 = 10;
-	int intGLOB_12 = 11;
-	int intGLOB_13 = 12;
-	int intGLOB_14 = 13;
-	int intGLOB_15 = 14;
-	int intGLOB_16 = 15;
-	int intGLOB_17 = 16;
-	int intGLOB_18 = 17;
-	int intGLOB_19 = 18;
-	int intGLOB_20 = 19;
-	int intGLOB_21 = 1100;
-	int intGLOB_22 = (-6);
-	int intGLOB_23 = (-5);
-	int intGLOB_24 = (-4);
-	int intGLOB_25 = (-2);
-	int intGLOB_26 = (-1);
-	int intGLOB_27 = 0;
+#include "k_inc_utility"
 
 // Prototypes
 void sub2();
@@ -72,7 +45,7 @@ void sub1() {
 			IncrementGlobalNumber("711KOR_Vision_Track", 1);
 			AurPostString(("Vision Track - " + IntToString(GetGlobalNumber("711KOR_Vision_Track"))), 5, 5, 2.0);
 			nLen = 1;
-			while ((nLen <= 5)) {
+			while (nLen <= 5) {
 				DestroyObject(GetObjectByTag(("g_jedi" + IntToString(nLen)), 0), 0.0, 0, 0.0, 0);
 				(nLen++);
 			}
@@ -96,7 +69,7 @@ void sub1() {
 			nLen = GetStringLength("g_reps");
 			while (GetIsObjectValid(oAreaObject)) {
 				string1 = GetStringLeft(GetTag(oAreaObject), nLen);
-				if (((string1 == "g_reps") || (string1 == "g_mand"))) {
+				if ((string1 == "g_reps") || (string1 == "g_mand")) {
 					AssignCommand(oAreaObject, SurrenderToEnemies());
 					AssignCommand(oAreaObject, CancelCombat(GetFirstPC()));
 					DestroyObject(oAreaObject, 0.0, 0, 0.0, 0);
@@ -179,7 +152,7 @@ void sub1() {
 				oCrypt_door = GetObjectByTag("crypt_door", int13);
 				}
 				object oRev_end = GetObjectByTag("rev_end", 0);
-				if ((!GetIsObjectValid(oRev_end))) {
+				if (!GetIsObjectValid(oRev_end)) {
 					AurPostString("k_inc_korriban: rev_end DOES NOT EXIST", 8, 8, 8.0);
 				return;
 				}

@@ -15,18 +15,18 @@ void main() {
 	object oCheck_mines = GetObjectByTag("check_mines", 0);
 	if (GetLocalBoolean(oCheck_mines, 40)) {
 		SetLocalBoolean(oCheck_mines, 40, 0);
-		location location1 = GetLocation(oCheck_mines);
+		location lLoc = GetLocation(oCheck_mines);
 		AurPostString("Checking Mines...", 5, 14, 5.0);
-		object oShapeObject = GetFirstObjectInShape(4, 12.0, location1, 0, 32767, [0.0,0.0,0.0]);
+		object oShapeObject = GetFirstObjectInShape(4, 12.0, lLoc, 0, 32767, [0.0,0.0,0.0]);
 		while (GetIsObjectValid(oShapeObject)) {
-			if (((GetObjectType(oShapeObject) == 4) && (GetTrapBaseType(oShapeObject) != (-1)))) {
+			if ((GetObjectType(oShapeObject) == 4) && (GetTrapBaseType(oShapeObject) != (-1))) {
 				AurPostString("Found a Mine", 5, 15, 5.0);
 				SetLocalBoolean(oCheck_mines, 40, 1);
 				break;
 			}
-			oShapeObject = GetNextObjectInShape(4, 12.0, location1, 0, 32767, [0.0,0.0,0.0]);
+			oShapeObject = GetNextObjectInShape(4, 12.0, lLoc, 0, 32767, [0.0,0.0,0.0]);
 		}
-		if ((!GetLocalBoolean(oCheck_mines, 40))) {
+		if (!GetLocalBoolean(oCheck_mines, 40)) {
 			sub1();
 		}
 	}
