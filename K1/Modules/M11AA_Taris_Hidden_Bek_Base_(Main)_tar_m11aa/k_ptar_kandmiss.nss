@@ -1,4 +1,4 @@
 int StartingConditional() {
-	int int1 = (GetGlobalBoolean("Tar_KandonMission") == 1);
+	int int1 = (GetGlobalBoolean("Tar_KandonMission") == TRUE);
 	return int1;
 }

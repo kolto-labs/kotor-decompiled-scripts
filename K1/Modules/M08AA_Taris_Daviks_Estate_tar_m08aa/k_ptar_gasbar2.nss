@@ -5,7 +5,7 @@ void main() {
 	int int1;
 	SetGlobalNumber("TAR_DAVGAS", (GetGlobalNumber("TAR_DAVGAS") | 4));
 	int1 = 0;
-	while ((int1 < 4)) {
+	while (int1 < 4) {
 		DelayCommand(float1, UT_GasRoom(("tar08_wpgas2_" + IntToString(int1)), 10.0, 1));
 		(int1++);
 	}

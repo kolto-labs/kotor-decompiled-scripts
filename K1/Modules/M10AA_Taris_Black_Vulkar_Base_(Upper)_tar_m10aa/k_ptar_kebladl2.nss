@@ -1,4 +1,4 @@
 int StartingConditional() {
-	int int1 = ((GetGlobalNumber("Tar_Duel") == 7) && (GetGlobalBoolean("tar_kebladl2") == 0));
+	int int1 = ((GetGlobalNumber("Tar_Duel") == 7) && (GetGlobalBoolean("tar_kebladl2") == FALSE));
 	return int1;
 }
