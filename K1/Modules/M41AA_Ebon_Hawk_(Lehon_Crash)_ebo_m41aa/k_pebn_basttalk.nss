@@ -1,8 +1,6 @@
-// Byte code does not match. Original appears to use an earlier version of ActionStartConversation with one less input variable. Appears to use an earlier version of k_inc_ebonhawk.
-
 #include "k_inc_debug"
 #include "k_inc_utility"
-#include "k_inc_ebonhawk"
+#include "k_inc_ebo_early"
 
 void main() {
 
