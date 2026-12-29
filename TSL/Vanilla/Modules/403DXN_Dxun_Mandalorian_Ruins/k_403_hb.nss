@@ -1,17 +1,17 @@
 void main() {
 	object oAreaObject = GetFirstObjectInArea(GetArea(GetFirstPC()), 1);
-	if (((GetGlobalNumber("403DXN_Sith_Attack") >= 1) && (GetGlobalNumber("403DXN_Sith_Attack") <= 4))) {
+	if ((GetGlobalNumber("403DXN_Sith_Attack") >= 1) && (GetGlobalNumber("403DXN_Sith_Attack") <= 4)) {
 		if (GetLocalBoolean(GetObjectByTag("To_402", 0), 52)) {
 			object oWp_sith_mand;
 			object object7 = GetFirstObjectInArea(GetArea(GetFirstPC()), 1);
 			int int4 = 0;
 			while (GetIsObjectValid(object7)) {
-				if ((GetTag(object7) == "sith_ass_403")) {
+				if (GetTag(object7) == "sith_ass_403") {
 					(int4++);
 				}
 				object7 = GetNextObjectInArea(GetArea(GetFirstPC()), 1);
 			}
-			if ((int4 == 0)) {
+			if (int4 == 0) {
 				object oG_mandalore = GetObjectByTag("g_mandalore", 0);
 				SetGlobalNumber("403DXN_Sith_Attack", 5);
 				DelayCommand(2.0, CancelCombat(GetFirstPC()));

@@ -5,7 +5,7 @@ void main() {
 	object oMandalorian_fr;
 	oMandalorian_sentry = GetObjectByTag("mandalorian_sentry", 0);
 	int int1 = 0;
-	while ((int1 <= 5)) {
+	while (int1 <= 5) {
 		oMandalorian_fr = GetObjectByTag("mandalorian_fr", int1);
 		if (GetIsObjectValid(oMandalorian_fr)) {
 			DelayCommand(0.2, ChangeToStandardFaction(oMandalorian_fr, 1));

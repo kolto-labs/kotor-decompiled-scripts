@@ -5,7 +5,7 @@ void sub1(string stringParam1, string stringParam2, string stringParam3, string 
 	object oWp_spawn4;
 	object oWp_spawn4a;
 	object object3;
-	if ((stringParam1 != "")) {
+	if (stringParam1 != "") {
 		oWp_spawn4 = GetWaypointByTag("wp_spawn1");
 		object3 = CreateObject(1, stringParam1, GetLocation(oWp_spawn4), 0);
 		oWp_spawn4 = GetWaypointByTag("wp_spawnrun");
@@ -13,7 +13,7 @@ void sub1(string stringParam1, string stringParam2, string stringParam3, string 
 		AssignCommand(object3, ActionMoveToObject(oWp_spawn4a, 1, 1.0));
 		AssignCommand(object3, ActionMoveToObject(oWp_spawn4, 1, 1.0));
 	}
-	if ((stringParam2 != "")) {
+	if (stringParam2 != "") {
 		oWp_spawn4 = GetWaypointByTag("wp_spawn2");
 		object3 = CreateObject(1, stringParam2, GetLocation(oWp_spawn4), 0);
 		oWp_spawn4 = GetWaypointByTag("wp_spawnrun2");
@@ -21,7 +21,7 @@ void sub1(string stringParam1, string stringParam2, string stringParam3, string 
 		AssignCommand(object3, ActionMoveToObject(oWp_spawn4a, 1, 1.0));
 		AssignCommand(object3, ActionMoveToObject(oWp_spawn4, 1, 1.0));
 	}
-	if ((stringParam3 != "")) {
+	if (stringParam3 != "") {
 		oWp_spawn4 = GetWaypointByTag("wp_spawn3");
 		object3 = CreateObject(1, stringParam3, GetLocation(oWp_spawn4), 0);
 		oWp_spawn4 = GetWaypointByTag("wp_spawnrun");
@@ -29,7 +29,7 @@ void sub1(string stringParam1, string stringParam2, string stringParam3, string 
 		AssignCommand(object3, ActionMoveToObject(oWp_spawn4a, 1, 1.0));
 		AssignCommand(object3, ActionMoveToObject(oWp_spawn4, 1, 1.0));
 	}
-	if ((stringParam4 != "")) {
+	if (stringParam4 != "") {
 		oWp_spawn4 = GetWaypointByTag("wp_spawn4");
 		object3 = CreateObject(1, stringParam4, GetLocation(oWp_spawn4), 0);
 		oWp_spawn4 = GetWaypointByTag("wp_spawnrun2");
@@ -41,10 +41,10 @@ void sub1(string stringParam1, string stringParam2, string stringParam3, string 
 
 void main() {
 	object oEntering = GetEnteringObject();
-	if ((!GetIsPartyLeader(oEntering))) {
+	if (!GetIsPartyLeader(oEntering)) {
 		return;
 	}
-	if ((!GetLocalBoolean(OBJECT_SELF, 40))) {
+	if (!GetLocalBoolean(OBJECT_SELF, 40)) {
 		int nGlobal = GetGlobalNumber("410DXN_Ramp_Spawns");
 		switch (nGlobal) {
 			case 0:

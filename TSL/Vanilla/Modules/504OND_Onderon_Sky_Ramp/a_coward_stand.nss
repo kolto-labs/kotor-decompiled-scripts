@@ -6,7 +6,7 @@ void main() {
 	object oVa_troop_coward;
 	oVaklu_sergeant3 = GetObjectByTag("vaklu_sergeant3", 0);
 	int int1 = 0;
-	while ((int1 <= 8)) {
+	while (int1 <= 8) {
 		oVa_troop_coward = GetObjectByTag("va_troop_coward", int1);
 		if (GetIsObjectValid(oVa_troop_coward)) {
 			DelayCommand(0.2, ChangeToStandardFaction(oVa_troop_coward, 1));

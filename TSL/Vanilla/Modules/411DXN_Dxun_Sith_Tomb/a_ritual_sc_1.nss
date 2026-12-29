@@ -19,7 +19,7 @@ void main() {
 	DelayCommand(3.2, SoundObjectStop(oElectricalArcSingles));
 	int int1;
 	int1;
-	while ((int1 < 4)) {
+	while (int1 < 4) {
 		oElectricalArcSingles = GetObjectByTag("ElectricalArcSingles", int1);
 		DelayCommand(3.2, SoundObjectStop(oElectricalArcSingles));
 		(int1++);

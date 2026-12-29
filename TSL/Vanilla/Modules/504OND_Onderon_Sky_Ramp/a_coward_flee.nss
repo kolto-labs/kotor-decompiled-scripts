@@ -9,7 +9,7 @@ void main() {
 				object oVa_troop_coward;
 				oVaklu_sergeant3 = GetObjectByTag("vaklu_sergeant3", 0);
 				int int3 = 2;
-				while ((int3 <= 8)) {
+				while (int3 <= 8) {
 				oVa_troop_coward = GetObjectByTag("va_troop_coward", int3);
 				if (GetIsObjectValid(oVa_troop_coward)) {
 					DelayCommand(0.2, AssignCommand(oVa_troop_coward, ActionMoveToObject(GetWaypointByTag("wp_coward"), 1, 1.0)));
@@ -22,11 +22,11 @@ void main() {
 		case 1:
 			{
 				int int5 = 4;
-				while ((int5 <= 8)) {
+				while (int5 <= 8) {
 				{
-					object object7 = GetObjectByTag("va_troop_coward", int5);
-					if (GetIsObjectValid(object7)) {
-						DestroyObject(object7, 0.0, 1, 0.0, 0);
+					object oTarget = GetObjectByTag("va_troop_coward", int5);
+					if (GetIsObjectValid(oTarget)) {
+						DestroyObject(oTarget, 0.0, 1, 0.0, 0);
 					}
 				}
 					(int5++);
@@ -53,21 +53,21 @@ void main() {
 			break;
 		case 2:
 			{
-				object object28 = GetObjectByTag("G_DARKJEDI04", 0);
-				object object30 = GetObjectByTag("va_troop_coward", 0);
-				object object32 = GetObjectByTag("va_troop_coward", 1);
-				SetLocalBoolean(object30, 45, 1);
-				SetLocalBoolean(object32, 45, 1);
-				ApplyEffectToObject(2, EffectCutSceneHorrified(), object32, 0.0);
-				ChangeToStandardFaction(object28, 11);
-				ChangeToStandardFaction(object30, 12);
-				ChangeToStandardFaction(object32, 12);
-				AssignCommand(object28, ActionCastSpellAtObject(9, object30, 1, 0, 0, 0, 0));
-				AssignCommand(object28, ActionCastSpellAtObject(43, object32, 1, 0, 0, 0, 0));
-				DelayCommand(2.0, ChangeToStandardFaction(object30, 5));
-				DelayCommand(2.6, ApplyEffectToObject(2, EffectDeath(0, 1, 0), object30, 0.0));
-				DelayCommand(3.5, ApplyEffectToObject(2, EffectDeath(0, 1, 0), object32, 0.0));
-				DelayCommand(3.5, ChangeToStandardFaction(object32, 5));
+				object oTarget2 = GetObjectByTag("G_DARKJEDI04", 0);
+				object oTarget3 = GetObjectByTag("va_troop_coward", 0);
+				object oTarget4 = GetObjectByTag("va_troop_coward", 1);
+				SetLocalBoolean(oTarget3, 45, 1);
+				SetLocalBoolean(oTarget4, 45, 1);
+				ApplyEffectToObject(2, EffectCutSceneHorrified(), oTarget4, 0.0);
+				ChangeToStandardFaction(oTarget2, 11);
+				ChangeToStandardFaction(oTarget3, 12);
+				ChangeToStandardFaction(oTarget4, 12);
+				AssignCommand(oTarget2, ActionCastSpellAtObject(9, oTarget3, 1, 0, 0, 0, 0));
+				AssignCommand(oTarget2, ActionCastSpellAtObject(43, oTarget4, 1, 0, 0, 0, 0));
+				DelayCommand(2.0, ChangeToStandardFaction(oTarget3, 5));
+				DelayCommand(2.6, ApplyEffectToObject(2, EffectDeath(0, 1, 0), oTarget3, 0.0));
+				DelayCommand(3.5, ApplyEffectToObject(2, EffectDeath(0, 1, 0), oTarget4, 0.0));
+				DelayCommand(3.5, ChangeToStandardFaction(oTarget4, 5));
 				DelayCommand(4.0, SetLightsaberPowered(GetObjectByTag("SithAppren", 0), 1, 1, 1));
 				DelayCommand(4.0, SetLightsaberPowered(GetObjectByTag("SithAppren", 1), 1, 1, 1));
 			}

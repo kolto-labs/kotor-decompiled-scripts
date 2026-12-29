@@ -6,7 +6,7 @@ void main() {
 	int nParam2 = GetScriptParameter(2);
 	int nParam3 = GetScriptParameter(3);
 	int nParam4 = GetScriptParameter(4);
-	if ((sParam == "")) {
+	if (sParam == "") {
 		sParam = GetTag(OBJECT_SELF);
 	}
 	string string4 = ("wp_" + sParam);

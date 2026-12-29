@@ -5,7 +5,7 @@ void main() {
 	object object2;
 	oDezanti = GetObjectByTag("dezanti", 0);
 	int int1 = 0;
-	while ((int1 <= 1)) {
+	while (int1 <= 1) {
 		if (GetIsObjectValid(GetObjectByTag("duros_bh", int1))) {
 			DelayCommand(0.2, ChangeToStandardFaction(GetObjectByTag("duros_bh", int1), 1));
 			DelayCommand(0.2, AssignCommand(GetObjectByTag("duros_bh", int1), ActionAttack(GetFirstPC(), 0)));

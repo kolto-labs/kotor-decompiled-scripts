@@ -12,7 +12,7 @@ void sub103(int intParam1) {
 	int int1;
 	object oNpc_ond_soldi001;
 	int1 = 0;
-	while ((int1 < 6)) {
+	while (int1 < 6) {
 		{
 			string string1;
 			string string2;
@@ -43,7 +43,7 @@ void main() {
 	switch (nParam1) {
 		case 1:
 			int3 = 0;
-			while ((int3 <= 8)) {
+			while (int3 <= 8) {
 				oMp_crowd = GetObjectByTag("mp_crowd_vaklu", int3);
 				SetLocalBoolean(oMp_crowd, 40, 0);
 				if (GetIsObjectValid(oMp_crowd)) {
@@ -52,7 +52,7 @@ void main() {
 				(int3++);
 			}
 			int3 = 0;
-			while ((int3 <= 8)) {
+			while (int3 <= 8) {
 				oMp_crowd = GetObjectByTag("mp_crowd", int3);
 				SetLocalBoolean(oMp_crowd, 40, 0);
 				if (GetIsObjectValid(oMp_crowd)) {
@@ -66,7 +66,7 @@ void main() {
 			break;
 		case 2:
 			int3 = 0;
-			while ((int3 <= 8)) {
+			while (int3 <= 8) {
 				oMp_crowd = GetObjectByTag("mp_crowd_vaklu", int3);
 				SetLocalBoolean(oMp_crowd, 40, 0);
 				if (GetIsObjectValid(oMp_crowd)) {
@@ -75,7 +75,7 @@ void main() {
 				(int3++);
 			}
 			int3 = 0;
-			while ((int3 <= 8)) {
+			while (int3 <= 8) {
 				oMp_crowd = GetObjectByTag("mp_crowd", int3);
 				SetLocalBoolean(oMp_crowd, 40, 0);
 				if (GetIsObjectValid(oMp_crowd)) {
@@ -90,7 +90,7 @@ void main() {
 		case 3:
 			SetLocalBoolean(GetObjectByTag("wp_ponlar", 0), 41, 1);
 			int3 = 0;
-			while ((int3 <= 8)) {
+			while (int3 <= 8) {
 				oMp_crowd = GetObjectByTag("mp_crowd_vaklu", int3);
 				SetLocalBoolean(oMp_crowd, 40, 0);
 				if (GetIsObjectValid(oMp_crowd)) {
@@ -99,7 +99,7 @@ void main() {
 				(int3++);
 			}
 			int3 = 0;
-			while ((int3 <= 8)) {
+			while (int3 <= 8) {
 				oMp_crowd = GetObjectByTag("mp_crowd", int3);
 				SetLocalBoolean(oMp_crowd, 40, 0);
 				if (GetIsObjectValid(oMp_crowd)) {
@@ -113,7 +113,7 @@ void main() {
 			break;
 		case 4:
 			int3 = 0;
-			while ((int3 <= 8)) {
+			while (int3 <= 8) {
 				oMp_crowd = GetObjectByTag("mp_crowd_vaklu", int3);
 				if (GetIsObjectValid(oMp_crowd)) {
 					SetLocalBoolean(oMp_crowd, 40, 0);
@@ -122,7 +122,7 @@ void main() {
 				(int3++);
 			}
 			int3 = 0;
-			while ((int3 <= 8)) {
+			while (int3 <= 8) {
 				oMp_crowd = GetObjectByTag("mp_crowd", int3);
 				if (GetIsObjectValid(oMp_crowd)) {
 					SetLocalBoolean(oMp_crowd, 40, 0);
@@ -137,7 +137,7 @@ void main() {
 				SetLocalBoolean(OBJECT_SELF, nParam2, 0);
 				object object17;
 				int3 = 0;
-				while ((int3 < 3)) {
+				while (int3 < 3) {
 				{
 					string string1;
 					oMp_crowd = GetObjectByTag("mp_crowd_vaklu", int3);
@@ -153,7 +153,7 @@ void main() {
 					(int3++);
 				}
 				int3 = 0;
-				while ((int3 < 4)) {
+				while (int3 < 4) {
 				{
 					string string4;
 					oMp_crowd = GetObjectByTag("mp_crowd", int3);

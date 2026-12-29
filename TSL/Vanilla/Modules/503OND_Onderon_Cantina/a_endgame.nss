@@ -2,7 +2,7 @@
 
 object sub1(string stringParam1, int intParam2) {
 	string string1;
-	if ((intParam2 == 0)) {
+	if (intParam2 == 0) {
 		string1 = ("sp_" + stringParam1);
 	}
 	else {
@@ -21,7 +21,7 @@ void main() {
 		case 0:
 			sub1("npc_col_tobin", 0);
 			int3 = 1;
-			while ((int3 <= 5)) {
+			while (int3 <= 5) {
 				sub1("vaklu_troop", int3);
 				(int3++);
 			}
@@ -43,7 +43,7 @@ void main() {
 		case 2:
 			oAreaObject = GetObjectByTag("vaklu_troop", 0);
 			int3 = 0;
-			while ((int3 <= 4)) {
+			while (int3 <= 4) {
 				object2 = GetObjectByTag("vaklu_troop", int3);
 				efStun = EffectStunned();
 				ApplyEffectToObject(0, efStun, object2, 3.0);
@@ -61,7 +61,7 @@ void main() {
 			break;
 		case 4:
 			int3 = 0;
-			while ((int3 <= 4)) {
+			while (int3 <= 4) {
 				object2 = GetObjectByTag("vaklu_troop", int3);
 				AssignCommand(object2, ClearAllEffects());
 				ChangeToStandardFaction(object2, 1);
@@ -80,7 +80,7 @@ void main() {
 		case 5:
 			oAreaObject = GetFirstObjectInArea(OBJECT_INVALID, 1);
 			while (GetIsObjectValid(oAreaObject)) {
-				if ((GetStandardFaction(oAreaObject) == 1)) {
+				if (GetStandardFaction(oAreaObject) == 1) {
 					ChangeToStandardFaction(oAreaObject, 5);
 				}
 				oAreaObject = GetNextObjectInArea(OBJECT_INVALID, 1);
@@ -89,7 +89,7 @@ void main() {
 		case 6:
 			oAreaObject = GetFirstObjectInArea(OBJECT_INVALID, 1);
 			while (GetIsObjectValid(oAreaObject)) {
-				if ((GetTag(oAreaObject) == "vaklu_troop")) {
+				if (GetTag(oAreaObject) == "vaklu_troop") {
 					ChangeToStandardFaction(oAreaObject, 1);
 				}
 				oAreaObject = GetNextObjectInArea(OBJECT_INVALID, 1);

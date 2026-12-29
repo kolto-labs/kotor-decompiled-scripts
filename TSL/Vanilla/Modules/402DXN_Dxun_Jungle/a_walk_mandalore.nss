@@ -5,7 +5,7 @@ void main() {
 	SetGlobalBoolean("402DXN_SentryPost", 1);
 	SetGlobalNumber("402DXN_Sentry_Bypass", 0);
 	int int1 = 2;
-	while ((int1 <= 6)) {
+	while (int1 <= 6) {
 		oMandalorian_fr = GetObjectByTag("mandalorian_fr", int1);
 		DestroyObject(oMandalorian_fr, 10.0, 0, 0.0, 0);
 		(int1++);

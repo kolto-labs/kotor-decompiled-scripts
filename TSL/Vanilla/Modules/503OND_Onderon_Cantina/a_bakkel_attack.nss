@@ -4,7 +4,7 @@ void main() {
 	object oBakkel;
 	object oNpc_bthug;
 	int int1 = 0;
-	while ((int1 <= 3)) {
+	while (int1 <= 3) {
 		oNpc_bthug = GetObjectByTag("npc_bthug", int1);
 		if (GetIsObjectValid(oNpc_bthug)) {
 			DelayCommand(0.2, ChangeToStandardFaction(oNpc_bthug, 1));

@@ -1,6 +1,6 @@
 void main() {
 	object oEntering = GetEnteringObject();
-	if ((!GetIsPartyLeader(oEntering))) {
+	if (!GetIsPartyLeader(oEntering)) {
 		return;
 	}
 	if (GetLocalBoolean(GetObjectByTag("tr_no_exit", 0), 30)) {
@@ -11,19 +11,19 @@ void main() {
 		object oNearestWp_no_exit_npc3 = GetNearestObjectByTag("wp_no_exit_npc3", OBJECT_SELF, 1);
 		object oNearestWp_drexl_boss = GetNearestObjectByTag("wp_drexl_boss", OBJECT_SELF, 1);
 		object oNPC = GetPartyMemberByIndex(0);
-		object object14 = GetPartyMemberByIndex(1);
-		object object16 = GetPartyMemberByIndex(2);
+		object oMember = GetPartyMemberByIndex(1);
+		object oMember2 = GetPartyMemberByIndex(2);
 		if (GetIsObjectValid(oNPC)) {
 			AssignCommand(oNPC, ClearAllActions());
 			AssignCommand(oNPC, ActionJumpToLocation(GetLocation(oNearestWp_no_exit_npc1)));
 		}
-		if (GetIsObjectValid(object14)) {
-			AssignCommand(object14, ClearAllActions());
-			AssignCommand(object14, ActionJumpToLocation(GetLocation(oNearestWp_no_exit_npc2)));
+		if (GetIsObjectValid(oMember)) {
+			AssignCommand(oMember, ClearAllActions());
+			AssignCommand(oMember, ActionJumpToLocation(GetLocation(oNearestWp_no_exit_npc2)));
 		}
-		if (GetIsObjectValid(object16)) {
-			AssignCommand(object16, ClearAllActions());
-			AssignCommand(object16, ActionJumpToLocation(GetLocation(oNearestWp_no_exit_npc3)));
+		if (GetIsObjectValid(oMember2)) {
+			AssignCommand(oMember2, ClearAllActions());
+			AssignCommand(oMember2, ActionJumpToLocation(GetLocation(oNearestWp_no_exit_npc3)));
 		}
 		object oDrexl_boss = GetObjectByTag("drexl_boss", 0);
 		if (GetIsObjectValid(oDrexl_boss)) {

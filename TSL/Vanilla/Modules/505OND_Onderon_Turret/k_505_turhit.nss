@@ -1,10 +1,10 @@
 void main() {
 	SWMG_PlayAnimation(SWMG_GetPlayer(), "hit", 0, 0, 0);
-	if ((GetGlobalBoolean("505OND_END_SYNC") == 0)) {
-		if ((SWMG_GetHitPoints(OBJECT_SELF) >= 2000)) {
+	if (GetGlobalBoolean("505OND_END_SYNC") == FALSE) {
+		if (SWMG_GetHitPoints(OBJECT_SELF) >= 2000) {
 			SWMG_OnDamage();
 			int int3 = ((((SWMG_GetHitPoints(OBJECT_SELF) - 2000) * 12) / 1000) + 1);
-			if ((int3 <= 9)) {
+			if (int3 <= 9) {
 				string string1 = ("Health0" + IntToString(int3));
 				SWMG_PlayAnimation(OBJECT_SELF, string1, 1, 0, 0);
 			}
@@ -12,7 +12,7 @@ void main() {
 				string string3 = ("Health" + IntToString(int3));
 				SWMG_PlayAnimation(OBJECT_SELF, string3, 1, 0, 0);
 			}
-			if ((int3 == 3)) {
+			if (int3 == 3) {
 				SoundObjectPlay(GetObjectByTag("Alarm01", 0));
 			}
 		}

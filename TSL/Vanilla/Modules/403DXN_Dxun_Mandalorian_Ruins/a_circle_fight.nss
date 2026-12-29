@@ -19,7 +19,7 @@ object sub2(int intParam1) {
 	switch (nGlobal) {
 		case 0:
 			oNpc_bralor = GetObjectByTag("npc_davrel", 0);
-			if ((intParam1 != 0)) {
+			if (intParam1 != 0) {
 				ApplyEffectToObject(1, EffectModifyAttacks(1), oNpc_bralor, 60.0);
 			}
 			break;
@@ -28,19 +28,19 @@ object sub2(int intParam1) {
 			break;
 		case 2:
 			oNpc_bralor = GetObjectByTag("npc_tagren", 0);
-			if ((intParam1 != 0)) {
+			if (intParam1 != 0) {
 				ApplyEffectToObject(1, EffectModifyAttacks(1), oNpc_bralor, 60.0);
 			}
 			break;
 		case 3:
 			oNpc_bralor = GetObjectByTag("npc_kelborn", 0);
-			if ((intParam1 != 0)) {
+			if (intParam1 != 0) {
 				ApplyEffectToObject(1, EffectModifyAttacks(1), oNpc_bralor, 60.0);
 			}
 			break;
 		case 4:
 			oNpc_bralor = GetObjectByTag("npc_bralor", 0);
-			if ((intParam1 != 0)) {
+			if (intParam1 != 0) {
 				ApplyEffectToObject(1, EffectModifyAttacks(2), oNpc_bralor, 60.0);
 			}
 			break;
@@ -81,10 +81,10 @@ void main() {
 			SetGlobalNumber("403DXN_Battle_CNPCs", GetPartyMemberCount());
 			int5 = 0;
 			{
-				object object6 = GetFirstPC();
-				while ((GetPartyMemberCount() > 1)) {
+				object oPC2 = GetFirstPC();
+				while (GetPartyMemberCount() > 1) {
 				int6 = 0;
-				while ((int6 <= 12)) {
+				while (int6 <= 12) {
 					if (IsNPCPartyMember(int6)) {
 						object4 = GetNextPC();
 						AurPostString(("NPC: " + GetTag(object4)), 5, (5 + int5), 5.0);
@@ -102,9 +102,9 @@ void main() {
 				}
 				SetLocalBoolean(OBJECT_SELF, 50, 1);
 				SetLocalBoolean(object3, 45, 0);
-				AssignCommand(object6, ActionJumpToObject(GetObjectByTag("wp_circle_pc", 0), 1));
+				AssignCommand(oPC2, ActionJumpToObject(GetObjectByTag("wp_circle_pc", 0), 1));
 				AssignCommand(object3, sub5(GetObjectByTag("wp_circle_enemy", 0), 0.0));
-				SetMinOneHP(object6, 1);
+				SetMinOneHP(oPC2, 1);
 				ApplyEffectToObject(0, EffectHeal((GetMaxHitPoints(GetFirstPC()) - GetCurrentHitPoints(GetFirstPC()))), GetFirstPC(), 0.0);
 				ApplyEffectToObject(0, EffectHeal((GetMaxHitPoints(object3) - GetCurrentHitPoints(object3))), object3, 0.0);
 			}

@@ -1,16 +1,4 @@
-// Prototypes
-object sub1(string stringParam1, int intParam2);
-
-object sub1(string stringParam1, int intParam2) {
-	string string1;
-	if ((intParam2 == 0)) {
-		string1 = ("sp_" + stringParam1);
-	}
-	else {
-		string1 = (("sp_" + stringParam1) + IntToString(intParam2));
-	}
-	return CreateObject(1, stringParam1, GetLocation(GetObjectByTag(string1, 0)), 0);
-}
+#include "k_inc_fab"
 
 void main() {
 	int nParam1 = GetScriptParameter(1);
@@ -21,7 +9,7 @@ void main() {
 		DestroyObject(oHolo_captain, 0.0, 0, 0.0, 0);
 	}
 	else {
-		oHolo_captain = sub1("holo_captain", 0);
+		oHolo_captain = FAB_Spawn("holo_captain", 0);
 	}
 	switch (nParam1) {
 		case 0:

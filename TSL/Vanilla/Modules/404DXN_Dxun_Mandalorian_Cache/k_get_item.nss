@@ -1,6 +1,6 @@
 void main() {
 	object oEntering = GetEnteringObject();
-	if ((oEntering == GetFirstPC())) {
+	if (oEntering == GetFirstPC()) {
 		if (GetLoadFromSaveGame()) {
 			return;
 		}
@@ -11,7 +11,7 @@ void main() {
 		object object4 = GetItemPossessedBy(GetFirstPC(), "dpad_fman");
 		if (GetIsObjectValid(object4)) {
 			int nLocalBool = GetLocalBoolean(object4, 94);
-			if ((!nLocalBool)) {
+			if (!nLocalBool) {
 				DelayCommand(0.5, DisplayDatapad(object4));
 			}
 		}

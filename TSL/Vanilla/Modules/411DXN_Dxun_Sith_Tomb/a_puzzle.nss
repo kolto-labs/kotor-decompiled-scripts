@@ -30,8 +30,8 @@ void main() {
 			float2 = 0.3;
 			AssignCommand(object2, ActionPlayAnimation(202, 1.0, 0.0));
 			DelayCommand(0.3, ApplyEffectAtLocation(0, efVisual, GetLocation(object2), 0.0));
-			while ((GetIsObjectValid(oAnc_box_se) && (GetDistanceBetween(oAnc_box_se, object2) <= float1))) {
-				if (((int7 == 1) || GetIsEnemy(oAnc_box_se, GetFirstPC()))) {
+			while (GetIsObjectValid(oAnc_box_se) && (GetDistanceBetween(oAnc_box_se, object2) <= float1)) {
+				if ((int7 == 1) || GetIsEnemy(oAnc_box_se, GetFirstPC())) {
 					efDamage = EffectDamage(int9, 128, 0);
 					DelayCommand(float2, ApplyEffectToObject(0, efDamage, oAnc_box_se, 0.0));
 					DelayCommand(float2, ApplyEffectToObject(1, efBeam, oAnc_box_se, 1.0));
