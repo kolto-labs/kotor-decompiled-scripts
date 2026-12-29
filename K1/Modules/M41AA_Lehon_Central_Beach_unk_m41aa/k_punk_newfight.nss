@@ -1,6 +1,5 @@
-// Byte code does not match
-
-#include "k_inc_unk"
+#include "k_inc_debug"
+#include "k_inc_utility"
 
  void main() {
 
@@ -19,7 +18,7 @@
 
  			SetGlobalBoolean("UNK_TEMP11", TRUE);
 
- 			SetPartyLeader(NPC_PLAYER);
+ 			SetPartyLeader(-1);
 
  			NoClicksFor(0.7);
 

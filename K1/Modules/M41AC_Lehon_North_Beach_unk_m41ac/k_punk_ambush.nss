@@ -1,5 +1,3 @@
-// Byte code does not match. Original appears to use an earlier version of ActionStartConversation with one less input variable.
-
 #include "k_inc_utility"
 
  void main() {
@@ -22,7 +20,7 @@
  									SetGlobalBoolean("UNK_TEMP6", TRUE);
  								}
 
- 							SetPartyLeader(NPC_PLAYER);
+ 							SetPartyLeader(-1);
 
  							DelayCommand(0.5, UT_TeleportWholeParty(GetObjectByTag("playerwp1", 0), GetObjectByTag("pm1wp1", 0), GetObjectByTag("pm2wp1", 0)));
 

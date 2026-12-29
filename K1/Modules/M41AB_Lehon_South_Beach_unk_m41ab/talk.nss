@@ -1,5 +1,3 @@
-// Byte code does not match
-
 #include "k_inc_utility"
 
  void main() {
@@ -14,7 +12,7 @@
  			DestroyObject(GetObjectByTag("blowtrig4", 0));
  			DestroyObject(GetObjectByTag("blowtrig5", 0));
 
- 			SetPartyLeader(NPC_PLAYER);
+ 			SetPartyLeader(-1);
 
  			DelayCommand(0.5, UT_TeleportWholeParty(GetObjectByTag("playerwp", 0), GetObjectByTag("pm1wp", 0), GetObjectByTag("pm2wp", 0)));
 
