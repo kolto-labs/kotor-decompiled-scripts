@@ -1,7 +1,5 @@
-// Byte code does not match
-
+#include "k_inc_generic"
 #include "k_inc_utility"
- #include "k_inc_generic"
 
  void main() {
 
@@ -17,7 +15,6 @@
 
              if (nGlobal == 1)
                  {
-                     NoClicksFor(1.2);
                      DelayCommand(1.0, ActionStartConversation(GetFirstPC(), "", FALSE, CONVERSATION_TYPE_CINEMATIC, TRUE));
                  }
          }
@@ -46,7 +43,6 @@
                      DelayCommand(0.5, CancelCombat(GetPartyMemberByIndex(1)));
                      DelayCommand(0.5, CancelCombat(GetPartyMemberByIndex(2)));
                      DelayCommand(0.5, CancelCombat(OBJECT_SELF));
-                     NoClicksFor(1.2);
                      DelayCommand(1.0, AssignCommand(GetObjectByTag("invis_xor_conv", 0), ActionStartConversation(OBJECT_SELF, "", FALSE, CONVERSATION_TYPE_CINEMATIC, FALSE)));
                      AdjustReputation(GetFirstPC(), OBJECT_SELF, 100);
                  }
