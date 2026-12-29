@@ -1,10 +1,10 @@
 void main() {
 	object oEntering = GetEnteringObject();
-	if ((!GetIsPartyLeader(oEntering))) {
+	if (!GetIsPartyLeader(oEntering)) {
 		return;
 	}
 	int nGlobal = GetGlobalNumber("403DXN_Sith_Attack");
-	if (((nGlobal == 0) || (nGlobal == 5))) {
+	if ((nGlobal == 0) || (nGlobal == 5)) {
 		return;
 	}
 	SetGlobalFadeOut(0.0, 1.0, 0.0, 0.0, 0.0);

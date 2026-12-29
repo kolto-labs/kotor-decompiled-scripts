@@ -1,6 +1,7 @@
+#include "k_inc_glob_party"
+
 // Prototypes
 void sub2();
-void sub1();
 
 void sub2() {
 	AurPostString("Spawning Dudes...", 5, 5, 5.0);
@@ -12,7 +13,7 @@ void sub2() {
 	else {
 		SpawnAvailableNPC(0, GetLocation(oWp_end_kelborn));
 	}
-	if ((GetNPCSelectability(7) == 1)) {
+	if (GetNPCSelectability(7) == 1) {
 		AurPostString("Mira is in party", 5, 5, 5.0);
 		oNpc_kelborn = GetObjectByTag("mira", 0);
 		oWp_end_kelborn = GetObjectByTag("wp_end_mira", 0);
@@ -23,7 +24,7 @@ void sub2() {
 			SpawnAvailableNPC(7, GetLocation(oWp_end_kelborn));
 		}
 	}
-	if ((GetNPCSelectability(4) == 1)) {
+	if (GetNPCSelectability(4) == 1) {
 		oNpc_kelborn = GetObjectByTag("handmaiden", 0);
 		oWp_end_kelborn = GetObjectByTag("wp_end_hand", 0);
 		if (GetIsObjectValid(oNpc_kelborn)) {
@@ -33,7 +34,7 @@ void sub2() {
 			SpawnAvailableNPC(4, GetLocation(oWp_end_kelborn));
 		}
 	}
-	if ((GetNPCSelectability(11) == 1)) {
+	if (GetNPCSelectability(11) == 1) {
 		oNpc_kelborn = GetObjectByTag("disciple", 0);
 		oWp_end_kelborn = GetObjectByTag("wp_end_hand", 0);
 		if (GetIsObjectValid(oNpc_kelborn)) {
@@ -43,7 +44,7 @@ void sub2() {
 			SpawnAvailableNPC(11, GetLocation(oWp_end_kelborn));
 		}
 	}
-	if ((GetNPCSelectability(9) == 1)) {
+	if (GetNPCSelectability(9) == 1) {
 		oNpc_kelborn = GetObjectByTag("VisasMarr", 0);
 		oWp_end_kelborn = GetObjectByTag("wp_end_visas", 0);
 		if (GetIsObjectValid(oNpc_kelborn)) {
@@ -84,22 +85,11 @@ void sub2() {
 	DelayCommand(1.3, AssignCommand(oNpc_kelborn, ActionStartConversation(GetFirstPC(), "", 0, 0, 0, "", "", "", "", "", "", 0, 0xFFFFFFFF, 0xFFFFFFFF, 0)));
 }
 
-void sub1() {
-	SetPartyLeader(0xFFFFFFFF);
-	int int2 = 0;
-	while ((int2 < 12)) {
-		if (IsNPCPartyMember(int2)) {
-			RemoveNPCFromPartyToBase(int2);
-		}
-		(int2++);
-	}
-}
-
 void main() {
 	SetLocalBoolean(GetObjectByTag("From_402DXN", 0), 54, 1);
 	SetGlobalNumber("403DXN_Second_Visit", 1);
 	SetGlobalFadeOut(0.0, 0.0, 0.0, 0.0, 0.0);
 	AssignCommand(GetFirstPC(), DelayCommand(1.3, SetGlobalFadeIn(0.2, 1.5, 0.0, 0.0, 0.0)));
-	DelayCommand(0.3, sub1());
+	DelayCommand(0.3, ClearPlayerParty());
 	AssignCommand(GetFirstPC(), DelayCommand(0.90000004, sub2()));
 }

@@ -10,8 +10,8 @@ void main() {
 	object oWp_tele_npc1_end = GetObjectByTag("wp_tele_npc1_end", 0);
 	object oWp_tele_npc2_end = GetObjectByTag("wp_tele_npc2_end", 0);
 	object oNPC = GetPartyMemberByIndex(0);
-	object object17 = GetPartyMemberByIndex(1);
-	object object19 = GetPartyMemberByIndex(2);
+	object oMember = GetPartyMemberByIndex(1);
+	object oMember2 = GetPartyMemberByIndex(2);
 	switch (nParam1) {
 		case 0:
 			object2 = GetObjectByTag("wp_tele_pc_end", 0);
@@ -25,13 +25,13 @@ void main() {
 				AssignCommand(oNPC, ClearAllActions());
 				AssignCommand(oNPC, ActionJumpToLocation(GetLocation(oWp_tele_pc_end)));
 			}
-			if (GetIsObjectValid(object17)) {
-				AssignCommand(object17, ClearAllActions());
-				AssignCommand(object17, ActionJumpToLocation(GetLocation(oWp_tele_npc1_end)));
+			if (GetIsObjectValid(oMember)) {
+				AssignCommand(oMember, ClearAllActions());
+				AssignCommand(oMember, ActionJumpToLocation(GetLocation(oWp_tele_npc1_end)));
 			}
-			if (GetIsObjectValid(object19)) {
-				AssignCommand(object19, ClearAllActions());
-				AssignCommand(object19, ActionJumpToLocation(GetLocation(oWp_tele_npc2_end)));
+			if (GetIsObjectValid(oMember2)) {
+				AssignCommand(oMember2, ClearAllActions());
+				AssignCommand(oMember2, ActionJumpToLocation(GetLocation(oWp_tele_npc2_end)));
 			}
 			string1 = (("wp_tele_" + GetTag(OBJECT_SELF)) + "_end");
 			object2 = GetObjectByTag(string1, 0);
@@ -50,13 +50,13 @@ void main() {
 				AssignCommand(oNPC, ClearAllActions());
 				AssignCommand(oNPC, ActionJumpToLocation(GetLocation(oWp_tele_pc_beg)));
 			}
-			if (GetIsObjectValid(object17)) {
-				AssignCommand(object17, ClearAllActions());
-				AssignCommand(object17, ActionJumpToLocation(GetLocation(oWp_tele_npc1_beg)));
+			if (GetIsObjectValid(oMember)) {
+				AssignCommand(oMember, ClearAllActions());
+				AssignCommand(oMember, ActionJumpToLocation(GetLocation(oWp_tele_npc1_beg)));
 			}
-			if (GetIsObjectValid(object19)) {
-				AssignCommand(object19, ClearAllActions());
-				AssignCommand(object19, ActionJumpToLocation(GetLocation(oWp_tele_npc2_beg)));
+			if (GetIsObjectValid(oMember2)) {
+				AssignCommand(oMember2, ClearAllActions());
+				AssignCommand(oMember2, ActionJumpToLocation(GetLocation(oWp_tele_npc2_beg)));
 			}
 			string1 = (("wp_tele_" + GetTag(OBJECT_SELF)) + "_beg");
 			object2 = GetObjectByTag(string1, 0);

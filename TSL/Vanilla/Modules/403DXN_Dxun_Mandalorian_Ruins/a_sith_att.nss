@@ -110,21 +110,21 @@ void main() {
 			break;
 		case 6:
 			{
-				object object33 = GetObjectByTag("npc_kelborn", 0);
+				object oTarget = GetObjectByTag("npc_kelborn", 0);
 				ActionPauseConversation();
 				object oSith_ass_404 = CreateObject(1, "sith_ass_404", GetLocation(GetObjectByTag("WP_SITHKEL_SPAWN1", 0)), 0);
 				object object38 = CreateObject(1, "sith_ass_404", GetLocation(GetObjectByTag("WP_SITHKEL_SPAWN2", 0)), 0);
 				DelayCommand(1.5, AssignCommand(oSith_ass_404, ActionPlayAnimation(30, 1.0, -1.0)));
 				DelayCommand(2.0, AssignCommand(object38, ActionPlayAnimation(30, 1.0, -1.0)));
-				DelayCommand(2.5, RemoveEffectByID(object33, 8000));
-				DelayCommand(2.5, ApplyEffectToObject(1, EffectVisualEffect(8001, 0), object33, 5.0));
-				DelayCommand(3.5, AssignCommand(object33, ClearAllEffects()));
-				DelayCommand(3.5, AssignCommand(object33, ActionPlayAnimation(108, 1.0, 1.0)));
+				DelayCommand(2.5, RemoveEffectByID(oTarget, 8000));
+				DelayCommand(2.5, ApplyEffectToObject(1, EffectVisualEffect(8001, 0), oTarget, 5.0));
+				DelayCommand(3.5, AssignCommand(oTarget, ClearAllEffects()));
+				DelayCommand(3.5, AssignCommand(oTarget, ActionPlayAnimation(108, 1.0, 1.0)));
 				DelayCommand(7.0, DestroyObject(oSith_ass_404, 0.0, 0, 0.0, 0));
 				DelayCommand(7.0, DestroyObject(object38, 0.0, 0, 0.0, 0));
-				DelayCommand(7.0, AssignCommand(object33, ActionDoCommand(ChangeToStandardFaction(object33, 2))));
+				DelayCommand(7.0, AssignCommand(oTarget, ActionDoCommand(ChangeToStandardFaction(oTarget, 2))));
 				DelayCommand(7.0, ActionResumeConversation());
-				DelayCommand(7.0, SetLocalBoolean(object33, SW_FLAG_AI_OFF, 0));
+				DelayCommand(7.0, SetLocalBoolean(oTarget, SW_FLAG_AI_OFF, 0));
 				SetGlobalNumber("403DXN_Sith_Attack", 2);
 			}
 			break;

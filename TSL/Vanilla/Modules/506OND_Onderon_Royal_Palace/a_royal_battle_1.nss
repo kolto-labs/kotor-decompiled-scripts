@@ -45,7 +45,7 @@ void main() {
 		case 4:
 			ActionPauseConversation();
 			int1 = 0;
-			while ((int1 <= 3)) {
+			while (int1 <= 3) {
 				oV_troop = GetObjectByTag("v_troop", int1);
 				ChangeToStandardFaction(oV_troop, 1);
 				AssignCommand(oV_troop, ActionAttack(oPC, 0));
@@ -64,7 +64,7 @@ void main() {
 			SetMinOneHP(oTalia, 0);
 			ChangeToStandardFaction(oTalia, 12);
 			int1 = 0;
-			while ((int1 <= 3)) {
+			while (int1 <= 3) {
 				oV_troop = GetObjectByTag("v_troop", int1);
 				ChangeToStandardFaction(oV_troop, 11);
 				AssignCommand(oV_troop, ActionAttack(oTalia, 0));

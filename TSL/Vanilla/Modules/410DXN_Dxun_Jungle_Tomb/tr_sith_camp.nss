@@ -1,6 +1,6 @@
 void main() {
 	object oEntering = GetEnteringObject();
-	if ((!GetIsPartyLeader(oEntering))) {
+	if (!GetIsPartyLeader(oEntering)) {
 		return;
 	}
 	if (IsStealthed(oEntering)) {
@@ -8,7 +8,7 @@ void main() {
 		object oSith_captain;
 		object object4;
 		int int3 = 0;
-		while ((int3 <= 5)) {
+		while (int3 <= 5) {
 			oSith_captain = GetObjectByTag("sgren_run", int3);
 			if (GetIsObjectValid(oSith_captain)) {
 				DelayCommand(0.2, ChangeToStandardFaction(oSith_captain, 1));
@@ -25,9 +25,9 @@ void main() {
 	}
 	object object9;
 	location location1 = GetLocation(GetFirstPC());
-	if ((!GetLocalBoolean(OBJECT_SELF, 40))) {
+	if (!GetLocalBoolean(OBJECT_SELF, 40)) {
 		int int6 = 0;
-		while ((int6 <= 5)) {
+		while (int6 <= 5) {
 			object9 = GetObjectByTag("sgren_run", int6);
 			if (GetIsObjectValid(object9)) {
 				DelayCommand(IntToFloat(int6), AssignCommand(object9, ActionMoveToLocation(location1, 1)));

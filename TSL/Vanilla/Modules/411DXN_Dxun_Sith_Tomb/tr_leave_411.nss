@@ -1,9 +1,9 @@
 void main() {
 	object oEntering = GetEnteringObject();
-	if ((!GetIsPartyLeader(oEntering))) {
+	if (!GetIsPartyLeader(oEntering)) {
 		return;
 	}
-	if ((!GetLocalBoolean(GetObjectByTag("exit_door", 0), 46))) {
+	if (!GetLocalBoolean(GetObjectByTag("exit_door", 0), 46)) {
 		if (GetLocalBoolean(GetObjectByTag("exit_door", 0), 45)) {
 			SetGlobalFadeOut(0.0, 1.0, 0.0, 0.0, 0.0);
 			SetFadeUntilScript();
@@ -11,19 +11,19 @@ void main() {
 			object oWp_no_exit_npc2 = GetObjectByTag("wp_no_exit_npc2", 0);
 			object oWp_no_exit_npc3 = GetObjectByTag("wp_no_exit_npc3", 0);
 			object oNPC = GetPartyMemberByIndex(0);
-			object object13 = GetPartyMemberByIndex(1);
-			object object15 = GetPartyMemberByIndex(2);
+			object oMember = GetPartyMemberByIndex(1);
+			object oMember2 = GetPartyMemberByIndex(2);
 			if (GetIsObjectValid(oNPC)) {
 				AssignCommand(oNPC, ClearAllActions());
 				AssignCommand(oNPC, ActionJumpToLocation(GetLocation(oWp_no_exit_npc1)));
 			}
-			if (GetIsObjectValid(object13)) {
-				AssignCommand(object13, ClearAllActions());
-				AssignCommand(object13, ActionJumpToLocation(GetLocation(oWp_no_exit_npc2)));
+			if (GetIsObjectValid(oMember)) {
+				AssignCommand(oMember, ClearAllActions());
+				AssignCommand(oMember, ActionJumpToLocation(GetLocation(oWp_no_exit_npc2)));
 			}
-			if (GetIsObjectValid(object15)) {
-				AssignCommand(object15, ClearAllActions());
-				AssignCommand(object15, ActionJumpToLocation(GetLocation(oWp_no_exit_npc3)));
+			if (GetIsObjectValid(oMember2)) {
+				AssignCommand(oMember2, ClearAllActions());
+				AssignCommand(oMember2, ActionJumpToLocation(GetLocation(oWp_no_exit_npc3)));
 			}
 			SetGlobalFadeIn(0.0, 1.0, 0.0, 0.0, 0.0);
 			DelayCommand(0.1, AssignCommand(GetFirstPC(), ClearAllActions()));

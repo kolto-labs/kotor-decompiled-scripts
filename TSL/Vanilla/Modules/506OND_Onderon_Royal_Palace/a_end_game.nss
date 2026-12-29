@@ -93,17 +93,17 @@ void main() {
 			break;
 		case 10:
 			{
-				object object45 = GetObjectByTag("kreia", 0);
-				AssignCommand(object45, ClearAllActions());
-				AssignCommand(object45, ActionJumpToObject(GetObjectByTag("sp_kreia_t", 0), 1));
-				DelayCommand(0.5, AssignCommand(object45, ActionMoveToObject(GetObjectByTag("wp_kreia_t", 0), 0, 1.0)));
-				SetLockOrientationInDialog(object45, 1);
+				object oTarget = GetObjectByTag("kreia", 0);
+				AssignCommand(oTarget, ClearAllActions());
+				AssignCommand(oTarget, ActionJumpToObject(GetObjectByTag("sp_kreia_t", 0), 1));
+				DelayCommand(0.5, AssignCommand(oTarget, ActionMoveToObject(GetObjectByTag("wp_kreia_t", 0), 0, 1.0)));
+				SetLockOrientationInDialog(oTarget, 1);
 			}
 			break;
 		case 11:
 			{
-				object object49 = GetObjectByTag("kreia", 0);
-				SetLockOrientationInDialog(object49, 1);
+				object oTarget2 = GetObjectByTag("kreia", 0);
+				SetLockOrientationInDialog(oTarget2, 1);
 			}
 			break;
 		case 12:
@@ -148,9 +148,9 @@ void main() {
 			break;
 		case 14:
 			{
-				object object64 = GetObjectByTag("tobin", 0);
-				AssignCommand(object64, ClearAllActions());
-				AssignCommand(object64, ActionPlayAnimation(19, 1.0, 1.0));
+				object oTarget3 = GetObjectByTag("tobin", 0);
+				AssignCommand(oTarget3, ClearAllActions());
+				AssignCommand(oTarget3, ActionPlayAnimation(19, 1.0, 1.0));
 			}
 			break;
 	}

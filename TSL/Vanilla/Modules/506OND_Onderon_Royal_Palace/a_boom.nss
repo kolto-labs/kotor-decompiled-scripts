@@ -16,8 +16,8 @@ void sub1(object objectParam1) {
 		float float2 = 0.3;
 		AssignCommand(objectParam1, ActionPlayAnimation(201, 1.0, 0.0));
 		DelayCommand(0.3, ApplyEffectAtLocation(0, efVisual, GetLocation(objectParam1), 0.0));
-		while ((GetIsObjectValid(oNearest) && (GetDistanceBetween(oNearest, objectParam1) <= float1))) {
-			if (((int1 == 1) || GetIsEnemy(oNearest, GetFirstPC()))) {
+		while (GetIsObjectValid(oNearest) && (GetDistanceBetween(oNearest, objectParam1) <= float1)) {
+			if ((int1 == 1) || GetIsEnemy(oNearest, GetFirstPC())) {
 				efDamage = EffectDamage(int4, 128, 0);
 				DelayCommand(float2, ApplyEffectToObject(0, efDamage, oNearest, 0.0));
 				DelayCommand(float2, ApplyEffectToObject(1, efBeam, oNearest, 1.0));

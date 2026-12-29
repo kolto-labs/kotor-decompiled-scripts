@@ -12,7 +12,7 @@ void main() {
 			location1 = GetLocation(GetObjectByTag("wp_train_move", 0));
 			oShapeObject = GetFirstObjectInShape(4, 15.0, location1, 0, 1, [0.0,0.0,0.0]);
 			while (GetIsObjectValid(oShapeObject)) {
-				if ((!GetIsPC(oShapeObject))) {
+				if (!GetIsPC(oShapeObject)) {
 					SetLocalBoolean(oShapeObject, 45, 1);
 					ChangeToStandardFaction(oShapeObject, 5);
 				}
@@ -23,8 +23,8 @@ void main() {
 			location1 = GetLocation(GetObjectByTag("wp_train_move", 0));
 			oShapeObject = GetFirstObjectInShape(4, 15.0, location1, 0, 1, [0.0,0.0,0.0]);
 			while (GetIsObjectValid(oShapeObject)) {
-				if ((!GetIsPC(oShapeObject))) {
-					if (((GetTag(oShapeObject) != "troop_beast_1") && (GetTag(oShapeObject) != "troop_beast_2"))) {
+				if (!GetIsPC(oShapeObject)) {
+					if ((GetTag(oShapeObject) != "troop_beast_1") && (GetTag(oShapeObject) != "troop_beast_2")) {
 						AssignCommand(oShapeObject, ClearAllActions());
 						DelayCommand(0.1, AssignCommand(oShapeObject, ActionMoveToObject(GetObjectByTag("wp_train_move2", 0), 1, 1.0)));
 					}
@@ -37,7 +37,7 @@ void main() {
 			oSp_c_boma22 = GetObjectByTag("sp_c_boma22", 0);
 			oShapeObject = GetFirstObjectInShape(4, 15.0, location1, 0, 1, [0.0,0.0,0.0]);
 			while (GetIsObjectValid(oShapeObject)) {
-				if ((!GetIsPC(oShapeObject))) {
+				if (!GetIsPC(oShapeObject)) {
 					if (GetLocalBoolean(oShapeObject, 45)) {
 						AssignCommand(oShapeObject, ClearAllActions());
 						ChangeToStandardFaction(oShapeObject, 1);
@@ -51,7 +51,7 @@ void main() {
 		case 5:
 			{
 				int int11 = 0;
-				while ((int11 < 3)) {
+				while (int11 < 3) {
 				{
 					object oBoma_train = GetObjectByTag("boma_train", int11);
 					AssignCommand(oBoma_train, ActionPlayAnimation(107, 1.0, 1.0));

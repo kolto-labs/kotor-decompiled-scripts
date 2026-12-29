@@ -1,5 +1,5 @@
 void main() {
-	if ((!GetIsPartyLeader(GetEnteringObject()))) {
+	if (!GetIsPartyLeader(GetEnteringObject())) {
 		return;
 	}
 	if (GetLocalBoolean(OBJECT_SELF, 45)) {
@@ -13,7 +13,7 @@ void main() {
 	effect efDeath = EffectDeath(0, 1, 0);
 	if (GetGlobalNumber("500OND_DarkSide_Iziz")) {
 		int3 = 0;
-		while ((int3 < 4)) {
+		while (int3 < 4) {
 			oVa_sold_hvyThrone = GetObjectByTag("va_sold_hvyThrone", int3);
 			ChangeToStandardFaction(oVa_sold_hvyThrone, 5);
 			oVa_sold_gunThrone = GetObjectByTag("va_sold_gunThrone", int3);
@@ -25,7 +25,7 @@ void main() {
 			(int3++);
 		}
 		object oKavar = GetObjectByTag("Kavar", 0);
-		if ((!GetIsObjectValid(oKavar))) {
+		if (!GetIsObjectValid(oKavar)) {
 			AurPostString("Unable to find Kavar for Jedi Master Form attainment battle.", 10, 10, 3.0);
 		}
 		else {
@@ -36,7 +36,7 @@ void main() {
 		return;
 	}
 	int3 = 0;
-	while ((int3 < 4)) {
+	while (int3 < 4) {
 		oVa_sold_hvyThrone = GetObjectByTag("va_sold_hvyThrone", int3);
 		ApplyEffectToObject(0, efDeath, oVa_sold_hvyThrone, 0.0);
 		oVa_sold_gunThrone = GetObjectByTag("va_sold_gunThrone", int3);

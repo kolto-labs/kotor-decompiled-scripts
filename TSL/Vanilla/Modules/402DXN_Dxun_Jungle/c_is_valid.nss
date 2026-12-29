@@ -1,7 +1,7 @@
 int StartingConditional() {
 	string sParam = GetScriptStringParameter();
-	object object1 = GetObjectByTag(sParam, 0);
-	if (GetIsObjectValid(object1)) {
+	object oTarget = GetObjectByTag(sParam, 0);
+	if (GetIsObjectValid(oTarget)) {
 		return 1;
 	}
 	return 0;

@@ -3,7 +3,7 @@ void main() {
 	int nParam1 = GetScriptParameter(1);
 	int nParam2 = GetScriptParameter(2);
 	object object1;
-	if ((sParam == "")) {
+	if (sParam == "") {
 		object1 = OBJECT_SELF;
 	}
 	else {

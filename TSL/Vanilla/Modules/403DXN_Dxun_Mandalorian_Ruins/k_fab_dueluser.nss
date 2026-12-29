@@ -1,180 +1,12 @@
-// Globals
-	int intGLOB_1 = 0;
-	int intGLOB_2 = 1;
-	int intGLOB_3 = 2;
-	int intGLOB_4 = 3;
-	int intGLOB_5 = 4;
-	int intGLOB_6 = 5;
-	int intGLOB_7 = 6;
-	int intGLOB_8 = 7;
-	int intGLOB_9 = 8;
-	int intGLOB_10 = 9;
-	int intGLOB_11 = 10;
-	int intGLOB_12 = 11;
-	int intGLOB_13 = 12;
-	int intGLOB_14 = 13;
-	int intGLOB_15 = 14;
-	int intGLOB_16 = 15;
-	int intGLOB_17 = 16;
-	int intGLOB_18 = 17;
-	int intGLOB_19 = 18;
-	int intGLOB_20 = 19;
-	int intGLOB_21 = 1100;
-	int intGLOB_22 = (-6);
-	int intGLOB_23 = (-5);
-	int intGLOB_24 = (-4);
-	int intGLOB_25 = (-2);
-	int intGLOB_26 = (-1);
-	int intGLOB_27 = 0;
-	int intGLOB_28 = 1;
-	int intGLOB_29 = 2;
-	int intGLOB_30 = 3;
-	int intGLOB_31 = 4;
-	int intGLOB_32 = 5;
-	int intGLOB_33 = 6;
-	int intGLOB_34 = 3;
-	int intGLOB_35 = 4;
-	int intGLOB_36 = 5;
-	int intGLOB_37 = 6;
-	int intGLOB_38 = 7;
-	int intGLOB_39 = 8;
-	int intGLOB_40 = 9;
-	int intGLOB_41 = 10;
-	int intGLOB_42 = 11;
-	int intGLOB_43 = 1;
-	int intGLOB_44 = 2;
-	int intGLOB_45 = 3;
-	int intGLOB_46 = 4;
-	int intGLOB_47 = 5;
-	int intGLOB_48 = 6;
-	int intGLOB_49 = 7;
-	int intGLOB_50 = 8;
-	int intGLOB_51 = 9;
-	int intGLOB_52 = 10;
-	int intGLOB_53 = 11;
-	int intGLOB_54 = 12;
-	int intGLOB_55 = 13;
-	int intGLOB_56 = 14;
-	int intGLOB_57 = 15;
-	int intGLOB_58 = 16;
-	int intGLOB_59 = 17;
-	int intGLOB_60 = 18;
-	int intGLOB_61 = 19;
-	int intGLOB_62 = 20;
-	int intGLOB_63 = 21;
-	int intGLOB_64 = 22;
-	int intGLOB_65 = 23;
-	int intGLOB_66 = 24;
-	int intGLOB_67 = 25;
-	int intGLOB_68 = 26;
-	int intGLOB_69 = 27;
-	int intGLOB_70 = 28;
-	int intGLOB_71 = 29;
-	int intGLOB_72 = 30;
-	int intGLOB_73 = 31;
-	int intGLOB_74 = 32;
-	int intGLOB_75 = 84;
-	int intGLOB_76 = 0;
-	int intGLOB_77 = 1;
-	int intGLOB_78 = 2;
-	int intGLOB_79 = 29;
-	int intGLOB_80 = 65;
-	int intGLOB_81 = 98;
-	int intGLOB_82 = 99;
-	int intGLOB_83 = 100;
-	int intGLOB_84 = 101;
-	int intGLOB_85 = 103;
-	int intGLOB_86 = 104;
-	int intGLOB_87 = 105;
-	int intGLOB_88 = 106;
-	int intGLOB_89 = 102;
-	int intGLOB_90 = 107;
-	int intGLOB_91 = 108;
-	int intGLOB_92 = 102;
-	int intGLOB_93 = 107;
-	int intGLOB_94 = 108;
-	int intGLOB_95 = 109;
-	int intGLOB_96 = 15;
-	int intGLOB_97 = 10;
-	int intGLOB_98 = 5;
-	int intGLOB_99 = 2;
-	int intGLOB_100;
-	int intGLOB_101;
-	int intGLOB_102;
-	object objectGLOB_1;
-	int intGLOB_103;
-	int intGLOB_104;
-	int intGLOB_105;
-	int intGLOB_106;
-	int intGLOB_107;
-	int intGLOB_108;
-	int intGLOB_109 = 1;
-	int intGLOB_110 = 2;
-	int intGLOB_111 = 3;
-	int intGLOB_112 = 20;
-	int intGLOB_113 = 21;
-	int intGLOB_114 = 22;
-	int intGLOB_115 = 23;
-	int intGLOB_116 = 24;
-	int intGLOB_117 = 25;
-	int intGLOB_118 = 26;
-	int intGLOB_119 = 27;
-	int intGLOB_120 = 28;
-	int intGLOB_121 = 66;
-	int intGLOB_122 = 67;
-	int intGLOB_123 = 68;
-	int intGLOB_124 = 69;
-	int intGLOB_125 = 70;
-	int intGLOB_126 = 71;
-	int intGLOB_127 = 72;
-	int intGLOB_128 = 73;
-	int intGLOB_129 = 74;
-	int intGLOB_130 = 75;
-	int intGLOB_131 = 76;
-	int intGLOB_132 = 77;
-	int intGLOB_133 = 78;
-	int intGLOB_134 = 79;
-	int intGLOB_135 = 80;
-	int intGLOB_136 = 81;
-	int intGLOB_137 = 82;
-	int intGLOB_138 = 83;
-	int intGLOB_139 = 85;
-	int intGLOB_140 = 86;
-	int intGLOB_141 = 87;
-	int intGLOB_142 = 88;
-	int intGLOB_143 = 89;
-	int intGLOB_144 = 90;
-	int intGLOB_145 = 91;
-	int intGLOB_146 = 92;
-	int intGLOB_147 = 94;
-	int intGLOB_148 = 95;
-	int intGLOB_149 = 96;
-	int intGLOB_150 = 97;
-	int intGLOB_151 = 1;
-	int intGLOB_152 = 2;
-	int intGLOB_153 = 3;
-	int intGLOB_154 = 4;
-	int intGLOB_155 = 5;
+#include "k_inc_utility"
+#include "k_inc_generic"
 
 // Prototypes
-void sub7(string stringParam1);
 void sub6();
 void sub5();
-void sub4(int intParam1, int intParam2);
 void sub3();
 object sub2(int intParam1);
 void sub1();
-
-void sub7(string stringParam1) {
-	object object1 = OBJECT_SELF;
-	if (GetCommandable(object1)) {
-		ClearAllActions();
-		CancelCombat(object1);
-		ActionMoveToObject(GetNearestObjectByTag("wp_homebase", OBJECT_SELF, 1), 1, 3.0);
-		ActionDoCommand(SetCommandable(1, object1));
-		SetCommandable(0, OBJECT_SELF);
-	}
-}
 
 void sub6() {
 	object oNpc_mandy_sarge = sub2(1);
@@ -212,17 +44,13 @@ void sub5() {
 	}
 }
 
-void sub4(int intParam1, int intParam2) {
-	SetLocalBoolean(OBJECT_SELF, intParam1, intParam2);
-}
-
 void sub3() {
 	int int1;
 	string string1;
 	int nGlobal;
 	object object1;
 	int1 = 0;
-	while ((int1 < GetGlobalNumber("403DXN_Battle_CNPCs"))) {
+	while (int1 < GetGlobalNumber("403DXN_Battle_CNPCs")) {
 		nGlobal = GetGlobalNumber(("403DXN_Battle_CNPC" + IntToString(int1)));
 		switch (nGlobal) {
 			case 4:
@@ -267,7 +95,7 @@ void sub3() {
 		SetCommandable(1, object1);
 		ChangeToStandardFaction(object1, 2);
 		AssignCommand(object1, ClearAllActions());
-		AssignCommand(object1, sub4(intGLOB_141, 0));
+		AssignCommand(object1, GN_SetSpawnInCondition(SW_FLAG_AI_OFF, 0));
 		(int1++);
 	}
 }
@@ -283,7 +111,7 @@ object sub2(int intParam1) {
 	switch (nGlobal) {
 		case 0:
 			oNpc_bralor = GetObjectByTag("npc_davrel", 0);
-			if ((intParam1 == 0)) {
+			if (intParam1 == 0) {
 				int1 = 20;
 			}
 			else {
@@ -295,10 +123,10 @@ object sub2(int intParam1) {
 			oNpc_bralor = GetObjectByTag("npc_kex", 0);
 			DestroyObject(GetItemInSlot(4, oNpc_bralor), 0.0, 0, 0.0, 0);
 			oRWeapItem = GetItemInSlot(4, oPC);
-			if ((GetTag(oRWeapItem) == "pl_sword")) {
+			if (GetTag(oRWeapItem) == "pl_sword") {
 				DestroyObject(oRWeapItem, 0.0, 0, 0.0, 0);
 			}
-			if ((intParam1 == 0)) {
+			if (intParam1 == 0) {
 				int1 = 30;
 			}
 			else {
@@ -307,7 +135,7 @@ object sub2(int intParam1) {
 			break;
 		case 2:
 			oNpc_bralor = GetObjectByTag("npc_tagren", 0);
-			if ((intParam1 == 0)) {
+			if (intParam1 == 0) {
 				int1 = 40;
 			}
 			else {
@@ -319,10 +147,10 @@ object sub2(int intParam1) {
 			oNpc_bralor = GetObjectByTag("npc_kelborn", 0);
 			DestroyObject(GetItemInSlot(4, oNpc_bralor), 0.0, 0, 0.0, 0);
 			oRWeapItem = GetItemInSlot(4, oPC);
-			if ((GetTag(oRWeapItem) == "pl_sword")) {
+			if (GetTag(oRWeapItem) == "pl_sword") {
 				DestroyObject(oRWeapItem, 0.0, 0, 0.0, 0);
 			}
-			if ((intParam1 == 0)) {
+			if (intParam1 == 0) {
 				int1 = 50;
 			}
 			else {
@@ -332,7 +160,7 @@ object sub2(int intParam1) {
 			break;
 		case 4:
 			oNpc_bralor = GetObjectByTag("npc_bralor", 0);
-			if ((intParam1 == 0)) {
+			if (intParam1 == 0) {
 				int1 = 60;
 			}
 			else {
@@ -373,18 +201,18 @@ void sub1() {
 
 void main() {
 	int int1 = GetUserDefinedEventNumber();
-	if ((int1 == 1001)) {
+	if (int1 == 1001) {
 	}
 	else {
-		if ((int1 == 1002)) {
+		if (int1 == 1002) {
 		}
 		else {
-			if ((int1 == 1003)) {
-				if (((GetGlobalNumber("403DXN_Sith_Attack") > 0) && (GetGlobalNumber("501OND_Iziz_Visited") == 0))) {
+			if (int1 == 1003) {
+				if ((GetGlobalNumber("403DXN_Sith_Attack") > 0) && (GetGlobalNumber("501OND_Iziz_Visited") == 0)) {
 					return;
 				}
 				int nCurHP = GetCurrentHitPoints(GetFirstPC());
-				if (((GetCurrentHitPoints(GetFirstPC()) == 1) && (!GetLocalBoolean(OBJECT_SELF, 45)))) {
+				if ((GetCurrentHitPoints(GetFirstPC()) == 1) && (!GetLocalBoolean(OBJECT_SELF, 45))) {
 					SetLocalBoolean(OBJECT_SELF, 45, 1);
 					SurrenderToEnemies();
 					CancelCombat(GetFirstPC());
@@ -396,24 +224,24 @@ void main() {
 				}
 			}
 			else {
-				if ((int1 == 1004)) {
+				if (int1 == 1004) {
 				}
 				else {
-					if ((int1 == 1005)) {
+					if (int1 == 1005) {
 					}
 					else {
-						if ((int1 == 1006)) {
-							if (((GetGlobalNumber("403DXN_Sith_Attack") > 0) && (GetGlobalNumber("501OND_Iziz_Visited") == 0))) {
+						if (int1 == 1006) {
+							if ((GetGlobalNumber("403DXN_Sith_Attack") > 0) && (GetGlobalNumber("501OND_Iziz_Visited") == 0)) {
 								return;
 							}
-							if (((GetCurrentHitPoints(OBJECT_SELF) == 1) && (!GetLocalBoolean(OBJECT_SELF, 46)))) {
+							if ((GetCurrentHitPoints(OBJECT_SELF) == 1) && (!GetLocalBoolean(OBJECT_SELF, 46))) {
 								SetLocalBoolean(OBJECT_SELF, 46, 1);
 								GiveXPToCreature(GetFirstPC(), ((GetLevelByPosition(1, OBJECT_SELF) - 1) * 50));
 								SurrenderToEnemies();
 								CancelCombat(GetFirstPC());
 								NoClicksFor(1.2);
 								ChangeToStandardFaction(OBJECT_SELF, 5);
-								if ((GetTag(OBJECT_SELF) == "npc_davrel")) {
+								if (GetTag(OBJECT_SELF) == "npc_davrel") {
 									SetGlobalNumber("402DXN_Davrel_Fate", 1);
 								}
 								sub6();
@@ -421,46 +249,46 @@ void main() {
 							}
 						}
 						else {
-							if ((int1 == 1007)) {
+							if (int1 == 1007) {
 							}
 							else {
-								if ((int1 == 1008)) {
+								if (int1 == 1008) {
 								}
 								else {
-									if ((int1 == 1009)) {
+									if (int1 == 1009) {
 									}
 									else {
-										if ((int1 == 1010)) {
+										if (int1 == 1010) {
 										}
 										else {
-											if ((int1 == 1011)) {
-												if ((GetGlobalNumber("403DXN_Sith_Attack") != 0)) {
+											if (int1 == 1011) {
+												if (GetGlobalNumber("403DXN_Sith_Attack") != 0) {
 													return;
 												}
 												string string2 = GetTag(OBJECT_SELF);
 												object oSp_npc_tagren;
-												if ((string2 == "npc_davrel")) {
+												if (string2 == "npc_davrel") {
 													oSp_npc_tagren = GetWaypointByTag("sp_npc_davrel");
 												}
 												else {
-													if ((string2 == "npc_kex")) {
+													if (string2 == "npc_kex") {
 														oSp_npc_tagren = GetWaypointByTag("wp_kex");
-														if ((GetDistanceToObject(oSp_npc_tagren) > 15.0)) {
+														if (GetDistanceToObject(oSp_npc_tagren) > 15.0) {
 															DelayCommand(2.1, AssignCommand(OBJECT_SELF, ActionJumpToLocation(GetLocation(oSp_npc_tagren))));
 															DelayCommand(2.1, AssignCommand(OBJECT_SELF, ActionDoCommand(SetFacing(GetFacing(oSp_npc_tagren)))));
 														}
 														return;
 													}
 													else {
-														if ((string2 == "npc_bralor")) {
+														if (string2 == "npc_bralor") {
 															oSp_npc_tagren = GetWaypointByTag("sp_npc_bralor");
 														}
 														else {
-															if ((string2 == "npc_kelborn")) {
+															if (string2 == "npc_kelborn") {
 																oSp_npc_tagren = GetWaypointByTag("sp_npc_kelborn");
 															}
 															else {
-																if ((string2 == "npc_tagren")) {
+																if (string2 == "npc_tagren") {
 																	oSp_npc_tagren = GetWaypointByTag("sp_npc_tagren");
 																}
 															}
@@ -471,8 +299,8 @@ void main() {
 												DelayCommand(2.1, AssignCommand(OBJECT_SELF, ActionDoCommand(SetFacing(GetFacing(oSp_npc_tagren)))));
 											}
 											else {
-												if ((int1 == intGLOB_21)) {
-													sub7("wp_homebase");
+												if (int1 == HOSTILE_RETREAT) {
+													UT_ReturnToBase("wp_homebase");
 												}
 											}
 										}

@@ -25,18 +25,18 @@ void main() {
 			break;
 		case 2:
 			{
-				object object8 = GetObjectByTag("npc_panar", 0);
+				object oTarget = GetObjectByTag("npc_panar", 0);
 				object oThugcs = GetObjectByTag("thugcs", 0);
 				object oGelesi = GetObjectByTag("gelesi", 0);
-				DelayCommand(3.5, AssignCommand(object8, ActionMoveToObject(GetObjectByTag("sw_exit", 0), 0, 1.0)));
+				DelayCommand(3.5, AssignCommand(oTarget, ActionMoveToObject(GetObjectByTag("sw_exit", 0), 0, 1.0)));
 				DelayCommand(0.5, AssignCommand(oThugcs, ActionMoveToObject(GetObjectByTag("sw_exit", 0), 0, 1.0)));
 				DelayCommand(2.0, AssignCommand(oGelesi, ActionMoveToObject(GetObjectByTag("sw_exit", 0), 0, 1.0)));
 			}
 			break;
 		case 3:
 			{
-				object object17 = GetObjectByTag("npc_panar", 0);
-				AssignCommand(object17, ActionJumpToObject(GetObjectByTag("wp_panar_escort", 0), 1));
+				object oTarget2 = GetObjectByTag("npc_panar", 0);
+				AssignCommand(oTarget2, ActionJumpToObject(GetObjectByTag("wp_panar_escort", 0), 1));
 				CreateObject(1, "npc_bthug002", GetLocation(GetObjectByTag("wp_thug_escort", 0)), 0);
 			}
 			break;

@@ -18,9 +18,9 @@ void main() {
 			break;
 		case 2:
 			int3 = 0;
-			while ((int3 <= 3)) {
+			while (int3 <= 3) {
 				oTurret_iziz = GetObjectByTag("vaklu_common", int3);
-				if ((int3 < 2)) {
+				if (int3 < 2) {
 					AssignCommand(oTurret_iziz, ActionEquipMostDamagingRanged(OBJECT_INVALID));
 				}
 				else {
@@ -34,7 +34,7 @@ void main() {
 			break;
 		case 3:
 			int3 = 0;
-			while ((int3 <= 8)) {
+			while (int3 <= 8) {
 				oTurret_iziz = GetObjectByTag("turret_iziz", int3);
 				ChangeToStandardFaction(oTurret_iziz, 1);
 				AssignCommand(oTurret_iziz, GN_OldDetermineCombatRound(OBJECT_INVALID));

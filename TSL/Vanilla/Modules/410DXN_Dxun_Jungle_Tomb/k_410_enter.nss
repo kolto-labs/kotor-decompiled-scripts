@@ -6,8 +6,8 @@ void sub1();
 
 void sub4() {
 	object oTo_403 = GetObjectByTag("To_403", 0);
-	if ((!GetLocalBoolean(oTo_403, 50))) {
-		if ((GetIsObjectValid(GetObjectByTag("xarga", 0)) && GetIsObjectValid(GetFirstPC()))) {
+	if (!GetLocalBoolean(oTo_403, 50)) {
+		if (GetIsObjectValid(GetObjectByTag("xarga", 0)) && GetIsObjectValid(GetFirstPC())) {
 			AssignCommand(GetObjectByTag("xarga", 0), ClearAllActions());
 			DelayCommand(0.1, AssignCommand(GetObjectByTag("xarga", 0), ActionStartConversation(GetFirstPC(), "xarga", 0, 0, 0, "", "", "", "", "", "", 0, 0xFFFFFFFF, 0xFFFFFFFF, 0)));
 			SetLocalBoolean(oTo_403, 50, 1);
@@ -28,10 +28,10 @@ void sub2() {
 }
 
 void sub1() {
-	while ((GetPartyMemberCount() > 1)) {
+	while (GetPartyMemberCount() > 1) {
 		{
 			int int2 = 0;
-			while ((int2 <= 12)) {
+			while (int2 <= 12) {
 			if (IsNPCPartyMember(int2)) {
 				RemovePartyMember(int2);
 			}
@@ -44,7 +44,7 @@ void sub1() {
 void main() {
 	object oTo_403 = GetObjectByTag("To_403", 0);
 	object oEntering = GetEnteringObject();
-	if ((GetIsPC(oEntering) && (!GetLocalBoolean(oTo_403, 55)))) {
+	if (GetIsPC(oEntering) && (!GetLocalBoolean(oTo_403, 55))) {
 		SetGlobalNumber("410DXN_Begin", 1);
 		SetLocalBoolean(oTo_403, 55, 1);
 		sub1();

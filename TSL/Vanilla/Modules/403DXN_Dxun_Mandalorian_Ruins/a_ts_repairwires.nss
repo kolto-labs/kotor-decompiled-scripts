@@ -9,7 +9,7 @@ void main() {
 	string string1 = "403DXN_TechSupport";
 	SetGlobalNumber(string1, (GetGlobalNumber(string1) + 1));
 	SetGlobalNumber("403DXN_TS_Wires", 1);
-	if ((GetJournalEntry("tsupport") == 30)) {
+	if (GetJournalEntry("tsupport") == 30) {
 		AddJournalQuestEntry("tsupport", 40, 0);
 	}
 	else {

@@ -4,15 +4,15 @@ void main() {
 	object oTdroid3;
 	string string1;
 	int nParam1 = GetScriptParameter(1);
-	if ((nParam1 == 0)) {
+	if (nParam1 == 0) {
 		oTdroid3 = GetObjectByTag("tdroid", 0);
 		string1 = "tdroid";
 	}
-	if ((nParam1 == 1)) {
+	if (nParam1 == 1) {
 		oTdroid3 = GetObjectByTag("tdroid2", 0);
 		string1 = "tdroid2";
 	}
-	if ((nParam1 == 2)) {
+	if (nParam1 == 2) {
 		oTdroid3 = GetObjectByTag("tdroid3", 0);
 		string1 = "tdroid3";
 	}

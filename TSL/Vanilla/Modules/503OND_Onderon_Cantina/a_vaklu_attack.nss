@@ -4,7 +4,7 @@ void main() {
 	int int1;
 	object oVaklu_troop;
 	int1 = 0;
-	while ((int1 <= 4)) {
+	while (int1 <= 4) {
 		oVaklu_troop = GetObjectByTag("vaklu_troop", int1);
 		AssignCommand(oVaklu_troop, ClearAllEffects());
 		ChangeToStandardFaction(oVaklu_troop, 1);

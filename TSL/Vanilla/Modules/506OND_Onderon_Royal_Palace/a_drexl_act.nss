@@ -37,7 +37,7 @@ void main() {
 				AssignCommand(oDrexl_boss, DelayCommand(1.6, PlayAnimation(10268, 1.0, 2.0)));
 				DelayCommand(2.1, SoundObjectPlay(oDrexlHurt));
 				DelayCommand(5.0, AssignCommand(oDrexl_boss, PlayAnimation(10283, 1.0, 0.0)));
-				if ((!nParam2)) {
+				if (!nParam2) {
 					DelayCommand(5.0, SetLocalBoolean(oDrexl_boss, 60, 0));
 				}
 			}
@@ -70,9 +70,9 @@ void main() {
 			}
 			break;
 		case 3:
-			if ((GetGlobalNumber("500OND_DarkSide_Iziz") == 0)) {
+			if (GetGlobalNumber("500OND_DarkSide_Iziz") == 0) {
 				int5 = 0;
-				while ((int5 < 4)) {
+				while (int5 < 4) {
 					oDs_v_troop_tob = GetObjectByTag("v_troop", int5);
 					DelayCommand(IntToFloat(int5), AssignCommand(oDs_v_troop_tob, ActionForceMoveToObject(GetObjectByTag(("wp_thronestorm" + IntToString((int5 + 1))), 0), 1, 1.0, 30.0)));
 					SetCommandable(1, oDs_v_troop_tob);
@@ -90,7 +90,7 @@ void main() {
 			}
 			else {
 				int5 = 0;
-				while ((int5 < 4)) {
+				while (int5 < 4) {
 					oDs_v_troop_tob = GetObjectByTag("ds_v_troop_tob", int5);
 					DelayCommand(IntToFloat(int5), AssignCommand(oDs_v_troop_tob, ActionForceMoveToObject(GetObjectByTag(("wp_thronestorm" + IntToString((int5 + 1))), 0), 1, 1.0, 30.0)));
 					SetCommandable(1, oDs_v_troop_tob);
@@ -132,7 +132,7 @@ void main() {
 			break;
 		case 6:
 			int5 = 0;
-			while ((int5 < 4)) {
+			while (int5 < 4) {
 				oDs_v_troop_tob = GetObjectByTag("ds_v_troop_tob", int5);
 				AssignCommand(oDs_v_troop_tob, ActionJumpToObject(GetObjectByTag((("sp_ds_sentry" + IntToString((int5 + 1))) + "_drexl"), 0), 1));
 				SetCommandable(1, oDs_v_troop_tob);

@@ -4,7 +4,7 @@ void main() {
 	object oSelite_run;
 	object object2;
 	int int1 = 0;
-	while ((int1 <= 5)) {
+	while (int1 <= 5) {
 		oSelite_run = GetObjectByTag("sgren_run", int1);
 		if (GetIsObjectValid(oSelite_run)) {
 			DelayCommand(0.2, ChangeToStandardFaction(oSelite_run, 1));
