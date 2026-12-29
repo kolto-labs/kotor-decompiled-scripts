@@ -1,6 +1,5 @@
 #include "k_inc_utility"
 
-// Prototypes
 void sub1(int intParam1);
 
 void sub1(int intParam1) {

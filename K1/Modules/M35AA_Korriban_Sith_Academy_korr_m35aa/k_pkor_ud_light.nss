@@ -3,18 +3,18 @@
 
 void main() {
 	int int1 = GetUserDefinedEventNumber();
-	if ((int1 == 1001)) {
+	if (int1 == 1001) {
 		if (GetGlobalBoolean("KOR_END_HOSTILE")) {
 			DestroyObject(OBJECT_SELF, 0.0, 1, 0.0);
 		}
-		if (((!GetIsInConversation(OBJECT_SELF)) && (!GetGlobalBoolean("KOR_END_HOSTILE")))) {
+		if ((!GetIsInConversation(OBJECT_SELF)) && (!GetGlobalBoolean("KOR_END_HOSTILE"))) {
 			object oK35_snd_lghtning = GetObjectByTag("k35_snd_lghtning", 0);
 			object oK35_snd_screams = GetObjectByTag("k35_snd_screams", 0);
 			object oK35_snd_screams2 = GetObjectByTag("k35_snd_screams2", 0);
 			effect efBeam = EffectBeam(2038, OBJECT_SELF, 0, 0);
 			effect efVisual = EffectVisualEffect(1028, 0);
 			int nRandom = d6(1);
-			if ((nRandom == 1)) {
+			if (nRandom == 1) {
 				ClearAllActions();
 				object oNearestKor35_captive3 = GetNearestObjectByTag("kor35_captive3", OBJECT_SELF, 1);
 				AssignCommand(oNearestKor35_captive3, ClearAllActions());
@@ -30,7 +30,7 @@ void main() {
 				ActionDoCommand(UT_SetPlotBooleanFlag(oNearestKor35_captive3, SW_PLOT_BOOLEAN_01, 0));
 			}
 			else {
-				if ((nRandom == 2)) {
+				if (nRandom == 2) {
 					ClearAllActions();
 					object oNearestKor35_captive4 = GetNearestObjectByTag("kor35_captive4", OBJECT_SELF, 1);
 					AssignCommand(oNearestKor35_captive4, ClearAllActions());
@@ -46,7 +46,7 @@ void main() {
 					ActionDoCommand(UT_SetPlotBooleanFlag(oNearestKor35_captive4, SW_PLOT_BOOLEAN_01, 0));
 				}
 				else {
-					if ((nRandom == 3)) {
+					if (nRandom == 3) {
 						ClearAllActions();
 						object oNearestKor35_captive8 = GetNearestObjectByTag("kor35_captive8", OBJECT_SELF, 1);
 						AssignCommand(oNearestKor35_captive8, ClearAllActions());
@@ -62,7 +62,7 @@ void main() {
 						ActionDoCommand(UT_SetPlotBooleanFlag(oNearestKor35_captive8, SW_PLOT_BOOLEAN_01, 0));
 					}
 					else {
-						if ((nRandom == 4)) {
+						if (nRandom == 4) {
 							ClearAllActions();
 							object oNearestKor35_captive7 = GetNearestObjectByTag("kor35_captive7", OBJECT_SELF, 1);
 							AssignCommand(oNearestKor35_captive7, ClearAllActions());
@@ -83,34 +83,34 @@ void main() {
 		}
 	}
 	else {
-		if ((int1 == 1002)) {
+		if (int1 == 1002) {
 		}
 		else {
-			if ((int1 == 1003)) {
+			if (int1 == 1003) {
 			}
 			else {
-				if ((int1 == 1004)) {
+				if (int1 == 1004) {
 				}
 				else {
-					if ((int1 == 1005)) {
+					if (int1 == 1005) {
 					}
 					else {
-						if ((int1 == 1006)) {
+						if (int1 == 1006) {
 						}
 						else {
-							if ((int1 == 1007)) {
+							if (int1 == 1007) {
 							}
 							else {
-								if ((int1 == 1008)) {
+								if (int1 == 1008) {
 								}
 								else {
-									if ((int1 == 1009)) {
+									if (int1 == 1009) {
 									}
 									else {
-										if ((int1 == 1010)) {
+										if (int1 == 1010) {
 										}
 										else {
-											if ((int1 == HOSTILE_RETREAT)) {
+											if (int1 == HOSTILE_RETREAT) {
 												UT_ReturnToBase("wp_homebase");
 											}
 										}

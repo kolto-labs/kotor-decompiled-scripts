@@ -5,7 +5,7 @@ void main() {
 	object oPC = GetFirstPC();
 	ActionPauseConversation();
 	int1 = 0;
-	while ((int1 < 3)) {
+	while (int1 < 3) {
 		oKor38_door7stat = GetObjectByTag("kor38_door7stat", int1);
 		SetLocked(oKor38_door7stat, 0);
 		AssignCommand(oKor38_door7stat, ActionOpenDoor(oKor38_door7stat));

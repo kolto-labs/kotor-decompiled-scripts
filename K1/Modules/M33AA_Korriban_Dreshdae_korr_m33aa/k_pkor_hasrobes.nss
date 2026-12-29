@@ -5,7 +5,7 @@ int sub1();
 
 int sub1() {
 	object oBodyItem = GetItemInSlot(1, GetFirstPC());
-	if ((((GetBaseItemType(oBodyItem) == 35) || (GetBaseItemType(oBodyItem) == 36)) || (GetBaseItemType(oBodyItem) == 37))) {
+	if (((GetBaseItemType(oBodyItem) == 35) || (GetBaseItemType(oBodyItem) == 36)) || (GetBaseItemType(oBodyItem) == 37)) {
 		return 1;
 	}
 	return 0;

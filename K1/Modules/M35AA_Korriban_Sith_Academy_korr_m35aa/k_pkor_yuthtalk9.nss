@@ -3,7 +3,7 @@
 int StartingConditional() {
 	int nGlobal = GetGlobalNumber("KOR33_SHAARDAN");
 	int int3 = UT_GetPlotBooleanFlag(OBJECT_SELF, 5);
-	if (((nGlobal > 4) && (int3 == 0))) {
+	if ((nGlobal > 4) && (int3 == 0)) {
 		return 1;
 	}
 	return 0;

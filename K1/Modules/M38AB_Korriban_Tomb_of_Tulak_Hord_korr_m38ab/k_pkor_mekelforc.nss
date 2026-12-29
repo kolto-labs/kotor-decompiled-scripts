@@ -3,13 +3,13 @@ void main() {
 	object oKor38b_jorakuln = GetObjectByTag("kor38b_jorakuln", 0);
 	object oPC = GetFirstPC();
 	object oNPC = GetPartyMemberByIndex(1);
-	object object9 = GetPartyMemberByIndex(2);
+	object oMember = GetPartyMemberByIndex(2);
 	ActionPauseConversation();
 	if (GetIsObjectValid(oNPC)) {
 		AssignCommand(oNPC, ClearAllActions());
 	}
-	if (GetIsObjectValid(object9)) {
-		AssignCommand(object9, ClearAllActions());
+	if (GetIsObjectValid(oMember)) {
+		AssignCommand(oMember, ClearAllActions());
 	}
 	AssignCommand(oKor38b_mekel, ClearAllActions());
 	AssignCommand(oPC, ClearAllActions());
@@ -26,8 +26,8 @@ void main() {
 	if (GetIsObjectValid(oNPC)) {
 		DelayCommand(1.25, ApplyEffectToObject(1, effect3, oNPC, 1.0));
 	}
-	if (GetIsObjectValid(object9)) {
-		DelayCommand(1.25, ApplyEffectToObject(1, effect3, object9, 1.0));
+	if (GetIsObjectValid(oMember)) {
+		DelayCommand(1.25, ApplyEffectToObject(1, effect3, oMember, 1.0));
 	}
 	ActionWait(1.0);
 	ActionResumeConversation();

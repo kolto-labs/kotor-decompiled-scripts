@@ -145,7 +145,6 @@
 	int intGLOB_143 = 3;
 	int intGLOB_144 = 4;
 
-// Prototypes
 void sub2();
 void sub1(string stringParam1, string stringParam2, object objectParam3);
 
@@ -153,7 +152,7 @@ void sub2() {
 	int int1 = 0;
 	object oNPC = GetPartyMemberByIndex(int1);
 	while (GetIsObjectValid(oNPC)) {
-		if ((GetCurrentHitPoints(oNPC) < 1)) {
+		if (GetCurrentHitPoints(oNPC) < 1) {
 			ApplyEffectToObject(0, EffectResurrection(), oNPC, 0.0);
 			ApplyEffectToObject(0, EffectHeal(1), oNPC, 0.0);
 		}
@@ -163,74 +162,74 @@ void sub2() {
 }
 
 void sub1(string stringParam1, string stringParam2, object objectParam3) {
-	object object1 = GetObjectByTag(stringParam1, 0);
+	object oTarget = GetObjectByTag(stringParam1, 0);
 	object oPC = GetFirstPC();
 	sub2();
-	if ((GetIsObjectValid(object1) == 1)) {
-		if ((oPC == GetPartyMemberByIndex(0))) {
+	if (GetIsObjectValid(oTarget) == TRUE) {
+		if (oPC == GetPartyMemberByIndex(0)) {
 			AssignCommand(oPC, ClearAllActions());
-			AssignCommand(object1, ClearAllActions());
+			AssignCommand(oTarget, ClearAllActions());
 			CancelCombat(oPC);
-			AssignCommand(object1, ActionStartConversation(oPC, stringParam2, 0, 0, 1, "", "", "", "", "", "", 0));
+			AssignCommand(oTarget, ActionStartConversation(oPC, stringParam2, 0, 0, 1, "", "", "", "", "", "", 0));
 		}
 		else {
 			SetGlobalFadeOut(0.0, 0.0, 0.0, 0.0, 0.0);
 			SetPartyLeader(0xFFFFFFFF);
 			object oNPC = GetPartyMemberByIndex(1);
-			object object8 = GetPartyMemberByIndex(2);
+			object oMember = GetPartyMemberByIndex(2);
 			NoClicksFor(0.7);
 			AssignCommand(oPC, ClearAllActions());
-			AssignCommand(object1, ClearAllActions());
+			AssignCommand(oTarget, ClearAllActions());
 			CancelCombat(oPC);
-			if ((GetIsObjectValid(objectParam3) == 1)) {
+			if (GetIsObjectValid(objectParam3) == TRUE) {
 				AssignCommand(oPC, DelayCommand(0.2, JumpToObject(objectParam3, 1)));
-				AssignCommand(oPC, DelayCommand(0.4, SetFacingPoint(GetPosition(object1))));
+				AssignCommand(oPC, DelayCommand(0.4, SetFacingPoint(GetPosition(oTarget))));
 			}
 			else {
-				AssignCommand(oPC, DelayCommand(0.2, JumpToObject(object1, 1)));
+				AssignCommand(oPC, DelayCommand(0.2, JumpToObject(oTarget, 1)));
 			}
 			AssignCommand(oNPC, DelayCommand(0.5, JumpToObject(oPC, 1)));
-			AssignCommand(object8, DelayCommand(0.5, JumpToObject(oPC, 1)));
-			AssignCommand(object1, ActionDoCommand(SetGlobalFadeIn(0.5, 2.0, 0.0, 0.0, 0.0)));
-			AssignCommand(object1, ActionStartConversation(oPC, stringParam2, 0, 0, 1, "", "", "", "", "", "", 0));
+			AssignCommand(oMember, DelayCommand(0.5, JumpToObject(oPC, 1)));
+			AssignCommand(oTarget, ActionDoCommand(SetGlobalFadeIn(0.5, 2.0, 0.0, 0.0, 0.0)));
+			AssignCommand(oTarget, ActionStartConversation(oPC, stringParam2, 0, 0, 1, "", "", "", "", "", "", 0));
 		}
 	}
 }
 
 void main() {
 	int int1 = GetUserDefinedEventNumber();
-	if ((int1 == 1001)) {
+	if (int1 == 1001) {
 	}
 	else {
-		if ((int1 == 1002)) {
+		if (int1 == 1002) {
 		}
 		else {
-			if ((int1 == 1003)) {
+			if (int1 == 1003) {
 			}
 			else {
-				if ((int1 == 1004)) {
+				if (int1 == 1004) {
 				}
 				else {
-					if ((int1 == 1005)) {
+					if (int1 == 1005) {
 					}
 					else {
-						if ((int1 == 1006)) {
+						if (int1 == 1006) {
 						}
 						else {
-							if ((int1 == 1007)) {
+							if (int1 == 1007) {
 								SetGlobalNumber("KOR_MEKEL_KILLED", 1);
 							}
 							else {
-								if ((int1 == 1008)) {
+								if (int1 == 1008) {
 								}
 								else {
-									if ((int1 == 1009)) {
+									if (int1 == 1009) {
 									}
 									else {
-										if ((int1 == 1010)) {
+										if (int1 == 1010) {
 										}
 										else {
-											if ((int1 == 100)) {
+											if (int1 == 100) {
 												object oK38b_door_jorak = GetObjectByTag("k38b_door_jorak", 0);
 												object oKor38b_mekel = GetObjectByTag("kor38b_mekel", 0);
 												SetLocked(oK38b_door_jorak, 0);

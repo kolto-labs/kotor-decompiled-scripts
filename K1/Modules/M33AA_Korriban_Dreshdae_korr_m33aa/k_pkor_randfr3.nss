@@ -1,6 +1,5 @@
 #include "k_inc_utility"
 
-// Prototypes
 void sub2(int intParam1);
 int sub1();
 
@@ -14,7 +13,7 @@ int sub1() {
 
 int StartingConditional() {
 	int int1 = sub1();
-	if (((int1 != 3) && (d100(1) > 50))) {
+	if ((int1 != 3) && (d100(1) > 50)) {
 		sub2(3);
 		return 1;
 	}

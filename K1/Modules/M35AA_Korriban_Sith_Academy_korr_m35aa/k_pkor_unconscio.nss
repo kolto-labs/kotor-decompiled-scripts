@@ -1,4 +1,4 @@
 int StartingConditional() {
-	int int1 = GetGlobalBoolean("KOR_VICTIM_UNCON");
-	return int1;
+	int nBool = GetGlobalBoolean("KOR_VICTIM_UNCON");
+	return nBool;
 }

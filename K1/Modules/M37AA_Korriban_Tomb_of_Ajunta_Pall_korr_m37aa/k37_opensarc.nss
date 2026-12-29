@@ -1,19 +1,19 @@
 #include "k_inc_utility"
 
 void main() {
-	if ((UT_GetPlotBooleanFlag(OBJECT_SELF, SW_PLOT_BOOLEAN_01) == 0)) {
+	if (UT_GetPlotBooleanFlag(OBJECT_SELF, SW_PLOT_BOOLEAN_01) == FALSE) {
 		object oK37_way_freedon = GetObjectByTag("k37_way_freedon", 0);
 		object oNPC = GetPartyMemberByIndex(1);
-		object object5 = GetPartyMemberByIndex(2);
+		object oMember = GetPartyMemberByIndex(2);
 		if (GetIsObjectValid(oNPC)) {
 			SetGlobalFadeOut(1.0, 1.0, 0.0, 0.0, 0.0);
 			object oK37_way_pc1 = GetObjectByTag("k37_way_pc1", 0);
-			location location1 = GetLocation(oK37_way_pc1);
-			UT_TeleportPartyMember(oNPC, location1);
-			if (GetIsObjectValid(object5)) {
+			location lLoc = GetLocation(oK37_way_pc1);
+			UT_TeleportPartyMember(oNPC, lLoc);
+			if (GetIsObjectValid(oMember)) {
 				object oK37_way_pc2 = GetObjectByTag("k37_way_pc2", 0);
-				location location3 = GetLocation(oK37_way_pc2);
-				UT_TeleportPartyMember(object5, location3);
+				location lLoc2 = GetLocation(oK37_way_pc2);
+				UT_TeleportPartyMember(oMember, lLoc2);
 			}
 			SetGlobalFadeIn(1.0, 1.0, 0.0, 0.0, 0.0);
 		}
