@@ -2,7 +2,7 @@
 
 int StartingConditional() {
 
-	int nGlobal = (GetGlobalNumber("DAN_ROMANCE_PLOT") == 5 || GetGlobalNumber("DAN_ROMANCE_PLOT") == 6 && GetGlobalBoolean("DAN_VANDARS_DONE") == FALSE);
+	int nGlobal = ((GetGlobalNumber("DAN_ROMANCE_PLOT") == 5 || GetGlobalNumber("DAN_ROMANCE_PLOT") == 6) && GetGlobalBoolean("DAN_VANDARS_DONE") == FALSE);
 
 	if (nGlobal)
 		{
