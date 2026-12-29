@@ -11,7 +11,7 @@ void main() {
 	string string1 = IntToString(nGlobal);
 	string string3 = GetStringLeft(GetStringRight(string1, 2), 1);
 	string string6 = GetStringRight(string1, 1);
-	if ((nGlobal >= 100)) {
+	if (nGlobal >= 100) {
 		SetLocked(oForceField1, 0);
 		SetLocked(oForceField2, 0);
 		SetLocked(oForceField3, 0);
@@ -27,12 +27,12 @@ void main() {
 		DelayCommand(1.0, AssignCommand(oForceField6, ActionOpenDoor(oForceField6)));
 		DelayCommand(1.0, AssignCommand(oForceField7, ActionOpenDoor(oForceField7)));
 	}
-	if ((string3 == "1")) {
+	if (string3 == "1") {
 		SetGlobalNumber("351NAR_Bounty_Board", 1);
 		SoundObjectPlay(GetObjectByTag("Computer06", 0));
 		GivePlotXP("Nar_Shaddaa_Plot_Base_XP", 50);
 	}
-	if ((string6 == "1")) {
+	if (string6 == "1") {
 		SetGlobalNumber("351NAR_Ebon_Released", 1);
 		object oTO_003EBO = GetObjectByTag("TO_003EBO", 0);
 		SetLocked(oTO_003EBO, 0);

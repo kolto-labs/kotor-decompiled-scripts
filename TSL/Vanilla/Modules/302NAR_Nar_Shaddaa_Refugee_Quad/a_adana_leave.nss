@@ -1,6 +1,6 @@
 void main() {
 	int nParam1 = GetScriptParameter(1);
-	if ((nParam1 == 1)) {
+	if (nParam1 == 1) {
 		object oAdana = GetObjectByTag("adana", 0);
 		if (GetIsObjectValid(oAdana)) {
 			object oWp_adana_leave = GetObjectByTag("wp_adana_leave", 0);
@@ -11,10 +11,10 @@ void main() {
 		}
 	}
 	else {
-		if ((nParam1 == 2)) {
-			object object5 = GetObjectByTag("adana", 0);
-			if (GetIsObjectValid(object5)) {
-				DelayCommand(1.0, DestroyObject(object5, 0.0, 0, 0.0, 0));
+		if (nParam1 == 2) {
+			object oTarget = GetObjectByTag("adana", 0);
+			if (GetIsObjectValid(oTarget)) {
+				DelayCommand(1.0, DestroyObject(oTarget, 0.0, 0, 0.0, 0));
 			}
 		}
 		else {

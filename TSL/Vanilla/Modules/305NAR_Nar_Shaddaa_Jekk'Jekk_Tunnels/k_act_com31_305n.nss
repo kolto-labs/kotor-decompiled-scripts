@@ -8,7 +8,7 @@ void main() {
 	UT_SetPlotBooleanFlag(GetModule(), SW_PLOT_COMPUTER_OPEN_DOORS, 1);
 	object oAreaObject = GetFirstObjectInArea(GetArea(OBJECT_SELF), 8);
 	while (GetIsObjectValid(oAreaObject)) {
-		if (((!GetPlotFlag(oAreaObject)) && (oAreaObject != GetObjectByTag("HighSecurityDoorRing", 0)))) {
+		if ((!GetPlotFlag(oAreaObject)) && (oAreaObject != GetObjectByTag("HighSecurityDoorRing", 0))) {
 			SetLocked(oAreaObject, 0);
 			AssignCommand(oAreaObject, ActionOpenDoor(oAreaObject));
 		}

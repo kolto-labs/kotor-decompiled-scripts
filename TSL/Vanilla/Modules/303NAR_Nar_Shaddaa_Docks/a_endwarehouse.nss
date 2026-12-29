@@ -20,7 +20,7 @@ void main() {
 	DelayCommand(2.0, SetGlobalFadeIn(1.0, 1.0, 0.0, 0.0, 0.0));
 	object oMira;
 	string string1;
-	if ((GetGlobalNumber("303NAR_Hanharr_Side") > 0)) {
+	if (GetGlobalNumber("303NAR_Hanharr_Side") > 0) {
 		oMira = GetObjectByTag("Hanharr", 0);
 		string1 = "hanapt";
 	}

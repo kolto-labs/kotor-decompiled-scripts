@@ -34,8 +34,8 @@ void main() {
 			break;
 		case 4:
 			{
-				object object19 = GetObjectByTag("atton", 0);
-				DestroyObject(object19, 0.0, 0, 0.0, 0);
+				object oTarget = GetObjectByTag("atton", 0);
+				DestroyObject(oTarget, 0.0, 0, 0.0, 0);
 				StartNewModule("303NAR", "From_301NAR", "", "", "", "", "", "");
 			}
 			break;
@@ -51,24 +51,24 @@ void main() {
 			break;
 		case 6:
 			{
-				object object27 = GetObjectByTag("TwinSun1", 0);
-				object object29 = GetObjectByTag("TwinSun2", 0);
+				object oTarget2 = GetObjectByTag("TwinSun1", 0);
+				object oTarget3 = GetObjectByTag("TwinSun2", 0);
 				object oWP_TWIN1_CANTINA_2 = GetObjectByTag("WP_TWIN1_CANTINA_2", 0);
 				object oWP_TWIN2_CANTINA_2 = GetObjectByTag("WP_TWIN2_CANTINA_2", 0);
-				AssignCommand(object27, ClearAllActions());
-				AssignCommand(object29, ClearAllActions());
+				AssignCommand(oTarget2, ClearAllActions());
+				AssignCommand(oTarget3, ClearAllActions());
 				effect effect1 = EffectMovementSpeedDecrease(33);
-				ApplyEffectToObject(1, effect1, object27, 5.0);
-				ApplyEffectToObject(1, effect1, object29, 5.0);
-				AssignCommand(object27, ActionForceMoveToObject(oWP_TWIN1_CANTINA_2, 0, 1.0, 30.0));
-				AssignCommand(object29, ActionForceMoveToObject(oWP_TWIN2_CANTINA_2, 0, 1.0, 30.0));
+				ApplyEffectToObject(1, effect1, oTarget2, 5.0);
+				ApplyEffectToObject(1, effect1, oTarget3, 5.0);
+				AssignCommand(oTarget2, ActionForceMoveToObject(oWP_TWIN1_CANTINA_2, 0, 1.0, 30.0));
+				AssignCommand(oTarget3, ActionForceMoveToObject(oWP_TWIN2_CANTINA_2, 0, 1.0, 30.0));
 			}
 			break;
 		case 7:
 			{
 				object oN_twilekf004 = GetObjectByTag("TwinSun1", 0);
 				object oN_twilekf005 = GetObjectByTag("TwinSun2", 0);
-				if ((GetIsObjectValid(oN_twilekf004) && GetIsObjectValid(oN_twilekf005))) {
+				if (GetIsObjectValid(oN_twilekf004) && GetIsObjectValid(oN_twilekf005)) {
 					AssignCommand(oN_twilekf004, ClearAllActions());
 					AssignCommand(oN_twilekf005, ClearAllActions());
 					AssignCommand(oN_twilekf004, ActionJumpToLocation(GetLocation(GetObjectByTag("WP_TWIN1_CANTINA", 0))));

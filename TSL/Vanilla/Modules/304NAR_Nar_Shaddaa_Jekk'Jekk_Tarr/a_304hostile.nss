@@ -3,10 +3,10 @@ void sub1(string stringParam1);
 
 void sub1(string stringParam1) {
 	int int1 = 0;
-	object object1 = GetObjectByTag(stringParam1, int1);
-	while (GetIsObjectValid(object1)) {
-		ChangeToStandardFaction(object1, 1);
-		object1 = GetObjectByTag(stringParam1, (int1++));
+	object oTarget = GetObjectByTag(stringParam1, int1);
+	while (GetIsObjectValid(oTarget)) {
+		ChangeToStandardFaction(oTarget, 1);
+		oTarget = GetObjectByTag(stringParam1, (int1++));
 	}
 }
 

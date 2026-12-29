@@ -1,11 +1,11 @@
 #include "k_inc_utility"
 
 void main() {
-	if ((!GetLocalBoolean(OBJECT_SELF, 55))) {
+	if (!GetLocalBoolean(OBJECT_SELF, 55)) {
 		object oNearestExchangeThug302_3 = GetNearestObjectByTag("ExchangeThug302_3", GetPartyLeader(), 1);
 		object object4 = GetNearestObjectByTag("ExchangeThug302_3", GetPartyLeader(), 2);
 		SetLocalBoolean(OBJECT_SELF, 55, 1);
-		if (((GetStandardFaction(oNearestExchangeThug302_3) != 1) && (GetDistanceBetween(oNearestExchangeThug302_3, GetPartyLeader()) < 12.0))) {
+		if ((GetStandardFaction(oNearestExchangeThug302_3) != 1) && (GetDistanceBetween(oNearestExchangeThug302_3, GetPartyLeader()) < 12.0)) {
 			IncrementGlobalNumber("302_AngryExchangeThug", 2);
 			AssignCommand(oNearestExchangeThug302_3, ClearAllActions());
 			AssignCommand(object4, ClearAllActions());

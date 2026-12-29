@@ -7,8 +7,8 @@ void main() {
 	SetLocalNumber(OBJECT_SELF, 11, 6);
 	object oComputerPanel = GetObjectByTag("ComputerPanel", 0);
 	if (GetIsObjectValid(oComputerPanel)) {
-		location location1 = GetLocation(oComputerPanel);
-		vector struct2 = GetPositionFromLocation(location1);
+		location lLoc = GetLocation(oComputerPanel);
+		vector struct2 = GetPositionFromLocation(lLoc);
 		object oBithstst = GetObjectByTag("Bithstst", 0);
 		if (GetIsObjectValid(oBithstst)) {
 			AssignCommand(oBithstst, SetFacingPoint(struct2));

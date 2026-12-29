@@ -2,9 +2,9 @@
 void sub1(string stringParam1);
 
 void sub1(string stringParam1) {
-	object object1 = GetObjectByTag(stringParam1, 0);
-	if (GetIsObjectValid(object1)) {
-		DestroyObject(object1, 0.0, 0, 0.0, 0);
+	object oTarget = GetObjectByTag(stringParam1, 0);
+	if (GetIsObjectValid(oTarget)) {
+		DestroyObject(oTarget, 0.0, 0, 0.0, 0);
 	}
 	else {
 		AurPostString((("a_deletevossk: " + stringParam1) + " does not exist."), 5, 5, 2.0);

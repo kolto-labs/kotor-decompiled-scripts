@@ -8,7 +8,7 @@ void main() {
 			}
 			SetLocalBoolean(oTr_thugboss, 29, 1);
 			object oInviso_thugboss = GetObjectByTag("inviso_thugboss", 0);
-			if ((!GetIsObjectValid(oInviso_thugboss))) {
+			if (!GetIsObjectValid(oInviso_thugboss)) {
 				return;
 			}
 			SetGlobalFadeOut(0.0, 0.0, 0.0, 0.0, 0.0);

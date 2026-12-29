@@ -1,10 +1,10 @@
 #include "k_inc_utility"
 
 void main() {
-	if ((GetEnteringObject() != GetFirstPC())) {
+	if (GetEnteringObject() != GetFirstPC()) {
 		return;
 	}
-	if ((GetGlobalNumber("305NAR_Visquis_Attack") == 0)) {
+	if (GetGlobalNumber("305NAR_Visquis_Attack") == 0) {
 		return;
 	}
 	if (GetLocalBoolean(OBJECT_SELF, 34)) {
@@ -13,7 +13,7 @@ void main() {
 	AurPostString("a_post305", 20, 20, 5.0);
 	object object3;
 	string string1;
-	if ((GetGlobalNumber("303NAR_Hanharr_Side") == 1)) {
+	if (GetGlobalNumber("303NAR_Hanharr_Side") == 1) {
 		object oWp_kreia_whend = GetWaypointByTag("wp_kreia_whend");
 		AurPostString("a_post305: hanharr", 20, 21, 5.0);
 		CreateObject(1, "p_Hanharr", GetLocation(GetObjectByTag("WP_MIRA_MIRA_APT_0", 0)), 0);
