@@ -1,3 +1,3 @@
 void main() {
-	ShowPartySelectionGUI("k_pebn_exithawk", -1, -1);
+	ShowPartySelectionGUI("k_pebn_exithawk");
 }
