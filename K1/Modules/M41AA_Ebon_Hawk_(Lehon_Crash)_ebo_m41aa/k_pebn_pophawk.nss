@@ -1,7 +1,5 @@
-// Byte code does not match
-
 #include "k_inc_utility"
- #include "k_inc_stunt"
+ #include "k_inc_stunt_early"
  #include "k_inc_debug"
 
  void HawkEnter() {
