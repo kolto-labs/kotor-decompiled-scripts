@@ -1,128 +1,4 @@
-// Byte code does not match
-
-struct structtype1 {
-	int int1;
-	int int3;
-	int int5;
-	object object1;
-	int int7;
-	int int9;
-	int int11;
-	int int13;
-	int int15;
-	int int17;
-};
-
-// Globals
-	int intGLOB_1 = 1;
-	int intGLOB_2 = 2;
-	int intGLOB_3 = 3;
-	int intGLOB_4 = 4;
-	int intGLOB_5 = 5;
-	int intGLOB_6 = 6;
-	int intGLOB_7 = 3;
-	int intGLOB_8 = 4;
-	int intGLOB_9 = 5;
-	int intGLOB_10 = 6;
-	int intGLOB_11 = 7;
-	int intGLOB_12 = 1;
-	int intGLOB_13 = 2;
-	int intGLOB_14 = 3;
-	int intGLOB_15 = 4;
-	int intGLOB_16 = 5;
-	int intGLOB_17 = 6;
-	int intGLOB_18 = 7;
-	int intGLOB_19 = 8;
-	int intGLOB_20 = 9;
-	int intGLOB_21 = 10;
-	int intGLOB_22 = 11;
-	int intGLOB_23 = 12;
-	int intGLOB_24 = 13;
-	int intGLOB_25 = 14;
-	int intGLOB_26 = 15;
-	int intGLOB_27 = 16;
-	int intGLOB_28 = 17;
-	int intGLOB_29 = 18;
-	int intGLOB_30 = 19;
-	int intGLOB_31 = 20;
-	int intGLOB_32 = 21;
-	int intGLOB_33 = 22;
-	int intGLOB_34 = 23;
-	int intGLOB_35 = 24;
-	int intGLOB_36 = 25;
-	int intGLOB_37 = 26;
-	int intGLOB_38 = 27;
-	int intGLOB_39 = 28;
-	int intGLOB_40 = 29;
-	int intGLOB_41 = 30;
-	int intGLOB_42 = 59;
-	int intGLOB_43 = 0;
-	int intGLOB_44 = 1;
-	int intGLOB_45 = 2;
-	int intGLOB_46 = 29;
-	int intGLOB_47 = 30;
-	int intGLOB_48 = 34;
-	int intGLOB_49 = 35;
-	int intGLOB_50 = 36;
-	int intGLOB_51 = 37;
-	int intGLOB_52 = 38;
-	int intGLOB_53 = 39;
-	int intGLOB_54 = 41;
-	int intGLOB_55 = 42;
-	int intGLOB_56 = 46;
-	int intGLOB_57 = 47;
-	int intGLOB_58 = 15;
-	int intGLOB_59 = 10;
-	int intGLOB_60 = 5;
-	int intGLOB_61 = 2;
-	struct structtype1 structGLOB_1;
-	int intGLOB_71 = 1;
-	int intGLOB_72 = 2;
-	int intGLOB_73 = 3;
-	int intGLOB_74 = 20;
-	int intGLOB_75 = 21;
-	int intGLOB_76 = 22;
-	int intGLOB_77 = 23;
-	int intGLOB_78 = 24;
-	int intGLOB_79 = 25;
-	int intGLOB_80 = 26;
-	int intGLOB_81 = 27;
-	int intGLOB_82 = 28;
-	int intGLOB_83 = 31;
-	int intGLOB_84 = 32;
-	int intGLOB_85 = 33;
-	int intGLOB_86 = 40;
-	int intGLOB_87 = 43;
-	int intGLOB_88 = 44;
-	int intGLOB_89 = 45;
-	int intGLOB_90 = 48;
-	int intGLOB_91 = 49;
-	int intGLOB_92 = 50;
-	int intGLOB_93 = 51;
-	int intGLOB_94 = 52;
-	int intGLOB_95 = 53;
-	int intGLOB_96 = 54;
-	int intGLOB_97 = 55;
-	int intGLOB_98 = 56;
-	int intGLOB_99 = 57;
-	int intGLOB_100 = 58;
-	int intGLOB_101 = 60;
-	int intGLOB_102 = 61;
-	int intGLOB_103 = 62;
-	int intGLOB_104 = 63;
-	int intGLOB_105 = 64;
-	int intGLOB_106 = 65;
-	int intGLOB_107 = 66;
-	int intGLOB_108 = 67;
-	int intGLOB_109 = 68;
-	int intGLOB_110 = 69;
-	int intGLOB_111 = 70;
-	int intGLOB_112 = 71;
-	int intGLOB_113 = 72;
-	int intGLOB_114 = 1;
-	int intGLOB_115 = 2;
-	int intGLOB_116 = 3;
-	int intGLOB_117 = 4;
+#include "k_inc_generic"
 
 void sub80(string stringParam1, int intParam2, int intParam3, float floatParam4);
 void sub79();
@@ -224,15 +100,15 @@ void sub79() {
 			else {
 				if (((nRandom == 4) || (nRandom == 5)) && (GetRacialType(OBJECT_SELF) != 5)) {
 					if (GetGender(OBJECT_SELF) == 0) {
-						sub11(intGLOB_46, 0);
+						sub11(SW_FLAG_AMBIENT_ANIMATIONS, 0);
 						ActionPlayAnimation(24, 1.0, 20.4);
-						ActionDoCommand(sub11(intGLOB_46, 1));
+						ActionDoCommand(sub11(SW_FLAG_AMBIENT_ANIMATIONS, 1));
 					}
 					else {
 						if (GetGender(OBJECT_SELF) == 1) {
-							sub11(intGLOB_46, 0);
+							sub11(SW_FLAG_AMBIENT_ANIMATIONS, 0);
 							ActionPlayAnimation(24, 1.0, 13.3);
-							ActionDoCommand(sub11(intGLOB_46, 1));
+							ActionDoCommand(sub11(SW_FLAG_AMBIENT_ANIMATIONS, 1));
 						}
 					}
 				}
@@ -246,9 +122,9 @@ void sub79() {
 						}
 						else {
 							if (nRandom == 8) {
-								sub11(intGLOB_46, 0);
+								sub11(SW_FLAG_AMBIENT_ANIMATIONS, 0);
 								ActionPlayAnimation(1, 1.0, 5.0);
-								ActionDoCommand(sub11(intGLOB_46, 1));
+								ActionDoCommand(sub11(SW_FLAG_AMBIENT_ANIMATIONS, 1));
 							}
 						}
 					}
@@ -260,15 +136,15 @@ void sub79() {
 
 int sub78(int intParam1, int intParam2) {
 	int int1;
-	int int2 = sub5(intGLOB_54);
+	int int2 = sub5(SW_FLAG_WAYPOINT_DIRECTION);
 	if ((intParam1 == intParam2) && (int2 == 0)) {
 		int1 = (-1);
-		sub11(intGLOB_54, 1);
+		sub11(SW_FLAG_WAYPOINT_DIRECTION, 1);
 	}
 	else {
 		if ((intParam2 == 1) && (int2 == 1)) {
 			int1 = 1;
-			sub11(intGLOB_54, 0);
+			sub11(SW_FLAG_WAYPOINT_DIRECTION, 0);
 		}
 		else {
 			if (int2 == 0) {
@@ -285,19 +161,19 @@ int sub78(int intParam1, int intParam2) {
 }
 
 void sub77() {
-	if (!sub5(intGLOB_55)) {
+	if (!sub5(SW_FLAG_WAYPOINT_DEACTIVATE)) {
 		string string1 = "POST_";
 		string string2 = "WP_";
 		string string3;
-		int nLocal = GetLocalNumber(OBJECT_SELF, intGLOB_43);
-		int int4 = GetLocalNumber(OBJECT_SELF, intGLOB_44);
-		int int6 = GetLocalNumber(OBJECT_SELF, intGLOB_45);
+		int nLocal = GetLocalNumber(OBJECT_SELF, WALKWAYS_CURRENT_POSITION);
+		int int4 = GetLocalNumber(OBJECT_SELF, WALKWAYS_END_POINT);
+		int int6 = GetLocalNumber(OBJECT_SELF, WALKWAYS_SERIES_NUMBER);
 		if ((nLocal < 10) && (nLocal > 0)) {
 			string3 = ("0" + IntToString(nLocal));
 		}
 		else {
 			if (nLocal == 0) {
-				if (sub5(intGLOB_52)) {
+				if (sub5(SW_FLAG_WAYPOINT_WALK_RANDOM)) {
 					nLocal = (Random(int4) + 1);
 					if (nLocal < 10) {
 						string3 = ("0" + IntToString(nLocal));
@@ -346,27 +222,27 @@ void sub77() {
 			string9 = (string1 + GetTag(OBJECT_SELF));
 		}
 		object object3 = GetWaypointByTag(string9);
-		int int14 = sub5(intGLOB_53);
+		int int14 = sub5(SW_FLAG_WAYPOINT_WALK_RUN);
 		if (GetDistanceToObject2D(object3) <= 2.5) {
 			int int16;
-			if (sub5(intGLOB_52)) {
+			if (sub5(SW_FLAG_WAYPOINT_WALK_RANDOM)) {
 				nLocal = (Random(int4) + 1);
 			}
 			else {
-				if ((nLocal < int4) && (!sub5(intGLOB_52))) {
+				if ((nLocal < int4) && (!sub5(SW_FLAG_WAYPOINT_WALK_RANDOM))) {
 					int16 = sub78(int4, nLocal);
 					nLocal = (nLocal + int16);
 				}
 				else {
 					if (nLocal == int4) {
 						int16 = sub78(int4, nLocal);
-						if (sub5(intGLOB_48)) {
-							sub11(intGLOB_55, 1);
+						if (sub5(SW_FLAG_WAYPOINT_WALK_ONCE)) {
+							sub11(SW_FLAG_WAYPOINT_DEACTIVATE, 1);
 						}
 						else {
-							if (sub5(intGLOB_49)) {
+							if (sub5(SW_FLAG_WAYPOINT_WALK_CIRCULAR)) {
 								nLocal = 1;
-								sub11(intGLOB_54, 0);
+								sub11(SW_FLAG_WAYPOINT_DIRECTION, 0);
 							}
 							else {
 								nLocal = (nLocal + int16);
@@ -378,15 +254,15 @@ void sub77() {
 		}
 		if (GetIsObjectValid(GetWaypointByTag(string9))) {
 			int nRandom;
-			if (sub5(intGLOB_51)) {
+			if (sub5(SW_FLAG_WAYPOINT_WALK_STOP)) {
 				nRandom = d3(1);
 			}
 			else {
-				if (sub5(intGLOB_56)) {
+				if (sub5(SW_FLAG_WAYPOINT_WALK_STOP_LONG)) {
 					nRandom = (d6(1) + 6);
 				}
 				else {
-					if (sub5(intGLOB_57)) {
+					if (sub5(SW_FLAG_WAYPOINT_WALK_STOP_RANDOM)) {
 						nRandom = d12(1);
 					}
 					else {
@@ -401,11 +277,11 @@ void sub77() {
 			if (float3 < 30.0) {
 				float3 = 30.0;
 			}
-			ActionForceMoveToObject(object3, sub5(intGLOB_53), 2.5, float3);
-			if (sub5(intGLOB_46)) {
+			ActionForceMoveToObject(object3, sub5(SW_FLAG_WAYPOINT_WALK_RUN), 2.5, float3);
+			if (sub5(SW_FLAG_AMBIENT_ANIMATIONS)) {
 				ActionDoCommand(sub79());
 			}
-			SetLocalNumber(OBJECT_SELF, intGLOB_43, nLocal);
+			SetLocalNumber(OBJECT_SELF, WALKWAYS_CURRENT_POSITION, nLocal);
 			if (string2 != "UNKNOWN") {
 				ActionDoCommand(sub77());
 			}
@@ -422,7 +298,7 @@ void sub76(string stringParam1) {
 int sub75(object objectParam1) {
 	string string1 = (("WP_" + GetTag(objectParam1)) + "_01");
 	string string3 = ("POST_" + GetTag(objectParam1));
-	int nLocal = GetLocalNumber(objectParam1, intGLOB_45);
+	int nLocal = GetLocalNumber(objectParam1, WALKWAYS_SERIES_NUMBER);
 	string string5;
 	if (nLocal < 10) {
 		string5 = ("0" + IntToString(nLocal));
@@ -492,13 +368,13 @@ int sub73() {
 
 int sub72() {
 	sub2(("GENERIC DEBUG *************** Post DCR Checks for " + sub1(OBJECT_SELF)));
-	if (sub5(intGLOB_101) && (!sub5(intGLOB_102))) {
+	if (sub5(SW_FLAG_COMMONER_BEHAVIOR) && (!sub5(SW_FLAG_SPECTATOR_STATE))) {
 		if (sub73()) {
 			return 1;
 		}
 	}
 	else {
-		if (sub5(intGLOB_102)) {
+		if (sub5(SW_FLAG_SPECTATOR_STATE)) {
 			sub2("GENERIC DEBUG *************** Clear 1000");
 			ClearAllActions();
 			return 1;
@@ -603,17 +479,17 @@ int sub70(object objectParam1) {
 	if (GetRacialType(OBJECT_SELF) == 5) {
 		return sub33(OBJECT_INVALID);
 	}
-	if (sub16(intGLOB_117, OBJECT_SELF)) {
+	if (sub16(GEN_TALENT_BUFF, OBJECT_SELF)) {
 		return 1;
 	}
 	if (GetIsObjectValid(object1)) {
-		if (sub16(intGLOB_115, object1)) {
+		if (sub16(GEN_TALENT_REMOVE_POISON, object1)) {
 			return 1;
 		}
 	}
 	object object4 = sub15();
 	if (GetIsObjectValid(object4)) {
-		if (sub16(intGLOB_116, object4)) {
+		if (sub16(GEN_TALENT_HEALING, object4)) {
 			return 1;
 		}
 	}
@@ -621,10 +497,10 @@ int sub70(object objectParam1) {
 	sub2(("GENERIC DEBUG *************** Jedi Support AI: AOE Target = " + sub10(GetIsObjectValid(object3))));
 	if (GetIsObjectValid(object3)) {
 		if (GetRacialType(object3) == 5) {
-			talent1 = sub24(intGLOB_2, 1);
+			talent1 = sub24(SW_BOSS_ATTACK_TYPE_FORCE_POWER, 1);
 		}
 		else {
-			talent1 = sub24(intGLOB_2, 0);
+			talent1 = sub24(SW_BOSS_ATTACK_TYPE_FORCE_POWER, 0);
 		}
 	}
 	else {
@@ -634,10 +510,10 @@ int sub70(object objectParam1) {
 		if (GetIsObjectValid(object3)) {
 			sub2(("GENERIC DEBUG *************** Jedi Support AI: Valid oTarget Set As = " + sub1(object3)));
 			if (GetRacialType(object3) == 5) {
-				talent1 = sub24(intGLOB_3, 1);
+				talent1 = sub24(SW_BOSS_ATTACK_TYPE_NPC, 1);
 			}
 			else {
-				talent1 = sub24(intGLOB_3, 0);
+				talent1 = sub24(SW_BOSS_ATTACK_TYPE_NPC, 0);
 			}
 		}
 	}
@@ -717,19 +593,19 @@ int sub67(int intParam1) {
 		while (int1 == 0) {
 			if (sub19(OBJECT_SELF) == 1) {
 				if (nRandom == 1) {
-					nRandom = intGLOB_17;
+					nRandom = SW_COMBO_MELEE_AGGRESSIVE;
 				}
 				else {
 					if (nRandom == 2) {
-						nRandom = intGLOB_19;
+						nRandom = SW_COMBO_MELEE_CAUTIOUS;
 					}
 					else {
 						if (nRandom == 3) {
-							nRandom = intGLOB_18;
+							nRandom = SW_COMBO_MELEE_DISCIPLINED;
 						}
 						else {
 							if (nRandom == 4) {
-								nRandom = intGLOB_16;
+								nRandom = SW_COMBO_MELEE_FEROCIOUS;
 							}
 						}
 					}
@@ -738,19 +614,19 @@ int sub67(int intParam1) {
 			else {
 				if (sub19(OBJECT_SELF) == 2) {
 					if (nRandom == 1) {
-						nRandom = intGLOB_13;
+						nRandom = SW_COMBO_RANGED_AGGRESSIVE;
 					}
 					else {
 						if (nRandom == 2) {
-							nRandom = intGLOB_15;
+							nRandom = SW_COMBO_RANGED_CAUTIOUS;
 						}
 						else {
 							if (nRandom == 3) {
-								nRandom = intGLOB_14;
+								nRandom = SW_COMBO_RANGED_DISCIPLINED;
 							}
 							else {
 								if (nRandom == 4) {
-									nRandom = intGLOB_12;
+									nRandom = SW_COMBO_RANGED_FEROCIOUS;
 								}
 							}
 						}
@@ -774,34 +650,34 @@ int sub66(int intParam1) {
 	int nRandom = d6(1);
 	while (int1 == 0) {
 		if (nRandom == 1) {
-			nRandom = intGLOB_13;
+			nRandom = SW_COMBO_RANGED_AGGRESSIVE;
 		}
 		else {
 			if (nRandom == 2) {
-				nRandom = intGLOB_15;
+				nRandom = SW_COMBO_RANGED_CAUTIOUS;
 			}
 			else {
 				if (nRandom == 3) {
-					nRandom = intGLOB_14;
+					nRandom = SW_COMBO_RANGED_DISCIPLINED;
 				}
 				else {
 					if (nRandom == 4) {
-						nRandom = intGLOB_12;
+						nRandom = SW_COMBO_RANGED_FEROCIOUS;
 					}
 					else {
 						if ((nRandom == 5) || (nRandom == 6)) {
 							if ((IsObjectPartyMember(OBJECT_SELF) && (GetNPCAIStyle(OBJECT_SELF) == 5)) || (!IsObjectPartyMember(OBJECT_SELF))) {
 								if (nRandom == 5) {
-									nRandom = intGLOB_39;
+									nRandom = SW_COMBO_DROID_UTILITIES;
 								}
 								else {
 									if (nRandom == 6) {
-										nRandom = intGLOB_40;
+										nRandom = SW_COMBO_DROID_UTILITIES_2;
 									}
 								}
 							}
 							else {
-								nRandom = intGLOB_41;
+								nRandom = SW_COMBO_INVALID;
 							}
 						}
 					}
@@ -1002,14 +878,14 @@ int sub53() {
 }
 
 talent sub52(int intParam1) {
-	SetLocalBoolean(OBJECT_SELF, intGLOB_42, 0);
-	int nLocal = GetLocalNumber(OBJECT_SELF, intGLOB_8);
+	SetLocalBoolean(OBJECT_SELF, SW_FLAG_TARGET_FRIEND, 0);
+	int nLocal = GetLocalNumber(OBJECT_SELF, SW_NUMBER_COMBO_INDEX);
 	talent talFeat;
 	talent talent2;
 	int nTalent = (-1);
 	int int4 = 0;
 	int int5 = 0;
-	if (intParam1 == intGLOB_25) {
+	if (intParam1 == SW_COMBO_SITH_ATTACK) {
 		if (nLocal == 1) {
 			nTalent = sub53();
 		}
@@ -1023,7 +899,7 @@ talent sub52(int intParam1) {
 		}
 	}
 	else {
-		if (intParam1 == intGLOB_26) {
+		if (intParam1 == SW_COMBO_BUFF_ATTACK) {
 			if (nLocal == 1) {
 				nTalent = sub56();
 				int5 = 1;
@@ -1040,7 +916,7 @@ talent sub52(int intParam1) {
 			}
 		}
 		else {
-			if (intParam1 == intGLOB_27) {
+			if (intParam1 == SW_COMBO_SITH_CONFOUND) {
 				if (nLocal == 1) {
 					nTalent = sub59();
 				}
@@ -1056,7 +932,7 @@ talent sub52(int intParam1) {
 				}
 			}
 			else {
-				if (intParam1 == intGLOB_28) {
+				if (intParam1 == SW_COMBO_JEDI_SMITE) {
 					if (nLocal == 1) {
 						nTalent = sub60();
 					}
@@ -1072,7 +948,7 @@ talent sub52(int intParam1) {
 					}
 				}
 				else {
-					if (intParam1 == intGLOB_29) {
+					if (intParam1 == SW_COMBO_SITH_TAUNT) {
 						if (nLocal == 1) {
 							nTalent = sub53();
 						}
@@ -1087,7 +963,7 @@ talent sub52(int intParam1) {
 						}
 					}
 					else {
-						if (intParam1 == intGLOB_30) {
+						if (intParam1 == SW_COMBO_SITH_BLADE) {
 							if (nLocal == 1) {
 								nTalent = sub61();
 							}
@@ -1101,7 +977,7 @@ talent sub52(int intParam1) {
 							}
 						}
 						else {
-							if (intParam1 == intGLOB_31) {
+							if (intParam1 == SW_COMBO_SITH_CRUSH) {
 								if (nLocal == 1) {
 									nTalent = sub59();
 								}
@@ -1115,7 +991,7 @@ talent sub52(int intParam1) {
 								}
 							}
 							else {
-								if (intParam1 == intGLOB_32) {
+								if (intParam1 == SW_COMBO_JEDI_CRUSH) {
 									if (nLocal == 1) {
 										nTalent = sub60();
 									}
@@ -1129,7 +1005,7 @@ talent sub52(int intParam1) {
 									}
 								}
 								else {
-									if (intParam1 == intGLOB_33) {
+									if (intParam1 == SW_COMBO_SITH_BRUTALIZE) {
 										if (nLocal == 1) {
 											nTalent = sub53();
 										}
@@ -1143,7 +1019,7 @@ talent sub52(int intParam1) {
 										}
 									}
 									else {
-										if (intParam1 == intGLOB_34) {
+										if (intParam1 == SW_COMBO_SITH_DRAIN) {
 											if (nLocal == 1) {
 												nTalent = sub58();
 												int4 = 1;
@@ -1159,7 +1035,7 @@ talent sub52(int intParam1) {
 											}
 										}
 										else {
-											if (intParam1 == intGLOB_35) {
+											if (intParam1 == SW_COMBO_SITH_ESCAPE) {
 												if (nLocal == 1) {
 													nTalent = sub63();
 												}
@@ -1173,7 +1049,7 @@ talent sub52(int intParam1) {
 												}
 											}
 											else {
-												if (intParam1 == intGLOB_36) {
+												if (intParam1 == SW_COMBO_JEDI_BLITZ) {
 													if (nLocal == 1) {
 														nTalent = sub58();
 														int4 = 1;
@@ -1189,7 +1065,7 @@ talent sub52(int intParam1) {
 													}
 												}
 												else {
-													if (intParam1 == intGLOB_37) {
+													if (intParam1 == SW_COMBO_SITH_SPIKE) {
 														if (nLocal == 1) {
 															nTalent = sub61();
 														}
@@ -1204,7 +1080,7 @@ talent sub52(int intParam1) {
 														}
 													}
 													else {
-														if (intParam1 == intGLOB_38) {
+														if (intParam1 == SW_COMBO_SITH_SCYTHE) {
 															if (nLocal == 1) {
 																nTalent = sub63();
 															}
@@ -1219,53 +1095,53 @@ talent sub52(int intParam1) {
 															}
 														}
 														else {
-															if (intParam1 == intGLOB_16) {
+															if (intParam1 == SW_COMBO_MELEE_FEROCIOUS) {
 																nTalent = sub58();
 																int4 = 1;
 															}
 															else {
-																if (intParam1 == intGLOB_17) {
+																if (intParam1 == SW_COMBO_MELEE_AGGRESSIVE) {
 																	if ((nLocal == 1) || (nLocal == 2)) {
 																		nTalent = sub58();
 																		int4 = 1;
 																	}
 																}
 																else {
-																	if (intParam1 == intGLOB_18) {
+																	if (intParam1 == SW_COMBO_MELEE_DISCIPLINED) {
 																		if ((nLocal == 1) || (nLocal == 2)) {
 																			nTalent = sub58();
 																			int4 = 1;
 																		}
 																	}
 																	else {
-																		if ((intParam1 == intGLOB_19) || (intParam1 == intGLOB_15)) {
+																		if ((intParam1 == SW_COMBO_MELEE_CAUTIOUS) || (intParam1 == SW_COMBO_RANGED_CAUTIOUS)) {
 																			sub2("GENERIC DEBUG *************** Melee/Ranged Breather");
 																		}
 																		else {
-																			if (intParam1 == intGLOB_12) {
+																			if (intParam1 == SW_COMBO_RANGED_FEROCIOUS) {
 																				nTalent = sub65();
 																				int4 = 1;
 																			}
 																			else {
-																				if (intParam1 == intGLOB_13) {
+																				if (intParam1 == SW_COMBO_RANGED_AGGRESSIVE) {
 																					if ((nLocal == 1) || (nLocal == 2)) {
 																						nTalent = sub65();
 																						int4 = 1;
 																					}
 																				}
 																				else {
-																					if (intParam1 == intGLOB_14) {
+																					if (intParam1 == SW_COMBO_RANGED_DISCIPLINED) {
 																						if ((nLocal == 1) || (nLocal == 2)) {
 																							nTalent = sub65();
 																							int4 = 1;
 																						}
 																					}
 																					else {
-																						if (intParam1 == intGLOB_20) {
+																						if (intParam1 == SW_COMBO_BUFF_PARTY) {
 																							talFeat = GetCreatureTalentRandom(63743, OBJECT_SELF, 0);
 																						}
 																						else {
-																							if (intParam1 == intGLOB_21) {
+																							if (intParam1 == SW_COMBO_BUFF_DEBILITATE) {
 																								if (nLocal == 1) {
 																									talFeat = GetCreatureTalentRandom(63743, OBJECT_SELF, 0);
 																								}
@@ -1274,7 +1150,7 @@ talent sub52(int intParam1) {
 																								}
 																							}
 																							else {
-																								if (intParam1 == intGLOB_22) {
+																								if (intParam1 == SW_COMBO_BUFF_DAMAGE) {
 																									if (nLocal == 1) {
 																										talFeat = GetCreatureTalentRandom(63743, OBJECT_SELF, 0);
 																									}
@@ -1283,7 +1159,7 @@ talent sub52(int intParam1) {
 																									}
 																								}
 																								else {
-																									if (intParam1 == intGLOB_23) {
+																									if (intParam1 == SW_COMBO_BUFF_DEBILITATE_DESTROY) {
 																										if (nLocal == 1) {
 																											talFeat = GetCreatureTalentRandom(63743, OBJECT_SELF, 0);
 																										}
@@ -1295,7 +1171,7 @@ talent sub52(int intParam1) {
 																										}
 																									}
 																									else {
-																										if (intParam1 == intGLOB_24) {
+																										if (intParam1 == SW_COMBO_SUPRESS_DEBILITATE_DESTROY) {
 																											if (nLocal == 1) {
 																												talFeat = GetCreatureTalentRandom(61951, OBJECT_SELF, 0);
 																											}
@@ -1307,7 +1183,7 @@ talent sub52(int intParam1) {
 																											}
 																										}
 																										else {
-																											if (intParam1 == intGLOB_39) {
+																											if (intParam1 == SW_COMBO_DROID_UTILITIES) {
 																												if (nLocal == 1) {
 																													nTalent = sub65();
 																													int4 = 1;
@@ -1321,7 +1197,7 @@ talent sub52(int intParam1) {
 																												}
 																											}
 																											else {
-																												if (intParam1 == intGLOB_40) {
+																												if (intParam1 == SW_COMBO_DROID_UTILITIES_2) {
 																													if (nLocal == 1) {
 																														talFeat = GetCreatureTalentRandom(32768, OBJECT_SELF, 0);
 																													}
@@ -1361,7 +1237,7 @@ talent sub52(int intParam1) {
 		}
 	}
 	(nLocal++);
-	SetLocalNumber(OBJECT_SELF, intGLOB_8, nLocal);
+	SetLocalNumber(OBJECT_SELF, SW_NUMBER_COMBO_INDEX, nLocal);
 	if ((!GetIsTalentValid(talFeat)) || (!GetCreatureHasTalent(talFeat, OBJECT_SELF))) {
 		if ((nTalent != (-1)) && (int4 == 0)) {
 			talFeat = TalentSpell(nTalent);
@@ -1382,115 +1258,115 @@ talent sub52(int intParam1) {
 }
 
 string sub51(int intParam1) {
-	if (intParam1 == intGLOB_12) {
+	if (intParam1 == SW_COMBO_RANGED_FEROCIOUS) {
 		return "SW_COMBO_RANGED_FEROCIOUS";
 	}
 	else {
-		if (intParam1 == intGLOB_13) {
+		if (intParam1 == SW_COMBO_RANGED_AGGRESSIVE) {
 			return "SW_COMBO_RANGED_AGGRESSIVE";
 		}
 		else {
-			if (intParam1 == intGLOB_14) {
+			if (intParam1 == SW_COMBO_RANGED_DISCIPLINED) {
 				return "SW_COMBO_RANGED_DISCIPLINED";
 			}
 			else {
-				if (intParam1 == intGLOB_15) {
+				if (intParam1 == SW_COMBO_RANGED_CAUTIOUS) {
 					return "SW_COMBO_RANGED_CAUTIOUS";
 				}
 				else {
-					if (intParam1 == intGLOB_16) {
+					if (intParam1 == SW_COMBO_MELEE_FEROCIOUS) {
 						return "SW_COMBO_MELEE_FEROCIOUS";
 					}
 					else {
-						if (intParam1 == intGLOB_17) {
+						if (intParam1 == SW_COMBO_MELEE_AGGRESSIVE) {
 							return "SW_COMBO_MELEE_AGGRESSIVE";
 						}
 						else {
-							if (intParam1 == intGLOB_18) {
+							if (intParam1 == SW_COMBO_MELEE_DISCIPLINED) {
 								return "SW_COMBO_MELEE_DISCIPLINED";
 							}
 							else {
-								if (intParam1 == intGLOB_19) {
+								if (intParam1 == SW_COMBO_MELEE_CAUTIOUS) {
 									return "SW_COMBO_MELEE_CAUTIOUS";
 								}
 								else {
-									if (intParam1 == intGLOB_20) {
+									if (intParam1 == SW_COMBO_BUFF_PARTY) {
 										return "SW_COMBO_BUFF_PARTY";
 									}
 									else {
-										if (intParam1 == intGLOB_21) {
+										if (intParam1 == SW_COMBO_BUFF_DEBILITATE) {
 											return "SW_COMBO_BUFF_DEBILITATE";
 										}
 										else {
-											if (intParam1 == intGLOB_22) {
+											if (intParam1 == SW_COMBO_BUFF_DAMAGE) {
 												return "SW_COMBO_BUFF_DAMAGE";
 											}
 											else {
-												if (intParam1 == intGLOB_23) {
+												if (intParam1 == SW_COMBO_BUFF_DEBILITATE_DESTROY) {
 													return "SW_COMBO_BUFF_DEBILITATE_DESTROY";
 												}
 												else {
-													if (intParam1 == intGLOB_24) {
+													if (intParam1 == SW_COMBO_SUPRESS_DEBILITATE_DESTROY) {
 														return "SW_COMBO_SUPRESS_DEBILITATE_DESTROY";
 													}
 													else {
-														if (intParam1 == intGLOB_25) {
+														if (intParam1 == SW_COMBO_SITH_ATTACK) {
 															return "SW_COMBO_SITH_ATTACK";
 														}
 														else {
-															if (intParam1 == intGLOB_26) {
+															if (intParam1 == SW_COMBO_BUFF_ATTACK) {
 																return "SW_COMBO_BUFF_ATTACK";
 															}
 															else {
-																if (intParam1 == intGLOB_27) {
+																if (intParam1 == SW_COMBO_SITH_CONFOUND) {
 																	return "SW_COMBO_SITH_CONFOUND";
 																}
 																else {
-																	if (intParam1 == intGLOB_28) {
+																	if (intParam1 == SW_COMBO_JEDI_SMITE) {
 																		return "SW_COMBO_JEDI_SMITE";
 																	}
 																	else {
-																		if (intParam1 == intGLOB_29) {
+																		if (intParam1 == SW_COMBO_SITH_TAUNT) {
 																			return "SW_COMBO_SITH_TAUNT";
 																		}
 																		else {
-																			if (intParam1 == intGLOB_30) {
+																			if (intParam1 == SW_COMBO_SITH_BLADE) {
 																				return "SW_COMBO_SITH_BLADE";
 																			}
 																			else {
-																				if (intParam1 == intGLOB_31) {
+																				if (intParam1 == SW_COMBO_SITH_CRUSH) {
 																					return "SW_COMBO_SITH_CRUSH";
 																				}
 																				else {
-																					if (intParam1 == intGLOB_32) {
+																					if (intParam1 == SW_COMBO_JEDI_CRUSH) {
 																						return "SW_COMBO_JEDI_CRUSH";
 																					}
 																					else {
-																						if (intParam1 == intGLOB_33) {
+																						if (intParam1 == SW_COMBO_SITH_BRUTALIZE) {
 																							return "SW_COMBO_SITH_BRUTALIZE";
 																						}
 																						else {
-																							if (intParam1 == intGLOB_34) {
+																							if (intParam1 == SW_COMBO_SITH_DRAIN) {
 																								return "SW_COMBO_SITH_DRAIN";
 																							}
 																							else {
-																								if (intParam1 == intGLOB_35) {
+																								if (intParam1 == SW_COMBO_SITH_ESCAPE) {
 																									return "SW_COMBO_SITH_ESCAPE";
 																								}
 																								else {
-																									if (intParam1 == intGLOB_36) {
+																									if (intParam1 == SW_COMBO_JEDI_BLITZ) {
 																										return "SW_COMBO_JEDI_BLITZ";
 																									}
 																									else {
-																										if (intParam1 == intGLOB_37) {
+																										if (intParam1 == SW_COMBO_SITH_SPIKE) {
 																											return "SW_COMBO_SITH_SPIKE";
 																										}
 																										else {
-																											if (intParam1 == intGLOB_38) {
+																											if (intParam1 == SW_COMBO_SITH_SCYTHE) {
 																												return "SW_COMBO_SITH_SCYTHE";
 																											}
 																											else {
-																												if (intParam1 == intGLOB_39) {
+																												if (intParam1 == SW_COMBO_DROID_UTILITIES) {
 																													return "SW_COMBO_DROID_UTILITIES";
 																												}
 																											}
@@ -1616,40 +1492,40 @@ int sub38() {
 }
 
 int sub37(int intParam1) {
-	if (intParam1 == intGLOB_41) {
+	if (intParam1 == SW_COMBO_INVALID) {
 		return 0;
 	}
 	talent talRandom;
 	talent talent2;
-	if (((intParam1 == intGLOB_16) || (intParam1 == intGLOB_17)) || (intParam1 == intGLOB_18)) {
+	if (((intParam1 == SW_COMBO_MELEE_FEROCIOUS) || (intParam1 == SW_COMBO_MELEE_AGGRESSIVE)) || (intParam1 == SW_COMBO_MELEE_DISCIPLINED)) {
 		talRandom = GetCreatureTalentRandom(4356, OBJECT_SELF, 0);
 		if (GetIsTalentValid(talRandom) && GetCreatureHasTalent(talRandom, OBJECT_SELF)) {
 			return 1;
 		}
 	}
 	else {
-		if (intParam1 == intGLOB_15) {
+		if (intParam1 == SW_COMBO_RANGED_CAUTIOUS) {
 			return 1;
 		}
 		else {
-			if (((intParam1 == intGLOB_12) || (intParam1 == intGLOB_13)) || (intParam1 == intGLOB_14)) {
+			if (((intParam1 == SW_COMBO_RANGED_FEROCIOUS) || (intParam1 == SW_COMBO_RANGED_AGGRESSIVE)) || (intParam1 == SW_COMBO_RANGED_DISCIPLINED)) {
 				if ((((((((GetHasFeat(31, OBJECT_SELF) || GetHasFeat(20, OBJECT_SELF)) || GetHasFeat(77, OBJECT_SELF)) || GetHasFeat(29, OBJECT_SELF)) || GetHasFeat(18, OBJECT_SELF)) || GetHasFeat(82, OBJECT_SELF)) || GetHasFeat(30, OBJECT_SELF)) || GetHasFeat(26, OBJECT_SELF)) || GetHasFeat(92, OBJECT_SELF)) {
 					return 1;
 				}
 			}
 			else {
-				if (intParam1 == intGLOB_19) {
+				if (intParam1 == SW_COMBO_MELEE_CAUTIOUS) {
 					return 1;
 				}
 				else {
-					if (intParam1 == intGLOB_20) {
+					if (intParam1 == SW_COMBO_BUFF_PARTY) {
 						talRandom = GetCreatureTalentRandom(63743, OBJECT_SELF, 0);
 						if (GetIsTalentValid(talRandom) && GetCreatureHasTalent(talRandom, OBJECT_SELF)) {
 							return 1;
 						}
 					}
 					else {
-						if (intParam1 == intGLOB_21) {
+						if (intParam1 == SW_COMBO_BUFF_DEBILITATE) {
 							talRandom = GetCreatureTalentRandom(63743, OBJECT_SELF, 0);
 							talent2 = GetCreatureTalentRandom(62207, OBJECT_SELF, 0);
 							if (((GetIsTalentValid(talRandom) && GetIsTalentValid(talent2)) && GetCreatureHasTalent(talRandom, OBJECT_SELF)) && GetCreatureHasTalent(talent2, OBJECT_SELF)) {
@@ -1657,14 +1533,14 @@ int sub37(int intParam1) {
 							}
 						}
 						else {
-							if (intParam1 == intGLOB_22) {
+							if (intParam1 == SW_COMBO_BUFF_DAMAGE) {
 								talRandom = GetCreatureTalentRandom(63743, OBJECT_SELF, 0);
 								if (GetIsTalentValid(talRandom) && sub38()) {
 									return 1;
 								}
 							}
 							else {
-								if (intParam1 == intGLOB_23) {
+								if (intParam1 == SW_COMBO_BUFF_DEBILITATE_DESTROY) {
 									talRandom = GetCreatureTalentRandom(63743, OBJECT_SELF, 0);
 									talent2 = GetCreatureTalentRandom(62207, OBJECT_SELF, 0);
 									if ((GetIsTalentValid(talRandom) && GetIsTalentValid(talent2)) && sub38()) {
@@ -1672,7 +1548,7 @@ int sub37(int intParam1) {
 									}
 								}
 								else {
-									if (intParam1 == intGLOB_24) {
+									if (intParam1 == SW_COMBO_SUPRESS_DEBILITATE_DESTROY) {
 										talRandom = GetCreatureTalentRandom(65327, OBJECT_SELF, 0);
 										talent2 = GetCreatureTalentRandom(62207, OBJECT_SELF, 0);
 										if ((GetIsTalentValid(talRandom) && GetIsTalentValid(talent2)) && sub38()) {
@@ -1680,99 +1556,99 @@ int sub37(int intParam1) {
 										}
 									}
 									else {
-										if (intParam1 == intGLOB_25) {
+										if (intParam1 == SW_COMBO_SITH_ATTACK) {
 											if ((sub39() && sub40()) && sub41()) {
 												return 1;
 											}
 										}
 										else {
-											if (intParam1 == intGLOB_26) {
+											if (intParam1 == SW_COMBO_BUFF_ATTACK) {
 												talRandom = GetCreatureTalentRandom(4356, OBJECT_SELF, 0);
 												if ((sub42() && sub43()) && GetIsTalentValid(talRandom)) {
 													return 1;
 												}
 											}
 											else {
-												if (intParam1 == intGLOB_27) {
+												if (intParam1 == SW_COMBO_SITH_CONFOUND) {
 													talRandom = GetCreatureTalentRandom(4356, OBJECT_SELF, 0);
 													if (sub44() && GetIsTalentValid(talRandom)) {
 														return 1;
 													}
 												}
 												else {
-													if (intParam1 == intGLOB_28) {
+													if (intParam1 == SW_COMBO_JEDI_SMITE) {
 														talRandom = GetCreatureTalentRandom(4356, OBJECT_SELF, 0);
 														if (sub45() && GetIsTalentValid(talRandom)) {
 															return 1;
 														}
 													}
 													else {
-														if (intParam1 == intGLOB_29) {
+														if (intParam1 == SW_COMBO_SITH_TAUNT) {
 															talRandom = GetCreatureTalentRandom(4356, OBJECT_SELF, 0);
 															if ((sub40() && sub46()) && GetIsTalentValid(talRandom)) {
 																return 1;
 															}
 														}
 														else {
-															if (intParam1 == intGLOB_30) {
+															if (intParam1 == SW_COMBO_SITH_BLADE) {
 																if ((sub46() && sub39()) && sub47()) {
 																	return 1;
 																}
 															}
 															else {
-																if (intParam1 == intGLOB_31) {
+																if (intParam1 == SW_COMBO_SITH_CRUSH) {
 																	if ((sub44() && sub39()) && sub41()) {
 																		return 1;
 																	}
 																}
 																else {
-																	if (intParam1 == intGLOB_32) {
+																	if (intParam1 == SW_COMBO_JEDI_CRUSH) {
 																		if ((sub45() && sub39()) && sub41()) {
 																			return 1;
 																		}
 																	}
 																	else {
-																		if (intParam1 == intGLOB_32) {
+																		if (intParam1 == SW_COMBO_JEDI_CRUSH) {
 																			if ((sub40() && sub48()) && sub39()) {
 																				return 1;
 																			}
 																		}
 																		else {
-																			if (intParam1 == intGLOB_34) {
+																			if (intParam1 == SW_COMBO_SITH_DRAIN) {
 																				talRandom = GetCreatureTalentRandom(4356, OBJECT_SELF, 0);
 																				if (sub48() && GetIsTalentValid(talRandom)) {
 																					return 1;
 																				}
 																			}
 																			else {
-																				if (intParam1 == intGLOB_35) {
+																				if (intParam1 == SW_COMBO_SITH_ESCAPE) {
 																					if ((sub48() && sub39()) && sub47()) {
 																						return 1;
 																					}
 																				}
 																				else {
-																					if (intParam1 == intGLOB_36) {
+																					if (intParam1 == SW_COMBO_JEDI_BLITZ) {
 																						talRandom = GetCreatureTalentRandom(4356, OBJECT_SELF, 0);
 																						if (sub39() && GetIsTalentValid(talRandom)) {
 																							return 1;
 																						}
 																					}
 																					else {
-																						if (intParam1 == intGLOB_37) {
+																						if (intParam1 == SW_COMBO_SITH_SPIKE) {
 																							talRandom = GetCreatureTalentRandom(4356, OBJECT_SELF, 0);
 																							if ((sub39() && sub46()) && GetIsTalentValid(talRandom)) {
 																								return 1;
 																							}
 																						}
 																						else {
-																							if (intParam1 == intGLOB_38) {
+																							if (intParam1 == SW_COMBO_SITH_SCYTHE) {
 																								talRandom = GetCreatureTalentRandom(4356, OBJECT_SELF, 0);
 																								if ((sub48() && sub49()) && GetIsTalentValid(talRandom)) {
 																									return 1;
 																								}
 																							}
 																							else {
-																								if ((intParam1 == intGLOB_39) || (intParam1 == intGLOB_40)) {
+																								if ((intParam1 == SW_COMBO_DROID_UTILITIES) || (intParam1 == SW_COMBO_DROID_UTILITIES_2)) {
 																									object oLArmItem = GetItemInSlot(7, OBJECT_SELF);
 																									object oRArmItem = GetItemInSlot(8, OBJECT_SELF);
 																									sub2(((("GENERIC DEBUG *************** Droid Items = " + sub1(oLArmItem)) + " / ") + sub1(oRArmItem)));
@@ -1815,19 +1691,19 @@ int sub36(int intParam1) {
 		if (intParam1 == 0) {
 			nRandom = (Random(23) + 1);
 			if ((nRandom == 1) || (nRandom == 2)) {
-				return intGLOB_16;
+				return SW_COMBO_MELEE_FEROCIOUS;
 			}
 			else {
 				if ((nRandom == 3) || (nRandom == 4)) {
-					return intGLOB_17;
+					return SW_COMBO_MELEE_AGGRESSIVE;
 				}
 				else {
 					if ((nRandom == 5) || (nRandom == 6)) {
-						return intGLOB_18;
+						return SW_COMBO_MELEE_DISCIPLINED;
 					}
 					else {
 						if (((nRandom == 7) || (nRandom == 8)) || (nRandom == 9)) {
-							return intGLOB_19;
+							return SW_COMBO_MELEE_CAUTIOUS;
 						}
 						else {
 							if ((nRandom >= 10) || (nRandom <= 24)) {
@@ -1853,31 +1729,31 @@ talent sub35(int intParam1) {
 	talent talent1;
 	int nNPCStyle = GetNPCAIStyle(OBJECT_SELF);
 	sub2("GENERIC DEBUG *************** Starting GetComboMove");
-	if ((structGLOB_1.int13 == 4) || (structGLOB_1.int13 == 0)) {
-		SetLocalNumber(OBJECT_SELF, intGLOB_8, 0);
-		SetLocalNumber(OBJECT_SELF, intGLOB_7, 0);
+	if ((tPR.nLastComboIndex == 4) || (tPR.nLastComboIndex == 0)) {
+		SetLocalNumber(OBJECT_SELF, SW_NUMBER_COMBO_INDEX, 0);
+		SetLocalNumber(OBJECT_SELF, SW_NUMBER_COMBO_ROUTINE, 0);
 		nRandom = d6(1);
 		if (nRandom > 0) {
 			if (((GetLevelByClass(4, OBJECT_SELF) > 0) || (GetLevelByClass(3, OBJECT_SELF) > 0)) || (GetLevelByClass(5, OBJECT_SELF) > 0)) {
 				int2 = sub36(intParam1);
 				sub2(("GENERIC DEBUG *************** Starting Jedi Combo " + sub51(int2)));
-				SetLocalNumber(OBJECT_SELF, intGLOB_8, 1);
-				SetLocalNumber(OBJECT_SELF, intGLOB_7, int2);
+				SetLocalNumber(OBJECT_SELF, SW_NUMBER_COMBO_INDEX, 1);
+				SetLocalNumber(OBJECT_SELF, SW_NUMBER_COMBO_ROUTINE, int2);
 				return sub52(int2);
 			}
 			else {
 				if ((GetLevelByClass(6, OBJECT_SELF) > 0) || (GetLevelByClass(7, OBJECT_SELF) > 0)) {
 					int2 = sub66(intParam1);
 					sub2(("GENERIC DEBUG *************** Starting Droid Combo " + sub51(int2)));
-					SetLocalNumber(OBJECT_SELF, intGLOB_8, 1);
-					SetLocalNumber(OBJECT_SELF, intGLOB_7, int2);
+					SetLocalNumber(OBJECT_SELF, SW_NUMBER_COMBO_INDEX, 1);
+					SetLocalNumber(OBJECT_SELF, SW_NUMBER_COMBO_ROUTINE, int2);
 					return sub52(int2);
 				}
 				else {
 					int2 = sub67(intParam1);
 					sub2(("GENERIC DEBUG *************** Starting NPC Combo " + sub51(int2)));
-					SetLocalNumber(OBJECT_SELF, intGLOB_8, 1);
-					SetLocalNumber(OBJECT_SELF, intGLOB_7, int2);
+					SetLocalNumber(OBJECT_SELF, SW_NUMBER_COMBO_INDEX, 1);
+					SetLocalNumber(OBJECT_SELF, SW_NUMBER_COMBO_ROUTINE, int2);
 					return sub52(int2);
 				}
 			}
@@ -1887,8 +1763,8 @@ talent sub35(int intParam1) {
 		}
 	}
 	else {
-		sub2(("GENERIC DEBUG *************** Continuing Combo " + sub51(structGLOB_1.int15)));
-		return sub52(structGLOB_1.int15);
+		sub2(("GENERIC DEBUG *************** Continuing Combo " + sub51(tPR.nCurrentCombo)));
+		return sub52(tPR.nCurrentCombo);
 	}
 	return talent1;
 }
@@ -1930,18 +1806,18 @@ int sub33(object objectParam1) {
 	talent talent1;
 	oNPC = sub34();
 	if (GetIsObjectValid(oNPC)) {
-		if (sub16(intGLOB_115, oNPC)) {
+		if (sub16(GEN_TALENT_REMOVE_POISON, oNPC)) {
 			return 1;
 		}
 	}
 	oNPC = sub15();
 	if (GetIsObjectValid(oNPC)) {
-		if (sub16(intGLOB_116, oNPC)) {
+		if (sub16(GEN_TALENT_HEALING, oNPC)) {
 			return 1;
 		}
 	}
 	talent1 = sub35(0);
-	int nLocalBool = GetLocalBoolean(OBJECT_SELF, intGLOB_42);
+	int nLocalBool = GetLocalBoolean(OBJECT_SELF, SW_FLAG_TARGET_FRIEND);
 	if (nLocalBool == 1) {
 		if (GetNPCAIStyle(OBJECT_SELF) == 5) {
 			oNPC = GetPartyMemberByIndex(0);
@@ -1951,7 +1827,7 @@ int sub33(object objectParam1) {
 		}
 	}
 	else {
-		oNPC = structGLOB_1.object1;
+		oNPC = tPR.oLastTarget;
 		oNearest = GetNearestCreature(3, 1, OBJECT_SELF, 1, 7, 7, 0xFFFFFFFF, 0xFFFFFFFF);
 		sub2("GENERIC DEBUG *************** Default AI Debug Start *************************");
 		sub2(("GENERIC DEBUG *************** Intruder    = " + sub1(objectParam1)));
@@ -2099,7 +1975,7 @@ int sub30() {
 			sub2("GENERIC DEBUG *************** Boss AI: Get Boss Combat Move AI Droid");
 			int1 = 1;
 		}
-		talent1 = sub24(intGLOB_3, int1);
+		talent1 = sub24(SW_BOSS_ATTACK_TYPE_NPC, int1);
 		talent1 = sub31(object1, talent1);
 		talent1 = sub32(object1, talent1);
 		sub2(("GENERIC DEBUG *************** Boss AI: Target = " + sub10(GetIsObjectValid(object1))));
@@ -2141,7 +2017,7 @@ int sub28() {
 		if (GetRacialType(object1) == 5) {
 			(int2 == 1);
 		}
-		talent1 = sub24(intGLOB_2, int2);
+		talent1 = sub24(SW_BOSS_ATTACK_TYPE_FORCE_POWER, int2);
 		if (GetIsTalentValid(talent1)) {
 			ClearAllActions();
 			ActionUseTalentOnObject(talent1, object1);
@@ -2593,21 +2469,21 @@ talent sub24(int intParam1, int intParam2) {
 	talent talent1;
 	talent talRandom;
 	int int1 = 0;
-	if ((intParam1 == intGLOB_1) || (intParam1 == intGLOB_5)) {
+	if ((intParam1 == SW_BOSS_ATTACK_TYPE_GRENADE) || (intParam1 == SW_BOSS_ATTACK_ANY)) {
 		talRandom = sub25(intParam2);
 		if (GetIsTalentValid(talRandom)) {
 			sub2("GENERIC DEBUG *************** Boss AI: Grenade Talent Chosen");
 			return talRandom;
 		}
 	}
-	if ((intParam1 == intGLOB_2) || (intParam1 == intGLOB_5)) {
+	if ((intParam1 == SW_BOSS_ATTACK_TYPE_FORCE_POWER) || (intParam1 == SW_BOSS_ATTACK_ANY)) {
 		talRandom = sub26(intParam2);
 		if (GetIsTalentValid(talRandom)) {
 			sub2("GENERIC DEBUG *************** Boss AI: AOE Force Power Talent Chosen");
 			return talRandom;
 		}
 	}
-	if ((intParam1 == intGLOB_3) || (intParam1 == intGLOB_5)) {
+	if ((intParam1 == SW_BOSS_ATTACK_TYPE_NPC) || (intParam1 == SW_BOSS_ATTACK_ANY)) {
 		if (d100(1) > 50) {
 			talRandom = sub27(intParam2);
 			if (GetIsTalentValid(talRandom)) {
@@ -2633,7 +2509,7 @@ talent sub24(int intParam1, int intParam2) {
 		}
 	}
 	else {
-		if ((intParam1 == intGLOB_4) || (intParam1 == intGLOB_5)) {
+		if ((intParam1 == SW_BOSS_ATTACK_TYPE_PC) || (intParam1 == SW_BOSS_ATTACK_ANY)) {
 			if (d100(1) > 70) {
 				talRandom = sub27(intParam2);
 				if (GetIsTalentValid(talRandom)) {
@@ -2714,7 +2590,7 @@ int sub20() {
 		if (GetRacialType(object1) == 5) {
 			(int2 == 1);
 		}
-		talent1 = sub24(intGLOB_1, int2);
+		talent1 = sub24(SW_BOSS_ATTACK_TYPE_GRENADE, int2);
 		if (GetIsTalentValid(talent1)) {
 			sub2("GENERIC DEBUG *************** Clear 1460");
 			ClearAllActions();
@@ -2903,11 +2779,11 @@ int sub16(int intParam1, object objectParam2) {
 		int int2;
 		int int3 = 0;
 		int int4 = 0;
-		if (intParam1 == intGLOB_114) {
+		if (intParam1 == GEN_TALENT_SUPRESS_FORCE) {
 			int2 = 61473;
 		}
 		else {
-			if (intParam1 == intGLOB_115) {
+			if (intParam1 == GEN_TALENT_REMOVE_POISON) {
 				int3 = 0;
 				talSpell = TalentSpell(28);
 				talent2 = TalentSpell(10);
@@ -2929,7 +2805,7 @@ int sub16(int intParam1, object objectParam2) {
 				}
 			}
 			else {
-				if (intParam1 == intGLOB_116) {
+				if (intParam1 == GEN_TALENT_HEALING) {
 					int3 = 0;
 					sub2(("GENERIC DEBUG *************** Starting Heal Talent Checks " + sub1(OBJECT_SELF)));
 					talSpell = TalentSpell(28);
@@ -2987,7 +2863,7 @@ int sub16(int intParam1, object objectParam2) {
 					}
 				}
 				else {
-					if (intParam1 == intGLOB_117) {
+					if (intParam1 == GEN_TALENT_BUFF) {
 						int3 = 0;
 						talSpell = TalentSpell(36);
 						talent2 = TalentSpell(33);
@@ -3105,7 +2981,7 @@ int sub14(object objectParam1) {
 	sub2("GENERIC DEBUG *************** Boss AI Start");
 	object object1 = sub15();
 	if (GetIsObjectValid(object1)) {
-		if (sub16(intGLOB_116, object1)) {
+		if (sub16(GEN_TALENT_HEALING, object1)) {
 			return 1;
 		}
 	}
@@ -3196,8 +3072,8 @@ int sub13() {
 
 int sub12() {
 	int int1 = 0;
-	if ((sub5(intGLOB_108) == 0) && (!IsObjectPartyMember(OBJECT_SELF))) {
-		if ((GetHitDice(GetFirstPC()) >= 15) || sub5(intGLOB_105)) {
+	if ((sub5(SW_FLAG_RESISTANCES_APPLIED) == 0) && (!IsObjectPartyMember(OBJECT_SELF))) {
+		if ((GetHitDice(GetFirstPC()) >= 15) || sub5(SW_FLAG_BOSS_AI)) {
 			talent talSpell = TalentSpell(41);
 			talent talent3 = TalentSpell(20);
 			talent talent5;
@@ -3216,7 +3092,7 @@ int sub12() {
 				ClearAllActions();
 				ActionUseTalentOnObject(talent5, OBJECT_SELF);
 			}
-			sub11(intGLOB_108, 1);
+			sub11(SW_FLAG_RESISTANCES_APPLIED, 1);
 		}
 	}
 	return int1;
@@ -3232,8 +3108,8 @@ string sub10(int intParam1) {
 
 int sub9() {
 	sub2("GENERIC DEBUG *************** Starting Forcefield Search");
-	sub2(((("GENERIC DEBUG *************** Shield Boolean (" + sub10(intGLOB_106)) + ") = ") + sub10(sub5(intGLOB_106))));
-	if ((sub5(intGLOB_106) == 0) && (!IsObjectPartyMember(OBJECT_SELF))) {
+	sub2(((("GENERIC DEBUG *************** Shield Boolean (" + sub10(SW_FLAG_SHIELD_USED)) + ") = ") + sub10(sub5(SW_FLAG_SHIELD_USED))));
+	if ((sub5(SW_FLAG_SHIELD_USED) == 0) && (!IsObjectPartyMember(OBJECT_SELF))) {
 		int int4;
 		int int5;
 		int int6 = 0;
@@ -3259,12 +3135,12 @@ int sub9() {
 			sub2("GENERIC DEBUG *************** Clear 1700");
 			ClearAllActions();
 			ActionUseTalentOnObject(talSpell, OBJECT_SELF);
-			sub11(intGLOB_106, 1);
+			sub11(SW_FLAG_SHIELD_USED, 1);
 			return 1;
 		}
 		else {
 			sub2("GENERIC DEBUG *************** Forcefield Search Fallthrough");
-			sub11(intGLOB_106, 1);
+			sub11(SW_FLAG_SHIELD_USED, 1);
 			return 0;
 		}
 	}
@@ -3299,25 +3175,25 @@ string sub8(object objectParam1) {
 
 void sub7() {
 	talent talFeat;
-	structGLOB_1.object1 = GetLastHostileTarget(OBJECT_SELF);
-	structGLOB_1.int9 = GetIsDebilitated(structGLOB_1.object1);
-	structGLOB_1.int1 = GetLastAttackAction(OBJECT_SELF);
-	if (structGLOB_1.int1 == 4) {
-		structGLOB_1.int3 = GetLastForcePowerUsed(OBJECT_SELF);
-		structGLOB_1.int7 = GetWasForcePowerSuccessful(OBJECT_SELF);
-		talFeat = TalentSpell(structGLOB_1.int3);
-		structGLOB_1.int5 = GetCategoryFromTalent(talFeat);
+	tPR.oLastTarget = GetLastHostileTarget(OBJECT_SELF);
+	tPR.nIsLastTargetDebil = GetIsDebilitated(tPR.oLastTarget);
+	tPR.nLastAction = GetLastAttackAction(OBJECT_SELF);
+	if (tPR.nLastAction == 4) {
+		tPR.nLastActionID = GetLastForcePowerUsed(OBJECT_SELF);
+		tPR.nTalentSuccessCode = GetWasForcePowerSuccessful(OBJECT_SELF);
+		talFeat = TalentSpell(tPR.nLastActionID);
+		tPR.nLastTalentCode = GetCategoryFromTalent(talFeat);
 	}
 	else {
-		if (structGLOB_1.int1 == 3) {
-			structGLOB_1.int3 = GetLastCombatFeatUsed(OBJECT_SELF);
-			structGLOB_1.int7 = GetLastAttackResult(OBJECT_SELF);
-			talFeat = TalentFeat(structGLOB_1.int3);
-			structGLOB_1.int5 = GetCategoryFromTalent(talFeat);
+		if (tPR.nLastAction == 3) {
+			tPR.nLastActionID = GetLastCombatFeatUsed(OBJECT_SELF);
+			tPR.nTalentSuccessCode = GetLastAttackResult(OBJECT_SELF);
+			talFeat = TalentFeat(tPR.nLastActionID);
+			tPR.nLastTalentCode = GetCategoryFromTalent(talFeat);
 		}
 	}
-	structGLOB_1.int13 = GetLocalNumber(OBJECT_SELF, intGLOB_8);
-	structGLOB_1.int15 = GetLocalNumber(OBJECT_SELF, intGLOB_7);
+	tPR.nLastComboIndex = GetLocalNumber(OBJECT_SELF, SW_NUMBER_COMBO_INDEX);
+	tPR.nCurrentCombo = GetLocalNumber(OBJECT_SELF, SW_NUMBER_COMBO_ROUTINE);
 }
 
 void sub6(object objectParam1) {
@@ -3328,7 +3204,7 @@ void sub6(object objectParam1) {
 		int nStyle = GetPartyAIStyle();
 		int nNPCStyle = GetNPCAIStyle(OBJECT_SELF);
 		sub2(("GENERIC DEBUG *************** AI STYLE = " + sub8(OBJECT_SELF)));
-		if ((((!sub5(intGLOB_101)) && (!sub5(intGLOB_102))) && (!sub5(intGLOB_103))) && (!GetUserActionsPending())) {
+		if ((((!sub5(SW_FLAG_COMMONER_BEHAVIOR)) && (!sub5(SW_FLAG_SPECTATOR_STATE))) && (!sub5(SW_FLAG_AI_OFF))) && (!GetUserActionsPending())) {
 		if ((GetPartyMemberByIndex(0) != OBJECT_SELF) && (!GetPlayerRestrictMode(OBJECT_SELF))) {
 			if ((IsObjectPartyMember(OBJECT_SELF) && (!GetPlayerRestrictMode(OBJECT_SELF))) || (!IsObjectPartyMember(OBJECT_SELF))) {
 				if (nNPCStyle == 2) {
@@ -3354,12 +3230,12 @@ void sub6(object objectParam1) {
 				if (sub12() == 1) {
 					return;
 				}
-				if (sub5(intGLOB_111) == 1) {
+				if (sub5(SW_FLAG_MALAK_AI_ON) == 1) {
 					if (sub13() == 1) {
 						return;
 					}
 				}
-				if (sub5(intGLOB_105) == 1) {
+				if (sub5(SW_FLAG_BOSS_AI) == 1) {
 					if (sub14(objectParam1) == 1) {
 						return;
 					}
@@ -3415,8 +3291,8 @@ void sub3(object objectParam1, int intParam2, object oTarget) {
 		int int1;
 		int nStyle = GetPartyAIStyle();
 		int nNPCStyle = GetNPCAIStyle(OBJECT_SELF);
-		if ((((GetLocalNumber(objectParam1, intGLOB_11) == GetLocalNumber(OBJECT_SELF, intGLOB_9)) || (GetLocalNumber(objectParam1, intGLOB_11) == 0)) || (GetLocalNumber(OBJECT_SELF, intGLOB_11) == 0)) || IsObjectPartyMember(OBJECT_SELF)) {
-		if ((((!sub5(intGLOB_101)) && (!sub5(intGLOB_102))) && (!sub5(intGLOB_103))) && (!GetUserActionsPending())) {
+		if ((((GetLocalNumber(objectParam1, SW_NUMBER_COMBAT_ZONE) == GetLocalNumber(OBJECT_SELF, SW_NUMBER_LAST_COMBO)) || (GetLocalNumber(objectParam1, SW_NUMBER_COMBAT_ZONE) == 0)) || (GetLocalNumber(OBJECT_SELF, SW_NUMBER_COMBAT_ZONE) == 0)) || IsObjectPartyMember(OBJECT_SELF)) {
+		if ((((!sub5(SW_FLAG_COMMONER_BEHAVIOR)) && (!sub5(SW_FLAG_SPECTATOR_STATE))) && (!sub5(SW_FLAG_AI_OFF))) && (!GetUserActionsPending())) {
 			sub4("GENERIC SHOUT DEBUG *************** Check 1 Pass");
 			if (((intParam2 == 1) && GetIsFriend(objectParam1, OBJECT_SELF)) && (objectParam1 != OBJECT_SELF)) {
 				if (((IsObjectPartyMember(OBJECT_SELF) && IsObjectPartyMember(objectParam1)) && (GetSoloMode() == FALSE)) || (!IsObjectPartyMember(OBJECT_SELF))) {
@@ -3495,7 +3371,7 @@ void sub3(object objectParam1, int intParam2, object oTarget) {
 			}
 		}
 		else {
-			if (sub5(intGLOB_102)) {
+			if (sub5(SW_FLAG_SPECTATOR_STATE)) {
 				sub2("GENERIC SHOUT DEBUG *************** Clear 2200");
 				ClearAllActions();
 				return;
@@ -3552,7 +3428,7 @@ void main() {
 			sub3(oSpeaker, int1, oNearest);
 		}
 	}
-	if (sub5(intGLOB_80)) {
+	if (sub5(SW_FLAG_EVENT_ON_DIALOGUE)) {
 		SignalEvent(OBJECT_SELF, EventUserDefined(1004));
 	}
 }
