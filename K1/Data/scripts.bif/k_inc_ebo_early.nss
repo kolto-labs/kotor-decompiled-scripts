@@ -43,3 +43,18 @@ void EBO_BastilaStartConversation()
         }
     }
 }
+
+int EBO_GetPlanetFrom2DA(int nPlanet)
+{
+    if(nPlanet == 0) { return 5; }
+    else if(nPlanet == 1) { return 10; }
+    else if(nPlanet == 2) { return 15; }
+    else if(nPlanet == 3) { return 20; }
+    else if(nPlanet == 4) { return 25; }
+    else if(nPlanet == 5) { return 30; }
+    else if(nPlanet == 6) { return 35; }
+    else if(nPlanet == 7) { return 40; }
+    else if(nPlanet == 8) { return 45; }
+    else if(nPlanet == 9) { return 50; }
+    return -1;
+}

@@ -69,3 +69,34 @@ void ST_MyPrintString(string sString)
 {
     PrintString("RENDER/STUNT Debug ****************** " + sString);
 }
+
+void ST_PlayLevCaptureStunt()
+{
+    StartNewModule("ebo_m44aa", "", "17");
+}
+
+string ST_GetTakeOffRender()
+{
+    int nCurrent = GetGlobalNumber("K_CURRENT_NUMBER");
+    if(nCurrent == 15) { return "05_2c"; }
+    else if(nCurrent == 20) { return "05_4c"; }
+    else if(nCurrent == 25) { return "05_5c"; }
+    else if(nCurrent == 30) { return "05_7c"; }
+    else if(nCurrent == 35) { return "05_3c"; }
+    else if(nCurrent == 40) { return "NULL"; }
+    else if(nCurrent == 45) { return "05_8c"; }
+    return "NULL";
+}
+
+string ST_GetLandingRender()
+{
+    int nFuture = GetGlobalNumber("K_FUTURE_NUMBER");
+    if(nFuture == 15) { return "05_2a"; }
+    else if(nFuture == 20) { return "05_4a"; }
+    else if(nFuture == 25) { return "05_5a"; }
+    else if(nFuture == 30) { return "05_7a"; }
+    else if(nFuture == 35) { return "05_3a"; }
+    else if(nFuture == 40) { return "NULL"; }
+    else if(nFuture == 45) { return "05_8a"; }
+    return "NULL";
+}
