@@ -19,7 +19,7 @@ void main() {
 			SetFreyyrSpawnGlobal(TRUE);
 		}
 
-	if (GetFadeOffLocal() == FALSE && UT_GetTalkedToBooleanFlag(oChuundar) == FALSE || GetHelpedFreyyrGlobal() == TRUE || GetFreyyrDeadGlobal() == TRUE)
+	if (GetFadeOffLocal() == FALSE && (UT_GetTalkedToBooleanFlag(oChuundar) == FALSE || GetHelpedFreyyrGlobal() == TRUE || GetFreyyrDeadGlobal() == TRUE))
 	{
 		SetGlobalFadeOut();
 	}
