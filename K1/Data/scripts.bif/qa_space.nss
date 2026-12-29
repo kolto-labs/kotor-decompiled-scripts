@@ -1,5 +1,5 @@
-void main() {
-	int int1 = GetRunScriptVar();
-	SetGlobalNumber("K_SPACE_SKYBOX_ON", int1);
+void main()
+{
+	int nSkybox = GetRunScriptVar();
+	SetGlobalNumber("K_SPACE_SKYBOX_ON", nSkybox);
 }
-

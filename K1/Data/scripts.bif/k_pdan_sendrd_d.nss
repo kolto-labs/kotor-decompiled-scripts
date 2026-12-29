@@ -1,10 +1,11 @@
-void main() {
-	int int1 = GetUserDefinedEventNumber();
-	switch (int1) {
+void main()
+{
+	int nEvent = GetUserDefinedEventNumber();
+	switch (nEvent)
+	{
 		case 10:
-			SetIsDestroyable(0, 0, 0);
-			ApplyEffectToObject(0, EffectDeath(0, 1), OBJECT_SELF, 0.0);
+			SetIsDestroyable(FALSE, FALSE, FALSE);
+			ApplyEffectToObject(DURATION_TYPE_INSTANT, EffectDeath(), OBJECT_SELF);
 			break;
 	}
 }
-
