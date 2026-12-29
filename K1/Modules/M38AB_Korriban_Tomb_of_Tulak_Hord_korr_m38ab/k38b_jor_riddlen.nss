@@ -14,11 +14,11 @@ void main() {
 	object oK38b_snd_lghtnng = GetObjectByTag("k38b_snd_lghtnng", 0);
 	DelayCommand(1.2, SoundObjectPlay(oK38b_snd_lghtnng));
 	effect efVisual = EffectVisualEffect(1028, 0);
-	if ((GetGender(oPC) == 1)) {
+	if (GetGender(oPC) == 1) {
 		DelayCommand(1.2, SoundObjectPlay(oK38b_snd_femscrm));
 	}
 	else {
-		if ((GetGender(oPC) == 0)) {
+		if (GetGender(oPC) == 0) {
 			DelayCommand(1.2, SoundObjectPlay(oK38b_snd_mekscrm));
 		}
 	}

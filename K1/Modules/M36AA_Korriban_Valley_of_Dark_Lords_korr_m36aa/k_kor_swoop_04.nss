@@ -1,10 +1,10 @@
 #include "k_inc_utility"
 
 void main() {
-	int int1 = GetGlobalBoolean("K_KOR_SWOOP_POINT_04");
+	int nBool = GetGlobalBoolean("K_KOR_SWOOP_POINT_04");
 	object oPC = GetFirstPC();
-	if ((GetEnteringObject() == oPC)) {
-		if ((int1 == 0)) {
+	if (GetEnteringObject() == oPC) {
+		if (nBool == 0) {
 			SetGlobalBoolean("K_KOR_SWOOP_POINT_04", 1);
 		}
 	}

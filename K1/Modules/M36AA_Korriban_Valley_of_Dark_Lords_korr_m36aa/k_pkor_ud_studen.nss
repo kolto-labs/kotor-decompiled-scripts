@@ -3,14 +3,14 @@
 
 void main() {
 	int int1 = GetUserDefinedEventNumber();
-	if ((int1 == 1001)) {
+	if (int1 == 1001) {
 		if (GetGlobalBoolean("KOR_END_HOSTILE")) {
 			DestroyObject(OBJECT_SELF, 0.0, 1, 0.0);
 		}
 		else {
-			if (((!UT_GetPlotBooleanFlag(OBJECT_SELF, SW_PLOT_BOOLEAN_01)) && (!GetIsInConversation(OBJECT_SELF)))) {
+			if ((!UT_GetPlotBooleanFlag(OBJECT_SELF, SW_PLOT_BOOLEAN_01)) && (!GetIsInConversation(OBJECT_SELF))) {
 				int nRandom = d4(1);
-				if ((nRandom == 1)) {
+				if (nRandom == 1) {
 					ClearAllActions();
 					ActionDoCommand(UT_SetPlotBooleanFlag(OBJECT_SELF, SW_PLOT_BOOLEAN_01, 1));
 					ActionMoveToObject(GetObjectByTag("WP_kor36_sithstudf_01", 0), 0, 1.0);
@@ -21,7 +21,7 @@ void main() {
 					ActionDoCommand(UT_SetPlotBooleanFlag(OBJECT_SELF, SW_PLOT_BOOLEAN_01, 0));
 				}
 				else {
-					if ((nRandom == 2)) {
+					if (nRandom == 2) {
 						ClearAllActions();
 						ActionDoCommand(UT_SetPlotBooleanFlag(OBJECT_SELF, SW_PLOT_BOOLEAN_01, 1));
 						ActionMoveToObject(GetObjectByTag("WP_kor36_sithstudf_02", 0), 0, 1.0);
@@ -32,7 +32,7 @@ void main() {
 						ActionDoCommand(UT_SetPlotBooleanFlag(OBJECT_SELF, SW_PLOT_BOOLEAN_01, 0));
 					}
 					else {
-						if ((nRandom == 3)) {
+						if (nRandom == 3) {
 							ClearAllActions();
 							ActionDoCommand(UT_SetPlotBooleanFlag(OBJECT_SELF, SW_PLOT_BOOLEAN_01, 1));
 							ActionMoveToObject(GetObjectByTag("WP_kor36_sithstudf_03", 0), 0, 1.0);
@@ -43,7 +43,7 @@ void main() {
 							ActionDoCommand(UT_SetPlotBooleanFlag(OBJECT_SELF, SW_PLOT_BOOLEAN_01, 0));
 						}
 						else {
-							if ((nRandom == 4)) {
+							if (nRandom == 4) {
 								ClearAllActions();
 								ActionDoCommand(UT_SetPlotBooleanFlag(OBJECT_SELF, SW_PLOT_BOOLEAN_01, 1));
 								ActionMoveToObject(GetObjectByTag("WP_kor36_sithstudf_04", 0), 0, 1.0);
@@ -60,34 +60,34 @@ void main() {
 		}
 	}
 	else {
-		if ((int1 == 1002)) {
+		if (int1 == 1002) {
 		}
 		else {
-			if ((int1 == 1003)) {
+			if (int1 == 1003) {
 			}
 			else {
-				if ((int1 == 1004)) {
+				if (int1 == 1004) {
 				}
 				else {
-					if ((int1 == 1005)) {
+					if (int1 == 1005) {
 					}
 					else {
-						if ((int1 == 1006)) {
+						if (int1 == 1006) {
 						}
 						else {
-							if ((int1 == 1007)) {
+							if (int1 == 1007) {
 							}
 							else {
-								if ((int1 == 1008)) {
+								if (int1 == 1008) {
 								}
 								else {
-									if ((int1 == 1009)) {
+									if (int1 == 1009) {
 									}
 									else {
-										if ((int1 == 1010)) {
+										if (int1 == 1010) {
 										}
 										else {
-											if ((int1 == HOSTILE_RETREAT)) {
+											if (int1 == HOSTILE_RETREAT) {
 												UT_ReturnToBase("wp_homebase");
 											}
 										}

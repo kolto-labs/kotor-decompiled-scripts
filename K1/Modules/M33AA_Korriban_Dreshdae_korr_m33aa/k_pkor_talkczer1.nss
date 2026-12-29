@@ -1,6 +1,5 @@
 #include "k_inc_utility"
 
-// Prototypes
 void sub2(int intParam1);
 int sub1();
 
@@ -13,7 +12,7 @@ int sub1() {
 }
 
 void main() {
-	if ((sub1() < 1)) {
+	if (sub1() < 1) {
 		sub2(1);
 	}
 }

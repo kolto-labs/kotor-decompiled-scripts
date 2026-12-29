@@ -3,53 +3,53 @@
 
 void main() {
 	int int1 = GetUserDefinedEventNumber();
-	if ((int1 == 1001)) {
+	if (int1 == 1001) {
 	}
 	else {
-		if ((int1 == 1002)) {
+		if (int1 == 1002) {
 		}
 		else {
-			if ((int1 == 1003)) {
+			if (int1 == 1003) {
 			}
 			else {
-				if ((int1 == 1004)) {
+				if (int1 == 1004) {
 				}
 				else {
-					if ((int1 == 1005)) {
+					if (int1 == 1005) {
 					}
 					else {
-						if ((int1 == 1006)) {
+						if (int1 == 1006) {
 						}
 						else {
-							if ((int1 == 1007)) {
+							if (int1 == 1007) {
 								object oK34_way_terdead1 = GetObjectByTag("k34_way_terdead1", 0);
 								object oK34_way_terdead2 = GetObjectByTag("k34_way_terdead2", 0);
 								object oK34_way_terdead3 = GetObjectByTag("k34_way_terdead3", 0);
 								object oK34_snd_shyrack = GetObjectByTag("k34_snd_shyrack", 0);
-								location location1 = GetLocation(oK34_way_terdead1);
-								location location3 = GetLocation(oK34_way_terdead2);
-								location location5 = GetLocation(oK34_way_terdead3);
-								UT_CreateObject(1, "kor34_terenwyrm", location1);
-								UT_CreateObject(1, "kor34_terenwyrm", location3);
-								UT_CreateObject(1, "kor34_terenwyrm", location5);
+								location lLoc = GetLocation(oK34_way_terdead1);
+								location lLoc2 = GetLocation(oK34_way_terdead2);
+								location lLoc3 = GetLocation(oK34_way_terdead3);
+								UT_CreateObject(1, "kor34_terenwyrm", lLoc);
+								UT_CreateObject(1, "kor34_terenwyrm", lLoc2);
+								UT_CreateObject(1, "kor34_terenwyrm", lLoc3);
 								SoundObjectPlay(oK34_snd_shyrack);
 								SetGlobalBoolean("G_Terentanek_Dead", 1);
 								PlayRumblePattern(11);
 							}
 							else {
-								if ((int1 == 1008)) {
+								if (int1 == 1008) {
 								}
 								else {
-									if ((int1 == 1009)) {
+									if (int1 == 1009) {
 									}
 									else {
-										if ((int1 == 1010)) {
+										if (int1 == 1010) {
 										}
 										else {
-											if ((int1 == 1011)) {
+											if (int1 == 1011) {
 											}
 											else {
-												if ((int1 == HOSTILE_RETREAT)) {
+												if (int1 == HOSTILE_RETREAT) {
 													UT_ReturnToBase("wp_homebase");
 												}
 											}
