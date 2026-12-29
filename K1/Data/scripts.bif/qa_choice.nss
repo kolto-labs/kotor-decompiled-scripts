@@ -1,5 +1,5 @@
-void main() {
-	int int1 = GetRunScriptVar();
-	SetGlobalNumber("G_FINALCHOICE", int1);
+void main()
+{
+	int nChoice = GetRunScriptVar();
+	SetGlobalNumber("G_FINALCHOICE", nChoice);
 }
-

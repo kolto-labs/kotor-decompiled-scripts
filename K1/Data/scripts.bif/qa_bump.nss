@@ -1,12 +1,12 @@
-void main() {
-	int int1 = GetRunScriptVar();
-	if ((int1 == 1)) {
-		AdjustAlignment(GetFirstPC(), 2, 25);
+void main()
+{
+	int nAlign = GetRunScriptVar();
+	if (nAlign == 1)
+	{
+		AdjustAlignment(GetFirstPC(), ALIGNMENT_LIGHT_SIDE, 25);
 	}
-	else {
-		if ((int1 == 2)) {
-			AdjustAlignment(GetFirstPC(), 3, 25);
-		}
+	else if (nAlign == 2)
+	{
+		AdjustAlignment(GetFirstPC(), ALIGNMENT_DARK_SIDE, 25);
 	}
 }
-

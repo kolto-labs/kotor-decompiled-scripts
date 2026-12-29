@@ -1,7 +1,8 @@
-void main() {
-	int int1 = GetRunScriptVar();
-	if ((int1 == (-1))) {
+void main()
+{
+	int nParam = GetRunScriptVar();
+	if (nParam == -1)
+	{
 		ResetDialogState();
 	}
 }
-
