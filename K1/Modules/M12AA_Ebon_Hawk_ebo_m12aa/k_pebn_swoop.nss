@@ -1,36 +1,14 @@
-// Byte code does not match
-
-// Globals
-	int intGLOB_1 = 0;
-	int intGLOB_2 = 1;
-	int intGLOB_3 = 2;
-	int intGLOB_4 = 3;
-	int intGLOB_5 = 4;
-	int intGLOB_6 = 5;
-	int intGLOB_7 = 6;
-	int intGLOB_8 = 7;
-	int intGLOB_9 = 8;
-	int intGLOB_10 = 9;
-	int intGLOB_11 = 10;
+#include "k_inc_flag_early"
 
 // Prototypes
-void sub3(object objectParam1, int intParam2, int intParam3);
 void sub2(object objectParam1);
 int sub1(object objectParam1, int intParam2);
-
-void sub3(object objectParam1, int intParam2, int intParam3) {
-	if ((((intParam2 >= 0) && (intParam2 <= 9)) && GetIsObjectValid(objectParam1))) {
-		if (((intParam3 == 1) || (intParam3 == 0))) {
-			SetLocalBoolean(objectParam1, intParam2, intParam3);
-		}
-	}
-}
 
 void sub2(object objectParam1) {
 	int int1 = 1;
 	int1;
 	while ((int1 <= 10)) {
-		sub3(objectParam1, int1, 0);
+		UT_SetPlotBooleanFlag(objectParam1, int1, 0);
 		(int1++);
 	}
 }
