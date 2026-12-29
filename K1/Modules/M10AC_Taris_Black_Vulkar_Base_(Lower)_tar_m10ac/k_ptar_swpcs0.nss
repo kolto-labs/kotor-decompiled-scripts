@@ -1,4 +1,3 @@
-// Prototypes
 void sub1(int intParam1);
 
 void sub1(int intParam1) {
@@ -11,7 +10,7 @@ void sub1(int intParam1) {
 void main() {
 	object oTar10_vulkguard;
 	int int1 = 0;
-	while ((int1 < 4)) {
+	while (int1 < 4) {
 		oTar10_vulkguard = GetObjectByTag("tar10_swoopguard", int1);
 		DelayCommand((1.0 * int1), AssignCommand(oTar10_vulkguard, sub1(int1)));
 		(int1++);

@@ -1,4 +1,4 @@
 int StartingConditional() {
-	int int1 = (GetGlobalBoolean("Tar_HawkSec") == 1);
+	int int1 = (GetGlobalBoolean("Tar_HawkSec") == TRUE);
 	return int1;
 }

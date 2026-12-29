@@ -1,4 +1,4 @@
 int StartingConditional() {
-	int int1 = (GetGlobalBoolean("Tar_DuelOrg") == 0);
+	int int1 = (GetGlobalBoolean("Tar_DuelOrg") == FALSE);
 	return int1;
 }

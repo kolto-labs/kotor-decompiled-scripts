@@ -1,4 +1,4 @@
 int StartingConditional() {
-	int int1 = (GetGlobalBoolean("Tar_DavikGas") == 1);
+	int int1 = (GetGlobalBoolean("Tar_DavikGas") == TRUE);
 	return int1;
 }
