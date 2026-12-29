@@ -1,6 +1,4 @@
-// GetStringByStrRef hotfix
-
-#include "k_inc_man"
+#include "k_inc_man_early"
 
  void main() {
 

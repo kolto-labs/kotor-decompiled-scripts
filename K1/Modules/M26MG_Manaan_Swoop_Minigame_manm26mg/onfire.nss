@@ -1,5 +1,3 @@
-// Byte code does not match
-
 int StartingConditional() {
 	float float1 = 35.0;
 	float float2 = 60.0;
@@ -29,7 +27,7 @@ int StartingConditional() {
 			struct1.x = (-20.0);
 			struct1.y = 0.0;
 			struct1.z = 0.0;
-			SWMG_SetPlayerTunnelPos([0.0,0.0,20.0]);
+			SWMG_SetPlayerTunnelPos([20.0,0.0,0.0]);
 			SWMG_SetPlayerTunnelNeg(struct1);
 		}
 		else {
