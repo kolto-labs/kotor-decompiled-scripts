@@ -153,7 +153,7 @@ int sub1() {
 }
 
 int StartingConditional() {
-	if ((sub1() == 1)) {
+	if (sub1() == 1) {
 		return 1;
 	}
 	else {

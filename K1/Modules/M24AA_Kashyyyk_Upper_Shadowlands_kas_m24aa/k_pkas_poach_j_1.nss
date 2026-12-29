@@ -153,13 +153,13 @@ int sub1() {
 }
 
 void main() {
-	if ((sub1() == 0)) {
+	if (sub1() == 0) {
 		AddJournalQuestEntry("kas24_removepoachers", 10, 0);
 	}
-	if ((sub1() == 1)) {
+	if (sub1() == 1) {
 		AddJournalQuestEntry("kas24_removepoachers", 34, 0);
 	}
-	if ((sub1() == 2)) {
+	if (sub1() == 2) {
 		AddJournalQuestEntry("kas24_removepoachers", 37, 0);
 	}
 }

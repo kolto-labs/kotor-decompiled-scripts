@@ -145,7 +145,6 @@
 	int intGLOB_143 = 3;
 	int intGLOB_144 = 4;
 
-// Prototypes
 void sub6();
 void sub5();
 int sub4(int intParam1);
@@ -155,56 +154,56 @@ void sub1(int intParam1);
 
 void sub6() {
 	string sModule = GetModuleFileName();
-	if ((sModule == "manm28ad")) {
+	if (sModule == "manm28ad") {
 		SetGlobalBoolean("K_STAR_MAP_MANAAN", 1);
 		AddJournalQuestEntry("k_starforge", 40, 1);
 	}
 	else {
-		if ((sModule == "korr_m39aa")) {
+		if (sModule == "korr_m39aa") {
 			SetGlobalBoolean("K_STAR_MAP_KORRIBAN", 1);
 			AddJournalQuestEntry("k_starforge", 10, 1);
 		}
 		else {
-			if ((sModule == "Kas_m25aa")) {
+			if (sModule == "Kas_m25aa") {
 				SetGlobalBoolean("K_STAR_MAP_KASHYYYK", 1);
 				AddJournalQuestEntry("k_starforge", 30, 1);
 			}
 			else {
-				if ((sModule == "Tat_m18ac")) {
+				if (sModule == "Tat_m18ac") {
 					SetGlobalBoolean("K_STAR_MAP_TATOOINE", 1);
 					AddJournalQuestEntry("k_starforge", 20, 1);
 				}
 			}
 		}
 	}
-	if ((GetGlobalNumber("K_STAR_MAP") == 50)) {
+	if (GetGlobalNumber("K_STAR_MAP") == 50) {
 		AddJournalQuestEntry("k_starforge", 50, 1);
 	}
 }
 
 void sub5() {
 	int nGlobal = GetGlobalNumber("K_STAR_MAP");
-	int int3 = GetGlobalNumber("K_SWG_BASTILA");
+	int nGlobal2 = GetGlobalNumber("K_SWG_BASTILA");
 	int nLocalBool = GetLocalBoolean(OBJECT_SELF, intGLOB_11);
-	if ((nLocalBool == 0)) {
+	if (nLocalBool == 0) {
 		AurPostString(("K_STAR_MAP Before = " + IntToString(nGlobal)), 5, 5, 5.0);
 		nGlobal = (nGlobal + 10);
 		SetGlobalNumber("K_STAR_MAP", nGlobal);
 		AurPostString(("K_STAR_MAP After = " + IntToString(nGlobal)), 5, 7, 5.0);
-		if ((nGlobal == 30)) {
-			if ((int3 < 3)) {
+		if (nGlobal == 30) {
+			if (nGlobal2 < 3) {
 				SetGlobalNumber("K_SWG_BASTILA", 99);
 			}
 		}
 		else {
-			if ((nGlobal == 40)) {
+			if (nGlobal == 40) {
 				SetGlobalNumber("K_CAPTURED_LEV", 5);
-				if ((int3 < 5)) {
+				if (nGlobal2 < 5) {
 					SetGlobalNumber("K_SWG_BASTILA", 99);
 				}
 			}
 			else {
-				if ((nGlobal == 50)) {
+				if (nGlobal == 50) {
 					SetGlobalNumber("K_KOTOR_MASTER", 30);
 				}
 			}
@@ -219,23 +218,23 @@ void sub5() {
 }
 
 int sub4(int intParam1) {
-	if ((intParam1 == 0)) {
+	if (intParam1 == 0) {
 		return 204;
 	}
 	else {
-		if ((intParam1 == 10)) {
+		if (intParam1 == 10) {
 			return 205;
 		}
 		else {
-			if ((intParam1 == 20)) {
+			if (intParam1 == 20) {
 				return 206;
 			}
 			else {
-				if ((intParam1 == 30)) {
+				if (intParam1 == 30) {
 					return 207;
 				}
 				else {
-					if ((intParam1 == 40)) {
+					if (intParam1 == 40) {
 						return 209;
 					}
 				}
@@ -249,10 +248,10 @@ void sub3() {
 	int nGlobal = GetGlobalNumber("K_STAR_MAP");
 	int nLocalBool = GetLocalBoolean(OBJECT_SELF, intGLOB_11);
 	float float1 = 30.0;
-	if ((nLocalBool == 0)) {
+	if (nLocalBool == 0) {
 		ActionPlayAnimation(200, 1.0, 0.0);
 		ActionPlayAnimation(sub4(nGlobal), 1.0, 0.0);
-		if ((nGlobal == 40)) {
+		if (nGlobal == 40) {
 			float1 = 60.0;
 		}
 		DelayCommand(float1, ActionPlayAnimation(201, 1.0, 0.0));
@@ -265,7 +264,7 @@ void sub2() {
 }
 
 void sub1(int intParam1) {
-	if (((intParam1 == 1) || (intParam1 == 0))) {
+	if ((intParam1 == 1) || (intParam1 == 0)) {
 		SetGlobalBoolean("kas_StarMap", intParam1);
 	}
 	return;

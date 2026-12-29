@@ -1,7 +1,7 @@
 void main() {
 	MusicBattlePlay(GetArea(OBJECT_SELF));
 	int int1 = 0;
-	while ((int1 <= 8)) {
+	while (int1 <= 8) {
 		RemovePartyMember(int1);
 		(int1++);
 	}

@@ -172,7 +172,7 @@
  }
 
  int StartingConditional() {
- 	if (((sub1() > 0) && (sub1() < 3))) {
+ 	if ((sub1() > 0) && (sub1() < 3)) {
  		return 1;
  	}
  	else {

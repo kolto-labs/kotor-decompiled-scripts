@@ -164,7 +164,6 @@
  	string stringGLOB_2 = "man27_visstm0";
  	string stringGLOB_3 = "man26_repdip";
 
- // Prototypes
  void sub5();
  void sub4(string stringParam1, string stringParam2, object objectParam3);
  void sub3(object objectParam1, int intParam2, int intParam3);
@@ -175,7 +174,7 @@
  	int int1 = 0;
  	object oNPC = GetPartyMemberByIndex(int1);
  	while (GetIsObjectValid(oNPC)) {
- 		if ((GetCurrentHitPoints(oNPC) < 1)) {
+ 		if (GetCurrentHitPoints(oNPC) < 1) {
  			ApplyEffectToObject(0, EffectResurrection(), oNPC, 0.0);
  			ApplyEffectToObject(0, EffectHeal(1), oNPC, 0.0);
  		}
@@ -185,59 +184,59 @@
  }
 
  void sub4(string stringParam1, string stringParam2, object objectParam3) {
- 	object object1 = GetObjectByTag(stringParam1, 0);
+ 	object oTarget = GetObjectByTag(stringParam1, 0);
  	object oPC = GetFirstPC();
  	sub5();
- 	if ((GetIsObjectValid(object1) == 1)) {
- 		if ((oPC == GetPartyMemberByIndex(0))) {
+ 	if (GetIsObjectValid(oTarget) == TRUE) {
+ 		if (oPC == GetPartyMemberByIndex(0)) {
  			AssignCommand(oPC, ClearAllActions());
- 			AssignCommand(object1, ClearAllActions());
+ 			AssignCommand(oTarget, ClearAllActions());
  			CancelCombat(oPC);
- 			AssignCommand(object1, ActionStartConversation(oPC, stringParam2, 0, 0, 1, "", "", "", "", "", "", 0));
+ 			AssignCommand(oTarget, ActionStartConversation(oPC, stringParam2, 0, 0, 1, "", "", "", "", "", "", 0));
  		}
  		else {
  			SetGlobalFadeOut(0.0, 0.0, 0.0, 0.0, 0.0);
  			SetPartyLeader(0xFFFFFFFF);
  			object oNPC = GetPartyMemberByIndex(1);
- 			object object8 = GetPartyMemberByIndex(2);
+ 			object oMember = GetPartyMemberByIndex(2);
  			NoClicksFor(0.7);
  			AssignCommand(oPC, ClearAllActions());
- 			AssignCommand(object1, ClearAllActions());
+ 			AssignCommand(oTarget, ClearAllActions());
  			CancelCombat(oPC);
- 			if ((GetIsObjectValid(objectParam3) == 1)) {
+ 			if (GetIsObjectValid(objectParam3) == TRUE) {
  				AssignCommand(oPC, DelayCommand(0.2, JumpToObject(objectParam3, 1)));
- 				AssignCommand(oPC, DelayCommand(0.4, SetFacingPoint(GetPosition(object1))));
+ 				AssignCommand(oPC, DelayCommand(0.4, SetFacingPoint(GetPosition(oTarget))));
  			}
  			else {
- 				AssignCommand(oPC, DelayCommand(0.2, JumpToObject(object1, 1)));
+ 				AssignCommand(oPC, DelayCommand(0.2, JumpToObject(oTarget, 1)));
  			}
  			AssignCommand(oNPC, DelayCommand(0.5, JumpToObject(oPC, 1)));
- 			AssignCommand(object8, DelayCommand(0.5, JumpToObject(oPC, 1)));
- 			AssignCommand(object1, ActionDoCommand(SetGlobalFadeIn(0.5, 2.0, 0.0, 0.0, 0.0)));
- 			AssignCommand(object1, ActionStartConversation(oPC, stringParam2, 0, 0, 1, "", "", "", "", "", "", 0));
+ 			AssignCommand(oMember, DelayCommand(0.5, JumpToObject(oPC, 1)));
+ 			AssignCommand(oTarget, ActionDoCommand(SetGlobalFadeIn(0.5, 2.0, 0.0, 0.0, 0.0)));
+ 			AssignCommand(oTarget, ActionStartConversation(oPC, stringParam2, 0, 0, 1, "", "", "", "", "", "", 0));
  		}
  	}
  }
 
  void sub3(object objectParam1, int intParam2, int intParam3) {
  	int nLevel = GetHitDice(GetFirstPC());
- 	if ((intParam3 == 1)) {
- 		if (((((intParam2 == intGLOB_129) || (intParam2 == intGLOB_134)) || (intParam2 == intGLOB_135)) || (intParam2 == intGLOB_136))) {
+ 	if (intParam3 == 1) {
+ 		if ((((intParam2 == intGLOB_129) || (intParam2 == intGLOB_134)) || (intParam2 == intGLOB_135)) || (intParam2 == intGLOB_136)) {
  			GiveXPToCreature(GetFirstPC(), (nLevel * 15));
  		}
  		else {
- 			if ((((intParam2 == intGLOB_130) || (intParam2 == intGLOB_137)) || (intParam2 == intGLOB_133))) {
+ 			if (((intParam2 == intGLOB_130) || (intParam2 == intGLOB_137)) || (intParam2 == intGLOB_133)) {
  				GiveXPToCreature(GetFirstPC(), (nLevel * 20));
  			}
  			else {
- 				if (((intParam2 == intGLOB_131) || (intParam2 == intGLOB_132))) {
+ 				if ((intParam2 == intGLOB_131) || (intParam2 == intGLOB_132)) {
  					GiveXPToCreature(GetFirstPC(), (nLevel * 10));
  				}
  			}
  		}
  	}
- 	if ((((intParam2 >= 0) && (intParam2 <= 19)) && GetIsObjectValid(objectParam1))) {
- 		if (((intParam3 == 1) || (intParam3 == 0))) {
+ 	if (((intParam2 >= 0) && (intParam2 <= 19)) && GetIsObjectValid(objectParam1)) {
+ 		if ((intParam3 == 1) || (intParam3 == 0)) {
  			SetLocalBoolean(objectParam1, intParam2, intParam3);
  		}
  	}
@@ -245,9 +244,9 @@
 
  int sub2(object objectParam1, int intParam2) {
  	int nLocalBool;
- 	if ((((intParam2 >= 0) && (intParam2 <= 19)) && GetIsObjectValid(objectParam1))) {
+ 	if (((intParam2 >= 0) && (intParam2 <= 19)) && GetIsObjectValid(objectParam1)) {
  		nLocalBool = GetLocalBoolean(objectParam1, intParam2);
- 		if ((nLocalBool > 0)) {
+ 		if (nLocalBool > 0) {
  			return 1;
  		}
  	}
@@ -256,7 +255,7 @@
 
  int sub1() {
  	int int1;
- 	if ((sub2(OBJECT_SELF, intGLOB_127) == 0)) {
+ 	if (sub2(OBJECT_SELF, intGLOB_127) == 0) {
  		int1 = 1;
  		sub3(OBJECT_SELF, intGLOB_127, 1);
  	}
@@ -264,7 +263,7 @@
  }
 
  void main() {
- 	if ((IsObjectPartyMember(GetEnteringObject()) && sub1())) {
+ 	if (IsObjectPartyMember(GetEnteringObject()) && sub1()) {
  		sub4("man26_sithyell", "", OBJECT_INVALID);
  	}
  }

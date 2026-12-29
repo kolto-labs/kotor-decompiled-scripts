@@ -1,4 +1,4 @@
 int StartingConditional() {
-	int int1 = GetGlobalBoolean("G_PazzakDeck");
-	return int1;
+	int nBool = GetGlobalBoolean("G_PazzakDeck");
+	return nBool;
 }

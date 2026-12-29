@@ -1,14 +1,7 @@
-// Prototypes
-void sub1(string stringParam1, int intParam2, int intParam3, float floatParam4);
-
-void sub1(string stringParam1, int intParam2, int intParam3, float floatParam4) {
-	if ((!ShipBuild())) {
-		AurPostString(stringParam1, intParam2, intParam3, floatParam4);
-	}
-}
+#include "k_inc_debug"
 
 void main() {
-	sub1("Pause2", 5, 5, 1.0);
+	Db_PostString("Pause2", 5, 5, 1.0);
 	ActionPauseConversation();
 	SetGlobalFadeIn(0.5, 0.5, 0.0, 0.0, 0.0);
 	AssignCommand(GetObjectByTag("IthorakDoor2", 0), ActionCloseDoor(GetObjectByTag("IthorakDoor2", 0)));

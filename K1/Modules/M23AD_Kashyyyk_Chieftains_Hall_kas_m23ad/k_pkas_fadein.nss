@@ -1,7 +1,7 @@
 void main() {
 	object oNPC = GetPartyMemberByIndex(0);
-	object object3 = GetPartyMemberByIndex(1);
-	object object5 = GetPartyMemberByIndex(2);
+	object oMember = GetPartyMemberByIndex(1);
+	object oMember2 = GetPartyMemberByIndex(2);
 	object oWP = GetWaypointByTag("");
 	ActionPauseConversation();
 	SetGlobalFadeIn(0.0, 3.0, 0.0, 0.0, 0.0);

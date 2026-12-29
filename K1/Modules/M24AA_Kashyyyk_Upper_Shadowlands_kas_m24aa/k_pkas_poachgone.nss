@@ -151,9 +151,9 @@ int sub1(object objectParam1);
 
 int sub2(object objectParam1, int intParam2) {
 	int nLocalBool;
-	if ((((intParam2 >= 0) && (intParam2 <= 19)) && GetIsObjectValid(objectParam1))) {
+	if (((intParam2 >= 0) && (intParam2 <= 19)) && GetIsObjectValid(objectParam1)) {
 		nLocalBool = GetLocalBoolean(objectParam1, intParam2);
-		if ((nLocalBool > 0)) {
+		if (nLocalBool > 0) {
 			return 1;
 		}
 	}
@@ -166,7 +166,7 @@ int sub1(object objectParam1) {
 
 void main() {
 	object oEntering = GetEnteringObject();
-	if (((sub1(GetArea(OBJECT_SELF)) == 1) && (((GetTag(oEntering) == "kas24_pgener_01") || (GetTag(oEntering) == "kas24_poffice_01")) || (GetTag(oEntering) == "kas24_wraid")))) {
+	if ((sub1(GetArea(OBJECT_SELF)) == 1) && (((GetTag(oEntering) == "kas24_pgener_01") || (GetTag(oEntering) == "kas24_poffice_01")) || (GetTag(oEntering) == "kas24_wraid"))) {
 		DestroyObject(oEntering, 0.0, 1, 0.0);
 	}
 }

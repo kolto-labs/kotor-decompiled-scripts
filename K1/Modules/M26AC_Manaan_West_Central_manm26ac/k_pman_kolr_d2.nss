@@ -11,7 +11,7 @@ object sub1() {
 }
 
 void main() {
-	if ((GetUserDefinedEventNumber() == 100)) {
+	if (GetUserDefinedEventNumber() == 100) {
 		ClearAllActions();
 		ActionMoveToObject(sub1(), 0, 1.0);
 		ActionPlayAnimation(10, 1.0, 10.0);

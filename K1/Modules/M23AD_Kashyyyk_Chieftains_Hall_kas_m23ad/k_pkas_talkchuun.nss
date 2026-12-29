@@ -145,19 +145,18 @@
 	int intGLOB_143 = 3;
 	int intGLOB_144 = 4;
 
-// Prototypes
 void sub2(int intParam1);
 void sub1(int intParam1);
 
 void sub2(int intParam1) {
-	if (((intParam1 == 1) || (intParam1 == 0))) {
+	if ((intParam1 == 1) || (intParam1 == 0)) {
 		SetGlobalBoolean("kas_TalkChuundar", intParam1);
 	}
 	return;
 }
 
 void sub1(int intParam1) {
-	if (((intParam1 == 1) || (intParam1 == 0))) {
+	if ((intParam1 == 1) || (intParam1 == 0)) {
 		SetGlobalBoolean("kas_SpawnGorwook", intParam1);
 	}
 	return;

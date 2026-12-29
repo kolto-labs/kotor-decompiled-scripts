@@ -151,9 +151,9 @@ int sub1(object objectParam1);
 
 int sub2(object objectParam1, int intParam2) {
 	int nLocalBool;
-	if ((((intParam2 >= 0) && (intParam2 <= 19)) && GetIsObjectValid(objectParam1))) {
+	if (((intParam2 >= 0) && (intParam2 <= 19)) && GetIsObjectValid(objectParam1)) {
 		nLocalBool = GetLocalBoolean(objectParam1, intParam2);
-		if ((nLocalBool > 0)) {
+		if (nLocalBool > 0) {
 			return 1;
 		}
 	}
@@ -166,41 +166,41 @@ int sub1(object objectParam1) {
 
 void main() {
 	int int1 = GetUserDefinedEventNumber();
-	if ((int1 == 1001)) {
+	if (int1 == 1001) {
 		object oKas22_rebczer_10 = GetObjectByTag("kas22_rebczer_10", 0);
 		object oKas22_rebczer_11 = GetObjectByTag("kas22_rebczer_11", 0);
 		object oKas22_rebczer_12 = GetObjectByTag("kas22_rebczer_12", 0);
-		if (((((GetIsObjectValid(oKas22_rebczer_10) == 0) && (GetIsObjectValid(oKas22_rebczer_11) == 0)) && (GetIsObjectValid(oKas22_rebczer_12) == 0)) && (sub1(OBJECT_SELF) == 1))) {
+		if ((((GetIsObjectValid(oKas22_rebczer_10) == FALSE) && (GetIsObjectValid(oKas22_rebczer_11) == FALSE)) && (GetIsObjectValid(oKas22_rebczer_12) == FALSE)) && (sub1(OBJECT_SELF) == 1)) {
 			ChangeToStandardFaction(OBJECT_SELF, 5);
 			CancelCombat(OBJECT_SELF);
 		}
 	}
 	else {
-		if ((int1 == 1002)) {
+		if (int1 == 1002) {
 		}
 		else {
-			if ((int1 == 1003)) {
+			if (int1 == 1003) {
 			}
 			else {
-				if ((int1 == 1004)) {
+				if (int1 == 1004) {
 				}
 				else {
-					if ((int1 == 1005)) {
+					if (int1 == 1005) {
 					}
 					else {
-						if ((int1 == 1006)) {
+						if (int1 == 1006) {
 						}
 						else {
-							if ((int1 == 1007)) {
+							if (int1 == 1007) {
 							}
 							else {
-								if ((int1 == 1008)) {
+								if (int1 == 1008) {
 								}
 								else {
-									if ((int1 == 1009)) {
+									if (int1 == 1009) {
 									}
 									else {
-										if ((int1 == 1010)) {
+										if (int1 == 1010) {
 										}
 									}
 								}

@@ -164,7 +164,6 @@
  	string stringGLOB_2 = "man27_visstm0";
  	string stringGLOB_3 = "man26_repdip";
 
- // Prototypes
  void sub5(object objectParam1, int intParam2, int intParam3);
  void sub4(int intParam1);
  int sub3(object objectParam1, int intParam2);
@@ -173,39 +172,39 @@
 
  void sub5(object objectParam1, int intParam2, int intParam3) {
  	int nLevel = GetHitDice(GetFirstPC());
- 	if ((intParam3 == 1)) {
- 		if (((((intParam2 == intGLOB_129) || (intParam2 == intGLOB_134)) || (intParam2 == intGLOB_135)) || (intParam2 == intGLOB_136))) {
+ 	if (intParam3 == 1) {
+ 		if ((((intParam2 == intGLOB_129) || (intParam2 == intGLOB_134)) || (intParam2 == intGLOB_135)) || (intParam2 == intGLOB_136)) {
  			GiveXPToCreature(GetFirstPC(), (nLevel * 15));
  		}
  		else {
- 			if ((((intParam2 == intGLOB_130) || (intParam2 == intGLOB_137)) || (intParam2 == intGLOB_133))) {
+ 			if (((intParam2 == intGLOB_130) || (intParam2 == intGLOB_137)) || (intParam2 == intGLOB_133)) {
  				GiveXPToCreature(GetFirstPC(), (nLevel * 20));
  			}
  			else {
- 				if (((intParam2 == intGLOB_131) || (intParam2 == intGLOB_132))) {
+ 				if ((intParam2 == intGLOB_131) || (intParam2 == intGLOB_132)) {
  					GiveXPToCreature(GetFirstPC(), (nLevel * 10));
  				}
  			}
  		}
  	}
- 	if ((((intParam2 >= 0) && (intParam2 <= 19)) && GetIsObjectValid(objectParam1))) {
- 		if (((intParam3 == 1) || (intParam3 == 0))) {
+ 	if (((intParam2 >= 0) && (intParam2 <= 19)) && GetIsObjectValid(objectParam1)) {
+ 		if ((intParam3 == 1) || (intParam3 == 0)) {
  			SetLocalBoolean(objectParam1, intParam2, intParam3);
  		}
  	}
  }
 
  void sub4(int intParam1) {
- 	if (((intParam1 == 1) || (intParam1 == 0))) {
+ 	if ((intParam1 == 1) || (intParam1 == 0)) {
  		sub5(OBJECT_SELF, intGLOB_119, intParam1);
  	}
  }
 
  int sub3(object objectParam1, int intParam2) {
  	int nLocalBool;
- 	if ((((intParam2 >= 0) && (intParam2 <= 19)) && GetIsObjectValid(objectParam1))) {
+ 	if (((intParam2 >= 0) && (intParam2 <= 19)) && GetIsObjectValid(objectParam1)) {
  		nLocalBool = GetLocalBoolean(objectParam1, intParam2);
- 		if ((nLocalBool > 0)) {
+ 		if (nLocalBool > 0) {
  			return 1;
  		}
  	}
@@ -221,7 +220,7 @@
  }
 
  int StartingConditional() {
- 	if (((sub1() > 0) && (sub2() == 0))) {
+ 	if ((sub1() > 0) && (sub2() == 0)) {
  		sub4(1);
  		return 1;
  	}

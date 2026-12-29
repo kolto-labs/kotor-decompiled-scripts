@@ -1,6 +1,6 @@
 void main() {
 	int int1 = 0;
-	while ((int1 <= 8)) {
+	while (int1 <= 8) {
 		if (IsNPCPartyMember(int1)) {
 		}
 		(int1++);

@@ -164,7 +164,6 @@
  	string stringGLOB_2 = "man27_visstm0";
  	string stringGLOB_3 = "man26_repdip";
 
- // Prototypes
  void sub1(int intParam1);
 
  void sub1(int intParam1) {

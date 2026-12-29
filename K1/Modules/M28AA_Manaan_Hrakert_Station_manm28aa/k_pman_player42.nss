@@ -5,21 +5,21 @@ void main() {
 	if (GetIsObjectValid(oRWeapItem)) {
 		int nItemType = GetBaseItemType(oRWeapItem);
 		if (GetIsObjectValid(oLWeapItem)) {
-			if (((nItemType == 8) || (nItemType == 10))) {
+			if ((nItemType == 8) || (nItemType == 10)) {
 				int1 = 195;
 			}
 		}
 		else {
-			if (((nItemType == 10) || (nItemType == 8))) {
+			if ((nItemType == 10) || (nItemType == 8)) {
 				int1 = 113;
 			}
 			else {
-				if ((nItemType == 9)) {
+				if (nItemType == 9) {
 					int1 = 154;
 				}
 			}
 		}
-		if ((int1 >= 0)) {
+		if (int1 >= 0) {
 			CutsceneAttack(GetObjectByTag("man28_wimp", 0), int1, 3, 0);
 		}
 	}

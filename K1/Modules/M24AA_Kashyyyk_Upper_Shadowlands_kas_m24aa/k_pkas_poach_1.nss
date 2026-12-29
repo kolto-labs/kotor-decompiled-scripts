@@ -145,7 +145,6 @@
 	int intGLOB_143 = 3;
 	int intGLOB_144 = 4;
 
-// Prototypes
 void sub1(int intParam1);
 
 void sub1(int intParam1) {
@@ -154,7 +153,7 @@ void sub1(int intParam1) {
 }
 
 void main() {
-	if ((GetJournalEntry("kas24_removepoachers") > 0)) {
+	if (GetJournalEntry("kas24_removepoachers") > 0) {
 		AddJournalQuestEntry("kas24_removepoachers", 34, 0);
 	}
 	else {
