@@ -1,14 +1,7 @@
 #include "k_inc_generic"
 
 // Prototypes
-void sub3(string stringParam1);
 void sub1();
-
-void sub3(string stringParam1) {
-	if (!ShipBuild()) {
-		PrintString(stringParam1);
-	}
-}
 
 void sub1() {
 	GN_ActivateForceField();
