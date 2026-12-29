@@ -1,10 +1,12 @@
+#include "k_inc_utility"
+
 int MookCount() {
 	int nCount = 0;
 	object nMook = GetFirstObjectInArea(OBJECT_SELF, OBJECT_TYPE_CREATURE);
 
 	while (GetIsObjectValid(nMook))
 		{
-			if (GetStandardFaction(nMook) == STANDARD_FACTION_HOSTILE_1 || GetStandardFaction(nMook) == STANDARD_FACTION_HOSTILE_2 && !GetIsDead(nMook) && GetRacialType(nMook) != RACIAL_TYPE_DROID)
+			if ((GetStandardFaction(nMook) == STANDARD_FACTION_HOSTILE_1 || GetStandardFaction(nMook) == STANDARD_FACTION_HOSTILE_2) && !GetIsDead(nMook) && GetRacialType(nMook) != RACIAL_TYPE_DROID)
 				{
 					nCount = nCount + 1;
 				}

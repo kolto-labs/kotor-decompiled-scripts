@@ -1,8 +1,8 @@
-// DeNCS could not decompile. Manual reconstruction. Partial binary match. Original script specified erroneous additional variable for StartCreditsSequence.
+// Uses the earlier two-argument StartCreditSequence signature.
 
 void main() {
 
-	StartCreditSequence(FALSE);
+	StartCreditSequence(FALSE, "");
 
 	SetGlobalBoolean("CREDITPLAY", TRUE);
 
