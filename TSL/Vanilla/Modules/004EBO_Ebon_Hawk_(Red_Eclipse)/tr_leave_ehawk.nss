@@ -43,7 +43,7 @@ void sub1() {
 		default:
 			string1 = "ERROR";
 	}
-	if ((string1 == "ERROR")) {
+	if (string1 == "ERROR") {
 		AurPostString("EBO ERROR: No module sepcified!", 5, 15, 10.0);
 	}
 	else {
@@ -53,7 +53,7 @@ void sub1() {
 
 void main() {
 	object oEntering = GetEnteringObject();
-	if ((oEntering == GetFirstPC())) {
+	if (oEntering == GetFirstPC()) {
 		sub1();
 	}
 }

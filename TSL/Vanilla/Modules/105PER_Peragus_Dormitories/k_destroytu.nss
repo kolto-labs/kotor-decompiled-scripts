@@ -2,8 +2,8 @@ void main() {
 	AurPostString("k_destroytu: Console was hit", 5, 15, 10.0);
 	object oTurboConsole = GetObjectByTag("TurboConsole", 0);
 	effect efVisual = EffectVisualEffect(3003, 0);
-	location location1 = GetLocation(oTurboConsole);
-	ApplyEffectAtLocation(0, efVisual, location1, 0.0);
+	location lLoc = GetLocation(oTurboConsole);
+	ApplyEffectAtLocation(0, efVisual, lLoc, 0.0);
 	object oDestroyTu = GetObjectByTag("DestroyTu", 0);
 	if (GetIsObjectValid(oDestroyTu)) {
 		AssignCommand(GetFirstPC(), ClearAllActions());

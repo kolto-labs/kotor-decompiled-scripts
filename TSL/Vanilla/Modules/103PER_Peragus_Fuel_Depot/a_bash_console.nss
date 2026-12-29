@@ -1,10 +1,10 @@
 void main() {
 	object oSpeaker = GetPCSpeaker();
-	object object3 = GetObjectByTag(GetScriptStringParameter(), 0);
-	if ((GetIsObjectValid(object3) == 0)) {
-		object3 = OBJECT_SELF;
+	object oTarget = GetObjectByTag(GetScriptStringParameter(), 0);
+	if (GetIsObjectValid(oTarget) == FALSE) {
+		oTarget = OBJECT_SELF;
 	}
-	ChangeToStandardFaction(object3, 1);
+	ChangeToStandardFaction(oTarget, 1);
 	AssignCommand(oSpeaker, ClearAllActions());
-	AssignCommand(oSpeaker, ActionAttack(object3, 0));
+	AssignCommand(oSpeaker, ActionAttack(oTarget, 0));
 }

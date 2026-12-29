@@ -55,7 +55,7 @@ void main() {
 	float float1 = IntToFloat(GetCurrentHitPoints(OBJECT_SELF));
 	float float3 = IntToFloat(GetMaxHitPoints(OBJECT_SELF));
 	float float5 = (float1 / float3);
-	if ((float5 <= 0.5)) {
+	if (float5 <= 0.5) {
 		SetLocalBoolean(OBJECT_SELF, 31, 1);
 		AurPostString("k_visas_damage: Visas below 50% life, start conversation", 10, 10, 5.0);
 		object oVisasCut = GetObjectByTag("VisasCut", 0);

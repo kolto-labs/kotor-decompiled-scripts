@@ -18,7 +18,7 @@ void main() {
 	else {
 		int8 = nParam1;
 	}
-	if ((int7 == 0)) {
+	if (int7 == 0) {
 		UT_RemoveComputerSpikes(int8);
 	}
 	else {

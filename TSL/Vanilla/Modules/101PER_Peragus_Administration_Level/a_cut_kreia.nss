@@ -37,8 +37,8 @@ void main() {
 			break;
 		case 5:
 			{
-				object object12 = GetObjectByTag("KreiaStuntman", 0);
-				DestroyObject(object12, 1.0, 1, 0.0, 0);
+				object oTarget = GetObjectByTag("KreiaStuntman", 0);
+				DestroyObject(oTarget, 1.0, 1, 0.0, 0);
 				ClearAllActions();
 				ActionJumpToObject(GetObjectByTag("WP_KREIA_SPAWN1", 0), 1);
 				SetGlobalFadeIn(0.0, 1.5, 0.0, 0.0, 0.0);

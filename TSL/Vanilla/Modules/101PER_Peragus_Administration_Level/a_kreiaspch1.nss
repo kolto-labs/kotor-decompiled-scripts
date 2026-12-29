@@ -14,9 +14,9 @@ void sub1() {
 
 void main() {
 	object oEntering = GetEnteringObject();
-	if ((oEntering == GetPartyLeader())) {
+	if (oEntering == GetPartyLeader()) {
 		int nGlobal = GetGlobalNumber("101PER_Sion_Arrives");
-		if ((nGlobal > 0)) {
+		if (nGlobal > 0) {
 			return;
 		}
 		if (GetLocalBoolean(OBJECT_SELF, 30)) {

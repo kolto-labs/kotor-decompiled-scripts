@@ -15,12 +15,12 @@ void main() {
 			break;
 		case 1:
 			{
-				object object13 = GetObjectByTag("AdmOff", 0);
+				object oTarget = GetObjectByTag("AdmOff", 0);
 				CreateObject(64, "stmventc003", GetLocation(GetObjectByTag("WP_ADM_SPAWN", 0)), 0);
 				SoundObjectPlay(GetObjectByTag("SteamC", 0));
-				DelayCommand(4.0, AssignCommand(object13, ClearAllActions()));
-				DelayCommand(4.0, AssignCommand(object13, ActionPlayAnimation(45, 1.0, 1.0)));
-				DelayCommand(5.1, AssignCommand(object13, ActionPlayAnimation(30, 1.0, (-1.0))));
+				DelayCommand(4.0, AssignCommand(oTarget, ClearAllActions()));
+				DelayCommand(4.0, AssignCommand(oTarget, ActionPlayAnimation(45, 1.0, 1.0)));
+				DelayCommand(5.1, AssignCommand(oTarget, ActionPlayAnimation(30, 1.0, (-1.0))));
 			}
 			break;
 		case 2:

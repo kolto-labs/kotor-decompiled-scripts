@@ -19,9 +19,9 @@ void main() {
 			break;
 		case 3:
 			{
-				object object9 = GetObjectByTag("Mira", 0);
+				object oTarget = GetObjectByTag("Mira", 0);
 				object oWP_mira_cut_2 = GetObjectByTag("WP_mira_cut_2", 0);
-				AssignCommand(object9, ActionMoveToObject(oWP_mira_cut_2, 0, 1.0));
+				AssignCommand(oTarget, ActionMoveToObject(oWP_mira_cut_2, 0, 1.0));
 			}
 			break;
 	}
