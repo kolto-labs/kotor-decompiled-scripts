@@ -1,4 +1,4 @@
 int StartingConditional() {
-	int int1 = ((GetGlobalBoolean("Unk_Red_Talk") == 1) && (GetGlobalBoolean("Unk_RedHostile") == 0));
+	int int1 = ((GetGlobalBoolean("Unk_Red_Talk") == TRUE) && (GetGlobalBoolean("Unk_RedHostile") == FALSE));
 	return int1;
 }

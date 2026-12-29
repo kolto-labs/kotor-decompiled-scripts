@@ -1,4 +1,3 @@
-// Prototypes
 void sub1(object objectParam1, float floatParam2, int intParam3);
 
 void sub1(object objectParam1, float floatParam2, int intParam3) {
@@ -13,8 +12,8 @@ void sub1(object objectParam1, float floatParam2, int intParam3) {
 		float float1 = 0.3;
 		AssignCommand(objectParam1, ActionPlayAnimation(202, 1.0, 0.0));
 		DelayCommand(0.3, ApplyEffectAtLocation(0, efVisual, GetLocation(objectParam1), 0.0));
-		while ((GetIsObjectValid(oNearest) && (GetDistanceBetween(oNearest, objectParam1) <= floatParam2))) {
-			if (((intParam3 == 1) || GetIsEnemy(oNearest, GetFirstPC()))) {
+		while (GetIsObjectValid(oNearest) && (GetDistanceBetween(oNearest, objectParam1) <= floatParam2)) {
+			if ((intParam3 == 1) || GetIsEnemy(oNearest, GetFirstPC())) {
 				efDamage = EffectDamage(int3, 128, 0);
 				DelayCommand(float1, ApplyEffectToObject(0, efDamage, oNearest, 0.0));
 				DelayCommand(float1, ApplyEffectToObject(1, efBeam, oNearest, 1.0));

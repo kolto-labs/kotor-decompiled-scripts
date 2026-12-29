@@ -1,4 +1,4 @@
 int StartingConditional() {
-	int int1 = (GetGlobalBoolean("Lev_secDroidInact") == 0);
+	int int1 = (GetGlobalBoolean("Lev_secDroidInact") == FALSE);
 	return int1;
 }

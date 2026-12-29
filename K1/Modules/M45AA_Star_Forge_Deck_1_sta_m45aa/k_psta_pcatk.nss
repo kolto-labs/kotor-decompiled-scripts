@@ -5,11 +5,11 @@ void main() {
 	object oSta_bastila = GetObjectByTag("sta_bastila", 0);
 	object oSta_carth = GetObjectByTag("sta_carth", 0);
 	int int1;
-	if (((GetItemInSlot(4, oPC) != OBJECT_INVALID) && (GetItemInSlot(5, oPC) != OBJECT_INVALID))) {
+	if ((GetItemInSlot(4, oPC) != OBJECT_INVALID) && (GetItemInSlot(5, oPC) != OBJECT_INVALID)) {
 		int1 = 195;
 	}
 	else {
-		if ((GetBaseItemType(GetItemInSlot(4, oPC)) == 9)) {
+		if (GetBaseItemType(GetItemInSlot(4, oPC)) == 9) {
 			int1 = 154;
 		}
 		else {

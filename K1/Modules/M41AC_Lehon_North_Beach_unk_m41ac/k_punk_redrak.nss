@@ -2,6 +2,6 @@
 #include "k_inc_generic"
 
 int StartingConditional() {
-	int int1 = (GetGlobalBoolean("Unk_Black_RedRak") == 0);
+	int int1 = (GetGlobalBoolean("Unk_Black_RedRak") == FALSE);
 	return int1;
 }

@@ -1,4 +1,4 @@
 int StartingConditional() {
-	int int1 = (GetIsObjectValid(GetItemPossessedBy(GetPCSpeaker(), "AncientTome")) == 1);
+	int int1 = (GetIsObjectValid(GetItemPossessedBy(GetPCSpeaker(), "AncientTome")) == TRUE);
 	return int1;
 }

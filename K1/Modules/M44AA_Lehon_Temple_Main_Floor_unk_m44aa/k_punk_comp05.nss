@@ -1,4 +1,4 @@
 int StartingConditional() {
-	int int1 = ((GetGlobalBoolean("UNK_NC") == 0) && (GetGlobalBoolean("UNK_NCD") == 0));
+	int int1 = ((GetGlobalBoolean("UNK_NC") == FALSE) && (GetGlobalBoolean("UNK_NCD") == FALSE));
 	return int1;
 }

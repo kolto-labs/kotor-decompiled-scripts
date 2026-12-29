@@ -1,3 +1,5 @@
+#include "k_inc_endgame"
+
 // Globals
 	int intGLOB_1 = 1;
 	int intGLOB_2 = 2;
@@ -145,15 +147,9 @@
 	int intGLOB_143 = (-1);
 	int intGLOB_144 = 0;
 
-// Prototypes
-void sub4();
 void sub3();
 void sub2(int intParam1, int intParam2);
 void sub1(float floatParam1);
-
-void sub4() {
-	StartNewModule("STUNT_50a", "", "50b", "", "", "", "", "");
-}
 
 void sub3() {
 	object object1 = GetItemPossessedBy(GetFirstPC(), "sta_temp_saber");
@@ -182,12 +178,12 @@ void main() {
 	object oSta_bast_exe_move2 = GetObjectByTag("sta_bast_exe_move2", 0);
 	int int1;
 	float float1;
-	if (((GetItemInSlot(4, oPC) != OBJECT_INVALID) && (GetItemInSlot(5, oPC) != OBJECT_INVALID))) {
+	if ((GetItemInSlot(4, oPC) != OBJECT_INVALID) && (GetItemInSlot(5, oPC) != OBJECT_INVALID)) {
 		int1 = 205;
 		float1 = 5.3900003;
 	}
 	else {
-		if ((GetBaseItemType(GetItemInSlot(4, oPC)) == 9)) {
+		if (GetBaseItemType(GetItemInSlot(4, oPC)) == 9) {
 			int1 = 164;
 			float1 = 5.3500004;
 		}
@@ -217,5 +213,5 @@ void main() {
 	DelayCommand(5.3, PlaySound("cb_ls_hithard2"));
 	DelayCommand(6.5, PlaySound("bf_normal_metal"));
 	DelayCommand(7.5, sub3());
-	DelayCommand(8.0, sub4());
+	DelayCommand(8.0, ST_PlayBastilaLight());
 }

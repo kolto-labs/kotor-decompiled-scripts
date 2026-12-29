@@ -145,7 +145,6 @@
 	int intGLOB_143 = 3;
 	int intGLOB_144 = 4;
 
-// Prototypes
 void sub2();
 void sub1(int intParam1, int intParam2);
 

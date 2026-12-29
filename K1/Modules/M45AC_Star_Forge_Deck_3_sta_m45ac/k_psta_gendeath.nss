@@ -3,18 +3,18 @@
 
 void main() {
 	object oNearestSta_invis_beam6 = GetNearestObjectByTag("sta_invis_beam6", OBJECT_SELF, 1);
-	location location1 = GetLocation(oNearestSta_invis_beam6);
+	location lLoc = GetLocation(oNearestSta_invis_beam6);
 	effect efVisual = EffectVisualEffect(3003, 0);
 	effect effect3 = EffectVisualEffect(1007, 0);
 	UT_ActionPauseConversation(5.5);
-	DelayCommand(0.7, ApplyEffectAtLocation(0, efVisual, location1, 0.0));
-	DelayCommand(0.8, UT_CreateObject(64, "sta_smoke", location1));
+	DelayCommand(0.7, ApplyEffectAtLocation(0, efVisual, lLoc, 0.0));
+	DelayCommand(0.8, UT_CreateObject(64, "sta_smoke", lLoc));
 	int nGlobal = GetGlobalNumber("STA_GENERATORS");
 	nGlobal = (nGlobal + 1);
 	SetGlobalNumber("STA_GENERATORS", nGlobal);
 	UT_SetPlotBooleanFlag(OBJECT_SELF, SW_PLOT_BOOLEAN_01, 1);
 	Db_PostString(("Generators Dead: " + IntToString(nGlobal)), 10, 10, 5.0);
-	if ((nGlobal >= 6)) {
+	if (nGlobal >= 6) {
 		object oK45_door_malak = GetObjectByTag("k45_door_malak", 0);
 		SetLocked(oK45_door_malak, 0);
 		DelayCommand(2.9, PlaySound("cs_sfgenstop"));

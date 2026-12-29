@@ -9,13 +9,13 @@ void main() {
 	oAreaObject = GetFirstObjectInArea(OBJECT_INVALID, 1);
 	while (GetIsObjectValid(oAreaObject)) {
 		string1 = GetTag(oAreaObject);
-		if ((((string1 == "unk41_assaultdrd") || (string1 == "unk41_sithtroop")) || (string1 == "sithguard411"))) {
+		if (((string1 == "unk41_assaultdrd") || (string1 == "unk41_sithtroop")) || (string1 == "sithguard411")) {
 			ChangeToStandardFaction(oAreaObject, 1);
-			if (((GetGlobalNumber("unk_redtemple") == 1) && (string1 != "unk41_sithtroop"))) {
+			if ((GetGlobalNumber("unk_redtemple") == 1) && (string1 != "unk41_sithtroop")) {
 				AssignCommand(oAreaObject, ActionAttack(oRedRakata412, 0));
 			}
 			else {
-				if ((string1 != "unk41_sithtroop")) {
+				if (string1 != "unk41_sithtroop") {
 					AssignCommand(oAreaObject, ActionAttack(oBlackRakata412, 0));
 				}
 				else {
@@ -25,7 +25,7 @@ void main() {
 		}
 		oAreaObject = GetNextObjectInArea(OBJECT_INVALID, 1);
 	}
-	if ((GetGlobalNumber("unk_redtemple") == 1)) {
+	if (GetGlobalNumber("unk_redtemple") == 1) {
 		DelayCommand(5.0, ApplyEffectToObject(0, EffectDeath(0, 1), oRedRakata412, 0.0));
 	}
 	else {

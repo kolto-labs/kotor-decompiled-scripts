@@ -1,3 +1,5 @@
+#include "k_inc_debug"
+
 // Globals
 	int intGLOB_1 = 0;
 	int intGLOB_2 = 1;
@@ -145,9 +147,7 @@
 	int intGLOB_143 = 3;
 	int intGLOB_144 = 4;
 
-// Prototypes
 void sub3();
-void sub2(string stringParam1, int intParam2, int intParam3, float floatParam4);
 void sub1();
 
 void sub3() {
@@ -155,14 +155,8 @@ void sub3() {
 	ActionUseSkill(2, OBJECT_SELF, 0, OBJECT_INVALID);
 }
 
-void sub2(string stringParam1, int intParam2, int intParam3, float floatParam4) {
-	if ((!ShipBuild())) {
-		AurPostString(stringParam1, intParam2, intParam3, floatParam4);
-	}
-}
-
 void sub1() {
-	sub2("WALKING", 5, 5, 5.0);
+	Db_PostString("WALKING", 5, 5, 5.0);
 	ClearAllActions();
 	ActionForceMoveToObject(GetObjectByTag("lev40_wpjutecha", 0), 0, 1.0, 6.0);
 }

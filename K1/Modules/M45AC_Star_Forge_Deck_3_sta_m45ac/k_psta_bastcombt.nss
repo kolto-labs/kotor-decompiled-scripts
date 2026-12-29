@@ -4,7 +4,7 @@ int sub1();
 int sub1() {
 	int int1 = d2(1);
 	int int3 = 0;
-	if ((int1 == 1)) {
+	if (int1 == 1) {
 		int3 = 9;
 	}
 	else {
@@ -16,29 +16,29 @@ int sub1() {
 void main() {
 	object oPC = GetFirstPC();
 	object oNPC = GetPartyMemberByIndex(0);
-	object object5 = GetPartyMemberByIndex(1);
-	object object7 = GetPartyMemberByIndex(2);
-	if ((oPC == oNPC)) {
-		if (GetIsDebilitated(object5)) {
-			if (GetIsDebilitated(object7)) {
+	object oMember = GetPartyMemberByIndex(1);
+	object oMember2 = GetPartyMemberByIndex(2);
+	if (oPC == oNPC) {
+		if (GetIsDebilitated(oMember)) {
+			if (GetIsDebilitated(oMember2)) {
 				ActionAttack(oNPC, 0);
 			}
 			else {
-				ActionCastSpellAtObject(sub1(), object7, 0, 0, 0, 0, 0);
+				ActionCastSpellAtObject(sub1(), oMember2, 0, 0, 0, 0, 0);
 			}
 		}
 		else {
-			ActionCastSpellAtObject(sub1(), object5, 0, 0, 0, 0, 0);
+			ActionCastSpellAtObject(sub1(), oMember, 0, 0, 0, 0, 0);
 		}
 	}
 	else {
-		if ((oPC == object5)) {
+		if (oPC == oMember) {
 			if (GetIsDebilitated(oNPC)) {
-				if (GetIsDebilitated(object7)) {
-					ActionAttack(object5, 0);
+				if (GetIsDebilitated(oMember2)) {
+					ActionAttack(oMember, 0);
 				}
 				else {
-					ActionCastSpellAtObject(sub1(), object7, 0, 0, 0, 0, 0);
+					ActionCastSpellAtObject(sub1(), oMember2, 0, 0, 0, 0, 0);
 				}
 			}
 			else {
@@ -46,13 +46,13 @@ void main() {
 			}
 		}
 		else {
-			if ((oPC == object7)) {
+			if (oPC == oMember2) {
 				if (GetIsDebilitated(oNPC)) {
-					if (GetIsDebilitated(object5)) {
-						ActionAttack(object7, 0);
+					if (GetIsDebilitated(oMember)) {
+						ActionAttack(oMember2, 0);
 					}
 					else {
-						ActionCastSpellAtObject(sub1(), object5, 0, 0, 0, 0, 0);
+						ActionCastSpellAtObject(sub1(), oMember, 0, 0, 0, 0, 0);
 					}
 				}
 				else {

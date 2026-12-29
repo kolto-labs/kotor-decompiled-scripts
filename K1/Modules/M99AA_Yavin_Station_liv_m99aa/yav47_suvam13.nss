@@ -1,4 +1,4 @@
 int StartingConditional() {
-	int int1 = ((GetGlobalBoolean("YAV_SUVAMP") == 1) && (GetGlobalBoolean("G_PazzakDeck") == 0));
+	int int1 = ((GetGlobalBoolean("YAV_SUVAMP") == TRUE) && (GetGlobalBoolean("G_PazzakDeck") == FALSE));
 	return int1;
 }

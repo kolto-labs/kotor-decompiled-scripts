@@ -4,10 +4,10 @@ void main() {
 	object oPC = GetFirstPC();
 	object oNearestSta_bastila = GetNearestObjectByTag("sta_bastila", OBJECT_SELF, 1);
 	object oNearestBastila = GetNearestObjectByTag("Bastila", OBJECT_SELF, 1);
-	if (((((GetEnteringObject() == oPC) && GetGlobalBoolean("STA_MALAK_DEAD")) && GetGlobalBoolean("K_PSTA_BASTSAVE")) && (UT_GetPlotBooleanFlag(OBJECT_SELF, SW_PLOT_BOOLEAN_01) == 0))) {
+	if ((((GetEnteringObject() == oPC) && GetGlobalBoolean("STA_MALAK_DEAD")) && GetGlobalBoolean("K_PSTA_BASTSAVE")) && (UT_GetPlotBooleanFlag(OBJECT_SELF, SW_PLOT_BOOLEAN_01) == FALSE)) {
 		UT_SetPlotBooleanFlag(OBJECT_SELF, SW_PLOT_BOOLEAN_01, 1);
 		object oSta_way_bastend = GetObjectByTag("sta_way_bastend", 0);
-		location location1 = GetLocation(oSta_way_bastend);
-		UT_CreateObject(1, "sta_bastila", location1);
+		location lLoc = GetLocation(oSta_way_bastend);
+		UT_CreateObject(1, "sta_bastila", lLoc);
 	}
 }

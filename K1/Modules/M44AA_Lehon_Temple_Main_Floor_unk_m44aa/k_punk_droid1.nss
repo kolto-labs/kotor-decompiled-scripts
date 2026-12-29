@@ -1,4 +1,4 @@
 int StartingConditional() {
-	int int1 = (GetGlobalBoolean("Unk_ProtDroidShield") == 0);
+	int int1 = (GetGlobalBoolean("Unk_ProtDroidShield") == FALSE);
 	return int1;
 }

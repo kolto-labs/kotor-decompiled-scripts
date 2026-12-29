@@ -1,4 +1,3 @@
-// Prototypes
 void sub1();
 
 void sub1() {

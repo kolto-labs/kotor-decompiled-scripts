@@ -1,4 +1,4 @@
 int StartingConditional() {
-	int int1 = (GetGlobalBoolean("UNK_TEMPLEREADY") == 0);
+	int int1 = (GetGlobalBoolean("UNK_TEMPLEREADY") == FALSE);
 	return int1;
 }

@@ -145,18 +145,17 @@
 	int intGLOB_143 = 3;
 	int intGLOB_144 = 4;
 
-// Prototypes
 void sub3(object objectParam1, int intParam2, int intParam3);
 void sub2(object objectParam1, int intParam2, int intParam3);
 int sub1(object objectParam1, int intParam2);
 
 void sub3(object objectParam1, int intParam2, int intParam3) {
 	int int1;
-	if ((!GetIsObjectValid(objectParam1))) {
+	if (!GetIsObjectValid(objectParam1)) {
 		return;
 	}
 	int1 = 0;
-	while ((int1 < intParam3)) {
+	while (int1 < intParam3) {
 		switch (intParam2) {
 			case 0:
 				switch (Random(3)) {
@@ -195,23 +194,23 @@ void sub3(object objectParam1, int intParam2, int intParam3) {
 
 void sub2(object objectParam1, int intParam2, int intParam3) {
 	int nLevel = GetHitDice(GetFirstPC());
-	if ((intParam3 == 1)) {
-		if (((((intParam2 == intGLOB_12) || (intParam2 == intGLOB_17)) || (intParam2 == intGLOB_18)) || (intParam2 == intGLOB_19))) {
+	if (intParam3 == 1) {
+		if ((((intParam2 == intGLOB_12) || (intParam2 == intGLOB_17)) || (intParam2 == intGLOB_18)) || (intParam2 == intGLOB_19)) {
 			GiveXPToCreature(GetFirstPC(), (nLevel * 15));
 		}
 		else {
-			if ((((intParam2 == intGLOB_13) || (intParam2 == intGLOB_20)) || (intParam2 == intGLOB_16))) {
+			if (((intParam2 == intGLOB_13) || (intParam2 == intGLOB_20)) || (intParam2 == intGLOB_16)) {
 				GiveXPToCreature(GetFirstPC(), (nLevel * 20));
 			}
 			else {
-				if (((intParam2 == intGLOB_14) || (intParam2 == intGLOB_15))) {
+				if ((intParam2 == intGLOB_14) || (intParam2 == intGLOB_15)) {
 					GiveXPToCreature(GetFirstPC(), (nLevel * 10));
 				}
 			}
 		}
 	}
-	if ((((intParam2 >= 0) && (intParam2 <= 19)) && GetIsObjectValid(objectParam1))) {
-		if (((intParam3 == 1) || (intParam3 == 0))) {
+	if (((intParam2 >= 0) && (intParam2 <= 19)) && GetIsObjectValid(objectParam1)) {
+		if ((intParam3 == 1) || (intParam3 == 0)) {
 			SetLocalBoolean(objectParam1, intParam2, intParam3);
 		}
 	}
@@ -219,9 +218,9 @@ void sub2(object objectParam1, int intParam2, int intParam3) {
 
 int sub1(object objectParam1, int intParam2) {
 	int nLocalBool;
-	if ((((intParam2 >= 0) && (intParam2 <= 19)) && GetIsObjectValid(objectParam1))) {
+	if (((intParam2 >= 0) && (intParam2 <= 19)) && GetIsObjectValid(objectParam1)) {
 		nLocalBool = GetLocalBoolean(objectParam1, intParam2);
-		if ((nLocalBool > 0)) {
+		if (nLocalBool > 0) {
 			return 1;
 		}
 	}
@@ -229,7 +228,7 @@ int sub1(object objectParam1, int intParam2) {
 }
 
 void main() {
-	if ((!sub1(OBJECT_SELF, intGLOB_1))) {
+	if (!sub1(OBJECT_SELF, intGLOB_1)) {
 		sub2(OBJECT_SELF, intGLOB_1, 1);
 		sub3(OBJECT_SELF, 0, 2);
 	}

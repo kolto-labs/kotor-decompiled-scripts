@@ -6,7 +6,7 @@ void main() {
 	object oLev40_wpconfc;
 	AssignCommand(GetObjectByTag("lev40_blastdoorb", 0), ActionOpenDoor(OBJECT_SELF));
 	int1 = 0;
-	while ((int1 < GetPartyMemberCount())) {
+	while (int1 < GetPartyMemberCount()) {
 		oNPC = GetPartyMemberByIndex(int1);
 		switch (int1) {
 			case 0:

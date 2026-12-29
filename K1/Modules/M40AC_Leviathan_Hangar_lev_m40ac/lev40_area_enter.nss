@@ -6,11 +6,11 @@ void main() {
 	object oLev40_blastdoorb = GetObjectByTag("lev40_blastdoorb", 0);
 	object object5;
 	object object6;
-	location location1 = GetLocation(GetObjectByTag("lev_malak_spawn_wp", 0));
+	location lLoc = GetLocation(GetObjectByTag("lev_malak_spawn_wp", 0));
 	int int1;
 	string string1;
-	if ((GetIsPC(oEntering) && (GetGlobalBoolean("LEV_MALAK_SPAWN") == 0))) {
-		if ((((GetClassByPosition(1, GetFirstPC()) == 2) || (GetClassByPosition(2, GetFirstPC()) == 2)) || (GetClassByPosition(3, GetFirstPC()) == 2))) {
+	if (GetIsPC(oEntering) && (GetGlobalBoolean("LEV_MALAK_SPAWN") == FALSE)) {
+		if (((GetClassByPosition(1, GetFirstPC()) == 2) || (GetClassByPosition(2, GetFirstPC()) == 2)) || (GetClassByPosition(3, GetFirstPC()) == 2)) {
 			string1 = "lev40_darthmala2";
 			Db_PostString("SCOUNDREL MALAK SPAWNED", 5, 5, 5.0);
 		}
@@ -19,6 +19,6 @@ void main() {
 			Db_PostString("NORMAL MALAK SPAWNED", 5, 5, 5.0);
 		}
 		SetGlobalBoolean("LEV_MALAK_SPAWN", 1);
-		UT_CreateObject(1, string1, location1);
+		UT_CreateObject(1, string1, lLoc);
 	}
 }
