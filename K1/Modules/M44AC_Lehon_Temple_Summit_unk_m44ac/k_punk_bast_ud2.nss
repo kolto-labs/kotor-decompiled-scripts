@@ -1,4 +1,4 @@
-// Byte code does not match
+#include "k_inc_generic"
 
 #include "k_inc_unk"
 
@@ -15,7 +15,7 @@ void FakeForcePush(object oNPC) {
 }
 
 void ClearParty() {
-	SetPartyLeader(NPC_PLAYER);
+	SetPartyLeader(-1);
 	AssignCommand(GetFirstPC(), ClearAllEffects());
 	AssignCommand(GetObjectByTag("Jolee", 0), ClearAllEffects());
 	AssignCommand(GetObjectByTag("Juhani", 0), ClearAllEffects());
