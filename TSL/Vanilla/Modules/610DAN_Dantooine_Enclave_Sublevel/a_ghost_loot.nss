@@ -1,7 +1,7 @@
 void main() {
 	int int1 = GetJournalEntry("ghostrest");
-	if (((int1 != 30) && (int1 != 31))) {
-		if ((int1 > 0)) {
+	if ((int1 != 30) && (int1 != 31)) {
+		if (int1 > 0) {
 			AddJournalQuestEntry("ghostrest", 31, 0);
 		}
 		else {

@@ -10,7 +10,7 @@ void sub5(string stringParam1) {
 	object object1;
 	object object2;
 	int1 = 1;
-	while ((int1 < 5)) {
+	while (int1 < 5) {
 		{
 			string string1 = ("WP_winner_" + IntToString(int1));
 			object1 = GetObjectByTag(string1, 0);
@@ -68,16 +68,16 @@ void sub1() {
 }
 
 void main() {
-	if (((GetGlobalNumber("601DAN_Battle_Mili") == 4) && (!GetGlobalBoolean("602DAN_Winners")))) {
+	if ((GetGlobalNumber("601DAN_Battle_Mili") == 4) && (!GetGlobalBoolean("602DAN_Winners"))) {
 		sub1();
 		sub3();
 		int nGlobal = GetGlobalNumber("602DAN_End");
-		if ((nGlobal == 2)) {
+		if (nGlobal == 2) {
 			sub4();
 			sub5("merc_winner");
 		}
 		else {
-			if ((nGlobal == 1)) {
+			if (nGlobal == 1) {
 				sub5("militia_winner");
 				object oNpc_suulru_milit = GetObjectByTag("npc_suulru_milit", 0);
 				ChangeToStandardFaction(oNpc_suulru_milit, 5);

@@ -25,7 +25,7 @@ void main() {
 			break;
 		case 1:
 			int3 = 0;
-			while ((int3 <= 4)) {
+			while (int3 <= 4) {
 				oG_repsold_capt = GetObjectByTag("g_repsold", int3);
 				ChangeToStandardFaction(oG_repsold_capt, 2);
 				DelayCommand(((IntToFloat(int3) / 2) + 1.5), AssignCommand(oG_repsold_capt, ActionMoveToObject(oWp_2nd_charge, 1, 1.0)));
@@ -40,7 +40,7 @@ void main() {
 			oAreaObject = GetFirstObjectInArea(OBJECT_INVALID, 1);
 			while (GetIsObjectValid(oAreaObject)) {
 				string1 = GetStringLeft(GetTag(oAreaObject), nLen);
-				if ((string1 == "g_reps")) {
+				if (string1 == "g_reps") {
 					AssignCommand(oAreaObject, SurrenderToEnemies());
 					AssignCommand(oAreaObject, CancelCombat(GetFirstPC()));
 					DestroyObject(oAreaObject, 0.0, 0, 0.0, 0);
@@ -50,17 +50,17 @@ void main() {
 			break;
 		case 3:
 			{
-				object object18 = GetObjectByTag("711_2nd_door", 2);
-				object object20 = GetObjectByTag("711_2nd_door", 3);
-				SetLocked(object18, 0);
-				SetLocked(object20, 0);
-				AssignCommand(object18, ActionOpenDoor(object18));
-				AssignCommand(object20, ActionOpenDoor(object20));
+				object oTarget = GetObjectByTag("711_2nd_door", 2);
+				object oTarget2 = GetObjectByTag("711_2nd_door", 3);
+				SetLocked(oTarget, 0);
+				SetLocked(oTarget2, 0);
+				AssignCommand(oTarget, ActionOpenDoor(oTarget));
+				AssignCommand(oTarget2, ActionOpenDoor(oTarget2));
 				ExecuteScript("a_spawn_mand", OBJECT_SELF, 0xFFFFFFFF);
-				DelayCommand(7.0, AssignCommand(object18, ActionCloseDoor(object18)));
-				DelayCommand(7.0, AssignCommand(object20, ActionCloseDoor(object20)));
-				DelayCommand(7.1, SetLocked(object18, 1));
-				DelayCommand(7.1, SetLocked(object20, 1));
+				DelayCommand(7.0, AssignCommand(oTarget, ActionCloseDoor(oTarget)));
+				DelayCommand(7.0, AssignCommand(oTarget2, ActionCloseDoor(oTarget2)));
+				DelayCommand(7.1, SetLocked(oTarget, 1));
+				DelayCommand(7.1, SetLocked(oTarget2, 1));
 			}
 			break;
 		case 4:

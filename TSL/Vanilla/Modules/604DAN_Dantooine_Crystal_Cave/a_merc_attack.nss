@@ -5,7 +5,7 @@ void main() {
 	object oG_merc;
 	oG_merc_capt = GetObjectByTag("g_merc_capt", 0);
 	int int1 = 0;
-	while ((int1 <= 4)) {
+	while (int1 <= 4) {
 		oG_merc = GetObjectByTag("g_merc", int1);
 		if (GetIsObjectValid(oG_merc)) {
 			DelayCommand(0.2, ChangeToStandardFaction(oG_merc, 1));

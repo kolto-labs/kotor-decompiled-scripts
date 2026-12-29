@@ -38,7 +38,7 @@ void main() {
 			{
 				int int3 = 0;
 				int3 = 0;
-				while ((int3 < 12)) {
+				while (int3 < 12) {
 				if (IsNPCPartyMember(int3)) {
 					RemoveNPCFromPartyToBase(int3);
 				}

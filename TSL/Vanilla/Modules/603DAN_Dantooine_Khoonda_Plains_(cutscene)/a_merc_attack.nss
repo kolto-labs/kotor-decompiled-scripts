@@ -14,7 +14,7 @@ void main() {
 			{
 				object oG_merc_east;
 				int int3 = 0;
-				while ((int3 <= 5)) {
+				while (int3 <= 5) {
 				oG_merc_east = GetObjectByTag("g_merc_east", int3);
 				if (GetIsObjectValid(oG_merc_east)) {
 					DelayCommand(0.1, ChangeToStandardFaction(oG_merc_east, 1));

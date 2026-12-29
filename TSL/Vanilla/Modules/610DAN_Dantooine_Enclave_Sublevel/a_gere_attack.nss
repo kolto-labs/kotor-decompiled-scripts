@@ -4,7 +4,7 @@ void main() {
 	int int1;
 	object oNpc_goon;
 	int1 = 0;
-	while ((int1 <= 3)) {
+	while (int1 <= 3) {
 		oNpc_goon = GetObjectByTag("npc_goon", int1);
 		if (GetIsObjectValid(oNpc_goon)) {
 			DelayCommand(0.2, ChangeToStandardFaction(oNpc_goon, 1));

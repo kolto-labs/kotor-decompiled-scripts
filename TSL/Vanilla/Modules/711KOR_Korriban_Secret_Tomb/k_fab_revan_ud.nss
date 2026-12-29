@@ -1,20 +1,8 @@
 #include "k_inc_hawk"
 
 // Prototypes
-void sub3(string stringParam1);
 void sub2();
 void sub1();
-
-void sub3(string stringParam1) {
-	object object1 = OBJECT_SELF;
-	if (GetCommandable(object1)) {
-		ClearAllActions();
-		CancelCombat(object1);
-		ActionMoveToObject(GetNearestObjectByTag("wp_homebase", OBJECT_SELF, 1), 1, 3.0);
-		ActionDoCommand(SetCommandable(1, object1));
-		SetCommandable(0, OBJECT_SELF);
-	}
-}
 
 void sub2() {
 	AurPostString("k_inc_korriban: QuestSuccess() entered", 10, 14, 10.0);
@@ -29,7 +17,7 @@ void sub2() {
 			IncrementGlobalNumber("711KOR_Vision_Track", 1);
 			AurPostString(("Vision Track - " + IntToString(GetGlobalNumber("711KOR_Vision_Track"))), 5, 5, 2.0);
 			nLen = 1;
-			while ((nLen <= 5)) {
+			while (nLen <= 5) {
 				DestroyObject(GetObjectByTag(("g_jedi" + IntToString(nLen)), 0), 0.0, 0, 0.0, 0);
 				(nLen++);
 			}
@@ -53,7 +41,7 @@ void sub2() {
 			nLen = GetStringLength("g_reps");
 			while (GetIsObjectValid(oAreaObject)) {
 				string1 = GetStringLeft(GetTag(oAreaObject), nLen);
-				if (((string1 == "g_reps") || (string1 == "g_mand"))) {
+				if ((string1 == "g_reps") || (string1 == "g_mand")) {
 					AssignCommand(oAreaObject, SurrenderToEnemies());
 					AssignCommand(oAreaObject, CancelCombat(GetFirstPC()));
 					DestroyObject(oAreaObject, 0.0, 0, 0.0, 0);
@@ -136,7 +124,7 @@ void sub2() {
 				oCrypt_door = GetObjectByTag("crypt_door", int13);
 				}
 				object oRev_end = GetObjectByTag("rev_end", 0);
-				if ((!GetIsObjectValid(oRev_end))) {
+				if (!GetIsObjectValid(oRev_end)) {
 					AurPostString("k_inc_korriban: rev_end DOES NOT EXIST", 8, 8, 8.0);
 				return;
 				}
@@ -179,16 +167,16 @@ void sub1() {
 
 void main() {
 	int int1 = GetUserDefinedEventNumber();
-	if ((int1 == 1001)) {
+	if (int1 == 1001) {
 	}
 	else {
-		if ((int1 == 1002)) {
+		if (int1 == 1002) {
 		}
 		else {
-			if ((int1 == 1003)) {
+			if (int1 == 1003) {
 				int nCurHP = GetCurrentHitPoints(GetFirstPC());
 				AurPostString(("Revan says, 'Your HP = " + IntToString(nCurHP)), 5, 6, 1.0);
-				if (((nCurHP < 5) && (!GetLocalBoolean(OBJECT_SELF, 42)))) {
+				if ((nCurHP < 5) && (!GetLocalBoolean(OBJECT_SELF, 42))) {
 					SetLocalBoolean(OBJECT_SELF, 42, 1);
 					sub1();
 					SurrenderToEnemies();
@@ -199,15 +187,15 @@ void main() {
 				}
 			}
 			else {
-				if ((int1 == 1004)) {
+				if (int1 == 1004) {
 				}
 				else {
-					if ((int1 == 1005)) {
+					if (int1 == 1005) {
 					}
 					else {
-						if ((int1 == 1006)) {
+						if (int1 == 1006) {
 							AurPostString("Revan says, 'Be gentle!'", 5, 5, 1.0);
-							if (((GetCurrentHitPoints(OBJECT_SELF) < 30) && (!GetLocalBoolean(OBJECT_SELF, 40)))) {
+							if ((GetCurrentHitPoints(OBJECT_SELF) < 30) && (!GetLocalBoolean(OBJECT_SELF, 40))) {
 								SetLocalBoolean(OBJECT_SELF, 40, 1);
 								sub2();
 								GiveXPToCreature(GetFirstPC(), 1000);
@@ -219,23 +207,23 @@ void main() {
 							}
 						}
 						else {
-							if ((int1 == 1007)) {
+							if (int1 == 1007) {
 							}
 							else {
-								if ((int1 == 1008)) {
+								if (int1 == 1008) {
 								}
 								else {
-									if ((int1 == 1009)) {
+									if (int1 == 1009) {
 									}
 									else {
-										if ((int1 == 1010)) {
+										if (int1 == 1010) {
 										}
 										else {
-											if ((int1 == 1011)) {
+											if (int1 == 1011) {
 											}
 											else {
-												if ((int1 == HOSTILE_RETREAT)) {
-													sub3("wp_homebase");
+												if (int1 == HOSTILE_RETREAT) {
+													UT_ReturnToBase("wp_homebase");
 												}
 											}
 										}

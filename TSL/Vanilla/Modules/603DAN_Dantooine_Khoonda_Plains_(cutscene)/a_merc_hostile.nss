@@ -7,7 +7,7 @@ void main() {
 	AssignCommand(oNpc_azkul, SetFacingPoint(GetPosition(oPC)));
 	object oG_merc_east;
 	int int1 = 0;
-	while ((int1 <= 5)) {
+	while (int1 <= 5) {
 		oG_merc_east = GetObjectByTag("g_merc_east", int1);
 		if (GetIsObjectValid(oG_merc_east)) {
 			AssignCommand(oG_merc_east, GN_SetSpawnInCondition(SW_FLAG_AMBIENT_ANIMATIONS, 0));

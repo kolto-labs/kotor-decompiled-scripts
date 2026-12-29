@@ -3,7 +3,7 @@ void main() {
 		return;
 	}
 	object oEntering = GetEnteringObject();
-	if ((oEntering != GetFirstPC())) {
+	if (oEntering != GetFirstPC()) {
 		return;
 	}
 	int nGlobal = GetGlobalNumber("907MAL_CUTSCENE");

@@ -18,14 +18,14 @@ void main() {
 			break;
 		case 1:
 			{
-				object object11 = GetObjectByTag("g_shyrack", 0);
-				object object13 = GetObjectByTag("g_shyrack", 1);
-				AssignCommand(object11, ActionForceMoveToObject(GetObjectByTag("wp_shyrack_move", 0), 0, 1.0, 30.0));
-				AssignCommand(object13, ActionForceMoveToObject(GetObjectByTag("wp_shyrack_move", 0), 0, 1.0, 30.0));
-				DelayCommand(3.0, ChangeToStandardFaction(object11, 1));
-				DelayCommand(3.0, ChangeToStandardFaction(object13, 1));
-				DelayCommand(3.1, AssignCommand(object11, ActionAttack(GetFirstPC(), 0)));
-				DelayCommand(3.1, AssignCommand(object13, ActionAttack(GetFirstPC(), 0)));
+				object oTarget = GetObjectByTag("g_shyrack", 0);
+				object oTarget2 = GetObjectByTag("g_shyrack", 1);
+				AssignCommand(oTarget, ActionForceMoveToObject(GetObjectByTag("wp_shyrack_move", 0), 0, 1.0, 30.0));
+				AssignCommand(oTarget2, ActionForceMoveToObject(GetObjectByTag("wp_shyrack_move", 0), 0, 1.0, 30.0));
+				DelayCommand(3.0, ChangeToStandardFaction(oTarget, 1));
+				DelayCommand(3.0, ChangeToStandardFaction(oTarget2, 1));
+				DelayCommand(3.1, AssignCommand(oTarget, ActionAttack(GetFirstPC(), 0)));
+				DelayCommand(3.1, AssignCommand(oTarget2, ActionAttack(GetFirstPC(), 0)));
 			}
 			break;
 	}

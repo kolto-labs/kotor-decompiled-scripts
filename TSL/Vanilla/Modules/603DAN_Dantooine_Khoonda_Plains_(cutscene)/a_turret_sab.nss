@@ -2,17 +2,17 @@ void main() {
 	string string1;
 	string string2;
 	int nParam1 = GetScriptParameter(1);
-	if ((nParam1 == 1)) {
+	if (nParam1 == 1) {
 		string1 = "khoonda_turret_1";
 		string2 = "WP_turret1";
 	}
 	else {
-		if ((nParam1 == 2)) {
+		if (nParam1 == 2) {
 			string1 = "khoonda_turret_2";
 			string2 = "WP_turret2";
 		}
 		else {
-			if ((nParam1 == 3)) {
+			if (nParam1 == 3) {
 				string1 = "khoonda_turret_3";
 				string2 = "WP_turret3";
 			}

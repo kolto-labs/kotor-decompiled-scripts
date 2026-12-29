@@ -29,14 +29,14 @@ int StartingConditional() {
 	float float6 = ((IntToFloat(int6) - 50.0) / 50.0);
 	float float8 = (float3 * float6);
 	float float9;
-	if ((float8 <= 0.0)) {
+	if (float8 <= 0.0) {
 		float9 = (float4 * (1.0 + float8));
 	}
 	else {
 		float9 = (float4 + (float8 * (100.0 - float4)));
 	}
 	int int8 = FloatToInt(float9);
-	if ((nParam1 == 2)) {
+	if (nParam1 == 2) {
 		AurPostString(("Apc: " + IntToString(FloatToInt(float1))), 10, 10, 5.0);
 		AurPostString(("A: " + IntToString(FloatToInt((float3 * 100)))), 10, 11, 5.0);
 		AurPostString(("I: " + IntToString(FloatToInt((float6 * 100)))), 10, 12, 5.0);
@@ -44,7 +44,7 @@ int StartingConditional() {
 		AurPostString(("Abase: " + IntToString(FloatToInt(float4))), 10, 4, 5.0);
 		AurPostString(("Align: " + IntToString(int8)), 10, 15, 5.0);
 	}
-	if ((int8 <= 40)) {
+	if (int8 <= 40) {
 		return 1;
 	}
 	else {

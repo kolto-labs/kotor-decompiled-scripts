@@ -3,26 +3,26 @@
 
 void main() {
 	int int1 = GetUserDefinedEventNumber();
-	if ((int1 == 1001)) {
-		if ((!GetLocalBoolean(OBJECT_SELF, 42))) {
+	if (int1 == 1001) {
+		if (!GetLocalBoolean(OBJECT_SELF, 42)) {
 			PlayAnimation(22, 1.0, 8.0);
 		}
 	}
 	else {
-		if ((int1 == 1002)) {
+		if (int1 == 1002) {
 		}
 		else {
-			if ((int1 == 1003)) {
+			if (int1 == 1003) {
 			}
 			else {
-				if ((int1 == 1004)) {
+				if (int1 == 1004) {
 				}
 				else {
-					if ((int1 == 1005)) {
+					if (int1 == 1005) {
 					}
 					else {
-						if ((int1 == 1006)) {
-							if (((GetCurrentHitPoints(OBJECT_SELF) < 50) && (!GetLocalBoolean(OBJECT_SELF, 40)))) {
+						if (int1 == 1006) {
+							if ((GetCurrentHitPoints(OBJECT_SELF) < 50) && (!GetLocalBoolean(OBJECT_SELF, 40))) {
 								SetLocalBoolean(OBJECT_SELF, 40, 1);
 								SurrenderToEnemies();
 								CancelCombat(GetFirstPC());
@@ -32,22 +32,22 @@ void main() {
 							}
 						}
 						else {
-							if ((int1 == 1007)) {
+							if (int1 == 1007) {
 							}
 							else {
-								if ((int1 == 1008)) {
+								if (int1 == 1008) {
 								}
 								else {
-									if ((int1 == 1009)) {
+									if (int1 == 1009) {
 									}
 									else {
-										if ((int1 == 1010)) {
+										if (int1 == 1010) {
 										}
 										else {
-											if ((int1 == 1011)) {
+											if (int1 == 1011) {
 											}
 											else {
-												if ((int1 == HOSTILE_RETREAT)) {
+												if (int1 == HOSTILE_RETREAT) {
 													UT_ReturnToBase("wp_homebase");
 												}
 											}

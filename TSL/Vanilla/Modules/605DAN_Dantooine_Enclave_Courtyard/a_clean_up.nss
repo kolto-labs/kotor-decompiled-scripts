@@ -4,10 +4,10 @@ void sub1();
 
 void sub2(string stringParam1) {
 	int int1 = 0;
-	object object1 = GetObjectByTag(stringParam1, int1);
-	while (GetIsObjectValid(object1)) {
-		DestroyObject(object1, 0.0, 0, 0.0, 0);
-		object1 = GetObjectByTag(stringParam1, (int1++));
+	object oTarget = GetObjectByTag(stringParam1, int1);
+	while (GetIsObjectValid(oTarget)) {
+		DestroyObject(oTarget, 0.0, 0, 0.0, 0);
+		oTarget = GetObjectByTag(stringParam1, (int1++));
 	}
 }
 
@@ -18,7 +18,7 @@ void sub1() {
 }
 
 void main() {
-	if ((GetGlobalNumber("601DAN_Battle_Mili") == 4)) {
+	if (GetGlobalNumber("601DAN_Battle_Mili") == 4) {
 		sub1();
 	}
 }

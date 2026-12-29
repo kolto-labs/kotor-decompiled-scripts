@@ -18,15 +18,15 @@ void main() {
 			break;
 		case 2:
 			{
-				object object9 = GetObjectByTag("DarthSion", 0);
-				DelayCommand(0.2, ChangeToStandardFaction(object9, 1));
-				DelayCommand(0.3, ExecuteScript("a_force_combat", object9, 0xFFFFFFFF));
+				object oTarget = GetObjectByTag("DarthSion", 0);
+				DelayCommand(0.2, ChangeToStandardFaction(oTarget, 1));
+				DelayCommand(0.3, ExecuteScript("a_force_combat", oTarget, 0xFFFFFFFF));
 				object oSithAssassin = GetObjectByTag("SithAssassin", 0);
 				DelayCommand(0.0, ChangeToStandardFaction(oSithAssassin, 1));
-				object object13 = GetObjectByTag("SithAssassin", 1);
-				DelayCommand(0.0, ChangeToStandardFaction(object13, 1));
-				object object15 = GetFirstPC();
-				DelayCommand(0.3, CreatureFlourishWeapon(object15));
+				object oTarget2 = GetObjectByTag("SithAssassin", 1);
+				DelayCommand(0.0, ChangeToStandardFaction(oTarget2, 1));
+				object oPC2 = GetFirstPC();
+				DelayCommand(0.3, CreatureFlourishWeapon(oPC2));
 			}
 			break;
 	}

@@ -22,7 +22,7 @@ void main() {
 			{
 				int int3 = 0;
 				int3 = 0;
-				while ((int3 < 7)) {
+				while (int3 < 7) {
 				{
 					object oWP = GetWaypointByTag(("sp_sith" + IntToString((int3 + 3))));
 					DelayCommand(((IntToFloat(int3) / 2.5) + 1.5), sub1(oWP));
@@ -38,7 +38,7 @@ void main() {
 			{
 				int int4 = 0;
 				int4 = 0;
-				while ((int4 < 7)) {
+				while (int4 < 7) {
 					DelayCommand((IntToFloat(int4) / 2.4), ApplyEffectToObject(2, EffectDeath(1, 0, 1), GetObjectByTag("SithAssassin", int4), 0.0));
 					(int4++);
 				}

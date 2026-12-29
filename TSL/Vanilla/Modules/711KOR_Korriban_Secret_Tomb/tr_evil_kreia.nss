@@ -1,6 +1,6 @@
 void main() {
 	object oEntering = GetEnteringObject();
-	if ((!GetIsPartyLeader(oEntering))) {
+	if (!GetIsPartyLeader(oEntering)) {
 		return;
 	}
 	if (GetLocalBoolean(OBJECT_SELF, 55)) {
@@ -22,8 +22,8 @@ void main() {
 	}
 	int int5 = 0;
 	int3 = 0;
-	while ((int3 < 12)) {
-		if ((GetNPCSelectability(int3) >= 0)) {
+	while (int3 < 12) {
+		if (GetNPCSelectability(int3) >= 0) {
 			(int5++);
 		}
 		(int3++);

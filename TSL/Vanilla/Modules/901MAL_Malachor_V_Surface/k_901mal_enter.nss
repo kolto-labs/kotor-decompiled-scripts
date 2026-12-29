@@ -1,8 +1,9 @@
+#include "k_inc_glob_party"
+
 // Prototypes
 void sub4();
 void sub3();
 void sub2();
-void sub1();
 
 void sub4() {
 	SwitchPlayerCharacter(1);
@@ -23,33 +24,22 @@ void sub2() {
 	RemoveAvailableNPC(1);
 }
 
-void sub1() {
-	SetPartyLeader(0xFFFFFFFF);
-	int int2 = 0;
-	while ((int2 < 12)) {
-		if (IsNPCPartyMember(int2)) {
-			RemoveNPCFromPartyToBase(int2);
-		}
-		(int2++);
-	}
-}
-
 void main() {
 	if (GetLoadFromSaveGame()) {
 		return;
 	}
-	if ((GetEnteringObject() == GetFirstPC())) {
-		if ((GetGlobalBoolean("MAL_TURNINTO_REMOTE") && (!GetLocalBoolean(OBJECT_SELF, 42)))) {
+	if (GetEnteringObject() == GetFirstPC()) {
+		if (GetGlobalBoolean("MAL_TURNINTO_REMOTE") && (!GetLocalBoolean(OBJECT_SELF, 42))) {
 			SetLocalBoolean(OBJECT_SELF, 42, 1);
-			sub1();
+			ClearPlayerParty();
 			sub2();
 			sub3();
 			DelayCommand(0.4, sub4());
 			DelayCommand(0.4, SetGlobalFadeIn(1.1, 2.0, 0.0, 0.0, 0.0));
 		}
-		if ((!GetLocalBoolean(OBJECT_SELF, 43))) {
+		if (!GetLocalBoolean(OBJECT_SELF, 43)) {
 			SetLocalBoolean(OBJECT_SELF, 43, 1);
-			sub1();
+			ClearPlayerParty();
 		}
 	}
 }
