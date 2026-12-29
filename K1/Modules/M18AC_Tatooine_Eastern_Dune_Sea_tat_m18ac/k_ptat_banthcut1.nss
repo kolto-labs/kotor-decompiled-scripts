@@ -155,36 +155,35 @@
  	int intGLOB_151 = 2350;
  	string stringGLOB_1 = GetStringByStrRef(32289);
 
- // Prototypes
  void sub2(object objectParam1, int intParam2, int intParam3);
  void sub1(int intParam1);
 
  void sub2(object objectParam1, int intParam2, int intParam3) {
  	int nLevel = GetHitDice(GetFirstPC());
- 	if ((intParam3 == 1)) {
- 		if (((((intParam2 == intGLOB_12) || (intParam2 == intGLOB_17)) || (intParam2 == intGLOB_18)) || (intParam2 == intGLOB_19))) {
+ 	if (intParam3 == 1) {
+ 		if ((((intParam2 == intGLOB_12) || (intParam2 == intGLOB_17)) || (intParam2 == intGLOB_18)) || (intParam2 == intGLOB_19)) {
  			GiveXPToCreature(GetFirstPC(), (nLevel * 15));
  		}
  		else {
- 			if ((((intParam2 == intGLOB_13) || (intParam2 == intGLOB_20)) || (intParam2 == intGLOB_16))) {
+ 			if (((intParam2 == intGLOB_13) || (intParam2 == intGLOB_20)) || (intParam2 == intGLOB_16)) {
  				GiveXPToCreature(GetFirstPC(), (nLevel * 20));
  			}
  			else {
- 				if (((intParam2 == intGLOB_14) || (intParam2 == intGLOB_15))) {
+ 				if ((intParam2 == intGLOB_14) || (intParam2 == intGLOB_15)) {
  					GiveXPToCreature(GetFirstPC(), (nLevel * 10));
  				}
  			}
  		}
  	}
- 	if ((((intParam2 >= 0) && (intParam2 <= 19)) && GetIsObjectValid(objectParam1))) {
- 		if (((intParam3 == 1) || (intParam3 == 0))) {
+ 	if (((intParam2 >= 0) && (intParam2 <= 19)) && GetIsObjectValid(objectParam1)) {
+ 		if ((intParam3 == 1) || (intParam3 == 0)) {
  			SetLocalBoolean(objectParam1, intParam2, intParam3);
  		}
  	}
  }
 
  void sub1(int intParam1) {
- 	if (((intParam1 == 1) || (intParam1 == 0))) {
+ 	if ((intParam1 == 1) || (intParam1 == 0)) {
  		sub2(GetArea(OBJECT_SELF), intGLOB_1, intParam1);
  	}
  	return;
@@ -193,8 +192,8 @@
  void main() {
  	object oPC = GetFirstPC();
  	object oNPC = GetPartyMemberByIndex(0);
- 	object object5 = GetPartyMemberByIndex(1);
- 	object object7 = GetPartyMemberByIndex(2);
+ 	object oMember = GetPartyMemberByIndex(1);
+ 	object oMember2 = GetPartyMemberByIndex(2);
  	object oTat18_bantha1 = GetObjectByTag("tat18_bantha1", 0);
  	object oTat18_bantha2 = GetObjectByTag("tat18_bantha2", 0);
  	object oTat18_bantha3 = GetObjectByTag("tat18_bantha3", 0);
@@ -219,26 +218,26 @@
  	object oTat18_wp_ambush2 = GetWaypointByTag("tat18_wp_ambush2");
  	object oTat18_wp_ambush3 = GetWaypointByTag("tat18_wp_ambush3");
  	object oTat18_wp_ambush4 = GetWaypointByTag("tat18_wp_ambush4");
- 	location location1 = GetLocation(oTat18_wp_ambush1);
- 	location location3 = GetLocation(oTat18_wp_ambush2);
- 	location location5 = GetLocation(oTat18_wp_ambush3);
- 	location location7 = GetLocation(oTat18_wp_ambush4);
- 	CreateObject(1, "tat18_tuskamb_01", location1, 0);
- 	CreateObject(1, "tat18_tuskamb_02", location3, 0);
- 	CreateObject(1, "tat18_tuskamb_03", location5, 0);
- 	CreateObject(1, "tat18_tuskamb_04", location7, 0);
+ 	location lLoc = GetLocation(oTat18_wp_ambush1);
+ 	location lLoc2 = GetLocation(oTat18_wp_ambush2);
+ 	location lLoc3 = GetLocation(oTat18_wp_ambush3);
+ 	location lLoc4 = GetLocation(oTat18_wp_ambush4);
+ 	CreateObject(1, "tat18_tuskamb_01", lLoc, 0);
+ 	CreateObject(1, "tat18_tuskamb_02", lLoc2, 0);
+ 	CreateObject(1, "tat18_tuskamb_03", lLoc3, 0);
+ 	CreateObject(1, "tat18_tuskamb_04", lLoc4, 0);
  	AssignCommand(oNPC, ClearAllActions());
- 	AssignCommand(object5, ClearAllActions());
- 	AssignCommand(object7, ClearAllActions());
+ 	AssignCommand(oMember, ClearAllActions());
+ 	AssignCommand(oMember2, ClearAllActions());
  	AssignCommand(oTat18_bantha1, ClearAllActions());
  	AssignCommand(oTat18_bantha2, ClearAllActions());
  	AssignCommand(oTat18_bantha3, ClearAllActions());
  	AssignCommand(oNPC, ActionJumpToObject(oTat18_wp_player5, 1));
  	AssignCommand(oNPC, ActionMoveToObject(oTat18_wp_player4, 1, 1.0));
- 	AssignCommand(object5, ActionJumpToObject(oTat18_wp_party7, 1));
- 	AssignCommand(object5, ActionMoveToObject(oTat18_wp_party5, 1, 1.0));
- 	AssignCommand(object7, ActionJumpToObject(oTat18_wp_party8, 1));
- 	AssignCommand(object7, ActionMoveToObject(oTat18_wp_party6, 1, 1.0));
+ 	AssignCommand(oMember, ActionJumpToObject(oTat18_wp_party7, 1));
+ 	AssignCommand(oMember, ActionMoveToObject(oTat18_wp_party5, 1, 1.0));
+ 	AssignCommand(oMember2, ActionJumpToObject(oTat18_wp_party8, 1));
+ 	AssignCommand(oMember2, ActionMoveToObject(oTat18_wp_party6, 1, 1.0));
  	AssignCommand(oTat18_bantha1, ActionJumpToObject(oTat18_wp_banthaa, 1));
  	AssignCommand(oTat18_bantha2, ActionJumpToObject(oTat18_wp_banthab, 1));
  	AssignCommand(oTat18_bantha3, ActionJumpToObject(oTat18_wp_banthac, 1));

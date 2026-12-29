@@ -162,9 +162,9 @@
 
  int sub3(object objectParam1, int intParam2) {
  	int nLocalBool;
- 	if ((((intParam2 >= 0) && (intParam2 <= 19)) && GetIsObjectValid(objectParam1))) {
+ 	if (((intParam2 >= 0) && (intParam2 <= 19)) && GetIsObjectValid(objectParam1)) {
  		nLocalBool = GetLocalBoolean(objectParam1, intParam2);
- 		if ((nLocalBool > 0)) {
+ 		if (nLocalBool > 0) {
  			return 1;
  		}
  	}
@@ -182,7 +182,7 @@
  int StartingConditional() {
  	object oSpeaker = GetPCSpeaker();
  	object object3 = GetItemPossessedBy(oSpeaker, "tat17_vaporator");
- 	if ((((sub1() == 1) && (GetIsObjectValid(object3) == 0)) && (sub2() == 0))) {
+ 	if (((sub1() == 1) && (GetIsObjectValid(object3) == FALSE)) && (sub2() == 0)) {
  		return 1;
  	}
  	else {

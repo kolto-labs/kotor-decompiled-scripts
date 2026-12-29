@@ -169,30 +169,30 @@ int sub6() {
 
 void sub5(object objectParam1, int intParam2, int intParam3) {
 	int nLevel = GetHitDice(GetFirstPC());
-	if ((intParam3 == 1)) {
-		if (((((intParam2 == intGLOB_12) || (intParam2 == intGLOB_17)) || (intParam2 == intGLOB_18)) || (intParam2 == intGLOB_19))) {
+	if (intParam3 == 1) {
+		if ((((intParam2 == intGLOB_12) || (intParam2 == intGLOB_17)) || (intParam2 == intGLOB_18)) || (intParam2 == intGLOB_19)) {
 			GiveXPToCreature(GetFirstPC(), (nLevel * 15));
 		}
 		else {
-			if ((((intParam2 == intGLOB_13) || (intParam2 == intGLOB_20)) || (intParam2 == intGLOB_16))) {
+			if (((intParam2 == intGLOB_13) || (intParam2 == intGLOB_20)) || (intParam2 == intGLOB_16)) {
 				GiveXPToCreature(GetFirstPC(), (nLevel * 20));
 			}
 			else {
-				if (((intParam2 == intGLOB_14) || (intParam2 == intGLOB_15))) {
+				if ((intParam2 == intGLOB_14) || (intParam2 == intGLOB_15)) {
 					GiveXPToCreature(GetFirstPC(), (nLevel * 10));
 				}
 			}
 		}
 	}
-	if ((((intParam2 >= 0) && (intParam2 <= 19)) && GetIsObjectValid(objectParam1))) {
-		if (((intParam3 == 1) || (intParam3 == 0))) {
+	if (((intParam2 >= 0) && (intParam2 <= 19)) && GetIsObjectValid(objectParam1)) {
+		if ((intParam3 == 1) || (intParam3 == 0)) {
 			SetLocalBoolean(objectParam1, intParam2, intParam3);
 		}
 	}
 }
 
 void sub4(int intParam1) {
-	if (((intParam1 == 1) || (intParam1 == 0))) {
+	if ((intParam1 == 1) || (intParam1 == 0)) {
 		sub5(OBJECT_SELF, intGLOB_1, intParam1);
 	}
 	return;
@@ -204,9 +204,9 @@ int sub3() {
 
 int sub2(object objectParam1, int intParam2) {
 	int nLocalBool;
-	if ((((intParam2 >= 0) && (intParam2 <= 19)) && GetIsObjectValid(objectParam1))) {
+	if (((intParam2 >= 0) && (intParam2 <= 19)) && GetIsObjectValid(objectParam1)) {
 		nLocalBool = GetLocalBoolean(objectParam1, intParam2);
-		if ((nLocalBool > 0)) {
+		if (nLocalBool > 0) {
 			return 1;
 		}
 	}
@@ -223,14 +223,14 @@ void main() {
 	object oTat17_03gurke_01 = GetObjectByTag("tat17_03gurke_01", 0);
 	object oTat17_03ugzak_01 = GetObjectByTag("tat17_03ugzak_01", 0);
 	object oTat17_03narka_01 = GetObjectByTag("tat17_03narka_01", 0);
-	if (((sub1() == 0) && (sub3() == 1))) {
+	if ((sub1() == 0) && (sub3() == 1)) {
 		sub4(1);
 		DestroyObject(oTat17_03komad_01, 0.0, 1, 0.0);
 	}
-	if (((GetIsObjectValid(oTat17_03tanis_01) == 1) && ((GetGlobalBoolean("tat_TanisDead") == 1) || (GetGlobalBoolean("tat_DuneSea") == 1)))) {
+	if ((GetIsObjectValid(oTat17_03tanis_01) == TRUE) && ((GetGlobalBoolean("tat_TanisDead") == TRUE) || (GetGlobalBoolean("tat_DuneSea") == TRUE))) {
 		DestroyObject(oTat17_03tanis_01, 0.0, 1, 0.0);
 	}
-	if ((sub6() == 1)) {
+	if (sub6() == 1) {
 		DestroyObject(oTat17_03gurke_01, 0.0, 1, 0.0);
 		DestroyObject(oTat17_03ugzak_01, 0.0, 1, 0.0);
 		DestroyObject(oTat17_03narka_01, 0.0, 1, 0.0);

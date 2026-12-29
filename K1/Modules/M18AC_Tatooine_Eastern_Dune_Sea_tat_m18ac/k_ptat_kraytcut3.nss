@@ -4,7 +4,7 @@ void main() {
 	object oTat18_wp_player3 = GetWaypointByTag("tat18_wp_player3");
 	object oTat18_wp_krayt = GetWaypointByTag("tat18_wp_krayt");
 	object oTat18_wp_kraytf2 = GetWaypointByTag("tat18_wp_kraytf2");
-	location location1 = GetLocation(oTat18_wp_kraytf2);
+	location lLoc = GetLocation(oTat18_wp_kraytf2);
 	AssignCommand(oPC, ActionJumpToObject(oTat18_wp_player3, 1));
 	AssignCommand(oPC, ActionMoveToObject(oTat18_wp_krayt, 0, 1.0));
 	AssignCommand(oTat18_kraytdrag, ClearAllActions());

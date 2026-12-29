@@ -166,9 +166,9 @@
 
  int sub2(object objectParam1, int intParam2) {
  	int nLocalBool;
- 	if ((((intParam2 >= 0) && (intParam2 <= 19)) && GetIsObjectValid(objectParam1))) {
+ 	if (((intParam2 >= 0) && (intParam2 <= 19)) && GetIsObjectValid(objectParam1)) {
  		nLocalBool = GetLocalBoolean(objectParam1, intParam2);
- 		if ((nLocalBool > 0)) {
+ 		if (nLocalBool > 0) {
  			return 1;
  		}
  	}
@@ -184,10 +184,10 @@
  	object oNearest = GetNearestCreature(3, 1, oPC, 1, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF);
  	object object5 = GetItemPossessedBy(oPC, "tat20_banthafod");
  	int int1 = GetListenPatternNumber();
- 	if ((int1 == (-1))) {
- 		if (((GetIsObjectValid(oNearest) == 0) && (sub1() == 0))) {
- 			if ((sub3() == 0)) {
- 				if ((GetIsObjectValid(object5) == 1)) {
+ 	if (int1 == (-1)) {
+ 		if ((GetIsObjectValid(oNearest) == FALSE) && (sub1() == 0)) {
+ 			if (sub3() == 0) {
+ 				if (GetIsObjectValid(object5) == TRUE) {
  					BeginConversation("", oPC);
  					return;
  				}

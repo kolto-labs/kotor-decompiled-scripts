@@ -1,7 +1,7 @@
 int StartingConditional() {
 	object oPC = GetFirstPC();
 	object object3 = GetItemPossessedBy(oPC, "tat20_banthafod");
-	if ((GetIsObjectValid(object3) == 0)) {
+	if (GetIsObjectValid(object3) == FALSE) {
 		return 1;
 	}
 	else {

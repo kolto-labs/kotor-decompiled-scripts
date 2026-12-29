@@ -166,9 +166,9 @@
 
  int sub2(object objectParam1, int intParam2) {
  	int nLocalBool;
- 	if ((((intParam2 >= 0) && (intParam2 <= 19)) && GetIsObjectValid(objectParam1))) {
+ 	if (((intParam2 >= 0) && (intParam2 <= 19)) && GetIsObjectValid(objectParam1)) {
  		nLocalBool = GetLocalBoolean(objectParam1, intParam2);
- 		if ((nLocalBool > 0)) {
+ 		if (nLocalBool > 0) {
  			return 1;
  		}
  	}
@@ -181,7 +181,7 @@
 
  void main() {
  	object oPC = GetFirstPC();
- 	if ((((sub1() == 1) && (sub3() == 0)) && (GetDistanceToObject(oPC) > 10.0))) {
+ 	if (((sub1() == 1) && (sub3() == 0)) && (GetDistanceToObject(oPC) > 10.0)) {
  		ActionMoveToObject(oPC, 1, 1.0);
  	}
  }
