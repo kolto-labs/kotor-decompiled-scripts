@@ -22,7 +22,7 @@ void sub1() {
 
 void main() {
 	object oEntering = GetEnteringObject();
-	if ((oEntering != GetFirstPC())) {
+	if (oEntering != GetFirstPC()) {
 		return;
 	}
 	if (GetLocalBoolean(OBJECT_SELF, 30)) {

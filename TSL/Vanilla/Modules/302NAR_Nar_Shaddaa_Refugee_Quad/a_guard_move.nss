@@ -2,12 +2,12 @@ void main() {
 	int nParam1 = GetScriptParameter(1);
 	object oWP_personalguard2;
 	object oPersonal_guard2;
-	if ((nParam1 == 1)) {
+	if (nParam1 == 1) {
 		oWP_personalguard2 = GetObjectByTag("WP_personalguard1", 0);
 		oPersonal_guard2 = GetObjectByTag("personal_guard1", 0);
 	}
 	else {
-		if ((nParam1 == 2)) {
+		if (nParam1 == 2) {
 			oWP_personalguard2 = GetObjectByTag("WP_personalguard2", 0);
 			oPersonal_guard2 = GetObjectByTag("personal_guard2", 0);
 		}

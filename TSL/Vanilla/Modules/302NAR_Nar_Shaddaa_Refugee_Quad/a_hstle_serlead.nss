@@ -1,7 +1,7 @@
 void main() {
 	int int1 = 4;
 	int int2 = 0;
-	while ((int2 <= int1)) {
+	while (int2 <= int1) {
 		{
 			object oSerrocoThugVeteran = GetObjectByTag("SerrocoThugVeteran", int2);
 			if (GetIsObjectValid(oSerrocoThugVeteran)) {

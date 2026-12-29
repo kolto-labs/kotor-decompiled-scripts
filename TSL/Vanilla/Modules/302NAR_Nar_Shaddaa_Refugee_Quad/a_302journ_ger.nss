@@ -2,12 +2,12 @@ void main() {
 	int int1 = GetJournalEntry("30004");
 	int int3 = GetJournalEntry("30003");
 	int int5 = GetJournalEntry("30005");
-	if ((int1 != 0)) {
+	if (int1 != 0) {
 		AddJournalQuestEntry("30004", 31, 1);
-		if (((int3 == 11) || (int3 == 22))) {
+		if ((int3 == 11) || (int3 == 22)) {
 			AddJournalQuestEntry("30004", 41, 1);
 		}
-		if ((int3 == 12)) {
+		if (int3 == 12) {
 			AddJournalQuestEntry("30004", 40, 1);
 		}
 	}

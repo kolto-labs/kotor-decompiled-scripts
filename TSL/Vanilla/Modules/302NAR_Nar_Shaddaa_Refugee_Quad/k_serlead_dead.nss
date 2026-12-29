@@ -3,7 +3,7 @@
 void main() {
 	int int1 = GetJournalEntry("30004");
 	int nGlobal = GetGlobalNumber("302NAR_Saquesh");
-	if ((int1 != 0)) {
+	if (int1 != 0) {
 		switch (nGlobal) {
 			case 0:
 				AddJournalQuestEntry("30004", 20, 1);

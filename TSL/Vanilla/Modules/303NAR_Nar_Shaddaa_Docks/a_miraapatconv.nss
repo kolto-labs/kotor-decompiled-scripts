@@ -44,7 +44,7 @@ void sub1() {
 void main() {
 	AurPostString("a_miraapatconv: entered script", 5, 15, 5.0);
 	object oEntering = GetEnteringObject();
-	if ((GetGlobalNumber("301NAR_Mira_Warning") == 0)) {
+	if (GetGlobalNumber("301NAR_Mira_Warning") == 0) {
 		return;
 	}
 	AurPostString("Mira Warning != 0", 5, 16, 5.0);
@@ -56,12 +56,12 @@ void main() {
 	SetGlobalFadeOut(0.0, 0.0, 0.0, 0.0, 0.0);
 	SetFadeUntilScript();
 	AssignCommand(oEntering, ClearAllActions());
-	if ((GetGlobalNumber("303NAR_Hanharr_Side") == 1)) {
+	if (GetGlobalNumber("303NAR_Hanharr_Side") == 1) {
 		DelayCommand(1.0, sub1());
 		AurPostString("Hanharr", 12, 12, 4.0);
 		DelayCommand(2.0, sub2());
 	}
-	if ((GetGlobalNumber("303NAR_Hanharr_Side") == 0)) {
+	if (GetGlobalNumber("303NAR_Hanharr_Side") == 0) {
 		DelayCommand(1.0, sub1());
 		AurPostString("Mira", 12, 12, 4.0);
 		DelayCommand(2.0, sub3());

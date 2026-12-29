@@ -1,47 +1,5 @@
-// Globals
-	int intGLOB_1 = 0;
-	int intGLOB_2 = 1;
-	int intGLOB_3 = 2;
-	int intGLOB_4 = 3;
-	int intGLOB_5 = 4;
-	int intGLOB_6 = 5;
-	int intGLOB_7 = 6;
-	int intGLOB_8 = 7;
-	int intGLOB_9 = 8;
-	int intGLOB_10 = 9;
-	int intGLOB_11 = 10;
-	int intGLOB_12 = 11;
-	int intGLOB_13 = 12;
-	int intGLOB_14 = 13;
-	int intGLOB_15 = 14;
-	int intGLOB_16 = 15;
-	int intGLOB_17 = 16;
-	int intGLOB_18 = 17;
-	int intGLOB_19 = 18;
-	int intGLOB_20 = 19;
-	int intGLOB_21 = 1100;
-	int intGLOB_22 = (-6);
-	int intGLOB_23 = (-5);
-	int intGLOB_24 = (-4);
-	int intGLOB_25 = (-2);
-	int intGLOB_26 = (-1);
-	int intGLOB_27 = 0;
-	int intGLOB_28 = 1;
-	int intGLOB_29 = 1;
-	int intGLOB_30 = 2;
-	int intGLOB_31 = 3;
-	int intGLOB_32 = 4;
-	int intGLOB_33 = 5;
-	int intGLOB_34 = 6;
-	int intGLOB_35 = 7;
-	int intGLOB_36 = 8;
-	int intGLOB_37 = 9;
-	int intGLOB_38 = 10;
-	int intGLOB_39 = 11;
-	int intGLOB_40 = 12;
-	int intGLOB_41 = 13;
-	int intGLOB_42 = 14;
-	int intGLOB_43 = 15;
+#include "k_inc_utility"
+#include "k_inc_treasure"
 
 // Prototypes
 string sub4(int intParam1);
@@ -131,29 +89,29 @@ string sub3(int intParam1, int intParam2) {
 	int nGlobal = GetGlobalNumber("G_PC_LEVEL");
 	string string1 = IntToString(intParam1);
 	string string3 = "";
-	if ((intParam1 < 10)) {
+	if (intParam1 < 10) {
 		string1 = ("0" + string1);
 	}
-	if ((intParam2 == 0)) {
-		if ((nGlobal < 4)) {
+	if (intParam2 == 0) {
+		if (nGlobal < 4) {
 			int2 = (Random(3) + 1);
 		}
 		else {
 			int2 = (Random(4) + 1);
 		}
-		if (((int2 == 2) && (Random(100) < 50))) {
+		if ((int2 == 2) && (Random(100) < 50)) {
 			int2 = 3;
 		}
 		string3 = sub3(intParam1, (int2 * 100));
 	}
 	else {
-		if (((intParam2 % 100) == 0)) {
+		if ((intParam2 % 100) == 0) {
 			switch ((intParam2 / 100)) {
 				case 1:
 					int1 = 3;
 					break;
 				case 2:
-					if (((intParam1 < 6) || (nGlobal < 10))) {
+					if ((intParam1 < 6) || (nGlobal < 10)) {
 						int1 = 3;
 					}
 					else {
@@ -174,7 +132,7 @@ string sub3(int intParam1, int intParam2) {
 			string3 = sub3(intParam1, (intParam2 + (10 * int2)));
 		}
 		else {
-			if (((intParam2 % 10) == 0)) {
+			if ((intParam2 % 10) == 0) {
 				switch ((intParam2 / 10)) {
 					case 14:
 						int1 = 3;
@@ -193,7 +151,7 @@ string sub3(int intParam1, int intParam2) {
 						break;
 					case 34:
 						int1 = (GetAbilityModifier(2, GetFirstPC()) + Random(2));
-						if ((int1 > 4)) {
+						if (int1 > 4) {
 							int1 = 4;
 						}
 						break;
@@ -206,241 +164,241 @@ string sub3(int intParam1, int intParam2) {
 					case 141:
 						intParam1 = ((intParam1 - 3) / 3);
 						string1 = IntToString(intParam1);
-						if ((intParam1 < 10)) {
+						if (intParam1 < 10) {
 							string1 = ("0" + string1);
 						}
 						break;
 					case 142:
 						intParam1 = ((intParam1 - 3) / 3);
 						string1 = IntToString(intParam1);
-						if ((intParam1 < 10)) {
+						if (intParam1 < 10) {
 							string1 = ("0" + string1);
 						}
 						break;
 					case 143:
 						intParam1 = ((intParam1 - 3) / 3);
 						string1 = IntToString(intParam1);
-						if ((intParam1 < 10)) {
+						if (intParam1 < 10) {
 							string1 = ("0" + string1);
 						}
 						break;
 					case 211:
 						intParam1 = (intParam1 / 2);
 						string1 = IntToString(intParam1);
-						if ((intParam1 < 10)) {
+						if (intParam1 < 10) {
 							string1 = ("0" + string1);
 						}
 						break;
 					case 212:
 						intParam1 = (intParam1 / 2);
 						string1 = IntToString(intParam1);
-						if ((intParam1 < 10)) {
+						if (intParam1 < 10) {
 							string1 = ("0" + string1);
 						}
 						break;
 					case 213:
 						intParam1 = (intParam1 / 2);
 						string1 = IntToString(intParam1);
-						if ((intParam1 < 10)) {
+						if (intParam1 < 10) {
 							string1 = ("0" + string1);
 						}
 						break;
 					case 221:
 						intParam1 = (intParam1 / 2);
 						string1 = IntToString(intParam1);
-						if ((intParam1 < 10)) {
+						if (intParam1 < 10) {
 							string1 = ("0" + string1);
 						}
 						break;
 					case 222:
 						intParam1 = (intParam1 / 2);
 						string1 = IntToString(intParam1);
-						if ((intParam1 < 10)) {
+						if (intParam1 < 10) {
 							string1 = ("0" + string1);
 						}
 						break;
 					case 223:
 						intParam1 = (intParam1 / 2);
 						string1 = IntToString(intParam1);
-						if ((intParam1 < 10)) {
+						if (intParam1 < 10) {
 							string1 = ("0" + string1);
 						}
 						break;
 					case 241:
 						intParam1 = ((intParam1 - 6) / 2);
-						if ((intParam1 < 1)) {
+						if (intParam1 < 1) {
 							intParam1 = 1;
 						}
 						string1 = IntToString(intParam1);
-						if ((intParam1 < 10)) {
+						if (intParam1 < 10) {
 							string1 = ("0" + string1);
 						}
 						break;
 					case 242:
 						intParam1 = ((intParam1 - 6) / 2);
-						if ((intParam1 < 1)) {
+						if (intParam1 < 1) {
 							intParam1 = 1;
 						}
 						string1 = IntToString(intParam1);
-						if ((intParam1 < 10)) {
+						if (intParam1 < 10) {
 							string1 = ("0" + string1);
 						}
 						break;
 					case 243:
 						intParam1 = ((intParam1 - 6) / 2);
-						if ((intParam1 < 1)) {
+						if (intParam1 < 1) {
 							intParam1 = 1;
 						}
 						string1 = IntToString(intParam1);
-						if ((intParam1 < 10)) {
+						if (intParam1 < 10) {
 							string1 = ("0" + string1);
 						}
 						break;
 					case 244:
 						intParam1 = (intParam1 - 5);
-						if ((intParam1 < 1)) {
+						if (intParam1 < 1) {
 							intParam1 = 1;
 						}
 						string1 = IntToString(intParam1);
-						if ((intParam1 < 10)) {
+						if (intParam1 < 10) {
 							string1 = ("0" + string1);
 						}
 						break;
 					case 245:
 						intParam1 = (((intParam1 - 5) / 3) + 2);
-						if ((intParam1 < 4)) {
+						if (intParam1 < 4) {
 							intParam1 = 4;
 						}
-						if ((intParam1 == 6)) {
+						if (intParam1 == 6) {
 							intParam1 = 5;
 						}
-						if ((intParam1 > 9)) {
+						if (intParam1 > 9) {
 							intParam1 = 9;
 						}
 						intParam1 = (Random(intParam1) + 1);
 						string1 = IntToString(intParam1);
-						if ((intParam1 < 10)) {
+						if (intParam1 < 10) {
 							string1 = ("0" + string1);
 						}
 						break;
 					case 341:
 						intParam1 = (intParam1 / 3);
 						string1 = IntToString(intParam1);
-						if ((intParam1 < 10)) {
+						if (intParam1 < 10) {
 							string1 = ("0" + string1);
 						}
 						break;
 					case 342:
 						intParam1 = (intParam1 / 3);
 						string1 = IntToString(intParam1);
-						if ((intParam1 < 10)) {
+						if (intParam1 < 10) {
 							string1 = ("0" + string1);
 						}
 						break;
 					case 343:
 						intParam1 = (intParam1 / 3);
 						string1 = IntToString(intParam1);
-						if ((intParam1 < 10)) {
+						if (intParam1 < 10) {
 							string1 = ("0" + string1);
 						}
 						break;
 					case 344:
 						intParam1 = (intParam1 / 3);
 						string1 = IntToString(intParam1);
-						if ((intParam1 < 10)) {
+						if (intParam1 < 10) {
 							string1 = ("0" + string1);
 						}
 						break;
 					case 411:
 						intParam1 = (intParam1 / 2);
-						if ((intParam1 < 1)) {
+						if (intParam1 < 1) {
 							intParam1 = 1;
 						}
 						string1 = IntToString(intParam1);
-						if ((intParam1 < 10)) {
+						if (intParam1 < 10) {
 							string1 = ("0" + string1);
 						}
 						break;
 					case 421:
 						intParam1 = (intParam1 / 2);
-						if ((intParam1 < 1)) {
+						if (intParam1 < 1) {
 							intParam1 = 1;
 						}
 						string1 = IntToString(intParam1);
-						if ((intParam1 < 10)) {
+						if (intParam1 < 10) {
 							string1 = ("0" + string1);
 						}
 						break;
 					case 431:
 						intParam1 = (intParam1 / 2);
-						if ((intParam1 < 1)) {
+						if (intParam1 < 1) {
 							intParam1 = 1;
 						}
 						string1 = IntToString(intParam1);
-						if ((intParam1 < 10)) {
+						if (intParam1 < 10) {
 							string1 = ("0" + string1);
 						}
 						break;
 					case 441:
 						intParam1 = (intParam1 / 2);
-						if ((intParam1 < 1)) {
+						if (intParam1 < 1) {
 							intParam1 = 1;
 						}
 						string1 = IntToString(intParam1);
-						if ((intParam1 < 10)) {
+						if (intParam1 < 10) {
 							string1 = ("0" + string1);
 						}
 						break;
 					case 511:
 						intParam1 = (intParam1 / 2);
-						if ((intParam1 < 1)) {
+						if (intParam1 < 1) {
 							intParam1 = 1;
 						}
 						string1 = IntToString(intParam1);
-						if ((intParam1 < 10)) {
+						if (intParam1 < 10) {
 							string1 = ("0" + string1);
 						}
 						break;
 					case 521:
 						intParam1 = (intParam1 / 2);
-						if ((intParam1 < 1)) {
+						if (intParam1 < 1) {
 							intParam1 = 1;
 						}
 						string1 = IntToString(intParam1);
-						if ((intParam1 < 10)) {
+						if (intParam1 < 10) {
 							string1 = ("0" + string1);
 						}
 						break;
 					case 531:
 						intParam1 = (intParam1 / 2);
-						if ((intParam1 < 1)) {
+						if (intParam1 < 1) {
 							intParam1 = 1;
 						}
 						string1 = IntToString(intParam1);
-						if ((intParam1 < 10)) {
+						if (intParam1 < 10) {
 							string1 = ("0" + string1);
 						}
 						break;
 					case 541:
 						intParam1 = (intParam1 / 3);
-						if ((intParam1 < 1)) {
+						if (intParam1 < 1) {
 							intParam1 = 1;
 						}
-						if ((intParam1 > 6)) {
+						if (intParam1 > 6) {
 							intParam1 = (intParam1 - 4);
 						}
 						string1 = IntToString(intParam1);
-						if ((intParam1 < 10)) {
+						if (intParam1 < 10) {
 							string1 = ("0" + string1);
 						}
 						break;
 					case 551:
 						intParam1 = (intParam1 / 2);
-						if ((intParam1 < 1)) {
+						if (intParam1 < 1) {
 							intParam1 = 1;
 						}
 						string1 = IntToString(intParam1);
-						if ((intParam1 < 10)) {
+						if (intParam1 < 10) {
 							string1 = ("0" + string1);
 						}
 						break;
@@ -463,13 +421,13 @@ void sub1(string stringParam1) {
 	string string2;
 	object object1 = OBJECT_SELF;
 	object object2;
-	if ((stringParam1 != "")) {
+	if (stringParam1 != "") {
 		object2 = GetObjectByTag(stringParam1, 0);
 	}
 	else {
 		object2 = OBJECT_SELF;
 	}
-	if ((GetJournalEntry("RebuildHK47") < 80)) {
+	if (GetJournalEntry("RebuildHK47") < 80) {
 		int1;
 		while (GetIsObjectValid(object1)) {
 			string2 = (string1 + IntToString(int1));
@@ -481,7 +439,7 @@ void sub1(string stringParam1) {
 }
 
 void main() {
-	if ((GetLocalBoolean(OBJECT_SELF, 58) == 0)) {
+	if (GetLocalBoolean(OBJECT_SELF, 58) == FALSE) {
 		SetLocalBoolean(OBJECT_SELF, 58, 1);
 		int int2;
 		int int3;
@@ -489,11 +447,11 @@ void main() {
 		string string1;
 		sub1("KodinStore");
 		int2;
-		while ((int2 < 23)) {
+		while (int2 < 23) {
 			{
 				string string2 = sub2(int2, 500);
 				int4 = 1;
-				if (((int3 = FindSubString(string2, "[")) >= 0)) {
+				if ((int3 = FindSubString(string2, "[")) >= 0) {
 				int4 = StringToInt(GetSubString(string2, (int3 + 1), 4));
 				string1 = GetSubString(string2, 0, int3);
 				}
