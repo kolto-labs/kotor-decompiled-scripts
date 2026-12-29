@@ -1,16 +1,14 @@
-// GetStringByStrRef hotfix
-
-#include "k_inc_man"
+#include "k_inc_man_m26ab"
 
 void main() {
 
 	if (GetIsPC(GetEnteringObject()))
 		{
 			InitiateSitters();
-			SetTokenRaceTime(18, 2382);
-			SetTokenRaceTime(19, 2325);
-			SetTokenRaceTime(20, 2250);
-			SetTokenRaceTime(21, 2248);
+			SetTokenRaceTime(18, QUEEDLE_TIME);
+			SetTokenRaceTime(19, CASSANDRA_TIME);
+			SetTokenRaceTime(20, JAX_TIME);
+			SetTokenRaceTime(21, CHAMP_TIME);
 			SetGlobalNumber("MAN_RANDOM", d8(1));
 			int nTime;
 			int nMin;
@@ -28,9 +26,9 @@ void main() {
 
 			if (HasNeverTriggered())
 				{
-					SetCustomToken(17, GetStringByStrRef(32289));
-					SetCustomToken(22, GetStringByStrRef(32289));
-					SetCustomToken(23, GetStringByStrRef(32289));
+					SetCustomToken(17, RACE_DEFAULT);
+					SetCustomToken(22, RACE_DEFAULT);
+					SetCustomToken(23, RACE_DEFAULT);
 				}
 				else if (nTime > 0)
 					{
@@ -56,9 +54,9 @@ void main() {
 						SetGlobalBoolean("MAN_SWOOP_DONE", FALSE);
 						int nOpponent = GetOpponent();
 
-						if (nOpponent == 1)
+						if (nOpponent == QUEEDLE)
 							{
-								if (nTime < 2382)
+								if (nTime < QUEEDLE_TIME)
 									{
 										SetManaanRaceStateGlobal(1);
 										SetPlayerNotPaidLocal(TRUE);
@@ -70,9 +68,9 @@ void main() {
 											SetPlayerLostLastRaceGlobal(TRUE);
 										}
 							}
-							else if (nOpponent == 2)
+							else if (nOpponent == CASSANDRA)
 								{
-									if (nTime < 2325)
+									if (nTime < CASSANDRA_TIME)
 										{
 											SetPlayerNotPaidLocal(TRUE);
 
@@ -92,9 +90,9 @@ void main() {
 												SetPlayerLostLastRaceGlobal(1);
 											}
 								}
-								else if (nOpponent == 3)
+								else if (nOpponent == JAX)
 									{
-										if (nTime < 2250)
+										if (nTime < JAX_TIME)
 											{
 												SetPlayerNotPaidLocal(TRUE);
 
@@ -115,9 +113,9 @@ void main() {
 														SetPlayerLostLastRaceGlobal(1);
 													}
 									}
-									else if (nOpponent == 4)
+									else if (nOpponent == QUEEDLE_CHAMP)
 										{
-											if (nTime < 2248)
+											if (nTime < CHAMP_TIME)
 												{
 													SetManaanRaceStateGlobal(3);
 													SetPlayerNotPaidLocal(TRUE);
@@ -129,7 +127,7 @@ void main() {
 													}
 										}
 
-						SetOpponent(0);
+						SetOpponent(NONE);
 
 						if (GetGlobalBoolean("MAN_OFFICIAL_RACE"))
 							{
