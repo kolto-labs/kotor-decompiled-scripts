@@ -2,8 +2,12 @@
 
 import argparse
 import hashlib
+from http.client import IncompleteRead
 from pathlib import Path
 import re
+import sys
+import time
+from urllib.error import HTTPError, URLError
 from urllib.request import urlopen
 
 SOURCE = (
@@ -34,11 +38,44 @@ def check_digest(data, expected, label):
         )
 
 
+RETRYABLE_HTTP = frozenset((408, 429, 500, 502, 503, 504))
+RETRY_DELAYS = (1, 2, 4)
+
+
+def download(url):
+    for attempt in range(len(RETRY_DELAYS) + 1):
+        try:
+            with urlopen(url, timeout=30) as response:
+                length = response.getheader("Content-Length")
+                expected = int(length) if length is not None else None
+                if expected is not None and not 0 <= expected <= 1024 * 1024:
+                    raise ValueError(f"Invalid or oversized Content-Length: {length}")
+                raw = response.read(1024 * 1024)
+                if expected is not None and len(raw) < expected:
+                    raise IncompleteRead(raw, expected - len(raw))
+                return raw
+        except HTTPError as exc:
+            exc.close()
+            if exc.code not in RETRYABLE_HTTP:
+                raise
+            error = exc
+        except (URLError, OSError, IncompleteRead) as exc:
+            error = exc
+        if attempt == len(RETRY_DELAYS):
+            raise error
+        delay = RETRY_DELAYS[attempt]
+        print(
+            f"Download failed for {url} (attempt {attempt + 1}/4): "
+            f"{error}; retrying in {delay}s",
+            file=sys.stderr,
+        )
+        time.sleep(delay)
+
+
 def fetch_tables(directory):
     directory.mkdir(parents=True, exist_ok=True)
     for game, (filename, upstream_digest, table_digest) in TABLES.items():
-        with urlopen(f"{SOURCE}/{filename}", timeout=30) as response:
-            raw = response.read(1024 * 1024)
+        raw = download(f"{SOURCE}/{filename}")
         check_digest(raw, upstream_digest, f"{game} download")
         code = COMMENTS.sub(lambda m: m[0] if m[0].startswith(b'"') else b" ", raw)
         code = (
@@ -78,5 +115,5 @@ if __name__ == "__main__":
     parser.add_argument("directory", type=Path)
     try:
         fetch_tables(parser.parse_args().directory)
-    except (OSError, ValueError) as exc:
+    except (OSError, ValueError, IncompleteRead) as exc:
         parser.exit(1, f"Could not prepare NWScript declarations: {exc}\n")
