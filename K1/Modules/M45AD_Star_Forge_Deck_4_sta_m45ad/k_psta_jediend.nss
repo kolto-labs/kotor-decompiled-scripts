@@ -1,7 +1,8 @@
-// DeNCS failed to decompile. Manual reconstruction. Bytecode match for main function and added subroutine, mismatch in include functions.
-// Used a Star Forge include that does not exist in the shipped game files.
+// Reconstructed after DeNCS failed; include boundaries and global name are inferred.
 
-#include "k_inc_generic"
+#include "k_inc_gen_early"
+#include "k_inc_utility"
+object oGetMalak = GetObjectByTag("sta_45darthMalak", 0);
 
 void CaptiveFaction(int nFaction) {
 
