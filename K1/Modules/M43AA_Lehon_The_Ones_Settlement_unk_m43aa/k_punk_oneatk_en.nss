@@ -1,5 +1,4 @@
-// Byte code does not match
-#include "k_inc_utility"
+#include "k_inc_unk"
 
 void main() {
 
@@ -13,7 +12,7 @@ void main() {
 
 			SetGlobalFadeOut();
 
-			SetPartyLeader(NPC_PLAYER);
+			SetPartyLeader(-1);
 
 			ChangeToStandardFaction(oTheOne, STANDARD_FACTION_NEUTRAL);
 			ChangeToStandardFaction(GetObjectByTag("unk43_rancor1", 0), STANDARD_FACTION_NEUTRAL);

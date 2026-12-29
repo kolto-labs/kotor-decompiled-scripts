@@ -1,3 +1,5 @@
+#include "k_inc_unk"
+
 void main() {
 
 	if (IsNPCPartyMember(NPC_JUHANI) == TRUE)
