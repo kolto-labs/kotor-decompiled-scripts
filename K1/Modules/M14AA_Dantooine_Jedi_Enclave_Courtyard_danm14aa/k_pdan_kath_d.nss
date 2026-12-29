@@ -2,11 +2,11 @@
 
 void main() {
 	int int1 = GetUserDefinedEventNumber();
-	if ((int1 == HOSTILE_RETREAT)) {
+	if (int1 == HOSTILE_RETREAT) {
 		UT_ReturnToBase("wp_homebase");
 	}
 	else {
-		if (((int1 == 10) || (int1 == 1011))) {
+		if ((int1 == 10) || (int1 == 1011)) {
 			int nRandom = Random(3);
 			switch (nRandom) {
 				case 0:

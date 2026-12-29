@@ -1,4 +1,4 @@
 int StartingConditional() {
-	int int1 = (GetGlobalBoolean("EBO_SASHA_NINES") == 0);
+	int int1 = (GetGlobalBoolean("EBO_SASHA_NINES") == FALSE);
 	return int1;
 }

@@ -1,5 +1,5 @@
 int StartingConditional() {
-	int int1 = (GetGlobalBoolean("DAN_TEMP2") == 0);
+	int int1 = (GetGlobalBoolean("DAN_TEMP2") == FALSE);
 	if (int1) {
 		SetGlobalBoolean("DAN_TEMP2", 1);
 	}

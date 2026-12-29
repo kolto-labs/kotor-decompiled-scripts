@@ -1,7 +1,7 @@
 int StartingConditional() {
-	int int1 = GetGlobalBoolean("EBO_SASHA_LANG");
-	int int3 = GetGlobalBoolean("EBO_SASHA_MANLOREY");
-	if (((int1 == 0) && (int3 == 0))) {
+	int nBool = GetGlobalBoolean("EBO_SASHA_LANG");
+	int nBool2 = GetGlobalBoolean("EBO_SASHA_MANLOREY");
+	if ((nBool == 0) && (nBool2 == 0)) {
 		return 1;
 	}
 	return 0;
