@@ -1,11 +1,10 @@
-// Byte code does not match
-#include "k_inc_utility"
+#include "k_inc_unk"
 
 void main() {
 
 	SetGlobalFadeOut();
 
-	SetPartyLeader(NPC_PLAYER);
+	SetPartyLeader(-1);
 
 	DelayCommand(0.1, AssignCommand(GetFirstPC(), ActionJumpToLocation(GetLocation(GetObjectByTag("mastwp", 0)))));
 

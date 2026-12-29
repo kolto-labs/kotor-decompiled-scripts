@@ -1,4 +1,3 @@
-// Byte code does not match
 #include "k_inc_utility"
 
 void main() {
@@ -7,7 +6,7 @@ void main() {
 		{
 
 			SetGlobalFadeOut();
-			SetPartyLeader(NPC_PLAYER);
+			SetPartyLeader(-1);
 
 			DelayCommand(0.1, UT_TeleportPartyMember(GetPartyMemberByIndex(0), GetLocation(GetObjectByTag("playerwp", 0))));
 			DelayCommand(0.1, UT_TeleportPartyMember(GetPartyMemberByIndex(1), GetLocation(GetObjectByTag("joleewp", 0))));

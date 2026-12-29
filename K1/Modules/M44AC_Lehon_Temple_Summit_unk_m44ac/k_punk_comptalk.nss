@@ -1,3 +1,5 @@
+#include "k_inc_unk"
+
 void main() {
 
 	int nTalk = 0;
@@ -19,6 +21,6 @@ void main() {
 
 	if (nTalk == 1)
 		{
-			ActionStartConversation(GetPartyMemberByIndex(0), "", FALSE, CONVERSATION_TYPE_CINEMATIC, FALSE);
+			ActionStartConversation(GetPartyMemberByIndex(0), "", FALSE, CONVERSATION_TYPE_COMPUTER, FALSE);
 		}
 }
