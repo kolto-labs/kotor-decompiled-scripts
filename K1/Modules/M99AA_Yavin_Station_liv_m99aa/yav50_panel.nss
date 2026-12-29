@@ -8,7 +8,7 @@ void main() {
 
 			SetGlobalFadeOut();
 
-			SetPartyLeader(NPC_PLAYER);
+			SetPartyLeader(-1);
 
 			DelayCommand(0.1, AssignCommand(GetPartyMemberByIndex(0), ActionJumpToLocation(GetLocation(GetObjectByTag("start01", 0)))));
 			DelayCommand(0.1, AssignCommand(GetPartyMemberByIndex(1), ActionJumpToLocation(GetLocation(GetObjectByTag("start02", 0)))));
@@ -26,7 +26,7 @@ void main() {
 
 				SetGlobalFadeOut();
 
-				SetPartyLeader(NPC_PLAYER);
+				SetPartyLeader(-1);
 
 				DelayCommand(0.1, AssignCommand(GetPartyMemberByIndex(0), ActionJumpToLocation(GetLocation(GetObjectByTag("start01", 0)))));
 				DelayCommand(0.1, AssignCommand(GetPartyMemberByIndex(1), ActionJumpToLocation(GetLocation(GetObjectByTag("start02", 0)))));
@@ -44,7 +44,7 @@ void main() {
 
 					SetGlobalFadeOut();
 
-					SetPartyLeader(NPC_PLAYER);
+					SetPartyLeader(-1);
 
 					DelayCommand(0.1, AssignCommand(GetPartyMemberByIndex(0), ActionJumpToLocation(GetLocation(GetObjectByTag("start01", 0)))));
 					DelayCommand(0.1, AssignCommand(GetPartyMemberByIndex(1), ActionJumpToLocation(GetLocation(GetObjectByTag("start02", 0)))));

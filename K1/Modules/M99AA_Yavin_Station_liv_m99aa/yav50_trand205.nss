@@ -4,7 +4,7 @@ void main() {
 
 	SetGlobalFadeOut();
 
-	SetPartyLeader(NPC_PLAYER);
+	SetPartyLeader(-1);
 
 	DelayCommand(0.1, AssignCommand(GetPartyMemberByIndex(0), ActionJumpToLocation(GetLocation(GetObjectByTag("wp201", 0)))));
 	DelayCommand(0.1, AssignCommand(GetPartyMemberByIndex(1), ActionJumpToLocation(GetLocation(GetObjectByTag("wp202", 0)))));
