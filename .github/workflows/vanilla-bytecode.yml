@@ -76,7 +76,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1 (Node.js 24)
         with:
           repository: kolto-labs/odynsscomp
-          ref: c018fbe3c01bcf4a77f2b7d017b1e1df73ca5184
+          ref: e3fed64abdd2a179ff49042acd4f2313c4bb2846
           path: .compiler
           persist-credentials: false
       - name: Save source and reference inputs
