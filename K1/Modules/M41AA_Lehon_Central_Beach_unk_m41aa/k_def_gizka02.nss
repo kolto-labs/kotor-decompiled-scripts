@@ -1,5 +1,4 @@
-// Byte code does not match
-
+#include "k_inc_generic"
 #include "k_inc_utility"
  #include "k_inc_debug"
 
@@ -13,7 +12,7 @@
  				{
  					Db_PostString("both dead", 5, 5, 1.0);
 
- 					SetPartyLeader(NPC_PLAYER);
+					SetPartyLeader(-1);
 
  					CancelCombat(GetFirstPC());
  					CancelCombat(GetObjectByTag("bastila", 0));
