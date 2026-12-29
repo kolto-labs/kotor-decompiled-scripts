@@ -145,11 +145,10 @@
 	int intGLOB_143 = 3;
 	int intGLOB_144 = 4;
 
-// Prototypes
 void sub1(object objectParam1, int intParam2);
 
 void sub1(object objectParam1, int intParam2) {
-	if ((!GetIsObjectValid(objectParam1))) {
+	if (!GetIsObjectValid(objectParam1)) {
 		return;
 	}
 	SetCommandable(1, objectParam1);
@@ -162,7 +161,7 @@ void main() {
 	int int1;
 	object object1;
 	int1 = 0;
-	while ((int1 < 3)) {
+	while (int1 < 3) {
 		object1 = GetObjectByTag(("tar03_vulkcut" + IntToString(int1)), 0);
 		sub1(object1, 1);
 		DelayCommand((1.0 + int1), AssignCommand(object1, ActionMoveToObject(GetObjectByTag("tar03_wpfight", 0), 1, 1.0)));

@@ -201,7 +201,7 @@ object sub3() {
 
 void sub2() {
 	object object1 = sub3();
-	if ((GetPartyMemberByIndex(0) == object1)) {
+	if (GetPartyMemberByIndex(0) == object1) {
 		SetPartyLeader(0xFFFFFFFF);
 	}
 	NoClicksFor(0.5);

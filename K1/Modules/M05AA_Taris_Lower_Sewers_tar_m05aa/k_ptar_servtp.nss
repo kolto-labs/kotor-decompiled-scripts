@@ -8,7 +8,7 @@ void main() {
 	SetLocked(oNPC, 0);
 	SetGlobalFadeOut(0.0, 1.0, 0.0, 0.0, 0.0);
 	int1 = 0;
-	while ((int1 < GetPartyMemberCount())) {
+	while (int1 < GetPartyMemberCount()) {
 		if (GetIsObjectValid(oNPC = GetPartyMemberByIndex(int1))) {
 			switch (int1) {
 				case 1:

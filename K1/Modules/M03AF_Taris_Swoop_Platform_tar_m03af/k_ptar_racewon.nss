@@ -1,4 +1,4 @@
 int StartingConditional() {
-	int int1 = GetGlobalBoolean("Tar_SwoopRace");
-	return int1;
+	int nBool = GetGlobalBoolean("Tar_SwoopRace");
+	return nBool;
 }

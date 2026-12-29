@@ -1,8 +1,8 @@
 int StartingConditional() {
 	int nGlobal = GetGlobalNumber("MIN_RACE_GEAR");
 	object object1 = SWMG_GetPlayer();
-	if ((SWMG_GetIsInvulnerable(object1) == 0)) {
-		if ((nGlobal != 5)) {
+	if (SWMG_GetIsInvulnerable(object1) == 0) {
+		if (nGlobal != 5) {
 			SWMG_SetPlayerAccelerationPerSecond((SWMG_GetPlayerAccelerationPerSecond() * 1.1));
 			SWMG_SetPlayerSpeed((SWMG_GetPlayerSpeed() * 1.05));
 		}

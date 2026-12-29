@@ -1,7 +1,7 @@
 void main() {
-	if ((GetUserDefinedEventNumber() == 1007)) {
+	if (GetUserDefinedEventNumber() == 1007) {
 		object object1 = GetNearestObjectByTag(GetTag(OBJECT_SELF), OBJECT_SELF, 1);
-		if ((((GetIsObjectValid(object1) == 0) || GetIsDead(object1)) && (object1 != OBJECT_SELF))) {
+		if (((GetIsObjectValid(object1) == FALSE) || GetIsDead(object1)) && (object1 != OBJECT_SELF)) {
 			AurPostString("All Dead", 5, 5, 5.0);
 			int int4;
 			object oEnd_sithsol01 = GetObjectByTag("end_sithsol01", int4);

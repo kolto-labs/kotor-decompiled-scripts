@@ -1,3 +1,5 @@
+#include "k_inc_debug"
+
 // Globals
 	int intGLOB_1 = 1;
 	int intGLOB_2 = 2;
@@ -145,31 +147,29 @@
 	int intGLOB_143 = (-1);
 	int intGLOB_144 = 0;
 
-// Prototypes
 void sub4(object objectParam1, int intParam2, int intParam3);
 void sub3(object objectParam1);
 void sub2(int intParam1, int intParam2);
-void sub1(string stringParam1, int intParam2, int intParam3, float floatParam4);
 
 void sub4(object objectParam1, int intParam2, int intParam3) {
 	int nLevel = GetHitDice(GetFirstPC());
-	if ((intParam3 == 1)) {
-		if (((((intParam2 == intGLOB_129) || (intParam2 == intGLOB_134)) || (intParam2 == intGLOB_135)) || (intParam2 == intGLOB_136))) {
+	if (intParam3 == 1) {
+		if ((((intParam2 == intGLOB_129) || (intParam2 == intGLOB_134)) || (intParam2 == intGLOB_135)) || (intParam2 == intGLOB_136)) {
 			GiveXPToCreature(GetFirstPC(), (nLevel * 15));
 		}
 		else {
-			if ((((intParam2 == intGLOB_130) || (intParam2 == intGLOB_137)) || (intParam2 == intGLOB_133))) {
+			if (((intParam2 == intGLOB_130) || (intParam2 == intGLOB_137)) || (intParam2 == intGLOB_133)) {
 				GiveXPToCreature(GetFirstPC(), (nLevel * 20));
 			}
 			else {
-				if (((intParam2 == intGLOB_131) || (intParam2 == intGLOB_132))) {
+				if ((intParam2 == intGLOB_131) || (intParam2 == intGLOB_132)) {
 					GiveXPToCreature(GetFirstPC(), (nLevel * 10));
 				}
 			}
 		}
 	}
-	if ((((intParam2 >= 0) && (intParam2 <= 19)) && GetIsObjectValid(objectParam1))) {
-		if (((intParam3 == 1) || (intParam3 == 0))) {
+	if (((intParam2 >= 0) && (intParam2 <= 19)) && GetIsObjectValid(objectParam1)) {
+		if ((intParam3 == 1) || (intParam3 == 0)) {
 			SetLocalBoolean(objectParam1, intParam2, intParam3);
 		}
 	}
@@ -183,46 +183,40 @@ void sub2(int intParam1, int intParam2) {
 	SetLocalBoolean(OBJECT_SELF, intParam1, intParam2);
 }
 
-void sub1(string stringParam1, int intParam2, int intParam3, float floatParam4) {
-	if ((!ShipBuild())) {
-		AurPostString(stringParam1, intParam2, intParam3, floatParam4);
-	}
-}
-
 void main() {
 	int int1 = GetUserDefinedEventNumber();
-	if ((int1 == 1001)) {
+	if (int1 == 1001) {
 	}
 	else {
-		if ((int1 == 1002)) {
+		if (int1 == 1002) {
 		}
 		else {
-			if ((int1 == 1003)) {
+			if (int1 == 1003) {
 			}
 			else {
-				if ((int1 == 1004)) {
+				if (int1 == 1004) {
 				}
 				else {
-					if ((int1 == 1005)) {
+					if (int1 == 1005) {
 					}
 					else {
-						if ((int1 == 1006)) {
+						if (int1 == 1006) {
 						}
 						else {
-							if ((int1 == 1007)) {
+							if (int1 == 1007) {
 							}
 							else {
-								if ((int1 == 1008)) {
+								if (int1 == 1008) {
 								}
 								else {
-									if ((int1 == 1009)) {
+									if (int1 == 1009) {
 									}
 									else {
-										if ((int1 == 1010)) {
+										if (int1 == 1010) {
 										}
 										else {
-											if ((int1 == 2000)) {
-												sub1("CALO LEAVE", 5, 5, 5.0);
+											if (int1 == 2000) {
+												Db_PostString("CALO LEAVE", 5, 5, 5.0);
 												sub2(intGLOB_103, 0);
 												sub3(OBJECT_SELF);
 												ActionMoveToObject(GetObjectByTag("p_exit", 0), 0, 1.0);

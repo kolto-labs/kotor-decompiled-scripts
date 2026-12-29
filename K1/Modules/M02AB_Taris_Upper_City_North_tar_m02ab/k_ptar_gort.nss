@@ -1,4 +1,4 @@
 int StartingConditional() {
-	int int1 = GetGlobalBoolean("TAR_GORTONONELINER");
-	return int1;
+	int nBool = GetGlobalBoolean("TAR_GORTONONELINER");
+	return nBool;
 }

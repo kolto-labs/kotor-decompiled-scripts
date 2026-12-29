@@ -2,36 +2,36 @@
 
 int GetParty(object oParty) {
 
-	string string1 = GetTag(oParty);
+	string sTag = GetTag(oParty);
 
-	if ((!GetIsObjectValid(oParty))) {
+	if (!GetIsObjectValid(oParty)) {
 		return (-1);
 	}
-	if ((string1 == "bastila")) {
+	if (sTag == "bastila") {
 		return 0;
 	}
-	if ((string1 == "cand")) {
+	if (sTag == "cand") {
 		return 1;
 	}
-	if ((string1 == "carth")) {
+	if (sTag == "carth") {
 		return 2;
 	}
-	if ((string1 == "hk47")) {
+	if (sTag == "hk47") {
 		return 3;
 	}
-	if ((string1 == "jolee")) {
+	if (sTag == "jolee") {
 		return 4;
 	}
-	if ((string1 == "juhani")) {
+	if (sTag == "juhani") {
 		return 5;
 	}
-	if ((string1 == "mission")) {
+	if (sTag == "mission") {
 		return 6;
 	}
-	if ((string1 == "t3m4")) {
+	if (sTag == "t3m4") {
 		return 7;
 	}
-	if ((string1 == "zaalbar")) {
+	if (sTag == "zaalbar") {
 		return 8;
 	}
 	return (-1);

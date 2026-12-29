@@ -190,7 +190,6 @@
 	string stringGLOB_13 = "end_locker01";
 	string stringGLOB_14 = "g_i_belt010";
 
-// Prototypes
 void sub6();
 void sub5(object objectParam1, location locationParam2);
 void sub4();
@@ -200,7 +199,7 @@ int sub1();
 
 void sub6() {
 	object object1 = sub2();
-	if ((GetPartyMemberByIndex(0) == object1)) {
+	if (GetPartyMemberByIndex(0) == object1) {
 		SetPartyLeader(0xFFFFFFFF);
 	}
 	NoClicksFor(0.5);
@@ -208,10 +207,10 @@ void sub6() {
 }
 
 void sub5(object objectParam1, location locationParam2) {
-	if ((!GetIsObjectValid(objectParam1))) {
+	if (!GetIsObjectValid(objectParam1)) {
 		return;
 	}
-	if ((GetCurrentHitPoints(objectParam1) < 1)) {
+	if (GetCurrentHitPoints(objectParam1) < 1) {
 		ApplyEffectToObject(0, EffectResurrection(), objectParam1, 0.0);
 		ApplyEffectToObject(0, EffectHeal(1), objectParam1, 0.0);
 	}
@@ -224,7 +223,7 @@ void sub4() {
 	int int1 = 0;
 	object oNPC = GetPartyMemberByIndex(int1);
 	while (GetIsObjectValid(oNPC)) {
-		if ((GetCurrentHitPoints(oNPC) < 1)) {
+		if (GetCurrentHitPoints(oNPC) < 1) {
 			ApplyEffectToObject(0, EffectResurrection(), oNPC, 0.0);
 			ApplyEffectToObject(0, EffectHeal(1), oNPC, 0.0);
 		}
@@ -235,20 +234,20 @@ void sub4() {
 
 void sub3(object objectParam1, object objectParam2, object objectParam3) {
 	object oNPC = GetPartyMemberByIndex(0);
-	object object3 = GetPartyMemberByIndex(1);
-	object object5 = GetPartyMemberByIndex(2);
+	object oMember = GetPartyMemberByIndex(1);
+	object oMember2 = GetPartyMemberByIndex(2);
 	sub4();
 	if (GetIsObjectValid(oNPC)) {
 		sub5(oNPC, GetLocation(objectParam1));
 		AssignCommand(oNPC, SetFacing(GetFacing(objectParam1)));
 	}
-	if (GetIsObjectValid(object3)) {
-		sub5(object3, GetLocation(objectParam2));
-		DelayCommand(0.3, AssignCommand(object3, SetFacing(GetFacing(objectParam2))));
+	if (GetIsObjectValid(oMember)) {
+		sub5(oMember, GetLocation(objectParam2));
+		DelayCommand(0.3, AssignCommand(oMember, SetFacing(GetFacing(objectParam2))));
 	}
-	if (GetIsObjectValid(object5)) {
-		sub5(object5, GetLocation(objectParam3));
-		DelayCommand(0.3, AssignCommand(object5, SetFacing(GetFacing(objectParam3))));
+	if (GetIsObjectValid(oMember2)) {
+		sub5(oMember2, GetLocation(objectParam3));
+		DelayCommand(0.3, AssignCommand(oMember2, SetFacing(GetFacing(objectParam3))));
 	}
 }
 
@@ -261,8 +260,8 @@ int sub1() {
 }
 
 void main() {
-	if ((sub1() == intGLOB_160)) {
-		if ((GetDistanceBetween(sub2(), GetFirstPC()) > 10.0)) {
+	if (sub1() == intGLOB_160) {
+		if (GetDistanceBetween(sub2(), GetFirstPC()) > 10.0) {
 			SetGlobalFadeOut(0.0, 0.0, 0.0, 0.0, 0.0);
 			DelayCommand(0.5, SetGlobalFadeIn(0.0, 0.5, 0.0, 0.0, 0.0));
 			sub3(GetObjectByTag("wp_end_room3_1", 0), GetObjectByTag("wp_end_room3_2", 0), OBJECT_INVALID);
