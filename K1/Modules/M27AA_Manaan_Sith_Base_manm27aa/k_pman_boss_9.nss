@@ -6,5 +6,5 @@ void main() {
 	GN_SetDayNightPresence(AMBIENT_PRESENCE_ALWAYS_PRESENT);
 	GN_SetListeningPatterns();
 	GN_WalkWayPoints();
-	DelayCommand(0.5, ExecuteScript("k_def_buff", OBJECT_SELF, -1));
+	DelayCommand(0.5, ExecuteScript("k_def_buff", OBJECT_SELF));
 }
