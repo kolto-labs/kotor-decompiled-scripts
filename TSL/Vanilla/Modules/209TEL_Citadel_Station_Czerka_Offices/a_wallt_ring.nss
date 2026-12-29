@@ -2,7 +2,7 @@
 void sub1();
 
 void sub1() {
-	if ((!GetLocalBoolean(GetObjectByTag("203_Bed", 0), 30))) {
+	if (!GetLocalBoolean(GetObjectByTag("203_Bed", 0), 30)) {
 		if (GetLocalBoolean(GetObjectByTag("atton", 0), 39)) {
 			AssignCommand(GetObjectByTag("atton", 0), ClearAllActions());
 			AssignCommand(GetObjectByTag("atton", 0), ActionStartConversation(GetFirstPC(), "203Atton", 0, 0, 1, "", "", "", "", "", "", 0, 0xFFFFFFFF, 0xFFFFFFFF, 0));

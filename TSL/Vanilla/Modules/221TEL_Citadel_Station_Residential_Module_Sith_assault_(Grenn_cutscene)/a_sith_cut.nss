@@ -32,7 +32,7 @@ void main() {
 				DelayCommand(0.5, AssignCommand(oSithAssassin_B, ActionForceMoveToLocation(GetLocation(GetObjectByTag("WP_sith_B", 0)), 1, 30.0)));
 				DelayCommand(1.0, AssignCommand(oSithAssassin_C, ActionForceMoveToLocation(GetLocation(GetObjectByTag("WP_sith_C", 0)), 1, 30.0)));
 				DelayCommand(1.0, AssignCommand(oSithAssassin_D, ActionForceMoveToLocation(GetLocation(GetObjectByTag("WP_sith_D", 0)), 1, 30.0)));
-				if ((GetGlobalNumber("602DAN_End") == 2)) {
+				if (GetGlobalNumber("602DAN_End") == 2) {
 					CreateObject(1, "merc_leader", GetLocation(GetObjectByTag("wp_danlead_sp", 0)), 0);
 				}
 				else {

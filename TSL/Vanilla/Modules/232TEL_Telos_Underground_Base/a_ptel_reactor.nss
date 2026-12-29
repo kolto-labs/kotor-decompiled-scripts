@@ -3,12 +3,12 @@
 void main() {
 	int nParam1 = GetScriptParameter(1);
 	object oTelosDoor3U;
-	if ((nParam1 == 1)) {
+	if (nParam1 == 1) {
 		SetGlobalNumber("232TEL_Reactor", 1);
 		PlayRoomAnimation("232tel01", 2);
 	}
 	else {
-		if ((nParam1 == 2)) {
+		if (nParam1 == 2) {
 			oTelosDoor3U = GetObjectByTag("TelosDoor3T", 0);
 			SetLocked(oTelosDoor3U, 0);
 			AssignCommand(oTelosDoor3U, ActionOpenDoor(oTelosDoor3U));
@@ -18,7 +18,7 @@ void main() {
 			DelayCommand(1.0, ChangeToStandardFaction(oDrdTank, 1));
 		}
 		else {
-			if ((nParam1 == 3)) {
+			if (nParam1 == 3) {
 				oTelosDoor3U = GetObjectByTag("TelosDoor3U", 0);
 				SetLocked(oTelosDoor3U, 0);
 				AssignCommand(oTelosDoor3U, ActionOpenDoor(oTelosDoor3U));
@@ -40,14 +40,14 @@ void main() {
 				}
 			}
 			else {
-				if ((nParam1 == 4)) {
-					object object13 = GetObjectByTag("DrdTank", 0);
+				if (nParam1 == 4) {
+					object oTarget = GetObjectByTag("DrdTank", 0);
 					object oWP_DrdTank_01 = GetObjectByTag("WP_DrdTank_01", 0);
-					AssignCommand(object13, ClearAllActions());
-					AssignCommand(object13, ActionJumpToLocation(GetLocation(oWP_DrdTank_01)));
-					AssignCommand(object13, GN_SetSpawnInCondition(SW_FLAG_WAYPOINT_DEACTIVATE, 0));
-					AssignCommand(object13, GN_WalkWayPoints());
-					DelayCommand(1.0, ChangeToStandardFaction(object13, 1));
+					AssignCommand(oTarget, ClearAllActions());
+					AssignCommand(oTarget, ActionJumpToLocation(GetLocation(oWP_DrdTank_01)));
+					AssignCommand(oTarget, GN_SetSpawnInCondition(SW_FLAG_WAYPOINT_DEACTIVATE, 0));
+					AssignCommand(oTarget, GN_WalkWayPoints());
+					DelayCommand(1.0, ChangeToStandardFaction(oTarget, 1));
 				}
 			}
 		}

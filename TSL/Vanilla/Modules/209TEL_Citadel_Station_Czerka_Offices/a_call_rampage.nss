@@ -14,17 +14,17 @@ void main() {
 				{
 					object oNPC = GetPartyMemberByIndex(0);
 					object oPartyMember = GetPartyMemberByIndex(1);
-					object object9 = GetPartyMemberByIndex(2);
+					object oMember = GetPartyMemberByIndex(2);
 					AssignCommand(oNPC, ClearAllActions());
 					AssignCommand(oPartyMember, ClearAllActions());
-					AssignCommand(object9, ClearAllActions());
+					AssignCommand(oMember, ClearAllActions());
 					AssignCommand(oNPC, ActionJumpToObject(GetObjectByTag("WP_player1", 0), 1));
 					AssignCommand(oPartyMember, ActionJumpToObject(GetObjectByTag("WP_player2", 0), 1));
-					AssignCommand(object9, ActionJumpToObject(GetObjectByTag("WP_player3", 0), 1));
+					AssignCommand(oMember, ActionJumpToObject(GetObjectByTag("WP_player3", 0), 1));
 					vector struct2 = GetPositionFromLocation(GetLocation(GetObjectByTag("czerkam", 0)));
 					AssignCommand(oNPC, ActionDoCommand(SetFacingPoint(struct2)));
 					AssignCommand(oPartyMember, ActionDoCommand(SetFacingPoint(struct2)));
-					AssignCommand(object9, ActionDoCommand(SetFacingPoint(struct2)));
+					AssignCommand(oMember, ActionDoCommand(SetFacingPoint(struct2)));
 					ActionResumeConversation();
 					object oWP_tiny_attack_1 = GetObjectByTag("WP_tiny_attack_1", 0);
 					AssignCommand(o203_t1n1, ActionForceMoveToObject(oWP_tiny_attack_1, 1, 1.0, 30.0));
@@ -38,9 +38,9 @@ void main() {
 				break;
 			case 2:
 				{
-					object object19 = GetObjectByTag("dead_duck_1", 0);
-					if (GetIsObjectValid(object19)) {
-						AssignCommand(o203_t1n1, CutsceneAttack(object19, 217, 1, 1000));
+					object oTarget = GetObjectByTag("dead_duck_1", 0);
+					if (GetIsObjectValid(oTarget)) {
+						AssignCommand(o203_t1n1, CutsceneAttack(oTarget, 217, 1, 1000));
 					}
 				}
 				break;

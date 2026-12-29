@@ -1,17 +1,17 @@
 void main() {
 	int nParam1 = GetScriptParameter(1);
-	if ((nParam1 == 1)) {
+	if (nParam1 == 1) {
 		AssignCommand(GetFirstPC(), ActionMoveToObject(GetObjectByTag("wp_pc_1", 0), 0, 1.0));
 		AssignCommand(GetObjectByTag("TSF_Officer", 0), ActionMoveToObject(GetObjectByTag("wp_tsfm_1", 0), 1, 1.0));
 		AssignCommand(GetObjectByTag("TSF_Officer", 1), ActionMoveToObject(GetObjectByTag("wp_tsff_1", 0), 1, 1.0));
 	}
 	else {
-		if ((nParam1 == 2)) {
+		if (nParam1 == 2) {
 			AssignCommand(GetObjectByTag("Grenn", 0), ActionMoveToObject(GetObjectByTag("wp_grenn_1", 0), 0, 1.0));
 			AssignCommand(GetObjectByTag("Republic_Grenn", 0), ActionMoveToObject(GetObjectByTag("wp_repoff_1", 0), 0, 1.0));
 		}
 		else {
-			if ((nParam1 == 3)) {
+			if (nParam1 == 3) {
 				object oGrenn = GetObjectByTag("Grenn", 0);
 				object oRepublic_Grenn = GetObjectByTag("Republic_Grenn", 0);
 				object oPC = GetFirstPC();
@@ -23,23 +23,23 @@ void main() {
 				DelayCommand(3.0, AssignCommand(oPC, ActionJumpToObject(GetObjectByTag("wp_pc_3", 0), 1)));
 			}
 			else {
-				if ((nParam1 == 4)) {
-					object object23 = GetObjectByTag("Grenn", 0);
-					object object25 = GetObjectByTag("Republic_Grenn", 0);
-					AssignCommand(object23, ActionMoveToObject(GetObjectByTag("wp_grenn_4", 0), 0, 1.0));
-					AssignCommand(object25, ActionMoveToObject(GetObjectByTag("wp_repoff_4", 0), 0, 1.0));
-					DelayCommand(10.0, DestroyObject(object23, 0.0, 0, 0.0, 0));
-					DelayCommand(10.0, DestroyObject(object25, 0.0, 0, 0.0, 0));
+				if (nParam1 == 4) {
+					object oTarget = GetObjectByTag("Grenn", 0);
+					object oTarget2 = GetObjectByTag("Republic_Grenn", 0);
+					AssignCommand(oTarget, ActionMoveToObject(GetObjectByTag("wp_grenn_4", 0), 0, 1.0));
+					AssignCommand(oTarget2, ActionMoveToObject(GetObjectByTag("wp_repoff_4", 0), 0, 1.0));
+					DelayCommand(10.0, DestroyObject(oTarget, 0.0, 0, 0.0, 0));
+					DelayCommand(10.0, DestroyObject(oTarget2, 0.0, 0, 0.0, 0));
 				}
 				else {
-					if ((nParam1 == 5)) {
+					if (nParam1 == 5) {
 						AssignCommand(GetFirstPC(), ActionMoveToObject(GetObjectByTag("wp_pc_4", 0), 0, 1.0));
 						CreateObject(1, "bastila", GetLocation(GetObjectByTag("wp_bastila_sp", 0)), 0);
 						object oD_Carth = GetObjectByTag("d_Carth", 0);
 						DelayCommand(7.0, AssignCommand(oD_Carth, ActionCloseDoor(oD_Carth)));
 					}
 					else {
-						if ((nParam1 == 6)) {
+						if (nParam1 == 6) {
 							AssignCommand(GetObjectByTag("Bastila", 0), ActionMoveToObject(GetObjectByTag("wp_bastila_1", 0), 0, 1.0));
 						}
 					}

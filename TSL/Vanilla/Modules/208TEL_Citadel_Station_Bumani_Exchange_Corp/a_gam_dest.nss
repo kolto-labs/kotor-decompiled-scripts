@@ -1,6 +1,6 @@
 void main() {
 	object oEntering = GetEnteringObject();
-	if ((oEntering == GetFirstPC())) {
+	if (oEntering == GetFirstPC()) {
 		object oTr_gam_destroy = GetObjectByTag("tr_gam_destroy", 0);
 		if (GetIsObjectValid(oTr_gam_destroy)) {
 			if (GetLocalBoolean(oTr_gam_destroy, 29)) {
@@ -12,7 +12,7 @@ void main() {
 			object object10 = GetObjectByTag("GamGuardLux", 2);
 			object oGamGuardLuxB = GetObjectByTag("GamGuardLuxB", 0);
 			if (GetIsObjectValid(oGamGuardLux)) {
-				if ((GetStandardFaction(oGamGuardLux) != 1)) {
+				if (GetStandardFaction(oGamGuardLux) != 1) {
 					DestroyObject(oGamGuardLux, 0.0, 1, 0.0, 0);
 				}
 				else {
@@ -23,7 +23,7 @@ void main() {
 				AurPostString("not deleting", 5, 15, 10.0);
 			}
 			if (GetIsObjectValid(object8)) {
-				if ((GetStandardFaction(object8) != 1)) {
+				if (GetStandardFaction(object8) != 1) {
 					DestroyObject(object8, 0.0, 1, 0.0, 0);
 				}
 				else {
@@ -34,7 +34,7 @@ void main() {
 				AurPostString("not deleting", 5, 15, 10.0);
 			}
 			if (GetIsObjectValid(object10)) {
-				if ((GetStandardFaction(object10) != 1)) {
+				if (GetStandardFaction(object10) != 1) {
 					DestroyObject(object10, 0.0, 1, 0.0, 0);
 				}
 				else {
@@ -45,7 +45,7 @@ void main() {
 				AurPostString("not deleting", 5, 15, 10.0);
 			}
 			if (GetIsObjectValid(oGamGuardLuxB)) {
-				if ((GetStandardFaction(oGamGuardLuxB) != 1)) {
+				if (GetStandardFaction(oGamGuardLuxB) != 1) {
 					DestroyObject(oGamGuardLuxB, 0.0, 1, 0.0, 0);
 				}
 				else {

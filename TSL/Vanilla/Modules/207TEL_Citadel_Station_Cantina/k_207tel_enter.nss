@@ -15,13 +15,13 @@ void sub2(int intParam1, int intParam2) {
 	string string1 = IntToString(int1);
 	string string3;
 	string string4;
-	if ((int2 < 10)) {
+	if (int2 < 10) {
 		string3 = ("0" + IntToString(int2));
 	}
 	else {
 		string3 = IntToString(int2);
 	}
-	if ((int3 < 10)) {
+	if (int3 < 10) {
 		string4 = ("0" + IntToString(int3));
 	}
 	else {
@@ -39,7 +39,7 @@ void sub1() {
 	sub2(54, int1);
 	SetCustomToken(55, "00:00:0000");
 	object oSwoopMC = GetObjectByTag("SwoopMC", 0);
-	if ((!GetLocalBoolean(oSwoopMC, 50))) {
+	if (!GetLocalBoolean(oSwoopMC, 50)) {
 		return;
 	}
 	AurPostString("Doing Swoop Stuff...", 5, 5, 5.0);
@@ -49,10 +49,10 @@ void sub1() {
 	SetLocalBoolean(oSwoopMC, 53, 1);
 	int int7 = (((GetGlobalNumber("211TEL_SWOOP_MIN") * 6000) + (GetGlobalNumber("211TEL_SWOOP_SEC") * 100)) + GetGlobalNumber("211TEL_SWOOP_MSEC"));
 	sub2(55, int7);
-	if (((int7 < int1) || (int1 == 0))) {
+	if ((int7 < int1) || (int1 == 0)) {
 		SetLocalBoolean(oSwoopMC, 52, 1);
 	}
-	if (((((GetGlobalNumber("211TEL_SWOOP_MIN") == 59) && (GetGlobalNumber("211TEL_SWOOP_SEC") == 59)) && (GetGlobalNumber("211TEL_SWOOP_MSEC") == 99)) || GetGlobalBoolean("FORFEIT_SWOOPRACE"))) {
+	if ((((GetGlobalNumber("211TEL_SWOOP_MIN") == 59) && (GetGlobalNumber("211TEL_SWOOP_SEC") == 59)) && (GetGlobalNumber("211TEL_SWOOP_MSEC") == 99)) || GetGlobalBoolean("FORFEIT_SWOOPRACE")) {
 		SetLocalBoolean(oSwoopMC, 28, 1);
 		return;
 	}
@@ -63,7 +63,7 @@ void sub1() {
 	SetLocalBoolean(oSwoopMC, 41, 0);
 	SetLocalBoolean(oSwoopMC, 42, 0);
 	SetLocalBoolean(oSwoopMC, 43, 0);
-	if (((int7 < int1) || (int1 == 0))) {
+	if ((int7 < int1) || (int1 == 0)) {
 		int1 = int7;
 		SetGlobalNumber("211TEL_SWOOP_B_MIN", GetGlobalNumber("211TEL_SWOOP_MIN"));
 		SetGlobalNumber("211TEL_SWOOP_B_SEC", GetGlobalNumber("211TEL_SWOOP_SEC"));
@@ -74,29 +74,29 @@ void sub1() {
 	else {
 		SetLocalBoolean(oSwoopMC, 52, 0);
 	}
-	if ((int7 < intGLOB_1)) {
+	if (int7 < intGLOB_1) {
 		SetGlobalNumber("207TEL_Swoop_Champ", 1);
 		SetLocalBoolean(oSwoopMC, 40, 1);
 	}
-	if ((int7 < intGLOB_2)) {
+	if (int7 < intGLOB_2) {
 		SetLocalBoolean(oSwoopMC, 41, 1);
 	}
-	if ((int7 < intGLOB_3)) {
+	if (int7 < intGLOB_3) {
 		SetLocalBoolean(oSwoopMC, 42, 1);
 	}
-	if ((int7 < intGLOB_4)) {
+	if (int7 < intGLOB_4) {
 		SetLocalBoolean(oSwoopMC, 43, 1);
 	}
-	if ((int1 < intGLOB_1)) {
+	if (int1 < intGLOB_1) {
 		SetLocalBoolean(oSwoopMC, 30, 1);
 	}
-	if ((int1 < intGLOB_2)) {
+	if (int1 < intGLOB_2) {
 		SetLocalBoolean(oSwoopMC, 31, 1);
 	}
-	if ((int1 < intGLOB_3)) {
+	if (int1 < intGLOB_3) {
 		SetLocalBoolean(oSwoopMC, 32, 1);
 	}
-	if ((int1 < intGLOB_4)) {
+	if (int1 < intGLOB_4) {
 		SetLocalBoolean(oSwoopMC, 33, 1);
 	}
 	SetGlobalNumber("211TEL_SWOOP_MIN", 0);
@@ -105,7 +105,7 @@ void sub1() {
 }
 
 void main() {
-	if ((GetFirstPC() != GetEnteringObject())) {
+	if (GetFirstPC() != GetEnteringObject()) {
 		return;
 	}
 	SetGlobalFadeOut(0.0, 0.0, 0.0, 0.0, 0.0);
@@ -131,7 +131,7 @@ void main() {
 	AssignCommand(oSittingWalrusman, ActionPlayAnimation(206, 1.0, 0.0));
 	oSittingWalrusman = GetObjectByTag("SittingCommFemale", 1);
 	DelayCommand(0.8, AssignCommand(oSittingWalrusman, ActionPlayAnimation(205, 1.0, 0.0)));
-	if ((GetGlobalNumber("207TEL_Benok") == 3)) {
+	if (GetGlobalNumber("207TEL_Benok") == 3) {
 		DestroyObject(GetObjectByTag("207_nahata", 0), 0.0, 0, 0.0, 0);
 		DestroyObject(GetObjectByTag("207_matu", 0), 0.0, 0, 0.0, 0);
 		DestroyObject(GetObjectByTag("207_benok", 0), 0.0, 0, 0.0, 0);
@@ -143,24 +143,24 @@ void main() {
 		DestroyObject(GetObjectByTag("g_gam_luxa", 0), 0.0, 0, 0.0, 0);
 		DestroyObject(GetObjectByTag("g_gam_luxa", 1), 0.0, 0, 0.0, 0);
 	}
-	if ((GetGlobalNumber("207TEL_Benok") == 1)) {
+	if (GetGlobalNumber("207TEL_Benok") == 1) {
 		SetGlobalNumber("207TEL_Benok", 2);
 		CreateObject(1, "n_telf01s", GetLocation(GetObjectByTag("wp_cantinaf1", 0)), 0);
 		CreateObject(1, "n_telm02s", GetLocation(GetObjectByTag("wp_cantinaf2", 0)), 0);
 	}
-	if ((GetGlobalNumber("207TEL_Dancer_Spawn") == 1)) {
+	if (GetGlobalNumber("207TEL_Dancer_Spawn") == 1) {
 		SetGlobalNumber("207TEL_Dancer_Spawn", 2);
-		if ((GetGlobalNumber("203TEL_Ramana") == 4)) {
+		if (GetGlobalNumber("203TEL_Ramana") == 4) {
 			SetGlobalNumber("203TEL_Ramana", 5);
 			DestroyObject(GetObjectByTag("ramana", 0), 0.0, 0, 0.0, 0);
 			CreateObject(1, "tar02_musictw001", GetLocation(GetObjectByTag("wp_dancer_sp", 0)), 0);
 		}
-		if ((GetGlobalNumber("203TEL_Ramana") == 1)) {
+		if (GetGlobalNumber("203TEL_Ramana") == 1) {
 			SetGlobalNumber("203TEL_Ramana", 2);
 			DestroyObject(GetObjectByTag("doton", 0), 0.0, 0, 0.0, 0);
 			CreateObject(1, "203_harra", GetLocation(GetObjectByTag("wp_viewer_sp", 0)), 0);
 		}
-		if ((GetGlobalNumber("203TEL_Ramana") == 3)) {
+		if (GetGlobalNumber("203TEL_Ramana") == 3) {
 			SetGlobalNumber("203TEL_Ramana", 4);
 			DestroyObject(GetObjectByTag("doton", 0), 0.0, 0, 0.0, 0);
 		}
@@ -169,7 +169,7 @@ void main() {
 		SetGlobalBoolean("207TEL_Destroy_Falt", 0);
 		DestroyObject(GetObjectByTag("207_Falt", 0), 0.0, 0, 0.0, 0);
 	}
-	if ((GetGlobalNumber("200TEL_Falt_Arrest") == 6)) {
+	if (GetGlobalNumber("200TEL_Falt_Arrest") == 6) {
 		SetGlobalNumber("200TEL_Falt_Arrest", 7);
 		object oCsd1 = CreateObject(1, "csd1", GetLocation(GetObjectByTag("wp_csd1_sp", 0)), 0);
 		CreateObject(1, "csd2", GetLocation(GetObjectByTag("wp_csd2_sp", 0)), 0);

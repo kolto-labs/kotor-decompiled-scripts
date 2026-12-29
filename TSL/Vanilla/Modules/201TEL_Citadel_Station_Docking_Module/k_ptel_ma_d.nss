@@ -3,7 +3,7 @@
 void main() {
 	object object1;
 	IncrementGlobalNumber("201TEL_Thugs", 1);
-	if ((GetGlobalNumber("201TEL_Thugs") == 6)) {
+	if (GetGlobalNumber("201TEL_Thugs") == 6) {
 		IncrementGlobalNumber("201TEL_Thugs", 1);
 		DelayCommand(1.0, AddJournalQuestEntry("restdroid", 20, 0));
 		AssignCommand(GetObjectByTag("201_ith_drd", 0), ClearAllActions());

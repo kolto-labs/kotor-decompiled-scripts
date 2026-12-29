@@ -6,14 +6,14 @@ void main() {
 			{
 				string string1 = "WP_czerka_";
 				int int3 = 0;
-				while ((int3 < 3)) {
+				while (int3 < 3) {
 				{
 					string string2 = (string1 + IntToString((int3 + 1)));
-					object object1 = GetObjectByTag(string2, 0);
+					object oTarget = GetObjectByTag(string2, 0);
 					object oNPC = GetPartyMemberByIndex(int3);
-					if ((GetIsObjectValid(oNPC) && GetIsObjectValid(object1))) {
+					if (GetIsObjectValid(oNPC) && GetIsObjectValid(oTarget)) {
 						AssignCommand(oNPC, ClearAllActions());
-						AssignCommand(oNPC, ActionJumpToLocation(GetLocation(object1)));
+						AssignCommand(oNPC, ActionJumpToLocation(GetLocation(oTarget)));
 					}
 				}
 					(int3++);
@@ -26,14 +26,14 @@ void main() {
 			{
 				string string4 = "WP_ith_";
 				int int6 = 0;
-				while ((int6 < 3)) {
+				while (int6 < 3) {
 				{
 					string string5 = (string4 + IntToString((int6 + 1)));
-					object object5 = GetObjectByTag(string5, 0);
-					object object7 = GetPartyMemberByIndex(int6);
-					if ((GetIsObjectValid(object7) && GetIsObjectValid(object5))) {
-						AssignCommand(object7, ClearAllActions());
-						AssignCommand(object7, ActionJumpToLocation(GetLocation(object5)));
+					object oTarget2 = GetObjectByTag(string5, 0);
+					object oMember = GetPartyMemberByIndex(int6);
+					if (GetIsObjectValid(oMember) && GetIsObjectValid(oTarget2)) {
+						AssignCommand(oMember, ClearAllActions());
+						AssignCommand(oMember, ActionJumpToLocation(GetLocation(oTarget2)));
 					}
 				}
 					(int6++);

@@ -3,56 +3,56 @@
 
 void main() {
 	int int1 = GetUserDefinedEventNumber();
-	if ((int1 == 1001)) {
+	if (int1 == 1001) {
 	}
 	else {
-		if ((int1 == 1002)) {
+		if (int1 == 1002) {
 		}
 		else {
-			if ((int1 == 1003)) {
+			if (int1 == 1003) {
 			}
 			else {
-				if ((int1 == 1004)) {
+				if (int1 == 1004) {
 				}
 				else {
-					if ((int1 == 1005)) {
+					if (int1 == 1005) {
 					}
 					else {
-						if ((int1 == 1006)) {
+						if (int1 == 1006) {
 						}
 						else {
-							if ((int1 == 1007)) {
+							if (int1 == 1007) {
 								AurPostString("k_sull_user: I'm dead, run away..", 5, 5, 2.0);
 								object oWp_merc_exit = GetObjectByTag("wp_merc_exit", 0);
 								object oMerc01 = GetObjectByTag("merc01", 0);
-								object object5 = GetObjectByTag("merc01", 1);
+								object oTarget = GetObjectByTag("merc01", 1);
 								SetCommandable(1, oMerc01);
 								SetLocalBoolean(oMerc01, SW_FLAG_AI_OFF, 0);
 								ChangeToStandardFaction(oMerc01, 5);
-								SetCommandable(1, object5);
-								SetLocalBoolean(object5, SW_FLAG_AI_OFF, 0);
-								ChangeToStandardFaction(object5, 5);
+								SetCommandable(1, oTarget);
+								SetLocalBoolean(oTarget, SW_FLAG_AI_OFF, 0);
+								ChangeToStandardFaction(oTarget, 5);
 								AssignCommand(oMerc01, ClearAllActions());
-								AssignCommand(object5, ClearAllActions());
+								AssignCommand(oTarget, ClearAllActions());
 								AssignCommand(oMerc01, DelayCommand(1.3, ActionMoveToObject(oWp_merc_exit, 1, 1.0)));
-								AssignCommand(object5, DelayCommand(0.7, ActionMoveToObject(oWp_merc_exit, 1, 1.0)));
+								AssignCommand(oTarget, DelayCommand(0.7, ActionMoveToObject(oWp_merc_exit, 1, 1.0)));
 								AssignCommand(oMerc01, DelayCommand(5.0, DestroyObject(oMerc01, 0.0, 1, 0.0, 0)));
-								AssignCommand(object5, DelayCommand(5.0, DestroyObject(object5, 0.0, 1, 0.0, 0)));
+								AssignCommand(oTarget, DelayCommand(5.0, DestroyObject(oTarget, 0.0, 1, 0.0, 0)));
 							}
 							else {
-								if ((int1 == 1008)) {
+								if (int1 == 1008) {
 								}
 								else {
-									if ((int1 == 1009)) {
+									if (int1 == 1009) {
 									}
 									else {
-										if ((int1 == 1010)) {
+										if (int1 == 1010) {
 										}
 										else {
-											if ((int1 == 1011)) {
+											if (int1 == 1011) {
 											}
 											else {
-												if ((int1 == HOSTILE_RETREAT)) {
+												if (int1 == HOSTILE_RETREAT) {
 													UT_ReturnToBase("wp_homebase");
 												}
 											}

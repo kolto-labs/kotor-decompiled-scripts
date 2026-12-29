@@ -15,9 +15,9 @@ void main() {
 			break;
 		case 2:
 			{
-				object object5 = GetObjectByTag("tsf_med", 0);
-				if (GetIsObjectValid(object5)) {
-					ChangeToStandardFaction(object5, 1);
+				object oTarget = GetObjectByTag("tsf_med", 0);
+				if (GetIsObjectValid(oTarget)) {
+					ChangeToStandardFaction(oTarget, 1);
 				}
 			}
 			break;

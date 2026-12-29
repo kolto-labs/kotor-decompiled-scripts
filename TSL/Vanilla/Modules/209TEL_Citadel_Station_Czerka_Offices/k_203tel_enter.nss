@@ -2,12 +2,12 @@
 void sub1(string stringParam1, int intParam2);
 
 void sub1(string stringParam1, int intParam2) {
-	object object1 = GetObjectByTag(stringParam1, 0);
-	if (GetIsObjectValid(object1)) {
-		AssignCommand(object1, ClearAllActions());
-		AssignCommand(object1, ActionCloseDoor(object1));
+	object oTarget = GetObjectByTag(stringParam1, 0);
+	if (GetIsObjectValid(oTarget)) {
+		AssignCommand(oTarget, ClearAllActions());
+		AssignCommand(oTarget, ActionCloseDoor(oTarget));
 		if (intParam2) {
-			AssignCommand(object1, ActionLockObject(object1));
+			AssignCommand(oTarget, ActionLockObject(oTarget));
 		}
 	}
 	else {
@@ -17,26 +17,26 @@ void sub1(string stringParam1, int intParam2) {
 
 void main() {
 	object oEntering = GetEnteringObject();
-	if ((oEntering == GetFirstPC())) {
-		if (((!GetGlobalNumber("203TEL_BH_CS")) && (!GetGlobalNumber("203TEL_MERC_CS")))) {
-			if ((GetGlobalNumber("203TEL_B-4D4_PC") == 0)) {
-				if ((((GetGlobalNumber("202TEL_Spawn_Killers") == 5) && (GetGlobalNumber("203TEL_Merc_Attack") == 1)) && ((GetGlobalNumber("202TEL_Spawn_Killers") == 1) && (GetGlobalNumber("203TEL_Merc_Attack") > 0)))) {
+	if (oEntering == GetFirstPC()) {
+		if ((!GetGlobalNumber("203TEL_BH_CS")) && (!GetGlobalNumber("203TEL_MERC_CS"))) {
+			if (GetGlobalNumber("203TEL_B-4D4_PC") == 0) {
+				if (((GetGlobalNumber("202TEL_Spawn_Killers") == 5) && (GetGlobalNumber("203TEL_Merc_Attack") == 1)) && ((GetGlobalNumber("202TEL_Spawn_Killers") == 1) && (GetGlobalNumber("203TEL_Merc_Attack") > 0))) {
 					SetGlobalNumber("203TEL_CS_PRIORITY", 1);
 				}
 			}
 		}
-		if ((GetGlobalNumber("203TEL_BH_CS") == 0)) {
-			if ((((GetGlobalNumber("202TEL_Spawn_Killers") == 1) && (GetGlobalNumber("202TEL_Bounty_Killers") == 1)) && (GetGlobalNumber("203TEL_B-4D4_PC") == 0))) {
+		if (GetGlobalNumber("203TEL_BH_CS") == 0) {
+			if (((GetGlobalNumber("202TEL_Spawn_Killers") == 1) && (GetGlobalNumber("202TEL_Bounty_Killers") == 1)) && (GetGlobalNumber("203TEL_B-4D4_PC") == 0)) {
 				SetGlobalNumber("203TEL_BH_CS", 1);
 			}
 		}
-		if ((GetGlobalNumber("203TEL_MERC_CS") == 0)) {
-			if (((GetGlobalNumber("203TEL_Merc_Attack") > 0) && (GetGlobalNumber("203TEL_B-4D4_PC") == 0))) {
+		if (GetGlobalNumber("203TEL_MERC_CS") == 0) {
+			if ((GetGlobalNumber("203TEL_Merc_Attack") > 0) && (GetGlobalNumber("203TEL_B-4D4_PC") == 0)) {
 				SetGlobalNumber("203TEL_MERC_CS", 1);
 			}
 		}
-		if (((GetGlobalNumber("203TEL_BH_CS") == 1) && (GetGlobalNumber("203TEL_MERC_CS") == 1))) {
-			if ((GetGlobalNumber("203TEL_MERC_CS") != 2)) {
+		if ((GetGlobalNumber("203TEL_BH_CS") == 1) && (GetGlobalNumber("203TEL_MERC_CS") == 1)) {
+			if (GetGlobalNumber("203TEL_MERC_CS") != 2) {
 				SetGlobalNumber("202TEL_Spawn_Killers", 5);
 				CreateObject(1, "rod_killer", GetLocation(GetObjectByTag("wp_rodkill_sp", 0)), 0);
 				CreateObject(1, "dev_killer", GetLocation(GetObjectByTag("wp_devkill_sp", 0)), 0);
@@ -44,8 +44,8 @@ void main() {
 			}
 		}
 		else {
-			if ((GetGlobalNumber("203TEL_BH_CS") == 1)) {
-				if ((GetGlobalNumber("203TEL_MERC_CS") != 2)) {
+			if (GetGlobalNumber("203TEL_BH_CS") == 1) {
+				if (GetGlobalNumber("203TEL_MERC_CS") != 2) {
 					SetGlobalNumber("202TEL_Spawn_Killers", 5);
 					CreateObject(1, "rod_killer", GetLocation(GetObjectByTag("wp_rodkill_sp", 0)), 0);
 					CreateObject(1, "dev_killer", GetLocation(GetObjectByTag("wp_devkill_sp", 0)), 0);
@@ -53,8 +53,8 @@ void main() {
 				}
 			}
 			else {
-				if ((GetGlobalNumber("203TEL_MERC_CS") == 1)) {
-					if ((GetGlobalNumber("203TEL_BH_CS") != 2)) {
+				if (GetGlobalNumber("203TEL_MERC_CS") == 1) {
+					if (GetGlobalNumber("203TEL_BH_CS") != 2) {
 						SetGlobalNumber("203TEL_Merc_Attack", 2);
 						CreateObject(1, "203_merc005", GetLocation(GetObjectByTag("wp_merclead_sp", 0)), 0);
 						CreateObject(1, "merc_bguard1", GetLocation(GetObjectByTag("wp_mercbg1_sp", 0)), 0);

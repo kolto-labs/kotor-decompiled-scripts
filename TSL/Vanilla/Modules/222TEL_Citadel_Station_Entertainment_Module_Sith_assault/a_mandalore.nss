@@ -4,32 +4,32 @@
 void sub3(string stringParam1, int intParam2, int intParam3, float floatParam4);
 
 void sub3(string stringParam1, int intParam2, int intParam3, float floatParam4) {
-	object object1 = GetObjectByTag(stringParam1, intParam2);
-	SetForceAlwaysUpdate(object1, 1);
-	AssignCommand(object1, ClearAllActions());
-	DelayCommand(floatParam4, AssignCommand(object1, ActionPlayAnimation(intParam3, 1.0, 200.0)));
+	object oTarget = GetObjectByTag(stringParam1, intParam2);
+	SetForceAlwaysUpdate(oTarget, 1);
+	AssignCommand(oTarget, ClearAllActions());
+	DelayCommand(floatParam4, AssignCommand(oTarget, ActionPlayAnimation(intParam3, 1.0, 200.0)));
 }
 
 void main() {
 	int nParam1 = GetScriptParameter(1);
-	if ((nParam1 == 1)) {
-		if ((!IsNPCPartyMember(9))) {
+	if (nParam1 == 1) {
+		if (!IsNPCPartyMember(9)) {
 			SpawnIndividualPartyMember(9, "wp_visas_sp");
 		}
 	}
 	else {
-		if ((nParam1 == 2)) {
+		if (nParam1 == 2) {
 			AssignCommand(GetObjectByTag("VisasMarr", 0), ActionMoveToObject(GetFirstPC(), 0, 1.0));
 		}
 		else {
-			if ((nParam1 == 3)) {
+			if (nParam1 == 3) {
 				object oCede;
-				if ((GetGlobalNumber("101PER_Revan_End") == 0)) {
+				if (GetGlobalNumber("101PER_Revan_End") == 0) {
 					CreateObject(1, "222_carth", GetLocation(GetObjectByTag("wp_carth_sp", 0)), 0);
 					oCede = GetObjectByTag("Carth", 0);
 				}
 				else {
-					if ((GetGlobalNumber("101PER_Revan_End") == 1)) {
+					if (GetGlobalNumber("101PER_Revan_End") == 1) {
 						CreateObject(1, "rep_gen", GetLocation(GetObjectByTag("wp_carth_sp", 0)), 0);
 						oCede = GetObjectByTag("Cede", 0);
 					}
@@ -73,7 +73,7 @@ void main() {
 				}
 			}
 			else {
-				if ((nParam1 == 4)) {
+				if (nParam1 == 4) {
 					AurPostString("ERROR: Should not be here, tell Mike Chu!", 5, 15, 20.0);
 				}
 			}

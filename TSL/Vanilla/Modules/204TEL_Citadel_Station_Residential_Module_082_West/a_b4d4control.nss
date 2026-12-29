@@ -1,94 +1,21 @@
+#include "k_inc_glob_party"
+
 // Prototypes
-void sub3();
-int sub2(string stringParam1);
 void sub1();
-
-void sub3() {
-	SetPartyLeader(0xFFFFFFFF);
-	int int2 = 0;
-	while ((int2 < 12)) {
-		if (IsNPCPartyMember(int2)) {
-			RemoveNPCFromPartyToBase(int2);
-		}
-		(int2++);
-	}
-}
-
-int sub2(string stringParam1) {
-	if ((stringParam1 == "atton")) {
-		return 0;
-	}
-	else {
-		if ((stringParam1 == "baodur")) {
-			return 1;
-		}
-		else {
-			if ((stringParam1 == "mand")) {
-				return 2;
-			}
-			else {
-				if ((stringParam1 == "disciple")) {
-					return 11;
-				}
-				else {
-					if ((stringParam1 == "g0t0")) {
-						return 3;
-					}
-					else {
-						if ((stringParam1 == "handmaiden")) {
-							return 4;
-						}
-						else {
-							if ((stringParam1 == "hanharr")) {
-								return 10;
-							}
-							else {
-								if ((stringParam1 == "hk47")) {
-									return 5;
-								}
-								else {
-									if ((stringParam1 == "kreia")) {
-										return 6;
-									}
-									else {
-										if ((stringParam1 == "mira")) {
-											return 7;
-										}
-										else {
-											if ((stringParam1 == "t3m4")) {
-												return 8;
-											}
-											else {
-												if ((stringParam1 == "visasmarr")) {
-													return 9;
-												}
-											}
-										}
-									}
-								}
-							}
-						}
-					}
-				}
-			}
-		}
-	}
-	return (-1);
-}
 
 void sub1() {
 	SetPartyLeader(0xFFFFFFFF);
 	object oNPC = GetPartyMemberByIndex(1);
-	object object3 = GetPartyMemberByIndex(2);
+	object oMember = GetPartyMemberByIndex(2);
 	if (GetIsObjectValid(oNPC)) {
-		int int3 = sub2(GetTag(oNPC));
+		int int3 = GetNPCConstant(GetTag(oNPC));
 		SetGlobalNumber("204_B4D4_PARTY_1", int3);
 	}
-	if (GetIsObjectValid(object3)) {
-		int int6 = sub2(GetTag(object3));
+	if (GetIsObjectValid(oMember)) {
+		int int6 = GetNPCConstant(GetTag(oMember));
 		SetGlobalNumber("204_B4D4_PARTY_2", int6);
 	}
-	sub3();
+	ClearPlayerParty();
 	object o204_b4d4 = GetObjectByTag("204_b4d4", 0);
 	AddAvailableNPCByObject(1, o204_b4d4);
 	SwitchPlayerCharacter(1);

@@ -5,7 +5,7 @@ void main() {
 	float float1 = IntToFloat(GetCurrentHitPoints(OBJECT_SELF));
 	float float3 = IntToFloat(GetMaxHitPoints(OBJECT_SELF));
 	float float5 = (float1 / float3);
-	if ((float5 <= 0.1)) {
+	if (float5 <= 0.1) {
 		SetGlobalFadeOut(0.0, 0.0, 0.0, 0.0, 0.0);
 		object oSamhan = GetObjectByTag("Samhan", 0);
 		CancelCombat(oSamhan);

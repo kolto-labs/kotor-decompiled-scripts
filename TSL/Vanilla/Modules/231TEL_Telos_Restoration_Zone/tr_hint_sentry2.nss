@@ -1,11 +1,11 @@
 void main() {
-	if ((!GetIsPC(GetEnteringObject()))) {
+	if (!GetIsPC(GetEnteringObject())) {
 		return;
 	}
 	if (GetLocalBoolean(OBJECT_SELF, 30)) {
 		return;
 	}
-	if ((IsNPCPartyMember(0) == 1)) {
+	if (IsNPCPartyMember(0) == TRUE) {
 		SetLocalBoolean(OBJECT_SELF, 30, 1);
 		SetGlobalNumber("231TEL_Atton", 6);
 		object oAtton = GetObjectByTag("Atton", 0);
@@ -16,7 +16,7 @@ void main() {
 		DelayCommand(0.2, AssignCommand(o231_D_SentryD, ActionAttack(GetFirstPC(), 0)));
 		return;
 	}
-	if ((IsNPCPartyMember(1) == 1)) {
+	if (IsNPCPartyMember(1) == TRUE) {
 		SetLocalBoolean(OBJECT_SELF, 30, 1);
 		SetGlobalNumber("231TEL_Atton", 6);
 		object oBaoDur = GetObjectByTag("BaoDur", 0);
