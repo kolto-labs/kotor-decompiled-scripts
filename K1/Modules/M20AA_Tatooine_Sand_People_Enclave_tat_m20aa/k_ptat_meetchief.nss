@@ -2,8 +2,8 @@
 
  void main() {
  	object oNPC = GetPartyMemberByIndex(0);
- 	object object3 = GetPartyMemberByIndex(1);
- 	object object5 = GetPartyMemberByIndex(2);
+ 	object oMember = GetPartyMemberByIndex(1);
+ 	object oMember2 = GetPartyMemberByIndex(2);
  	object oTat20_guardtrig = GetObjectByTag("tat20_guardtrig", 0);
  	object oTat20_wp_chief = GetWaypointByTag("tat20_wp_chief");
  	object oTat20_wp_chief2 = GetWaypointByTag("tat20_wp_chief2");
@@ -13,7 +13,7 @@
  	ActionPauseConversation();
  	ActionDoCommand(DestroySandpeopleDisguise());
  	AssignCommand(oNPC, JumpToObject(oTat20_wp_chief, 1));
- 	AssignCommand(object3, JumpToObject(oTat20_wp_chief2, 1));
- 	AssignCommand(object5, JumpToObject(oTat20_wp_chief3, 1));
+ 	AssignCommand(oMember, JumpToObject(oTat20_wp_chief2, 1));
+ 	AssignCommand(oMember2, JumpToObject(oTat20_wp_chief3, 1));
  	ActionResumeConversation();
  }

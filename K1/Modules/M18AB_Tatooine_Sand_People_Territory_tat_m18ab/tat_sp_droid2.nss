@@ -164,9 +164,9 @@ void sub1(int intParam1);
 
 int sub15(object objectParam1, int intParam2) {
 	int nLocalBool;
-	if ((((intParam2 >= 0) && (intParam2 <= 19)) && GetIsObjectValid(objectParam1))) {
+	if (((intParam2 >= 0) && (intParam2 <= 19)) && GetIsObjectValid(objectParam1)) {
 		nLocalBool = GetLocalBoolean(objectParam1, intParam2);
-		if ((nLocalBool > 0)) {
+		if (nLocalBool > 0) {
 			return 1;
 		}
 	}
@@ -175,26 +175,26 @@ int sub15(object objectParam1, int intParam2) {
 
 void sub14() {
 	int nRandom = d8(1);
-	if ((nRandom == 1)) {
+	if (nRandom == 1) {
 		ActionPlayAnimation(103, 1.0, 0.0);
 	}
 	else {
-		if ((nRandom == 2)) {
+		if (nRandom == 2) {
 			ActionPlayAnimation(102, 1.0, 0.0);
 		}
 		else {
-			if ((nRandom == 3)) {
+			if (nRandom == 3) {
 				ActionPlayAnimation(1, 1.0, 3.0);
 			}
 			else {
-				if ((((nRandom == 4) || (nRandom == 5)) && (GetRacialType(OBJECT_SELF) != 5))) {
-					if ((GetGender(OBJECT_SELF) == 0)) {
+				if (((nRandom == 4) || (nRandom == 5)) && (GetRacialType(OBJECT_SELF) != 5)) {
+					if (GetGender(OBJECT_SELF) == 0) {
 						sub13(intGLOB_46, 0);
 						ActionPlayAnimation(24, 1.0, 20.4);
 						ActionDoCommand(sub13(intGLOB_46, 1));
 					}
 					else {
-						if ((GetGender(OBJECT_SELF) == 1)) {
+						if (GetGender(OBJECT_SELF) == 1) {
 							sub13(intGLOB_46, 0);
 							ActionPlayAnimation(24, 1.0, 13.3);
 							ActionDoCommand(sub13(intGLOB_46, 1));
@@ -202,15 +202,15 @@ void sub14() {
 					}
 				}
 				else {
-					if ((((nRandom == 6) || (nRandom == 4)) || (nRandom == 5))) {
+					if (((nRandom == 6) || (nRandom == 4)) || (nRandom == 5)) {
 						ActionPlayAnimation(100, 1.0, 0.0);
 					}
 					else {
-						if ((nRandom == 7)) {
+						if (nRandom == 7) {
 							ActionPlayAnimation(101, 1.0, 0.0);
 						}
 						else {
-							if ((nRandom == 8)) {
+							if (nRandom == 8) {
 								sub13(intGLOB_46, 0);
 								ActionPlayAnimation(1, 1.0, 5.0);
 								ActionDoCommand(sub13(intGLOB_46, 1));
@@ -230,21 +230,21 @@ void sub13(int intParam1, int intParam2) {
 int sub12(int intParam1, int intParam2) {
 	int int1;
 	int int2 = sub10(intGLOB_54);
-	if (((intParam1 == intParam2) && (int2 == 0))) {
+	if ((intParam1 == intParam2) && (int2 == 0)) {
 		int1 = (-1);
 		sub13(intGLOB_54, 1);
 	}
 	else {
-		if (((intParam2 == 1) && (int2 == 1))) {
+		if ((intParam2 == 1) && (int2 == 1)) {
 			int1 = 1;
 			sub13(intGLOB_54, 0);
 		}
 		else {
-			if ((int2 == 0)) {
+			if (int2 == 0) {
 				int1 = 1;
 			}
 			else {
-				if ((int2 == 1)) {
+				if (int2 == 1) {
 					int1 = (-1);
 				}
 			}
@@ -254,21 +254,21 @@ int sub12(int intParam1, int intParam2) {
 }
 
 void sub11() {
-	if ((!sub10(intGLOB_55))) {
+	if (!sub10(intGLOB_55)) {
 		string string1 = "POST_";
 		string string2 = "WP_";
 		string string3;
 		int nLocal = GetLocalNumber(OBJECT_SELF, intGLOB_43);
-		int int4 = GetLocalNumber(OBJECT_SELF, intGLOB_44);
-		int int6 = GetLocalNumber(OBJECT_SELF, intGLOB_45);
-		if (((nLocal < 10) && (nLocal > 0))) {
+		int nLocal2 = GetLocalNumber(OBJECT_SELF, intGLOB_44);
+		int nLocal3 = GetLocalNumber(OBJECT_SELF, intGLOB_45);
+		if ((nLocal < 10) && (nLocal > 0)) {
 			string3 = ("0" + IntToString(nLocal));
 		}
 		else {
-			if ((nLocal == 0)) {
+			if (nLocal == 0) {
 				if (sub10(intGLOB_52)) {
-					nLocal = (Random(int4) + 1);
-					if ((nLocal < 10)) {
+					nLocal = (Random(nLocal2) + 1);
+					if (nLocal < 10) {
 						string3 = ("0" + IntToString(nLocal));
 					}
 					else {
@@ -280,7 +280,7 @@ void sub11() {
 				}
 			}
 			else {
-				if ((nLocal < 10)) {
+				if (nLocal < 10) {
 					string3 = ("0" + IntToString(nLocal));
 				}
 				else {
@@ -290,13 +290,13 @@ void sub11() {
 		}
 		string string9;
 		string string10;
-		if ((int6 > 0)) {
+		if (nLocal3 > 0) {
 			string string11;
-			if ((int6 < 10)) {
-				string11 = ("0" + IntToString(int6));
+			if (nLocal3 < 10) {
+				string11 = ("0" + IntToString(nLocal3));
 			}
 			else {
-				string11 = IntToString(int6);
+				string11 = IntToString(nLocal3);
 			}
 			string10 = ((string2 + string11) + "_02");
 		}
@@ -304,7 +304,7 @@ void sub11() {
 			string10 = ((string2 + GetTag(OBJECT_SELF)) + "_02");
 		}
 		object oWP = GetWaypointByTag(string10);
-		if (((int4 == 0) && GetIsObjectValid(oWP))) {
+		if ((nLocal2 == 0) && GetIsObjectValid(oWP)) {
 		}
 		if (GetIsObjectValid(oWP)) {
 			int nLen = GetStringLength(string10);
@@ -316,19 +316,19 @@ void sub11() {
 		}
 		object object3 = GetWaypointByTag(string9);
 		int int14 = sub10(intGLOB_53);
-		if ((GetDistanceToObject2D(object3) <= 2.5)) {
+		if (GetDistanceToObject2D(object3) <= 2.5) {
 			int int16;
 			if (sub10(intGLOB_52)) {
-				nLocal = (Random(int4) + 1);
+				nLocal = (Random(nLocal2) + 1);
 			}
 			else {
-				if (((nLocal < int4) && (!sub10(intGLOB_52)))) {
-					int16 = sub12(int4, nLocal);
+				if ((nLocal < nLocal2) && (!sub10(intGLOB_52))) {
+					int16 = sub12(nLocal2, nLocal);
 					nLocal = (nLocal + int16);
 				}
 				else {
-					if ((nLocal == int4)) {
-						int16 = sub12(int4, nLocal);
+					if (nLocal == nLocal2) {
+						int16 = sub12(nLocal2, nLocal);
 						if (sub10(intGLOB_48)) {
 							sub13(intGLOB_55, 1);
 						}
@@ -359,7 +359,7 @@ void sub11() {
 						nRandom = d12(1);
 					}
 					else {
-						if ((nRandom > 0)) {
+						if (nRandom > 0) {
 							ActionWait(IntToFloat(nRandom));
 						}
 					}
@@ -367,7 +367,7 @@ void sub11() {
 			}
 			object3 = GetWaypointByTag(string9);
 			float float3 = (GetDistanceBetween2D(GetWaypointByTag(string9), OBJECT_SELF) / 1.25);
-			if ((float3 < 30.0)) {
+			if (float3 < 30.0) {
 				float3 = 30.0;
 			}
 			ActionForceMoveToObject(object3, sub10(intGLOB_53), 2.5, float3);
@@ -375,7 +375,7 @@ void sub11() {
 				ActionDoCommand(sub14());
 			}
 			SetLocalNumber(OBJECT_SELF, intGLOB_43, nLocal);
-			if ((string2 != "UNKNOWN")) {
+			if (string2 != "UNKNOWN") {
 				ActionDoCommand(sub11());
 			}
 		}
@@ -384,7 +384,7 @@ void sub11() {
 
 int sub10(int intParam1) {
 	int nLocalBool = GetLocalBoolean(OBJECT_SELF, intParam1);
-	if ((nLocalBool > 0)) {
+	if (nLocalBool > 0) {
 		return 1;
 	}
 	return 0;
@@ -548,38 +548,38 @@ void sub6() {
 
 void sub5(object objectParam1) {
 	int nLevel = GetHitDice(objectParam1);
-	if ((nLevel > intGLOB_58)) {
+	if (nLevel > intGLOB_58) {
 		sub6();
-		if ((Random(2) == 0)) {
+		if (Random(2) == 0) {
 			sub6();
 		}
-		if ((Random(2) == 0)) {
+		if (Random(2) == 0) {
 			sub7();
 		}
 	}
 	else {
-		if (((nLevel <= intGLOB_58) && (nLevel > intGLOB_59))) {
+		if ((nLevel <= intGLOB_58) && (nLevel > intGLOB_59)) {
 			sub7();
-			if ((Random(3) == 0)) {
+			if (Random(3) == 0) {
 				sub6();
 			}
-			if ((Random(2) == 0)) {
+			if (Random(2) == 0) {
 				sub7();
 			}
 		}
 		else {
-			if (((nLevel <= intGLOB_59) && (nLevel > intGLOB_60))) {
+			if ((nLevel <= intGLOB_59) && (nLevel > intGLOB_60)) {
 				sub7();
-				if ((Random(2) == 0)) {
+				if (Random(2) == 0) {
 					sub9();
 				}
 			}
 			else {
 				sub9();
-				if ((Random(3) == 0)) {
+				if (Random(3) == 0) {
 					sub9();
 				}
-				if ((Random(4) == 0)) {
+				if (Random(4) == 0) {
 					sub7();
 				}
 			}
@@ -591,7 +591,7 @@ int sub4(object objectParam1) {
 	int nRace = GetRacialType(objectParam1);
 	int int3 = GetStandardFaction(objectParam1);
 	int int5 = GetSubRace(objectParam1);
-	if ((((Random(4) == 0) && (nRace != 5)) && (int5 != intGLOB_61))) {
+	if (((Random(4) == 0) && (nRace != 5)) && (int5 != intGLOB_61)) {
 		sub5(objectParam1);
 		return 1;
 	}
@@ -601,9 +601,9 @@ int sub4(object objectParam1) {
 void sub3() {
 	string string1;
 	int nLocal = GetLocalNumber(OBJECT_SELF, intGLOB_45);
-	if ((nLocal > 0)) {
+	if (nLocal > 0) {
 		string string2;
-		if ((nLocal < 10)) {
+		if (nLocal < 10) {
 			string2 = ("0" + IntToString(nLocal));
 		}
 		else {
@@ -619,7 +619,7 @@ void sub3() {
 	object oWP = GetWaypointByTag(string6);
 	while (GetIsObjectValid(oWP)) {
 		(int3++);
-		if ((int3 < 10)) {
+		if (int3 < 10) {
 			string6 = ((string1 + "_0") + IntToString(int3));
 		}
 		else {
@@ -628,7 +628,7 @@ void sub3() {
 		oWP = GetWaypointByTag(string6);
 	}
 	int3 = (int3 - 1);
-	if ((int3 > 0)) {
+	if (int3 > 0) {
 		SetLocalNumber(OBJECT_SELF, intGLOB_44, int3);
 	}
 }
@@ -638,7 +638,7 @@ void sub2() {
 	SetListenPattern(OBJECT_SELF, "GEN_I_WAS_ATTACKED", 1);
 	SetListenPattern(OBJECT_SELF, "GEN_I_AM_DEAD", 3);
 	SetListenPattern(OBJECT_SELF, "GEN_CALL_TO_ARMS", 6);
-	if ((GetHasSpell(48, OBJECT_SELF) || GetHasSpell(19, OBJECT_SELF))) {
+	if (GetHasSpell(48, OBJECT_SELF) || GetHasSpell(19, OBJECT_SELF)) {
 		SetListenPattern(OBJECT_SELF, "GEN_SUPRESS_FORCE", 9);
 	}
 	SetListenPattern(OBJECT_SELF, "GEN_GRENADE_TOSSED", 12);
@@ -646,10 +646,10 @@ void sub2() {
 	SetListenPattern(OBJECT_SELF, "GEN_COMBAT_ACTIVE", 15);
 	sub3();
 	string string1 = GetTag(OBJECT_SELF);
-	if (((((((((((string1 != "Carth") && (string1 != "Bastila")) && (string1 != "Cand")) && (string1 != "HK47")) && (string1 != "Jolee")) && (string1 != "Juhani")) && (string1 != "Mission")) && (string1 != "T3M4")) && (string1 != "Zaalbar")) && (!GetIsPC(OBJECT_SELF)))) {
+	if ((((((((((string1 != "Carth") && (string1 != "Bastila")) && (string1 != "Cand")) && (string1 != "HK47")) && (string1 != "Jolee")) && (string1 != "Juhani")) && (string1 != "Mission")) && (string1 != "T3M4")) && (string1 != "Zaalbar")) && (!GetIsPC(OBJECT_SELF))) {
 		sub4(OBJECT_SELF);
 	}
-	if ((sub10(intGLOB_112) || GetIsEncounterCreature(OBJECT_SELF))) {
+	if (sub10(intGLOB_112) || GetIsEncounterCreature(OBJECT_SELF)) {
 		string string3;
 		int int7 = 1;
 		object object1;
@@ -657,8 +657,8 @@ void sub2() {
 		float fDistance;
 		float float2 = 100.0;
 		int7;
-		while ((int7 < 40)) {
-			if ((int7 < 10)) {
+		while (int7 < 40) {
+			if (int7 < 10) {
 				string3 = (("ZoneController" + "0") + IntToString(int7));
 			}
 			else {
@@ -667,14 +667,14 @@ void sub2() {
 			object2 = GetObjectByTag(string3, 0);
 			if (GetIsObjectValid(object2)) {
 				fDistance = GetDistanceBetween(OBJECT_SELF, object2);
-				if ((fDistance < float2)) {
+				if (fDistance < float2) {
 					float2 = fDistance;
 					object1 = object2;
 				}
 			}
 			(int7++);
 		}
-		if ((GetIsObjectValid(object1) && (float2 < 30.0))) {
+		if (GetIsObjectValid(object1) && (float2 < 30.0)) {
 			int int10 = StringToInt(GetStringRight(GetTag(object1), 2));
 			SetLocalNumber(OBJECT_SELF, intGLOB_11, int10);
 		}
@@ -689,13 +689,13 @@ void main() {
 	sub2();
 	sub11();
 	ApplyEffectToObject(0, EffectDamage(50, 8, 0), OBJECT_SELF, 0.0);
-	if ((sub15(GetArea(OBJECT_SELF), intGLOB_136) == 1)) {
+	if (sub15(GetArea(OBJECT_SELF), intGLOB_136) == 1) {
 	}
-	if ((sub15(GetArea(OBJECT_SELF), intGLOB_134) == 1)) {
+	if (sub15(GetArea(OBJECT_SELF), intGLOB_134) == 1) {
 		effect efDamageInc = EffectDamageIncrease(8, 4096);
 		ApplyEffectToObject(2, efDamageInc, OBJECT_SELF, 0.0);
 	}
-	if ((sub15(GetArea(OBJECT_SELF), intGLOB_135) == 1)) {
+	if (sub15(GetArea(OBJECT_SELF), intGLOB_135) == 1) {
 		effect efAttackInc = EffectAttackIncrease(4, 0);
 		ApplyEffectToObject(2, efAttackInc, OBJECT_SELF, 0.0);
 	}

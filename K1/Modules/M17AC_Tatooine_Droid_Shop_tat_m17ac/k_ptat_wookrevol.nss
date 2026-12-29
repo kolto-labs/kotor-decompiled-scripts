@@ -155,12 +155,11 @@
  	int intGLOB_151 = 2350;
  	string stringGLOB_1 = GetStringByStrRef(32289);
 
- // Prototypes
  void sub2(int intParam1);
  int sub1();
 
  void sub2(int intParam1) {
- 	if (((intParam1 == 1) || (intParam1 == 0))) {
+ 	if ((intParam1 == 1) || (intParam1 == 0)) {
  		SetGlobalBoolean("tat_YukaWookiees", intParam1);
  	}
  	return;
@@ -171,7 +170,7 @@
  }
 
  int StartingConditional() {
- 	if (((GetGlobalBoolean("kas_ChuundarDead") == 1) && (sub1() == 0))) {
+ 	if ((GetGlobalBoolean("kas_ChuundarDead") == TRUE) && (sub1() == 0)) {
  		sub2(1);
  		return 1;
  	}

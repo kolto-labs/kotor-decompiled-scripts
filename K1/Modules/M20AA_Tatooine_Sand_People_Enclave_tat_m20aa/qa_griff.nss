@@ -1,5 +1,7 @@
 // GetStringByStrRef hotfix
 
+#include "k_inc_debug"
+
 // Globals
 	int intGLOB_1 = 0;
 	int intGLOB_2 = 1;
@@ -156,21 +158,14 @@
 	string stringGLOB_1 = GetStringByStrRef(32289);
 
 // Prototypes
-void sub3(string stringParam1, int intParam2, int intParam3, float floatParam4);
 int sub2(object objectParam1, int intParam2);
 int sub1();
 
-void sub3(string stringParam1, int intParam2, int intParam3, float floatParam4) {
-	if ((!ShipBuild())) {
-		AurPostString(stringParam1, intParam2, intParam3, floatParam4);
-	}
-}
-
 int sub2(object objectParam1, int intParam2) {
 	int nLocalBool;
-	if ((((intParam2 >= 0) && (intParam2 <= 19)) && GetIsObjectValid(objectParam1))) {
+	if (((intParam2 >= 0) && (intParam2 <= 19)) && GetIsObjectValid(objectParam1)) {
 		nLocalBool = GetLocalBoolean(objectParam1, intParam2);
-		if ((nLocalBool > 0)) {
+		if (nLocalBool > 0) {
 			return 1;
 		}
 	}
@@ -184,5 +179,5 @@ int sub1() {
 void main() {
 	int nGlobal = GetGlobalNumber("Mis_MissionTalk");
 	int int3 = sub1();
-	sub3(((("Mis_MissionTalk = " + IntToString(nGlobal)) + " Griff Spawn = ") + IntToString(sub1())), 5, 5, 1.0);
+	Db_PostString(((("Mis_MissionTalk = " + IntToString(nGlobal)) + " Griff Spawn = ") + IntToString(sub1())), 5, 5, 1.0);
 }

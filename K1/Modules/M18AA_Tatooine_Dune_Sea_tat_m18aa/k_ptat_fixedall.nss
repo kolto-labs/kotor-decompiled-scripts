@@ -176,9 +176,9 @@
 
  int sub2(object objectParam1, int intParam2) {
  	int nLocalBool;
- 	if ((((intParam2 >= 0) && (intParam2 <= 19)) && GetIsObjectValid(objectParam1))) {
+ 	if (((intParam2 >= 0) && (intParam2 <= 19)) && GetIsObjectValid(objectParam1)) {
  		nLocalBool = GetLocalBoolean(objectParam1, intParam2);
- 		if ((nLocalBool > 0)) {
+ 		if (nLocalBool > 0) {
  			return 1;
  		}
  	}
@@ -194,23 +194,23 @@
  	object oTat18_10droid_02 = GetObjectByTag("tat18_10droid_02", 0);
  	object oTat18_10droid_03 = GetObjectByTag("tat18_10droid_03", 0);
  	object oTat18_10droid_04 = GetObjectByTag("tat18_10droid_04", 0);
- 	if (((((sub1() == 1) && (sub3() == 1)) && (sub4() == 1)) && (sub5() == 1))) {
+ 	if ((((sub1() == 1) && (sub3() == 1)) && (sub4() == 1)) && (sub5() == 1)) {
  		return 1;
  	}
  	else {
- 		if (((((sub1() == 1) && (sub3() == 1)) && (sub4() == 1)) && (GetIsObjectValid(oTat18_10droid_04) == 0))) {
+ 		if ((((sub1() == 1) && (sub3() == 1)) && (sub4() == 1)) && (GetIsObjectValid(oTat18_10droid_04) == FALSE)) {
  			return 1;
  		}
  		else {
- 			if (((((sub1() == 1) && (sub3() == 1)) && (GetIsObjectValid(oTat18_10droid_03) == 0)) && (sub5() == 1))) {
+ 			if ((((sub1() == 1) && (sub3() == 1)) && (GetIsObjectValid(oTat18_10droid_03) == FALSE)) && (sub5() == 1)) {
  				return 1;
  			}
  			else {
- 				if (((((sub1() == 1) && (GetIsObjectValid(oTat18_10droid_02) == 0)) && (sub4() == 1)) && (sub5() == 1))) {
+ 				if ((((sub1() == 1) && (GetIsObjectValid(oTat18_10droid_02) == FALSE)) && (sub4() == 1)) && (sub5() == 1)) {
  					return 1;
  				}
  				else {
- 					if (((((GetIsObjectValid(oTat18_10droid_01) == 0) && (sub3() == 1)) && (sub4() == 1)) && (sub5() == 1))) {
+ 					if ((((GetIsObjectValid(oTat18_10droid_01) == FALSE) && (sub3() == 1)) && (sub4() == 1)) && (sub5() == 1)) {
  						return 1;
  					}
  					else {
