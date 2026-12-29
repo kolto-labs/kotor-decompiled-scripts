@@ -1,4 +1,6 @@
-// Byte code does not match
+#include "k_inc_generic"
+#include "k_inc_utility"
+
 void main() {
 
 	int nUser = GetUserDefinedEventNumber();
@@ -33,7 +35,7 @@ void main() {
 					CancelCombat(GetPartyMemberByIndex(0));
 					CancelCombat(GetPartyMemberByIndex(1));
 					CancelCombat(GetPartyMemberByIndex(2));
-					SetPartyLeader(NPC_PLAYER);
+					SetPartyLeader(-1);
 					DelayCommand(1.0, ActionStartConversation(GetFirstPC(), "", FALSE, CONVERSATION_TYPE_CINEMATIC, TRUE));
 				}
 		}
