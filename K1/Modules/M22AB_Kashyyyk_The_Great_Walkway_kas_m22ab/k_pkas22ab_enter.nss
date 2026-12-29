@@ -27,7 +27,7 @@ void main() {
 	object oWookcho2 = GetObjectByTag("kas22_wookcho_01", 1);
 	object oWookg2 = GetObjectByTag("kas22_wookg2_01", 0);
 
-	if (GetFreyyrDeadGlobal() == TRUE)
+	if (GetGorwookenSpawnGlobal() == TRUE)
 		{
 			DelayCommand(1.0, Spawn_Gorwook());
 			SetGorwookenSpawnGlobal(FALSE);
