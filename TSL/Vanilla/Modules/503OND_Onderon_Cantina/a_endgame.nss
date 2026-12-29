@@ -1,15 +1,5 @@
 #include "k_inc_ai_old"
-
-object sub1(string stringParam1, int intParam2) {
-	string string1;
-	if (intParam2 == 0) {
-		string1 = ("sp_" + stringParam1);
-	}
-	else {
-		string1 = (("sp_" + stringParam1) + IntToString(intParam2));
-	}
-	return CreateObject(1, stringParam1, GetLocation(GetObjectByTag(string1, 0)), 0);
-}
+#include "k_inc_fab"
 
 void main() {
 	int nParam1 = GetScriptParameter(1);
@@ -19,10 +9,10 @@ void main() {
 	effect efStun;
 	switch (nParam1) {
 		case 0:
-			sub1("npc_col_tobin", 0);
+			FAB_Spawn("npc_col_tobin", 0);
 			int3 = 1;
 			while (int3 <= 5) {
-				sub1("vaklu_troop", int3);
+				FAB_Spawn("vaklu_troop", int3);
 				(int3++);
 			}
 			break;
