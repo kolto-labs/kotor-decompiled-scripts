@@ -1,5 +1,3 @@
-// Byte code does not match
-
 #include "k_inc_kas"
 
  void main() {
@@ -16,8 +14,8 @@
  			DestroyObject(OBJECT_SELF);
  		}
  		else if (GetIsPC(oEntering) == TRUE && GetChuundarTalkGlobal() == FALSE && GetZaalbarTalk1Local(OBJECT_SELF) == FALSE && GetPartyTalk1Local(OBJECT_SELF) == FALSE && IsNPCPartyMember(NPC_ZAALBAR) == FALSE
- 				&& IsNPCPartyMember(NPC_MISSION) == TRUE || IsNPCPartyMember(NPC_CARTH) == TRUE || IsNPCPartyMember(NPC_BASTILA) == TRUE
- 				|| IsNPCPartyMember(NPC_JUHANI) == TRUE || IsNPCPartyMember(NPC_CANDEROUS) == TRUE || IsNPCPartyMember(NPC_HK_47) == TRUE)
+ 				&& (IsNPCPartyMember(NPC_MISSION) == TRUE || IsNPCPartyMember(NPC_CARTH) == TRUE || IsNPCPartyMember(NPC_BASTILA) == TRUE
+ 				|| IsNPCPartyMember(NPC_JUHANI) == TRUE || IsNPCPartyMember(NPC_CANDEROUS) == TRUE || IsNPCPartyMember(NPC_HK_47) == TRUE))
  					{
  						SetGlobalFadeOut();
 

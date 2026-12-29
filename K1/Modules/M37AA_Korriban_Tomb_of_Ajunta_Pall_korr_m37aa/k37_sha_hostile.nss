@@ -1,4 +1,5 @@
-#include "k_inc_generic"
+#include "k_inc_gen_kor37"
+#include "k_inc_kor37"
 #include "k_inc_debug"
 
 void SetShardNum(int nGlobal) {
