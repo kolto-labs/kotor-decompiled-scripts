@@ -1,6 +1,4 @@
-// Byte code does not match
-
-#include "k_inc_utility"
+#include "k_inc_unk"
 
  void main() {
 
@@ -11,7 +9,7 @@
  		{
  			SetGlobalFadeOut();
 
- 			SetPartyLeader(NPC_PLAYER);
+ 			SetPartyLeader(-1);
 
  			oPM1 = GetPartyMemberByIndex(1);
  			oPM2 = GetPartyMemberByIndex(2);

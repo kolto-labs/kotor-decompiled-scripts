@@ -1,5 +1,3 @@
-// Byte code does not match. Original appears to use an earlier version of ActionStartConversation with one less input variable.
-
 #include "k_inc_utility"
 #include "k_inc_debug"
 
@@ -11,12 +9,11 @@ int RakCheck() {
 	object oUnk41_blk2 = GetObjectByTag("unk41_blk2", 0);
 	object oUnk41_blk3 = GetObjectByTag("unk41_blk3", 0);
 
-	if (!GetIsObjectValid(oUnk41_blk4) ||
-		GetIsDead(oUnk41_blk4) && !GetIsObjectValid(oUnk41_blk5) ||
-		GetIsDead(oUnk41_blk5) && !GetIsObjectValid(oUnk41_blk1) ||
-		GetIsDead(oUnk41_blk1) && !GetIsObjectValid(oUnk41_blk2) ||
-		GetIsDead(oUnk41_blk2) && !GetIsObjectValid(oUnk41_blk3) ||
-		GetIsDead(oUnk41_blk3))
+	if ((!GetIsObjectValid(oUnk41_blk4) || GetIsDead(oUnk41_blk4)) &&
+		(!GetIsObjectValid(oUnk41_blk5) || GetIsDead(oUnk41_blk5)) &&
+		(!GetIsObjectValid(oUnk41_blk1) || GetIsDead(oUnk41_blk1)) &&
+		(!GetIsObjectValid(oUnk41_blk2) || GetIsDead(oUnk41_blk2)) &&
+		(!GetIsObjectValid(oUnk41_blk3) || GetIsDead(oUnk41_blk3)))
 			{
 				return TRUE;
 			}
@@ -42,9 +39,9 @@ void main() {
 
 							SetGlobalFadeOut();
 
-							UT_SetPlotBooleanFlag(OBJECT_SELF, SW_PLOT_BOOLEAN_08, TRUE);
+							UT_SetPlotBooleanFlag(OBJECT_SELF, 7, TRUE);
 
-							SetPartyLeader(NPC_PLAYER);
+							SetPartyLeader(-1);
 							UT_TeleportWholeParty(GetWaypointByTag("PUNK_DUROS_01"), GetWaypointByTag("PUNK_DUROS_02"), GetWaypointByTag("PUNK_DUROS_03"));
 
 							CreateObject(OBJECT_TYPE_CREATURE, "unk41_ithor01", GetLocation(GetObjectByTag("d1", 0)));
