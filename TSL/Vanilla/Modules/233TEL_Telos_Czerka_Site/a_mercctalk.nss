@@ -20,7 +20,7 @@ void sub1() {
 
 void main() {
 	object oEntering = GetEnteringObject();
-	if ((oEntering == GetPartyLeader())) {
+	if (oEntering == GetPartyLeader()) {
 		AurPostString("Entering Thing", 5, 15, 10.0);
 		if (GetLocalBoolean(OBJECT_SELF, 30)) {
 			AurPostString("Return 1", 5, 16, 10.0);
@@ -28,7 +28,7 @@ void main() {
 		}
 		SetLocalBoolean(OBJECT_SELF, 30, 1);
 		object o233_mercc = GetObjectByTag("233_mercc", 0);
-		if ((!GetIsObjectValid(o233_mercc))) {
+		if (!GetIsObjectValid(o233_mercc)) {
 			AurPostString("Return 2", 5, 17, 10.0);
 			return;
 		}

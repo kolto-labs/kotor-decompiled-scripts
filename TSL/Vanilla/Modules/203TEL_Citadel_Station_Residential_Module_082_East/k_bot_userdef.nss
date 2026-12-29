@@ -3,7 +3,7 @@
 
 void main() {
 	int nUser = GetUserDefinedEventNumber();
-	if ((nUser == 1001)) {
+	if (nUser == 1001) {
 		if (GetLocalBoolean(OBJECT_SELF, 30)) {
 			ClearAllActions();
 			object oLeader = GetPartyLeader();
@@ -12,34 +12,34 @@ void main() {
 		}
 	}
 	else {
-		if ((nUser == 1002)) {
+		if (nUser == 1002) {
 		}
 		else {
-			if ((nUser == 1003)) {
+			if (nUser == 1003) {
 			}
 			else {
-				if ((nUser == 1004)) {
+				if (nUser == 1004) {
 				}
 				else {
-					if ((nUser == 1005)) {
+					if (nUser == 1005) {
 					}
 					else {
-						if ((nUser == 1006)) {
+						if (nUser == 1006) {
 						}
 						else {
-							if ((nUser == 1007)) {
+							if (nUser == 1007) {
 							}
 							else {
-								if ((nUser == 1008)) {
+								if (nUser == 1008) {
 								}
 								else {
-									if ((nUser == 1009)) {
+									if (nUser == 1009) {
 									}
 									else {
-										if ((nUser == 1010)) {
+										if (nUser == 1010) {
 										}
 										else {
-											if ((nUser == 1011)) {
+											if (nUser == 1011) {
 												if (GetLocalBoolean(OBJECT_SELF, 30)) {
 													ClearAllActions();
 													object object3 = GetPartyLeader();
@@ -48,7 +48,7 @@ void main() {
 												}
 											}
 											else {
-												if ((nUser == HOSTILE_RETREAT)) {
+												if (nUser == HOSTILE_RETREAT) {
 													UT_ReturnToBase("wp_homebase");
 												}
 											}

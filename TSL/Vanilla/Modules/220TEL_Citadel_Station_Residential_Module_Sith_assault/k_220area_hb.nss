@@ -2,8 +2,8 @@
 int sub1(string stringParam1);
 
 int sub1(string stringParam1) {
-	object object1 = GetObjectByTag(stringParam1, 0);
-	if (GetIsObjectValid(object1)) {
+	object oTarget = GetObjectByTag(stringParam1, 0);
+	if (GetIsObjectValid(oTarget)) {
 		return 1;
 	}
 	else {
@@ -16,9 +16,9 @@ void main() {
 		return;
 	}
 	int int2 = 0;
-	if ((!sub1("gl_turretbl001"))) {
-		if ((!sub1("gl_turretbl006"))) {
-			if ((!sub1("sithsoldier"))) {
+	if (!sub1("gl_turretbl001")) {
+		if (!sub1("gl_turretbl006")) {
+			if (!sub1("sithsoldier")) {
 				AurPostString("220 Battle Over", 5, 15, 10.0);
 				int2 = 1;
 			}
