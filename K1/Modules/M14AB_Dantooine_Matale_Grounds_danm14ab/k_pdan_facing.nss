@@ -5,20 +5,20 @@ void main() {
 	object oDan_cut_droid1 = GetObjectByTag("dan_cut_droid1", 0);
 	object oDan_cut_droid2 = GetObjectByTag("dan_cut_droid2", 0);
 	object oNPC = GetPartyMemberByIndex(0);
-	object object9 = GetPartyMemberByIndex(1);
-	object object11 = GetPartyMemberByIndex(2);
+	object oMember = GetPartyMemberByIndex(1);
+	object oMember2 = GetPartyMemberByIndex(2);
 	object oWp_ZuulanBike = GetObjectByTag("wp_ZuulanBike", 0);
 	object oDan_zuulan_move2 = GetObjectByTag("dan_zuulan_move2", 0);
 	float fFacing = GetFacing(oWp_ZuulanBike);
-	float float3 = GetFacing(oDan_zuulan_move2);
+	float fFacing2 = GetFacing(oDan_zuulan_move2);
 	object oDan_alarm_obj = GetObjectByTag("dan_alarm_obj", 0);
 	UT_ActionPauseConversation(1.5);
 	AssignCommand(oNPC, ClearAllActions());
-	DelayCommand(0.3, AssignCommand(object9, SetFacing(fFacing)));
-	DelayCommand(0.4, AssignCommand(object11, SetFacing(fFacing)));
-	DelayCommand(0.2, AssignCommand(oDan_cut_zuulan, SetFacing(float3)));
-	DelayCommand(0.3, AssignCommand(oDan_cut_droid1, SetFacing(float3)));
-	DelayCommand(0.4, AssignCommand(oDan_cut_droid2, SetFacing(float3)));
+	DelayCommand(0.3, AssignCommand(oMember, SetFacing(fFacing)));
+	DelayCommand(0.4, AssignCommand(oMember2, SetFacing(fFacing)));
+	DelayCommand(0.2, AssignCommand(oDan_cut_zuulan, SetFacing(fFacing2)));
+	DelayCommand(0.3, AssignCommand(oDan_cut_droid1, SetFacing(fFacing2)));
+	DelayCommand(0.4, AssignCommand(oDan_cut_droid2, SetFacing(fFacing2)));
 	DelayCommand(2.0, SoundObjectStop(GetObjectByTag("dan_alarm", 0)));
 	DelayCommand(2.0, AssignCommand(oDan_alarm_obj, PlayAnimation(201, 1.0, 0.0)));
 }

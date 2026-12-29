@@ -1,7 +1,7 @@
 int StartingConditional() {
-	int int1 = GetGlobalBoolean("DAN_SABER_DONE");
-	if (int1) {
+	int nBool = GetGlobalBoolean("DAN_SABER_DONE");
+	if (nBool) {
 		SetGlobalBoolean("DAN_SABER_DONE", 0);
 	}
-	return int1;
+	return nBool;
 }

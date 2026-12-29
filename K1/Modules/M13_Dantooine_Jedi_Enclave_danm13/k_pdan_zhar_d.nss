@@ -10,7 +10,7 @@ void main() {
 			ActionStartConversation(GetFirstPC(), "", 0, 0, 1, "", "", "", "", "", "", 0);
 			break;
 		case 1003:
-			if ((Random(3) == 0)) {
+			if (Random(3) == 0) {
 				SetGlobalNumber("DAN_JEDI_PLOT", 7);
 				ChangeToStandardFaction(OBJECT_SELF, 5);
 				ClearAllActions();

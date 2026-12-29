@@ -16,17 +16,17 @@ void HawkEnter() {
 	int nMultiply;
 	int nState = 0;
 
-	if ((GetGlobalNumber("EBO_GIZKA_PLOT") == 1))
+	if (GetGlobalNumber("EBO_GIZKA_PLOT") == 1)
 		{
 			SetGlobalNumber("GizkaMultiplier", (GetGlobalNumber("GizkaMultiplier") + 1));
 			nMultiply = ((GetGlobalNumber("GizkaMultiplier") + 1) * 3);
 
-			if ((nMultiply >= 15))
+			if (nMultiply >= 15)
 				{
 					nMultiply = 15;
 				}
 
-			while ((nState <= nMultiply))
+			while (nState <= nMultiply)
 				{
 					Db_PostString(("Spawn Gizka " + IntToString(nMultiply)), 7, 7, 1.0);
 
@@ -35,7 +35,7 @@ void HawkEnter() {
 					{
 						location lSpawn;
 
-						if ((nGizka < 10))
+						if (nGizka < 10)
 							{
 								lSpawn = GetLocation(GetObjectByTag((("wp_Gizka_" + "0") + IntToString(nState)), 0));
 							}
@@ -57,7 +57,7 @@ void HawkEnter() {
 			DelayCommand(0.5, UT_CreateObject(OBJECT_TYPE_CREATURE, "Sasha", GetLocation(GetObjectByTag("SashaSpawn", 0))));
 		}
 
-	if ((GetGlobalNumber("EBO_LURARKA") == 4))
+	if (GetGlobalNumber("EBO_LURARKA") == 4)
 		{
 			NoClicksFor(0.7);
 			DelayCommand(0.5, UT_CreateObject(OBJECT_TYPE_CREATURE, "LurArka", GetLocation(GetObjectByTag("SashaSpawn", 0))));
