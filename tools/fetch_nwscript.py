@@ -10,6 +10,8 @@ import time
 from urllib.error import HTTPError, URLError
 from urllib.request import urlopen
 
+from nwscript_corpus import strip_comments_bytes
+
 SOURCE = (
     "https://raw.githubusercontent.com/KotORPublicDomain/DeNCS/"
     "1f87a47fdb93b19a560d07415b025d415a4905d2/src/main/resources"
@@ -27,7 +29,6 @@ TABLES = {
         "6594803aa36ccd40a3382b9c48f8e9bc076ceacbf3aa1c4471098aadc11ca946",
     ),
 }
-COMMENTS = re.compile(rb'"(?:\\.|[^"\\])*"|/\*[\s\S]*?\*/|//[^\r\n]*')
 
 
 def check_digest(data, expected, label):
@@ -77,7 +78,7 @@ def fetch_tables(directory):
     for game, (filename, upstream_digest, table_digest) in TABLES.items():
         raw = download(f"{SOURCE}/{filename}")
         check_digest(raw, upstream_digest, f"{game} download")
-        code = COMMENTS.sub(lambda m: m[0] if m[0].startswith(b'"') else b" ", raw)
+        code = strip_comments_bytes(raw)
         code = (
             b"\n".join(line.strip() for line in code.splitlines() if line.strip())
             + b"\n"
