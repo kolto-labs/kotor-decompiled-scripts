@@ -1,0 +1,18 @@
+name = "kotor-script-popularity"
+main = "src/index.js"
+compatibility_date = "2025-01-01"
+workers_dev = true
+
+# Where to read the list of real script paths (data/paths.json).
+[vars]
+SITE_URL = "https://kolto-labs.github.io/kotor-decompiled-scripts"
+# Origins allowed to send hits. Reads (/top) are open to everyone.
+ALLOWED_ORIGINS = "https://kolto-labs.github.io"
+
+[[durable_objects.bindings]]
+name = "COUNTER"
+class_name = "Counter"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Counter"]

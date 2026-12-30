@@ -184,6 +184,7 @@ export function decodeUrlState(search, hash) {
     treeFilter: p.get("tree") || "",
     moduleFilter: p.get("mod") || "",
     headersOnly: p.get("hdr") === "1",
+    diffPath: p.get("d") || "",
     line: m ? Number(m[1]) : null,
   };
 }
@@ -191,6 +192,7 @@ export function decodeUrlState(search, hash) {
 export function encodeUrlState(state, rows, F, pathname = "/") {
   const params = new URLSearchParams();
   if (state.selectedId !== null) params.set("s", rows[state.selectedId][F.path]);
+  if (state.selectedId !== null && state.diffBase != null) params.set("d", rows[state.diffBase][F.path]);
   if (state.query) params.set("q", state.query);
   if (state.mode !== "lookup") params.set("mode", state.mode);
   if (state.treeFilter) params.set("tree", state.treeFilter);
@@ -199,4 +201,30 @@ export function encodeUrlState(state, rows, F, pathname = "/") {
   const hash = state.line ? `#L${state.line}` : "";
   const qs = params.toString();
   return `${qs ? "?" + qs : pathname}${hash}`;
+}
+
+// Autocomplete. Candidates come only from catalog rows, so a suggestion is
+// always a real script. `popularity` (Map of row id -> count) only reorders.
+export function suggest(catalog, searchIndex, F, query, popularity = new Map(), limit = 8) {
+  const q = query.trim().toLowerCase();
+  const terms = q.split(/\s+/).filter(Boolean);
+  const scored = [];
+  const rows = catalog.rows;
+  for (let i = 0; i < rows.length; i++) {
+    let score = (popularity.get(i) || 0) * 10 + Math.log2(1 + rows[i][F.callers].length);
+    if (terms.length) {
+      const hay = searchIndex[i];
+      if (!terms.every((t) => hay.includes(t))) continue;
+      const name = rows[i][F.name].toLowerCase();
+      const stem = name.replace(/\.nss$/, "");
+      if (stem === q || name === q) score += 100000;
+      else if (name.startsWith(q)) score += 10000;
+      else if (name.includes(q)) score += 1000;
+    } else if (!popularity.get(i)) {
+      continue;
+    }
+    scored.push([score, i]);
+  }
+  scored.sort((x, y) => y[0] - x[0] || x[1] - y[1]);
+  return scored.slice(0, limit).map((s) => s[1]);
 }
