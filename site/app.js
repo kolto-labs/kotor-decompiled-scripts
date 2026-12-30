@@ -15,6 +15,9 @@ import { analyze, isIdentifier, KEYWORDS, resolveLocal } from "./symbols.js";
 import { renderDiff } from "./diff_view.js";
 import { fetchTop, recordHit, resolveTop } from "./popular.js";
 
+import { SITE_CONFIG } from "./config.js";
+import { mountComments } from "./comments.js";
+
 const PAGE_SIZE = 150;
 const MAX_TRANSITIVE_NODES = 120;
 
