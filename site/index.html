@@ -61,7 +61,8 @@
     <div class="search-wrap">
       <input id="search-input" type="search" autocomplete="off" spellcheck="false"
         placeholder="Search name, path, module, container, SHA… (/ or Ctrl+K)"
-        aria-label="Search scripts">
+        aria-label="Search scripts" role="combobox" aria-expanded="false" aria-controls="suggest" aria-autocomplete="list">
+      <ul id="suggest" class="suggest" role="listbox" aria-label="Script suggestions" hidden></ul>
       <div class="mode-toggle" role="tablist" aria-label="Search mode">
         <button id="mode-lookup" class="active" data-mode="lookup" type="button" role="tab" aria-selected="true">Quick</button>
         <button id="mode-code" data-mode="code" type="button" role="tab" aria-selected="false">Full-Text</button>
@@ -109,6 +110,12 @@
             <h1>KotOR Script Explorer</h1>
             <p class="empty-lead">Client-side NWScript lookup across KotOR I, KotOR II Vanilla/Aspyr, and TSLRCM with retail SHA-256 verification.</p>
           </div>
+
+          <section class="popular" aria-labelledby="popular-heading">
+            <h2 id="popular-heading" class="eco-heading">Most searched scripts</h2>
+            <p id="popular-note" class="comments-note"></p>
+            <ol id="popular-list" class="popular-list"></ol>
+          </section>
 
           <div class="feature-grid">
             <article class="feature-card">
@@ -159,6 +166,18 @@
       <div id="rel-body" class="rel-body muted">Select a script to inspect dependencies, callers, clones, and similar scripts.</div>
     </aside>
   </main>
+
+  <div id="ctx-menu" class="ctx-menu" role="menu" hidden></div>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <dialog id="diff-picker" class="diff-picker" aria-labelledby="diff-picker-title">
+    <div class="diff-picker-top">
+      <h2 id="diff-picker-title">Diff with…</h2>
+      <button type="button" id="diff-picker-close" class="btn">Close</button>
+    </div>
+    <input id="diff-picker-input" type="search" autocomplete="off" spellcheck="false" placeholder="Search for a script to compare against" aria-label="Script to compare against">
+    <p id="diff-picker-head" class="comments-note"></p>
+    <ul id="diff-picker-list" class="diff-picker-list"></ul>
+  </dialog>
 
   <footer class="kolto-footer">
     <div class="footer-brand">

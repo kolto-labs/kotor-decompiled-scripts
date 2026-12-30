@@ -436,6 +436,13 @@ def emit_site(
     data_dir.mkdir(parents=True, exist_ok=True)
     catalog_json = json.dumps(catalog, separators=(",", ":"))
     (data_dir / "catalog.json").write_text(catalog_json, encoding="utf-8")
+    # Flat list of real script paths. The search-counting Worker checks hits
+    # against it so only scripts that exist can be counted.
+    path_idx = catalog["fields"].index("path")
+    (data_dir / "paths.json").write_text(
+        json.dumps([row[path_idx] for row in catalog["rows"]], separators=(",", ":")),
+        encoding="utf-8",
+    )
 
     site_src = repo_root / "site"
     if site_src.is_dir():
