@@ -155,21 +155,43 @@ def detect_branch() -> str:
     return os.environ.get("GITHUB_REF_NAME", "").strip() or "main"
 
 
-def build_site(
-    repo_root: Path,
-    out_dir: Path,
-    skip_stubs: bool = False,
-    github_repo: str = "",
-    branch: str = "",
-) -> dict:
-    t0 = time.monotonic()
-    repo_root = repo_root.resolve()
-    out_dir = out_dir.resolve()
-    if out_dir.exists():
-        shutil.rmtree(out_dir)
-    out_dir.mkdir(parents=True, exist_ok=True)
+def scan_corpus(repo_root: Path) -> list[dict]:
+    """Read tracked corpus .nss files into in-memory record dicts."""
+    records: list[dict] = []
+    for tree_idx, (game, tree_rel) in enumerate(TREES):
+        base = repo_root / tree_rel
+        if not base.is_dir():
+            continue
+        for file_path in sorted(base.rglob("*.nss")):
+            if file_path.is_symlink() or not file_path.is_file():
+                continue
+            rel = file_path.relative_to(repo_root).as_posix()
+            raw_bytes = file_path.read_bytes()
+            text = raw_bytes.decode("latin1")
+            records.append(
+                {
+                    "game": game,
+                    "treeIdx": tree_idx,
+                    "tree": tree_rel,
+                    "module": file_path.parent.name,
+                    "parentRel": file_path.parent.relative_to(repo_root).as_posix(),
+                    "name": file_path.name,
+                    "stemLower": file_path.stem.lower(),
+                    "path": rel,
+                    "rawBytes": raw_bytes,
+                    "text": text,
+                }
+            )
+    return records
 
-    refs = load_manifest(repo_root)
+
+def index_corpus(
+    raw_records: list[dict],
+    refs: dict[str, tuple[str, str]],
+    repo_slug: str = "",
+    branch: str = "main",
+) -> tuple[dict, dict]:
+    """Build catalog metadata, include graph, clones, and similarity in-process."""
     tree_names = [t[1] for t in TREES]
     modules: list[str] = []
     mod_index: dict[str, int] = {}
@@ -198,94 +220,60 @@ def build_site(
     feature_sets: list[set[str]] = []
     games: list[str] = []
 
-    raw_root = out_dir / "raw"
-    stubs_root = out_dir / "search-stubs"
-    if not skip_stubs:
-        stubs_root.mkdir(parents=True, exist_ok=True)
+    for rec in raw_records:
+        rel = rec["path"]
+        raw_bytes = rec["rawBytes"]
+        text = rec["text"]
+        game = rec["game"]
+        tree_rel = rec["tree"]
+        parent_rel = rec["parentRel"]
+        module_name = rec["module"]
+        name = rec["name"]
+        stem_lower = rec["stemLower"]
 
-    for tree_idx, (game, tree_rel) in enumerate(TREES):
-        base = repo_root / tree_rel
-        if not base.is_dir():
-            continue
-        for file_path in sorted(base.rglob("*.nss")):
-            if file_path.is_symlink() or not file_path.is_file():
-                continue
-            rel = file_path.relative_to(repo_root).as_posix()
-            raw_bytes = file_path.read_bytes()
-            text = raw_bytes.decode("latin1")
-            norm_bytes = text.replace("\r\n", "\n").encode("utf-8")
-            full_src_sha = hashlib.sha256(norm_bytes).hexdigest()
-            lines = text.count("\n") + (0 if not text or text.endswith("\n") else 1)
+        norm_bytes = text.replace("\r\n", "\n").encode("utf-8")
+        full_src_sha = hashlib.sha256(norm_bytes).hexdigest()
+        lines = text.count("\n") + (0 if not text or text.endswith("\n") else 1)
 
-            parent_rel = file_path.parent.relative_to(repo_root).as_posix()
-            module_name = file_path.parent.name
-            name = file_path.name
-            stem_lower = file_path.stem.lower()
+        container, retail_sha = refs.get(rel, ("", ""))
+        code_with_strings = strip_comments(text, keep_strings=True)
+        is_header = not has_entry_point(text)
+        inc_stems = extract_includes(text)
 
-            container, retail_sha = refs.get(rel, ("", ""))
-            code_with_strings = strip_comments(text, keep_strings=True)
-            is_header = not has_entry_point(text)
-            inc_stems = extract_includes(text)
+        idx = len(records)
+        records.append(
+            {
+                "id": idx,
+                "game": game,
+                "treeIdx": rec["treeIdx"],
+                "tree": tree_rel,
+                "modIdx": get_mod_id(module_name),
+                "module": module_name,
+                "parentRel": parent_rel,
+                "name": name,
+                "path": rel,
+                "lines": lines,
+                "bytes": len(raw_bytes),
+                "flags": 1 if is_header else 0,
+                "contIdx": get_cont_id(container),
+                "container": container,
+                "retailSha": retail_sha,
+                "srcShaFull": full_src_sha,
+                "srcSha": full_src_sha[:12],
+                "incStems": inc_stems,
+            }
+        )
+        games.append(game)
+        by_dir_stem[(parent_rel.lower(), stem_lower)] = idx
+        by_tree_stem[(tree_rel, stem_lower)].append(idx)
+        by_game_stem[(game, stem_lower)].append(idx)
+        by_name[name.lower()].append(idx)
+        if retail_sha:
+            by_retail_sha[retail_sha].append(idx)
+        by_src_sha[full_src_sha].append(idx)
+        feature_sets.append(extract_features(code_with_strings, inc_stems))
 
-            idx = len(records)
-            records.append(
-                {
-                    "id": idx,
-                    "game": game,
-                    "treeIdx": tree_idx,
-                    "tree": tree_rel,
-                    "modIdx": get_mod_id(module_name),
-                    "module": module_name,
-                    "parentRel": parent_rel,
-                    "name": name,
-                    "path": rel,
-                    "lines": lines,
-                    "bytes": len(raw_bytes),
-                    "flags": 1 if is_header else 0,
-                    "contIdx": get_cont_id(container),
-                    "container": container,
-                    "retailSha": retail_sha,
-                    "srcShaFull": full_src_sha,
-                    "srcSha": full_src_sha[:12],
-                    "incStems": inc_stems,
-                }
-            )
-            games.append(game)
-            by_dir_stem[(parent_rel.lower(), stem_lower)] = idx
-            by_tree_stem[(tree_rel, stem_lower)].append(idx)
-            by_game_stem[(game, stem_lower)].append(idx)
-            by_name[name.lower()].append(idx)
-            if retail_sha:
-                by_retail_sha[retail_sha].append(idx)
-            by_src_sha[full_src_sha].append(idx)
-            feature_sets.append(extract_features(code_with_strings, inc_stems))
-
-            # Copy raw script for instant offline viewing on Pages
-            dest_raw = raw_root / rel
-            dest_raw.parent.mkdir(parents=True, exist_ok=True)
-            dest_raw.write_bytes(raw_bytes)
-
-            if not skip_stubs:
-                stub_path = stubs_root / f"{idx}.html"
-                esc_rel = html.escape(rel)
-                esc_tree = html.escape(tree_rel)
-                esc_name = html.escape(name)
-                esc_mod = html.escape(module_name)
-                esc_cont = html.escape(container)
-                esc_code = html.escape(text)
-                stub_html = (
-                    "<!doctype html><html lang='en'><head><meta charset='utf-8'>"
-                    f"<title>{esc_name} ({esc_tree})</title></head><body>"
-                    f"<main data-pagefind-body data-pagefind-filter='tree:{esc_tree}'>"
-                    f"<span data-pagefind-meta='id'>{idx}</span>"
-                    f"<span data-pagefind-meta='path'>{esc_rel}</span>"
-                    f"<h1>{esc_name}</h1>"
-                    f"<p>{esc_mod} {esc_cont} {esc_rel}</p>"
-                    f"<pre>{esc_code}</pre></main></body></html>"
-                )
-                stub_path.write_text(stub_html, encoding="utf-8")
-
-    # Resolve direct #include edges and reverse callers
+    # Resolve direct #include edges (5-tier precedence) and reverse callers
     includes: list[list[int]] = [[] for _ in records]
     callers: list[list[int]] = [[] for _ in records]
     for rec in records:
@@ -361,14 +349,11 @@ def build_site(
         for rec in records
     ]
 
-    resolved_repo = github_repo.strip() or detect_repo_slug(repo_root)
-    resolved_branch = branch.strip() or detect_branch()
-
     catalog = {
         "version": 1,
         "generatedAt": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-        "repo": resolved_repo,
-        "branch": resolved_branch,
+        "repo": repo_slug,
+        "branch": branch,
         "trees": tree_names,
         "modules": modules,
         "containers": containers,
@@ -392,30 +377,96 @@ def build_site(
         ],
         "rows": rows,
     }
-
-    data_dir = out_dir / "data"
-    data_dir.mkdir(parents=True, exist_ok=True)
-    catalog_path = data_dir / "catalog.json"
-    catalog_json = json.dumps(catalog, separators=(",", ":"))
-    catalog_path.write_text(catalog_json, encoding="utf-8")
-
-    # Copy static frontend assets if present
-    site_src = repo_root / "site"
-    if site_src.is_dir():
-        for asset in site_src.iterdir():
-            if asset.is_file():
-                shutil.copy2(asset, out_dir / asset.name)
-
-    elapsed = time.monotonic() - t0
     stats = {
         "scripts": len(records),
         "trees": {t: sum(1 for r in records if r["tree"] == t) for t in tree_names},
         "includeEdges": sum(len(x) for x in includes),
         "cloneScripts": sum(1 for x in clone_lists if x),
         "similarScripts": sum(1 for x in similar_lists if x),
-        "catalogBytes": len(catalog_json.encode("utf-8")),
-        "elapsedSec": round(elapsed, 2),
     }
+    return catalog, stats
+
+
+def emit_site(
+    out_dir: Path,
+    repo_root: Path,
+    raw_records: list[dict],
+    catalog: dict,
+    skip_stubs: bool = False,
+) -> int:
+    """Write raw scripts, Pagefind HTML stubs, catalog.json, and static assets."""
+    if out_dir.exists():
+        shutil.rmtree(out_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+
+    raw_root = out_dir / "raw"
+    stubs_root = out_dir / "search-stubs"
+    if not skip_stubs:
+        stubs_root.mkdir(parents=True, exist_ok=True)
+
+    containers = catalog["containers"]
+    for idx, rec in enumerate(raw_records):
+        rel = rec["path"]
+        dest_raw = raw_root / rel
+        dest_raw.parent.mkdir(parents=True, exist_ok=True)
+        dest_raw.write_bytes(rec["rawBytes"])
+
+        if not skip_stubs:
+            row = catalog["rows"][idx]
+            stub_path = stubs_root / f"{idx}.html"
+            esc_rel = html.escape(rel)
+            esc_tree = html.escape(rec["tree"])
+            esc_name = html.escape(rec["name"])
+            esc_mod = html.escape(rec["module"])
+            esc_cont = html.escape(containers[row[8]])
+            esc_code = html.escape(rec["text"])
+            stub_html = (
+                "<!doctype html><html lang='en'><head><meta charset='utf-8'>"
+                f"<title>{esc_name} ({esc_tree})</title></head><body>"
+                f"<main data-pagefind-body data-pagefind-filter='tree:{esc_tree}'>"
+                f"<span data-pagefind-meta='id'>{idx}</span>"
+                f"<span data-pagefind-meta='path'>{esc_rel}</span>"
+                f"<h1>{esc_name}</h1>"
+                f"<p>{esc_mod} {esc_cont} {esc_rel}</p>"
+                f"<pre>{esc_code}</pre></main></body></html>"
+            )
+            stub_path.write_text(stub_html, encoding="utf-8")
+
+    data_dir = out_dir / "data"
+    data_dir.mkdir(parents=True, exist_ok=True)
+    catalog_json = json.dumps(catalog, separators=(",", ":"))
+    (data_dir / "catalog.json").write_text(catalog_json, encoding="utf-8")
+
+    site_src = repo_root / "site"
+    if site_src.is_dir():
+        for asset in site_src.iterdir():
+            if asset.is_file() and not asset.name.endswith(".test.mjs"):
+                shutil.copy2(asset, out_dir / asset.name)
+
+    return len(catalog_json.encode("utf-8"))
+
+
+def build_site(
+    repo_root: Path,
+    out_dir: Path,
+    skip_stubs: bool = False,
+    github_repo: str = "",
+    branch: str = "",
+) -> dict:
+    t0 = time.monotonic()
+    repo_root = repo_root.resolve()
+    out_dir = out_dir.resolve()
+    refs = load_manifest(repo_root)
+    raw_records = scan_corpus(repo_root)
+    resolved_repo = github_repo.strip() or detect_repo_slug(repo_root)
+    resolved_branch = branch.strip() or detect_branch()
+    catalog, stats = index_corpus(
+        raw_records, refs, repo_slug=resolved_repo, branch=resolved_branch
+    )
+    stats["catalogBytes"] = emit_site(
+        out_dir, repo_root, raw_records, catalog, skip_stubs=skip_stubs
+    )
+    stats["elapsedSec"] = round(time.monotonic() - t0, 2)
     return stats
 
 
