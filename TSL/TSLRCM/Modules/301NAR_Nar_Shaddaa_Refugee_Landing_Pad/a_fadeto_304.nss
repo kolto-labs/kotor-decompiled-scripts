@@ -1,20 +1,7 @@
-// Prototypes
-void sub2();
-void sub1();
+#include "k_inc_disguise"
 
-void sub2() {
-	int nPartyCount = GetPartyMemberCount();
-	int int3;
-	effect effect1 = EffectDisguise(279);
-	int3 = 0;
-	while ((int3 < nPartyCount)) {
-		{
-			object oNPC = GetPartyMemberByIndex(int3);
-			ApplyEffectToObject(2, effect1, oNPC, 0.0);
-		}
-		(int3++);
-	}
-}
+// Prototypes
+void sub1();
 
 void sub1() {
 	object oMira = GetObjectByTag("Mira", 0);
@@ -30,6 +17,6 @@ void main() {
 	AssignCommand(oInvisoKreia, DelayCommand(1.1, SetPlayerRestrictMode(1)));
 	AssignCommand(oInvisoKreia, DelayCommand(1.1, SetGlobalBoolean("G_PER_In_Space_Suit", 1)));
 	NoClicksFor(1.5);
-	AssignCommand(oInvisoKreia, DelayCommand(1.1, sub2()));
+	AssignCommand(oInvisoKreia, DelayCommand(1.1, DonSpaceSuit()));
 	AssignCommand(oInvisoKreia, DelayCommand(2.0, StartNewModule("304NAR", "", "", "", "", "", "", "")));
 }
