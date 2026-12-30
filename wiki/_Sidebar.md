@@ -1,0 +1,5 @@
+- [Home](Home)
+- [Upstream History & Community Discussions](Upstream-History-and-Community-Discussions)
+- [Repository Layout & Game Versions](Repository-Layout-and-Game-Versions)
+- [Decompilation Limitations & Reconstructed Headers](Decompilation-Limitations-and-Reconstructed-Headers)
+- [Bytecode Verification & Contributing](Bytecode-Verification-and-Contributing)
