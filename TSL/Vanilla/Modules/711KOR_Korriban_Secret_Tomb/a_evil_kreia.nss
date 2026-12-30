@@ -52,15 +52,29 @@ void main() {
 			SetGlobalFadeOut(0.0, 0.0, 0.0, 0.0, 0.0);
 			SetGlobalFadeIn(0.5, 1.5, 0.0, 0.0, 0.0);
 			ActionPauseConversation();
-			SpawnAvailableNPC(4, GetLocation(GetObjectByTag("wp_handmaiden", 0)));
-			SpawnAvailableNPC(11, GetLocation(GetObjectByTag("wp_disciple", 0)));
-			SpawnAvailableNPC(9, GetLocation(GetObjectByTag("wp_visas", 0)));
-			SpawnAvailableNPC(7, GetLocation(GetObjectByTag("wp_mira", 0)));
-			SpawnAvailableNPC(2, GetLocation(GetObjectByTag("wp_mandalore", 0)));
-			SpawnAvailableNPC(3, GetLocation(GetObjectByTag("wp_goto", 0)));
-			SpawnAvailableNPC(5, GetLocation(GetObjectByTag("wp_hk47", 0)));
-			SpawnAvailableNPC(10, GetLocation(GetObjectByTag("wp_hanharr", 0)));
-			DelayCommand(2.0, ActionResumeConversation());
+			{
+				int bFound = 0;
+				object oNPC = OBJECT_INVALID;
+				oNPC = SpawnAvailableNPC(4, GetLocation(GetObjectByTag("wp_handmaiden", 0)));
+				bFound = GetIsObjectValid(oNPC);
+				if ((!bFound)) {
+					oNPC = SpawnAvailableNPC(11, GetLocation(GetObjectByTag("wp_disciple", 0)));
+					bFound = GetIsObjectValid(oNPC);
+				}
+				if ((!bFound)) {
+					oNPC = SpawnAvailableNPC(9, GetLocation(GetObjectByTag("wp_visas", 0)));
+					bFound = GetIsObjectValid(oNPC);
+				}
+				if ((!bFound)) {
+					oNPC = SpawnAvailableNPC(7, GetLocation(GetObjectByTag("wp_mira", 0)));
+					bFound = GetIsObjectValid(oNPC);
+				}
+				if ((!bFound)) {
+					oNPC = SpawnAvailableNPC(2, GetLocation(GetObjectByTag("wp_mandalore", 0)));
+					bFound = GetIsObjectValid(oNPC);
+				}
+				DelayCommand(2.0, ActionResumeConversation());
+			}
 			break;
 		case 5:
 			DelayCommand(1.0, CreatureFlourishWeapon(GetObjectByTag("BaoDur", 0)));
@@ -75,9 +89,6 @@ void main() {
 			ChangeToStandardFaction(GetObjectByTag("Mand", 0), 2);
 			ChangeToStandardFaction(GetObjectByTag("BaoDur", 0), 2);
 			ChangeToStandardFaction(GetObjectByTag("VisasMarr", 0), 2);
-			ChangeToStandardFaction(GetObjectByTag("g0t0", 0), 2);
-			ChangeToStandardFaction(GetObjectByTag("hk47", 0), 2);
-			ChangeToStandardFaction(GetObjectByTag("hanharr", 0), 2);
 			break;
 		case 7:
 			ChangeToStandardFaction(GetObjectByTag("KreiaEvil", 0), 2);
@@ -89,9 +100,6 @@ void main() {
 			ChangeToStandardFaction(GetObjectByTag("Mand", 0), 1);
 			ChangeToStandardFaction(GetObjectByTag("BaoDur", 0), 1);
 			ChangeToStandardFaction(GetObjectByTag("VisasMarr", 0), 1);
-			ChangeToStandardFaction(GetObjectByTag("g0t0", 0), 1);
-			ChangeToStandardFaction(GetObjectByTag("hk47", 0), 1);
-			ChangeToStandardFaction(GetObjectByTag("hanharr", 0), 1);
 			break;
 		case 8:
 			ChangeToStandardFaction(GetObjectByTag("KreiaEvil", 0), 1);
@@ -103,9 +111,6 @@ void main() {
 			ChangeToStandardFaction(GetObjectByTag("Mand", 0), 1);
 			ChangeToStandardFaction(GetObjectByTag("BaoDur", 0), 1);
 			ChangeToStandardFaction(GetObjectByTag("VisasMarr", 0), 1);
-			ChangeToStandardFaction(GetObjectByTag("g0t0", 0), 1);
-			ChangeToStandardFaction(GetObjectByTag("hk47", 0), 1);
-			ChangeToStandardFaction(GetObjectByTag("hanharr", 0), 1);
 			break;
 	}
 }

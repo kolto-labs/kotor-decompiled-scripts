@@ -54,7 +54,6 @@ talent GN_TelosGetComboMove(int nBoss = FALSE)
 		iCooldown = iCooldown + 1;
 		SetLocalNumber(OBJECT_SELF, SW_NUMBER_COOLDOWN, iCooldown);
 		// The earlier script evaluates the flag before testing it again.
-		bValid;
 		if (bValid && iCooldown >= iCooldownThresh)
 		{
 			SetLocalNumber(OBJECT_SELF, SW_NUMBER_COMBO_INDEX, 3);
@@ -691,14 +690,12 @@ int GN_TelosRunHealerAIRoutine( object oIntruder )
 			bHealCurTarget = FALSE;
 		}
 
-		bHealCurTarget;
 		//Can't heal the dead ones.
 		if ( bHealCurTarget && GetIsDead( oCurTarget ) ) {
 			//AurPostString( "Cur Target is already dead.", 10, 10, 10.0f );
 			bHealCurTarget = FALSE;
 		}
 
-		bHealCurTarget;
 		//Heal those we're friendly to
 		if ( bHealCurTarget && !(GetIsFriend( oCurTarget ))  ) {
 			//AurPostString( "Not friend or neutral to target.", 10, 10, 10.0f );

@@ -35,8 +35,8 @@ void main() {
 			}
 			break;
 		case 2:
-			ChangeToStandardFaction(oTwinSun1, 1);
-			ChangeToStandardFaction(oTwinSun2, 1);
+			AssignCommand(oTwinSun1, ActionDoCommand(ChangeToStandardFaction(oTwinSun1, 1)));
+			AssignCommand(oTwinSun2, ActionDoCommand(ChangeToStandardFaction(oTwinSun2, 1)));
 			ExecuteScript("a_force_combat", oTwinSun1, 0xFFFFFFFF);
 			ExecuteScript("a_force_combat", oTwinSun2, 0xFFFFFFFF);
 			break;

@@ -16,6 +16,7 @@ void StopDojoFight() {
 }
 
 void main() {
+	RestoreDojoParty();
 	object oPC = GetFirstPC();
 	object oSisterDojo;
 	object oPartyMember;
