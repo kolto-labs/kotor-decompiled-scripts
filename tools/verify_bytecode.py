@@ -3,12 +3,9 @@
 import argparse
 from collections import Counter, defaultdict, deque
 from concurrent.futures import ThreadPoolExecutor
-import csv
 import hashlib
-import io
 import os
 from pathlib import Path
-import re
 import subprocess
 import tempfile
 
@@ -27,49 +24,79 @@ from nwscript_corpus import (
 )
 
 
-def git(*args):
-    return subprocess.check_output(["git", *args])
+def default_git_runner(repo_root, *args, check=True):
+    return subprocess.run(
+        ["git", *args], cwd=repo_root, capture_output=True, check=check
+    )
 
 
-def tracked_sources():
+def default_compiler_runner(cmd):
+    return subprocess.run(cmd, capture_output=True, timeout=30)
+
+
+def default_kq_runner(cmd):
+    return subprocess.run(cmd, capture_output=True, timeout=180)
+
+
+def git(*args, repo_root=Path("."), git_runner=default_git_runner):
+    return git_runner(repo_root, *args, check=True).stdout
+
+
+def tracked_sources(repo_root=Path("."), git_runner=default_git_runner):
+    out = git("ls-files", "-z", repo_root=repo_root, git_runner=git_runner)
     return {
         Path(name)
-        for name in os.fsdecode(git("ls-files", "-z")).split("\0")
+        for name in os.fsdecode(out).split("\0")
         if name and Path(name).suffix.lower() == ".nss" and game(Path(name))
     }
 
 
-def standalone_sources(sources, refs):
+def standalone_sources(sources, refs, repo_root=Path("."), git_runner=default_git_runner):
     """Resolve archived NCS variants whose shared NSS has no entry point."""
     standalone = {}
-    for name in os.fsdecode(git("ls-files", "-z", "--", str(STANDALONE))).split("\0"):
+    out = git(
+        "ls-files",
+        "-z",
+        "--",
+        str(STANDALONE),
+        repo_root=repo_root,
+        git_runner=git_runner,
+    )
+    for name in os.fsdecode(out).split("\0"):
         if not name:
             continue
         wrapper = Path(name)
         relative = wrapper.relative_to(STANDALONE)
         if not relative.name.endswith(".entry.nss"):
             raise ValueError(f"Expected an .entry.nss standalone source: {wrapper}")
-        original = relative.with_name(relative.name.removesuffix(".entry.nss") + ".nss")
+        original = relative.with_name(
+            relative.name.removesuffix(".entry.nss") + ".nss"
+        )
         if original not in refs or original not in sources:
-            raise ValueError(f"No manifest-backed shared source for standalone entry: {wrapper}")
-        if wrapper.is_symlink() or not wrapper.is_file():
+            raise ValueError(
+                f"No manifest-backed shared source for standalone entry: {wrapper}"
+            )
+        full_wrapper = repo_root / wrapper
+        full_original = repo_root / original
+        if full_wrapper.is_symlink() or not full_wrapper.is_file():
             raise ValueError(f"Expected a regular standalone source: {wrapper}")
-        if has_entry_point(original.read_text(encoding="latin1")):
+        if has_entry_point(full_original.read_text(encoding="latin1")):
             raise ValueError(f"Standalone source shadows an executable: {original}")
-        if not has_entry_point(wrapper.read_text(encoding="latin1")):
+        if not has_entry_point(full_wrapper.read_text(encoding="latin1")):
             raise ValueError(f"Standalone source has no entry point: {wrapper}")
         standalone[original] = wrapper
     return standalone
 
 
-def plan(sources, changed, refs, require_callers):
+def plan(sources, changed, refs, require_callers, repo_root=Path(".")):
     """Use file names within the same game for conservative reverse dependencies."""
     reverse = defaultdict(set)
     source_text = {}
     for path in sorted(sources):
-        if path.is_symlink() or not path.is_file():
+        full = repo_root / path
+        if full.is_symlink() or not full.is_file():
             raise ValueError(f"Expected a regular NSS source: {path}")
-        code = strip_comments(path.read_text(encoding="latin1"))
+        code = strip_comments(full.read_text(encoding="latin1"))
         source_text[path] = code
         for stem in extract_includes(code):
             reverse[game(path), stem].add(path)
@@ -108,16 +135,102 @@ def plan(sources, changed, refs, require_callers):
     return executables, headers
 
 
+def resolve_pr_changes(
+    base,
+    refs,
+    sources,
+    standalone,
+    repo_root=Path("."),
+    git_runner=default_git_runner,
+):
+    """Apply PR-gate policy rules to files changed relative to `base`."""
+    changed = {
+        Path(p)
+        for p in os.fsdecode(
+            git(
+                "diff",
+                "--name-only",
+                "--no-renames",
+                "-z",
+                base,
+                "--",
+                repo_root=repo_root,
+                git_runner=git_runner,
+            )
+        ).split("\0")
+        if p
+    }
+    standalone_paths = set(standalone.values())
+    removed = {
+        path
+        for path in changed
+        if path.is_relative_to(STANDALONE) and path not in standalone_paths
+    }
+    if removed:
+        raise ValueError(f"Standalone source was removed: {min(removed)}")
+    changed_standalone = {
+        source for source, path in standalone.items() if path in changed
+    }
+    binaries = sorted(
+        p for p in changed if p.suffix.lower() == ".ncs" and (repo_root / p).exists()
+    )
+    if binaries:
+        raise ValueError(f"Keep NCS binaries out of the repository: {binaries[0]}")
+    if MANIFEST in changed:
+        if git(
+            "ls-tree",
+            base,
+            "--",
+            str(MANIFEST),
+            repo_root=repo_root,
+            git_runner=git_runner,
+        ):
+            baseline = manifest(
+                git(
+                    "show",
+                    f"{base}:{MANIFEST.as_posix()}",
+                    repo_root=repo_root,
+                    git_runner=git_runner,
+                ).decode()
+            )
+            altered = next((p for p in baseline if refs.get(p) != baseline[p]), None)
+            if altered:
+                raise ValueError(f"Existing archive reference changed: {altered}")
+            changed.update(refs.keys() - baseline.keys())
+    changed = {p for p in changed if p.suffix.lower() == ".nss" and game(p)}
+    for path in sorted(changed & refs.keys() & sources):
+        old = git_runner(
+            repo_root, "show", f"{base}:{path.as_posix()}", check=False
+        )
+        if (
+            old.returncode == 0
+            and has_entry_point(old.stdout.decode("latin1"))
+            and not has_entry_point((repo_root / path).read_text(encoding="latin1"))
+        ):
+            raise ValueError(f"Archived executable lost its entry point: {path}")
+    return changed, changed_standalone
+
+
 def tables(directory, prepared=None):
     return prepare_compiler_tables(directory, prepared)
 
 
-def verify(path, reference, compiler, engine_tables, install=None, standalone=None):
+def verify(
+    path,
+    reference,
+    compiler,
+    engine_tables,
+    install=None,
+    standalone=None,
+    repo_root=Path("."),
+    compiler_runner=default_compiler_runner,
+    kq_runner=default_kq_runner,
+):
     game_id = game(path)
     container, expected = reference
     if install:
         label = "data/" + container if container.endswith(".bif") else container
-        ref = subprocess.run(
+        ref = kq_runner(
             [
                 "kq",
                 "cat",
@@ -127,9 +240,7 @@ def verify(path, reference, compiler, engine_tables, install=None, standalone=No
                 label,
                 "--raw",
                 path.stem + ".ncs",
-            ],
-            capture_output=True,
-            timeout=180,
+            ]
         )
         if ref.returncode or not ref.stdout.startswith(b"NCS V1.0"):
             return f"{path}: kq could not read {label}/{path.stem}.ncs", None
@@ -143,23 +254,21 @@ def verify(path, reference, compiler, engine_tables, install=None, standalone=No
         failures = []
         for table in engine_tables[game_id]:
             output.unlink(missing_ok=True)
-            result = subprocess.run(
+            result = compiler_runner(
                 [
                     compiler,
                     "--restrict-includes",
                     "-c",
-                    str(standalone or path),
+                    str(repo_root / (standalone or path)),
                     "-g",
                     "1" if game_id == "K1" else "2",
                     "-n",
                     str(table),
                     "-i",
-                    str(GLOBALS[game_id]),
+                    str(repo_root / GLOBALS[game_id]),
                     "-o",
                     str(output),
-                ],
-                capture_output=True,
-                timeout=30,
+                ]
             )
             if result.returncode or not output.is_file():
                 error = (
@@ -198,61 +307,16 @@ def main():
         "--tsl-install", help="Also check installed TSL archives with kq"
     )
     args = parser.parse_args()
+    repo_root = Path(".")
     try:
-        refs = manifest(Path(MANIFEST).read_text())
-        sources = tracked_sources()
-        standalone = standalone_sources(sources, refs)
+        refs = manifest((repo_root / MANIFEST).read_text())
+        sources = tracked_sources(repo_root=repo_root)
+        standalone = standalone_sources(sources, refs, repo_root=repo_root)
         changed_standalone = set()
         if args.base:
-            changed = {
-                Path(p)
-                for p in os.fsdecode(
-                    git("diff", "--name-only", "--no-renames", "-z", args.base, "--")
-                ).split("\0")
-                if p
-            }
-            standalone_paths = set(standalone.values())
-            removed = {
-                path for path in changed
-                if path.is_relative_to(STANDALONE) and path not in standalone_paths
-            }
-            if removed:
-                raise ValueError(f"Standalone source was removed: {min(removed)}")
-            changed_standalone = {source for source, path in standalone.items() if path in changed}
-            binaries = sorted(
-                p for p in changed if p.suffix.lower() == ".ncs" and p.exists()
+            changed, changed_standalone = resolve_pr_changes(
+                args.base, refs, sources, standalone, repo_root=repo_root
             )
-            if binaries:
-                raise ValueError(
-                    f"Keep NCS binaries out of the repository: {binaries[0]}"
-                )
-            if Path(MANIFEST) in changed:
-                if git("ls-tree", args.base, "--", MANIFEST):
-                    baseline = manifest(git("show", f"{args.base}:{MANIFEST}").decode())
-                    altered = next(
-                        (p for p in baseline if refs.get(p) != baseline[p]), None
-                    )
-                    if altered:
-                        raise ValueError(
-                            f"Existing archive reference changed: {altered}"
-                        )
-                    changed.update(refs.keys() - baseline.keys())
-            changed = {p for p in changed if p.suffix.lower() == ".nss" and game(p)}
-            for path in sorted(changed & refs.keys() & sources):
-                old = subprocess.run(
-                    ["git", "show", f"{args.base}:{path.as_posix()}"],
-                    capture_output=True,
-                )
-                if (
-                    old.returncode == 0
-                    and ENTRY.search(COMMENTS.sub(" ", old.stdout.decode("latin1")))
-                    and not ENTRY.search(
-                        COMMENTS.sub(" ", path.read_text(encoding="latin1"))
-                    )
-                ):
-                    raise ValueError(
-                        f"Archived executable lost its entry point: {path}"
-                    )
         elif args.all:
             changed = refs.keys()
         elif args.smoke:
@@ -271,7 +335,13 @@ def main():
             if changed - sources or changed - refs.keys():
                 raise ValueError("A smoke-test source or reference is missing")
         elif changed:
-            paths, headers = plan(sources, changed, refs, require_callers=not args.all)
+            paths, headers = plan(
+                sources,
+                changed,
+                refs,
+                require_callers=not args.all,
+                repo_root=repo_root,
+            )
         else:
             paths, headers = [], []
         wrappers = (changed & standalone.keys()) | changed_standalone
@@ -294,6 +364,7 @@ def main():
                             engine_tables,
                             installs[game(path)],
                             standalone.get(path),
+                            repo_root=repo_root,
                         ),
                         paths,
                     )
