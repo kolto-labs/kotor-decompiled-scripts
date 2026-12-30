@@ -84,9 +84,15 @@
     <label class="toggle">
       <input id="headers-only" type="checkbox"> Headers only
     </label>
+    <select id="planet-filter" aria-label="Filter by planet">
+      <option value="">All planets</option>
+    </select>
     <select id="module-filter" aria-label="Filter by module">
       <option value="">All modules</option>
     </select>
+    <label class="sort-label">Sort
+      <select id="sort-by" aria-label="Sort results"></select>
+    </label>
     <span id="query-perf" class="muted perf" aria-live="polite"></span>
   </section>
 
@@ -94,6 +100,7 @@
     <aside class="pane pane-list" aria-label="Script results">
       <div class="pane-head">
         <span id="result-count" aria-live="polite">0 scripts</span>
+        <button id="collapse-all" class="btn" type="button" hidden>Collapse all</button>
       </div>
       <div id="result-list" class="list"></div>
       <button id="show-more" class="show-more" type="button" hidden>Show more</button>

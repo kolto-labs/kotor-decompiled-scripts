@@ -48,17 +48,52 @@ export function buildSearchIndex(catalog, F) {
   return { byPath, searchIndex };
 }
 
-export function matchesFacets(row, catalog, F, { treeFilter = "", headersOnly = false, moduleFilter = "" } = {}) {
+export function planetOf(catalog, F, row) {
+  const idx = catalog.modulePlanet?.[row[F.modIdx]];
+  return idx === undefined ? "" : catalog.planets[idx];
+}
+
+export function matchesFacets(row, catalog, F, { treeFilter = "", headersOnly = false, moduleFilter = "", planetFilter = "" } = {}) {
   const tree = catalog.trees[row[F.treeIdx]];
   if (treeFilter && tree !== treeFilter) return false;
   if (headersOnly && !(row[F.flags] & 1)) return false;
   if (moduleFilter && catalog.modules[row[F.modIdx]] !== moduleFilter) return false;
+  if (planetFilter && planetOf(catalog, F, row) !== planetFilter) return false;
   return true;
 }
 
-export function quickSearch(catalog, searchIndex, F, { query = "", treeFilter = "", headersOnly = false, moduleFilter = "" } = {}) {
+export const SORTS = [
+  ["name", "Default order"],
+  ["used", "Most used"],
+  ["used-asc", "Least used"],
+  ["includes", "Most includes"],
+  ["lines", "Longest"],
+  ["planet", "Planet"],
+];
+
+// Returns a new array of row ids ordered by `sort`. Ties keep their incoming
+// order, so "name" (the default) leaves the list untouched.
+export function sortMatches(ids, catalog, F, sort) {
+  if (!sort || sort === "name") return ids;
+  const rows = catalog.rows;
+  const planetRank = (id) => catalog.modulePlanet?.[rows[id][F.modIdx]] ?? 1e9;
+  const keys = {
+    used: (id) => -rows[id][F.callers].length,
+    "used-asc": (id) => rows[id][F.callers].length,
+    includes: (id) => -rows[id][F.includes].length,
+    lines: (id) => -rows[id][F.lines],
+    planet: planetRank,
+  };
+  const key = keys[sort];
+  if (!key) return ids;
+  const keyed = ids.map((id, i) => [key(id), i, id]);
+  keyed.sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+  return keyed.map((k) => k[2]);
+}
+
+export function quickSearch(catalog, searchIndex, F, { query = "", treeFilter = "", headersOnly = false, moduleFilter = "", planetFilter = "" } = {}) {
   const terms = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
-  const facets = { treeFilter, headersOnly, moduleFilter };
+  const facets = { treeFilter, headersOnly, moduleFilter, planetFilter };
   const out = [];
   for (let i = 0; i < catalog.rows.length; i++) {
     const row = catalog.rows[i];
@@ -183,6 +218,8 @@ export function decodeUrlState(search, hash) {
     mode: p.get("mode") === "code" ? "code" : "lookup",
     treeFilter: p.get("tree") || "",
     moduleFilter: p.get("mod") || "",
+    planetFilter: p.get("planet") || "",
+    sort: p.get("sort") || "name",
     headersOnly: p.get("hdr") === "1",
     diffPath: p.get("d") || "",
     line: m ? Number(m[1]) : null,
@@ -197,6 +234,8 @@ export function encodeUrlState(state, rows, F, pathname = "/") {
   if (state.mode !== "lookup") params.set("mode", state.mode);
   if (state.treeFilter) params.set("tree", state.treeFilter);
   if (state.moduleFilter) params.set("mod", state.moduleFilter);
+  if (state.planetFilter) params.set("planet", state.planetFilter);
+  if (state.sort && state.sort !== "name") params.set("sort", state.sort);
   if (state.headersOnly) params.set("hdr", "1");
   const hash = state.line ? `#L${state.line}` : "";
   const qs = params.toString();

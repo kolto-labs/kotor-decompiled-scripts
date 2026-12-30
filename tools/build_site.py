@@ -18,6 +18,7 @@ import subprocess
 import sys
 import time
 
+from planets import planet_table
 from nwscript_corpus import (
     FALLBACK_INCLUDE_DIRS,
     TREES,
@@ -356,6 +357,8 @@ def index_corpus(
         "branch": branch,
         "trees": tree_names,
         "modules": modules,
+        "planets": planet_table(modules)[0],
+        "modulePlanet": planet_table(modules)[1],
         "containers": containers,
         "fields": [
             "id",
