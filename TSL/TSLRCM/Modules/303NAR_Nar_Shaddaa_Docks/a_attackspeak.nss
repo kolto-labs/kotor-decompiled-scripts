@@ -1,5 +1,3 @@
-// Byte code does not match
-
 void main() {
 	object oGeIthorian = GetObjectByTag("GeIthorian", 0);
 	BarkString(OBJECT_SELF, 113012);
