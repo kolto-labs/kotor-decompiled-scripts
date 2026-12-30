@@ -4,11 +4,11 @@ on:
   pull_request:
   merge_group:
   push:
-    branches: [master]
+    branches: [main]
   workflow_dispatch:
     inputs:
       scope:
-        description: Validate branch changes against master or audit every paired executable
+        description: Validate branch changes against main or audit every paired executable
         type: choice
         options:
           - branch
@@ -201,7 +201,7 @@ jobs:
               if [[ "$EVENT" == push || "$SCOPE" == all ]]; then
                 python3 -B tools/verify_bytecode.py --compiler "$compiler" --all || audit_status=$?
               else
-                git fetch --no-tags origin master
+                git fetch --no-tags origin main
                 base=$(git merge-base HEAD FETCH_HEAD)
                 python3 -B tools/verify_bytecode.py --compiler "$compiler" --base "$base" || audit_status=$?
               fi
