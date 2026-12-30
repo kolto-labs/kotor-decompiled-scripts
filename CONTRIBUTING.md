@@ -1,4 +1,4 @@
-# AGENTS.md
+# CONTRIBUTING
 
 ## Mandatory bytecode verification
 
