@@ -14,24 +14,22 @@ import tempfile
 
 from fetch_nwscript import fetch_tables, verified_tables
 from historical_tables import historical_tables
-
-GLOBALS = {"K1": Path("K1/Data/scripts.bif"), "TSL": Path("TSL/Vanilla/Data/Scripts")}
-MANIFEST = "tools/bytecode/references.tsv"
-STANDALONE = Path("tools/bytecode/standalone")
-COMMENTS = re.compile(r'"(?:\\.|[^"\\])*"|//[^\r\n]*|/\*[\s\S]*?\*/')
-INCLUDE = re.compile(r'(?mi)^[ \t]*#[ \t]*include[ \t]+"([^"\r\n]+)"')
-ENTRY = re.compile(r"\b(?:void\s+main|int\s+StartingConditional)\s*\([^)]*\)\s*\{")
+from nwscript_corpus import (
+    COMMENTS,
+    ENTRY,
+    GLOBALS,
+    MANIFEST,
+    STANDALONE,
+    extract_includes,
+    game_for_path as game,
+    has_entry_point,
+    parse_manifest as manifest,
+    strip_comments,
+)
 
 
 def git(*args):
     return subprocess.check_output(["git", *args])
-
-
-def game(path):
-    if path.parts[0] == "K1":
-        return "K1"
-    if path.parts[:2] == ("TSL", "Vanilla"):
-        return "TSL"
 
 
 def tracked_sources():
@@ -57,35 +55,12 @@ def standalone_sources(sources, refs):
             raise ValueError(f"No manifest-backed shared source for standalone entry: {wrapper}")
         if wrapper.is_symlink() or not wrapper.is_file():
             raise ValueError(f"Expected a regular standalone source: {wrapper}")
-        if ENTRY.search(COMMENTS.sub(" ", original.read_text(encoding="latin1"))):
+        if has_entry_point(original.read_text(encoding="latin1")):
             raise ValueError(f"Standalone source shadows an executable: {original}")
-        if not ENTRY.search(COMMENTS.sub(" ", wrapper.read_text(encoding="latin1"))):
+        if not has_entry_point(wrapper.read_text(encoding="latin1")):
             raise ValueError(f"Standalone source has no entry point: {wrapper}")
         standalone[original] = wrapper
     return standalone
-
-
-def manifest(data):
-    rows = {}
-    for row in csv.DictReader(io.StringIO(data), delimiter="\t"):
-        path = Path(row["source"])
-        if (
-            not game(path)
-            or path.suffix != ".nss"
-            or ".." in path.parts
-            or not re.fullmatch(r"[a-zA-Z0-9_]+\.(bif|rim|erf|mod)", row["container"])
-            or not re.fullmatch(r"[0-9a-f]{64}", row["sha256"])
-            or path in rows
-        ):
-            raise ValueError(f"Invalid or duplicate reference row: {path}")
-        rows[path] = (row["container"], row["sha256"])
-    if not rows:
-        raise ValueError("Reference manifest is empty")
-    return rows
-
-
-def strip_comments(source):
-    return COMMENTS.sub(lambda match: match[0] if match[0][0] == '"' else " ", source)
 
 
 def plan(sources, changed, refs, require_callers):
@@ -97,8 +72,7 @@ def plan(sources, changed, refs, require_callers):
             raise ValueError(f"Expected a regular NSS source: {path}")
         code = strip_comments(path.read_text(encoding="latin1"))
         source_text[path] = code
-        for name in INCLUDE.findall(code):
-            stem = Path(name.replace("\\", "/")).name.lower().removesuffix(".nss")
+        for stem in extract_includes(code):
             reverse[game(path), stem].add(path)
     affected = set(changed)
     queue = deque(changed if require_callers else [])

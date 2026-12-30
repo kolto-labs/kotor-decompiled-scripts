@@ -6,7 +6,7 @@ import subprocess
 import sys
 import tempfile
 
-from verify_bytecode import MANIFEST
+from nwscript_corpus import MANIFEST
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = Path("K1/Data/scripts.bif/01_test.nss")

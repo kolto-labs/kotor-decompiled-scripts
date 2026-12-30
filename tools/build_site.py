@@ -18,25 +18,15 @@ import subprocess
 import sys
 import time
 
-TREES = [
-    ("K1", "K1/Data"),
-    ("K1", "K1/Modules"),
-    ("K1", "K1/Rims"),
-    ("TSL", "TSL/Vanilla"),
-    ("TSL", "TSL/Aspyr"),
-    ("TSL", "TSL/TSLRCM"),
-]
-
-FALLBACK_INCLUDE_DIRS = {
-    "K1": ["K1/Data/scripts.bif"],
-    "TSL": ["TSL/Vanilla/Data/Scripts"],
-}
-
-COMMENTS_RE = re.compile(r'//[^\r\n]*|/\*.*?\*/|"(?:\\.|[^"\\])*"', re.DOTALL)
-INCLUDE_RE = re.compile(r'^\s*#include\s+"([^"]+)"', re.MULTILINE | re.IGNORECASE)
-ENTRY_RE = re.compile(
-    r"\b(?:void\s+main|int\s+StartingConditional)\s*\(", re.IGNORECASE
+from nwscript_corpus import (
+    FALLBACK_INCLUDE_DIRS,
+    TREES,
+    extract_includes,
+    has_entry_point,
+    load_manifest as load_corpus_manifest,
+    strip_comments,
 )
+
 CALL_RE = re.compile(r"\b([A-Za-z_][A-Za-z0-9_]*)\s*\(")
 STR_LIT_RE = re.compile(r'"([^"\\\r\n]{3,40})"')
 IGNORED_CALLS = frozenset(
@@ -62,25 +52,10 @@ MAX_CANDIDATE_TOKENS = 48
 MAX_CLONE_OR_SAMENAME = 80
 
 
-def strip_comments(source: str, keep_strings: bool = True) -> str:
-    def repl(match: re.Match[str]) -> str:
-        text = match.group(0)
-        if keep_strings and text.startswith('"'):
-            return text
-        return " "
-
-    return COMMENTS_RE.sub(repl, source)
-
-
 def load_manifest(repo_root: Path) -> dict[str, tuple[str, str]]:
-    manifest_path = repo_root / "tools" / "bytecode" / "references.tsv"
-    if not manifest_path.is_file():
-        return {}
-    rows: dict[str, tuple[str, str]] = {}
-    with manifest_path.open("r", encoding="utf-8") as fh:
-        for row in csv.DictReader(fh, delimiter="\t"):
-            rows[row["source"]] = (row["container"], row["sha256"])
-    return rows
+    return {
+        path.as_posix(): ref for path, ref in load_corpus_manifest(repo_root).items()
+    }
 
 
 def extract_features(code_with_strings: str, include_stems: list[str]) -> set[str]:
@@ -249,11 +224,8 @@ def build_site(
 
             container, retail_sha = refs.get(rel, ("", ""))
             code_with_strings = strip_comments(text, keep_strings=True)
-            is_header = ENTRY_RE.search(strip_comments(text, keep_strings=False)) is None
-            inc_raw = INCLUDE_RE.findall(code_with_strings)
-            inc_stems = [
-                Path(i.replace("\\", "/")).stem.lower() for i in inc_raw
-            ]
+            is_header = not has_entry_point(text)
+            inc_stems = extract_includes(text)
 
             idx = len(records)
             records.append(
