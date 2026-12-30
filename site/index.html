@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KotOR Script Explorer</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-dot" aria-hidden="true"></span>
+      <strong>KotOR Script Explorer</strong>
+      <span id="corpus-stats" class="muted">Loading catalog…</span>
+    </div>
+    <div class="search-wrap">
+      <input id="search-input" type="search" autocomplete="off" spellcheck="false"
+        placeholder="Search name, path, module, container, SHA… (/ or Ctrl+K)"
+        aria-label="Search scripts">
+      <div class="mode-toggle" role="tablist" aria-label="Search mode">
+        <button id="mode-lookup" class="active" data-mode="lookup" type="button">Quick</button>
+        <button id="mode-code" data-mode="code" type="button">Full-Text</button>
+      </div>
+    </div>
+    <nav class="top-links">
+      <a href="https://github.com/kolto-labs/kotor-decompiled-scripts" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://github.com/kolto-labs/kotor-decompiled-scripts/wiki" target="_blank" rel="noopener">Wiki</a>
+    </nav>
+  </header>
+
+  <section class="filters" aria-label="Filters">
+    <div id="tree-pills" class="pills"></div>
+    <label class="toggle">
+      <input id="headers-only" type="checkbox"> Headers only
+    </label>
+    <select id="module-filter" aria-label="Filter by module">
+      <option value="">All modules</option>
+    </select>
+    <span id="query-perf" class="muted perf"></span>
+  </section>
+
+  <main class="layout">
+    <aside class="pane pane-list" aria-label="Script results">
+      <div class="pane-head">
+        <span id="result-count">0 scripts</span>
+      </div>
+      <div id="result-list" class="list"></div>
+      <button id="show-more" class="show-more" type="button" hidden>Show more</button>
+    </aside>
+
+    <section class="pane pane-viewer" aria-label="Script source viewer">
+      <div id="viewer-head" class="viewer-head">
+        <div class="viewer-title muted">Select a script from the list or press <code>/</code> to search.</div>
+      </div>
+      <div id="viewer-body" class="viewer-body">
+        <div class="empty-state">
+          <h2>Fast client-side NWScript lookup</h2>
+          <ul>
+            <li><strong>Quick mode:</strong> instant in-memory search across names, paths, modules, containers, and retail SHA-256 digests.</li>
+            <li><strong>Full-Text mode:</strong> on-demand Pagefind WASM index across all script source bodies.</li>
+            <li><strong>Dependency chains:</strong> recursive <code>#include</code> and reverse caller trees with clickable header links.</li>
+            <li><strong>Cross-locations &amp; clones:</strong> find every other module with the same filename or identical bytecode/source.</li>
+            <li><strong>Similar scripts:</strong> precomputed Jaccard similarity over includes, engine calls, and string tags.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <aside class="pane pane-rel" aria-label="Relationships inspector">
+      <div class="pane-head"><span>Relationships</span></div>
+      <div id="rel-body" class="rel-body muted">Select a script to inspect dependencies, callers, clones, and similar scripts.</div>
+    </aside>
+  </main>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
