@@ -12,8 +12,7 @@ import re
 import subprocess
 import tempfile
 
-from fetch_nwscript import fetch_tables, verified_tables
-from historical_tables import historical_tables
+from fetch_nwscript import prepare_compiler_tables
 from nwscript_corpus import (
     COMMENTS,
     ENTRY,
@@ -110,30 +109,7 @@ def plan(sources, changed, refs, require_callers):
 
 
 def tables(directory, prepared=None):
-    if prepared is None:
-        prepared = directory
-        fetch_tables(prepared)
-    paths = {game_id: [path] for game_id, path in verified_tables(prepared).items()}
-    stock = paths["K1"][0].read_text(encoding="latin1")
-    declaration = re.search(r"(?m)^void ActionStartConversation\([^\n]+\);$", stock)
-    if declaration is None:
-        raise ValueError("Expected the K1 ActionStartConversation declaration")
-    for profile, suffix in (
-        ("conversation-11", ", int bUseLeader = FALSE"),
-        ("conversation-5", ', string sNameObjectToIgnore1 = ""'),
-    ):
-        cut = declaration[0].find(suffix)
-        if cut == -1:
-            raise ValueError(f"Could not derive declaration profile {profile}")
-        table = directory / f"{profile}.nss"
-        table.write_text(
-            stock[: declaration.start() + cut] + ");" + stock[declaration.end() :],
-            encoding="latin1",
-        )
-        paths["K1"].append(table)
-    for game_id, candidates in paths.items():
-        candidates.extend(historical_tables(directory, game_id, candidates[0]))
-    return paths
+    return prepare_compiler_tables(directory, prepared)
 
 
 def verify(path, reference, compiler, engine_tables, install=None, standalone=None):
