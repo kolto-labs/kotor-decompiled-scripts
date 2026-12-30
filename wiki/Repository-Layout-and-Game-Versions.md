@@ -25,7 +25,7 @@ wiki/                               Repository wiki Markdown pages (mirrored to 
 
 ### Why `K1/Rims/` is draft-only
 
-KotOR I does not load `global.rim` or `miniglobal.rim` during normal gameplay, and DarthParametric noted on Discord (`99233a36`, `2024-02-06T06:51 UTC`) that `scripts.bif` duplicates the same scripts. Per [`AGENTS.md`](https://github.com/kolto-labs/kotor-decompiled-scripts/blob/main/AGENTS.md), any PR modifying `K1/Rims/` stays in **draft** status on a reference branch (currently [PR #14](https://github.com/kolto-labs/kotor-decompiled-scripts/pull/14), `codex/k1-rim-reference`).
+KotOR I does not load `global.rim` or `miniglobal.rim` during normal gameplay, and @DarthParametric noted in Deadly Stream `#modding` (`2024-02-06T06:51 UTC`) that `scripts.bif` duplicates the same scripts. [[`scripts.bif` duplicates](https://discord.com/channels/259507540503691267/259507540503691267/1204316733419032616), [`K1/Rims` unused](https://discord.com/channels/259507540503691267/259507540503691267/1204318515633459260)] Per [`AGENTS.md`](https://github.com/kolto-labs/kotor-decompiled-scripts/blob/main/AGENTS.md), any PR modifying `K1/Rims/` stays in **draft** status on a reference branch (currently [PR #14](https://github.com/kolto-labs/kotor-decompiled-scripts/pull/14), `codex/k1-rim-reference`).
 
 ## TSL Steam depot comparison (`legacypc` vs `public` Aspyr)
 
