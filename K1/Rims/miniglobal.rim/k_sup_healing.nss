@@ -1,93 +1,81 @@
-// Globals
-	float floatGLOB_1 = 1.0;
-	int intGLOB_1;
-	int intGLOB_2;
-	int intGLOB_3;
-	int intGLOB_4;
-	int intGLOB_5;
-	int intGLOB_6;
-	int intGLOB_7;
+//:: k_sup_healing
+/*
+    Script for the 3 healing
+    kits and the remove poison
+    kit
+*/
+//:: Created By: Preston Watamaniuk
+//:: Copyright (c) 2002 Bioware Corp.
 
-// Prototypes
-void sub1(int intParam1, object objectParam2);
+#include "k_inc_debug"
+#include "k_inc_force"
 
-void sub1(int intParam1, object objectParam2) {
-	int int1 = 0;
-	effect efNext = GetFirstEffect(objectParam2);
-	while (GetIsEffectValid(efNext)) {
-		if ((GetEffectType(efNext) == intParam1)) {
-			int1 = 1;
-			RemoveEffect(objectParam2, efNext);
-		}
-		efNext = GetNextEffect(objectParam2);
-	}
+void main()
+{
+    int nItem = GetSpellId();
+    int nSkill = GetSkillRank(SKILL_TREAT_INJURY);
+    effect eHeal;
+    int bHeal = TRUE;
+    if(nItem == 64)
+    {
+        nSkill += 10 + GetAbilityModifier(ABILITY_WISDOM);
+    }
+    else if(nItem == 65)
+    {
+        nSkill = 20 + (nSkill * 2) + GetAbilityModifier(ABILITY_WISDOM);
+    }
+    else if(nItem == 66)
+    {
+        nSkill = 30 + (nSkill * 3) + GetAbilityModifier(ABILITY_WISDOM);
+    }
+    else if(nItem == 67)
+    {
+        Sp_RemoveSpecificEffect(EFFECT_TYPE_POISON, OBJECT_SELF);
+        bHeal = FALSE;
+    }
+    else if(nItem == 84)
+    {
+        nSkill = GetSkillRank(SKILL_REPAIR) + GetAbilityModifier(ABILITY_INTELLIGENCE) + 15;
+    }
+    else if(nItem == 127)
+    {
+        nSkill = (GetSkillRank(SKILL_REPAIR) * 2 ) + GetAbilityModifier(ABILITY_INTELLIGENCE) + 25;
+    }
+    else if(nItem == 128)
+    {
+        nSkill = (GetSkillRank(SKILL_REPAIR) * 3 ) + GetAbilityModifier(ABILITY_INTELLIGENCE) + 35;
+    }
+    else if(nItem == 129)//Recovery Stim
+    {
+        bHeal = FALSE;
+        int nHeal = 30;
+        effect eVis =  EffectVisualEffect(VFX_IMP_CURE);
+        int nCnt = 0;
+        object oParty;
+
+        oParty = GetPartyMemberByIndex(nCnt);
+        while(nCnt < 3)
+        {
+            if(GetIsObjectValid(oParty))
+            {
+                if(GetIsDead(oParty))
+                {
+                    ApplyEffectToObject(DURATION_TYPE_INSTANT, EffectResurrection(), oParty);
+                }
+                ApplyEffectToObject(DURATION_TYPE_INSTANT, eVis, oParty);
+                ApplyEffectToObject(DURATION_TYPE_INSTANT, EffectHeal(nHeal), oParty);
+            }
+            nCnt++;
+            oParty = GetPartyMemberByIndex(nCnt);
+        }
+    }
+    if(bHeal == TRUE)
+    {
+        eHeal = EffectHeal(nSkill);
+        ApplyEffectToObject(DURATION_TYPE_INSTANT, eHeal, OBJECT_SELF);
+        if(GetTag(OBJECT_SELF) == "HK47")
+        {
+            ApplyEffectToObject(DURATION_TYPE_INSTANT, EffectVisualEffect(1048), OBJECT_SELF);
+        }
+    }
 }
-
-void main() {
-	int int1 = GetSpellId();
-	int int3 = GetSkillRank(7, OBJECT_SELF);
-	effect efHeal;
-	int int5 = 1;
-	if ((int1 == 64)) {
-		int3 = (int3 + (10 + GetAbilityModifier(4, OBJECT_SELF)));
-	}
-	else {
-		if ((int1 == 65)) {
-			int3 = ((20 + (int3 * 2)) + GetAbilityModifier(4, OBJECT_SELF));
-		}
-		else {
-			if ((int1 == 66)) {
-				int3 = ((30 + (int3 * 3)) + GetAbilityModifier(4, OBJECT_SELF));
-			}
-			else {
-				if ((int1 == 67)) {
-					sub1(31, OBJECT_SELF);
-					int5 = 0;
-				}
-				else {
-					if ((int1 == 84)) {
-						int3 = ((GetSkillRank(5, OBJECT_SELF) + GetAbilityModifier(3, OBJECT_SELF)) + 15);
-					}
-					else {
-						if ((int1 == 127)) {
-							int3 = (((GetSkillRank(5, OBJECT_SELF) * 2) + GetAbilityModifier(3, OBJECT_SELF)) + 25);
-						}
-						else {
-							if ((int1 == 128)) {
-								int3 = (((GetSkillRank(5, OBJECT_SELF) * 3) + GetAbilityModifier(3, OBJECT_SELF)) + 35);
-							}
-							else {
-								if ((int1 == 129)) {
-									int5 = 0;
-									int int15 = 30;
-									effect efVisual = EffectVisualEffect(1005, 0);
-									int int16 = 0;
-									object oNPC = GetPartyMemberByIndex(int16);
-									while ((int16 < 3)) {
-										if (GetIsObjectValid(oNPC)) {
-											if (GetIsDead(oNPC)) {
-												ApplyEffectToObject(0, EffectResurrection(), oNPC, 0.0);
-											}
-											ApplyEffectToObject(0, efVisual, oNPC, 0.0);
-											ApplyEffectToObject(0, EffectHeal(int15), oNPC, 0.0);
-										}
-										(int16++);
-										oNPC = GetPartyMemberByIndex(int16);
-									}
-								}
-							}
-						}
-					}
-				}
-			}
-		}
-	}
-	if ((int5 == 1)) {
-		efHeal = EffectHeal(int3);
-		ApplyEffectToObject(0, efHeal, OBJECT_SELF, 0.0);
-		if ((GetTag(OBJECT_SELF) == "HK47")) {
-			ApplyEffectToObject(0, EffectVisualEffect(1048, 0), OBJECT_SELF, 0.0);
-		}
-	}
-}
-
