@@ -1,6 +1,6 @@
 void main() {
 	object oPC = GetPartyLeader();
-	if ((GetEnteringObject() != oPC)) {
+	if (GetEnteringObject() != oPC) {
 		return;
 	}
 	if (GetLocalBoolean(OBJECT_SELF, 34)) {

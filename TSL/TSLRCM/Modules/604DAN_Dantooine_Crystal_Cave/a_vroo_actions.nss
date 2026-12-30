@@ -2,7 +2,7 @@
 void sub1(object objectParam1, object objectParam2, float floatParam3);
 
 void sub1(object objectParam1, object objectParam2, float floatParam3) {
-	if ((!GetIsObjectValid(objectParam1))) {
+	if (!GetIsObjectValid(objectParam1)) {
 		return;
 	}
 	{
@@ -42,8 +42,8 @@ void main() {
 			AurPostString("case 2: vrook force waves everyone", 5, 5, 5.0);
 			{
 				object oNPC = GetPartyMemberByIndex(0);
-				object object12 = GetPartyMemberByIndex(1);
-				object object14 = GetPartyMemberByIndex(2);
+				object oMember = GetPartyMemberByIndex(1);
+				object oMember2 = GetPartyMemberByIndex(2);
 				object oNpc_vrook = GetObjectByTag("npc_vrook", 0);
 				ClearAllEffects();
 				ClearAllActions();
@@ -54,11 +54,11 @@ void main() {
 				DelayCommand(0.6, AssignCommand(oNpc_vrook, ClearAllActions()));
 				DelayCommand(0.7, AssignCommand(oNpc_vrook, ActionMoveToObject(GetObjectByTag("wp_free_vrook2", 0), 1, 1.0)));
 				DelayCommand(0.6, sub1(oNPC, OBJECT_SELF, 6.0));
-				DelayCommand(0.6, sub1(object12, OBJECT_SELF, 6.0));
-				DelayCommand(0.6, sub1(object14, OBJECT_SELF, 6.0));
+				DelayCommand(0.6, sub1(oMember, OBJECT_SELF, 6.0));
+				DelayCommand(0.6, sub1(oMember2, OBJECT_SELF, 6.0));
 				DelayCommand(5.5, SetFakeCombatState(oNPC, 0));
-				DelayCommand(5.5, SetFakeCombatState(object12, 0));
-				DelayCommand(5.5, SetFakeCombatState(object14, 0));
+				DelayCommand(5.5, SetFakeCombatState(oMember, 0));
+				DelayCommand(5.5, SetFakeCombatState(oMember2, 0));
 				DelayCommand(6.5, ClearAllActions());
 				DelayCommand(6.6, DestroyObject(oNpc_vrook, 0.0, 0, 0.0, 0));
 			}

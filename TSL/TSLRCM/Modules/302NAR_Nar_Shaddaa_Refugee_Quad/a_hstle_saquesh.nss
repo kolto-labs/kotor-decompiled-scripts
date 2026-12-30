@@ -3,7 +3,7 @@ void main() {
 	int int1;
 	int int2 = 25;
 	int1 = 0;
-	while ((int1 <= int2)) {
+	while (int1 <= int2) {
 		{
 			object oExchangeThug302_3 = GetObjectByTag("ExchangeThug302_3", int1);
 			object oExchangeThug302_4 = GetObjectByTag("ExchangeThug302_4", int1);

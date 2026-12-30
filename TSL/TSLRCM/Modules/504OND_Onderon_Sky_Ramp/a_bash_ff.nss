@@ -1,17 +1,7 @@
-// Prototypes
-object sub2(string stringParam1, int intParam2);
-void sub1(int intParam1);
+#include "k_inc_fab"
 
-object sub2(string stringParam1, int intParam2) {
-	string string1;
-	if ((intParam2 == 0)) {
-		string1 = ("sp_" + stringParam1);
-	}
-	else {
-		string1 = (("sp_" + stringParam1) + IntToString(intParam2));
-	}
-	return CreateObject(1, stringParam1, GetLocation(GetObjectByTag(string1, 0)), 0);
-}
+// Prototypes
+void sub1(int intParam1);
 
 void sub1(int intParam1) {
 	if (GetLocalBoolean(GetObjectByTag("tr_trooper1", 0), 40)) {
@@ -20,11 +10,11 @@ void sub1(int intParam1) {
 	{
 		object object2;
 		object oFrom_502OND = GetObjectByTag("From_502OND", 0);
-		object2 = sub2("ds_mil_droid", 1);
+		object2 = FAB_Spawn("ds_mil_droid", 1);
 		AssignCommand(object2, ActionMoveToObject(oFrom_502OND, 1, 1.0));
-		object2 = sub2("ds_mil_droid", 2);
+		object2 = FAB_Spawn("ds_mil_droid", 2);
 		AssignCommand(object2, ActionMoveToObject(oFrom_502OND, 1, 1.0));
-		object2 = sub2("ds_mil_droid", 3);
+		object2 = FAB_Spawn("ds_mil_droid", 3);
 		AssignCommand(object2, ActionMoveToObject(oFrom_502OND, 1, 1.0));
 	}
 }
@@ -38,7 +28,7 @@ void main() {
 		return;
 	}
 	object oVaklu_lt;
-	if ((GetGlobalNumber("500OND_DarkSide_Iziz") == 1)) {
+	if (GetGlobalNumber("500OND_DarkSide_Iziz") == 1) {
 		DelayCommand(4.0, sub1(0));
 		DelayCommand(16.0, sub1(0));
 		oVaklu_lt = GetObjectByTag("ds_ro_sold_sp2", 0);

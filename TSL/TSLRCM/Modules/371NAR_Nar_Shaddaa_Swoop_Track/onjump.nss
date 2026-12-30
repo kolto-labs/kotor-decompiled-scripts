@@ -1,12 +1,12 @@
 int StartingConditional() {
 	int nLocal = GetLocalNumber(GetObjectByTag("racedialog", 0), 12);
-	if ((!nLocal)) {
+	if (!nLocal) {
 		return 0;
 	}
 	int int3 = 0;
 	int int4 = 0;
 	vector struct2 = SWMG_GetPlayerOffset();
-	if ((struct2.z > 2.0)) {
+	if (struct2.z > 2.0) {
 		return 0;
 	}
 	object object2;

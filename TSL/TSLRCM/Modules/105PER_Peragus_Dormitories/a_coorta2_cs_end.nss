@@ -5,7 +5,7 @@ void main() {
 	DestroyObject(GetObjectByTag("Coorta", 0), 0.0, 0, 0.0, 0);
 	DestroyObject(GetObjectByTag("CoortaThug1", 0), 0.0, 0, 0.0, 0);
 	DestroyObject(GetObjectByTag("CoortaThug2", 0), 0.0, 0, 0.0, 0);
-	if ((OBJECT_INVALID == GetObjectByTag("Coorta", 0))) {
+	if (OBJECT_INVALID == GetObjectByTag("Coorta", 0)) {
 		AurPostString("Dammit...", 15, 15, 3.0);
 	}
 	object oHoloDroid = GetObjectByTag("HoloDroid", 0);

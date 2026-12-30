@@ -1,10 +1,10 @@
 void main() {
 	int nGlobal = GetGlobalNumber("101PER_Sion_Arrives");
-	if ((nGlobal == 0)) {
+	if (nGlobal == 0) {
 		return;
 	}
 	int int3 = GetGlobalNumber("101PER_HK50_Spawned");
-	if ((int3 == 1)) {
+	if (int3 == 1) {
 		return;
 	}
 	SetGlobalNumber("101PER_HK50_Spawned", 1);

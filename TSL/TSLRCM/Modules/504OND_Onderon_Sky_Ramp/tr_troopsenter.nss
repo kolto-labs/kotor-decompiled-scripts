@@ -1,11 +1,11 @@
 void main() {
-	if ((GetGlobalNumber("500OND_DarkSide_Iziz") == 1)) {
+	if (GetGlobalNumber("500OND_DarkSide_Iziz") == 1) {
 		return;
 	}
 	if (GetLocalBoolean(OBJECT_SELF, 50)) {
 		return;
 	}
-	if ((GetEnteringObject() != GetFirstPC())) {
+	if (GetEnteringObject() != GetFirstPC()) {
 		return;
 	}
 	SetLocalBoolean(OBJECT_SELF, 50, 1);

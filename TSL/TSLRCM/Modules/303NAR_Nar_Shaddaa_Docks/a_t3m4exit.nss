@@ -1,12 +1,12 @@
 void main() {
 	object oEntering = GetEnteringObject();
-	if ((GetPartyLeader() != oEntering)) {
+	if (GetPartyLeader() != oEntering) {
 		return;
 	}
 	if (GetLocalBoolean(OBJECT_SELF, 31)) {
 		return;
 	}
-	if ((GetGlobalNumber("300NAR_T3M4") == 4)) {
+	if (GetGlobalNumber("300NAR_T3M4") == 4) {
 		SetLocalBoolean(OBJECT_SELF, 31, 1);
 		SetGlobalNumber("300NAR_T3M4", 5);
 		object oB5D8 = GetObjectByTag("B5D8", 0);
@@ -24,13 +24,13 @@ void main() {
 	}
 	else {
 		if (GetGlobalBoolean("303NAR_T3M4_Solo")) {
-			object object10 = GetObjectByTag("B5D8", 0);
-			if ((GetTag(oEntering) == "t3m4")) {
+			object oTarget = GetObjectByTag("B5D8", 0);
+			if (GetTag(oEntering) == "t3m4") {
 				AssignCommand(oEntering, ClearAllActions());
 				AssignCommand(oEntering, ActionJumpToObject(GetObjectByTag("WP_t3m4_abort", 0), 1));
-				SetLocalBoolean(object10, 32, 1);
-				AssignCommand(object10, ClearAllActions());
-				DelayCommand(0.1, AssignCommand(object10, ActionStartConversation(oEntering, "", 0, 0, 0, "", "", "", "", "", "", 0, 0xFFFFFFFF, 0xFFFFFFFF, 0)));
+				SetLocalBoolean(oTarget, 32, 1);
+				AssignCommand(oTarget, ClearAllActions());
+				DelayCommand(0.1, AssignCommand(oTarget, ActionStartConversation(oEntering, "", 0, 0, 0, "", "", "", "", "", "", 0, 0xFFFFFFFF, 0xFFFFFFFF, 0)));
 			}
 			else {
 				AurPostString("ERROR: should be t3m4!", 15, 15, 10.0);

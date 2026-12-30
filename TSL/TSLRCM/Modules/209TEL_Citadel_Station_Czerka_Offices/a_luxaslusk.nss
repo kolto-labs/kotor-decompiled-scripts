@@ -1,6 +1,6 @@
 void main() {
 	int nParam1 = GetScriptParameter(1);
-	if ((nParam1 == 1)) {
+	if (nParam1 == 1) {
 		CreateObject(1, "n_203_luxa", GetLocation(GetObjectByTag("WP_LUXA", 0)), 0);
 		CreateObject(1, "g_gamlux001", GetLocation(GetObjectByTag("WP_GAML1", 0)), 0);
 		CreateObject(1, "g_gamlux001", GetLocation(GetObjectByTag("WP_GAML3", 0)), 0);
@@ -10,14 +10,14 @@ void main() {
 		DelayCommand(0.5, AssignCommand(oDoor_203exb, ActionLockObject(oDoor_203exb)));
 	}
 	else {
-		if ((nParam1 == 2)) {
+		if (nParam1 == 2) {
 			object oHidden_turret = GetObjectByTag("hidden_turret", 0);
-			object object13 = GetObjectByTag("hidden_turret", 1);
+			object oTarget = GetObjectByTag("hidden_turret", 1);
 			DelayCommand(0.1, AssignCommand(oHidden_turret, ActionPlayAnimation(122, 1.0, 0.0)));
-			DelayCommand(0.1, AssignCommand(object13, ActionPlayAnimation(122, 1.0, 0.0)));
+			DelayCommand(0.1, AssignCommand(oTarget, ActionPlayAnimation(122, 1.0, 0.0)));
 		}
 		else {
-			if ((nParam1 == 3)) {
+			if (nParam1 == 3) {
 				SetGlobalFadeOut(0.0, 0.0, 0.0, 0.0, 0.0);
 				SetGlobalFadeIn(0.5, 1.0, 0.0, 0.0, 0.0);
 				SetPartyLeader(0xFFFFFFFF);

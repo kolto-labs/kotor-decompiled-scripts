@@ -4,30 +4,30 @@ void main() {
 	object oWp_captain_mark;
 	object oSarc_door = GetObjectByTag("sarc_door", 0);
 	object oSith_warrior = GetObjectByTag("sith_warrior", 0);
-	object object7 = GetObjectByTag("sith_warrior", 1);
+	object oTarget = GetObjectByTag("sith_warrior", 1);
 	switch (nParam1) {
 		case 0:
 			DelayCommand(2.5, AssignCommand(GetObjectByTag("sith_captain", 0), ActionMoveToObject(GetObjectByTag("wp_intro_cs1", 0), 1, 1.0)));
 			SetLockOrientationInDialog(oSith_warrior, 1);
-			SetLockOrientationInDialog(object7, 1);
+			SetLockOrientationInDialog(oTarget, 1);
 			ChangeToStandardFaction(oSith_warrior, 22);
-			ChangeToStandardFaction(object7, 22);
-			AssignCommand(oSith_warrior, ActionAttack(object7, 0));
-			AssignCommand(object7, ActionAttack(oSith_warrior, 0));
+			ChangeToStandardFaction(oTarget, 22);
+			AssignCommand(oSith_warrior, ActionAttack(oTarget, 0));
+			AssignCommand(oTarget, ActionAttack(oSith_warrior, 0));
 			break;
 		case 1:
 			DelayCommand(1.0, AssignCommand(oSith_warrior, ClearAllActions()));
 			DelayCommand(1.0, AssignCommand(oSith_warrior, ClearAllEffects()));
-			DelayCommand(1.0, AssignCommand(object7, ClearAllActions()));
-			DelayCommand(1.0, AssignCommand(object7, ClearAllEffects()));
+			DelayCommand(1.0, AssignCommand(oTarget, ClearAllActions()));
+			DelayCommand(1.0, AssignCommand(oTarget, ClearAllEffects()));
 			DelayCommand(1.0, AssignCommand(oSith_warrior, SurrenderToEnemies()));
-			DelayCommand(1.0, AssignCommand(object7, SurrenderToEnemies()));
+			DelayCommand(1.0, AssignCommand(oTarget, SurrenderToEnemies()));
 			DelayCommand(1.1, ChangeToStandardFaction(oSith_warrior, 1));
-			DelayCommand(1.1, ChangeToStandardFaction(object7, 1));
+			DelayCommand(1.1, ChangeToStandardFaction(oTarget, 1));
 			DelayCommand(1.1, SetMinOneHP(oSith_warrior, 0));
-			DelayCommand(1.1, SetMinOneHP(object7, 0));
+			DelayCommand(1.1, SetMinOneHP(oTarget, 0));
 			DelayCommand(1.5, AssignCommand(oSith_warrior, SetFacing(90.0)));
-			DelayCommand(1.7, AssignCommand(object7, SetFacing(90.0)));
+			DelayCommand(1.7, AssignCommand(oTarget, SetFacing(90.0)));
 			break;
 		case 2:
 			oSith_cs = GetObjectByTag("sith_captain", 0);
@@ -51,7 +51,7 @@ void main() {
 			oSith_cs = GetObjectByTag("sith_cs", 1);
 			ChangeToStandardFaction(oSith_cs, 1);
 			SetLockOrientationInDialog(oSith_warrior, 0);
-			SetLockOrientationInDialog(object7, 0);
+			SetLockOrientationInDialog(oTarget, 0);
 			break;
 	}
 }

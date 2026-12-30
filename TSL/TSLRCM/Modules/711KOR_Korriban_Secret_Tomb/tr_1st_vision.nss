@@ -1,6 +1,6 @@
 void main() {
 	object oEntering = GetEnteringObject();
-	if ((!GetIsPartyLeader(oEntering))) {
+	if (!GetIsPartyLeader(oEntering)) {
 		return;
 	}
 	if (GetLocalBoolean(OBJECT_SELF, 55)) {

@@ -1,5 +1,5 @@
 void main() {
-	if ((!GetIsPartyLeader(GetEnteringObject()))) {
+	if (!GetIsPartyLeader(GetEnteringObject())) {
 		return;
 	}
 	if (GetLocalBoolean(OBJECT_SELF, 55)) {
@@ -8,7 +8,7 @@ void main() {
 	SetLocalBoolean(OBJECT_SELF, 55, 1);
 	int int3 = 0;
 	int3 = 0;
-	while ((int3 < 3)) {
+	while (int3 < 3) {
 		{
 			object oSionDoor = GetObjectByTag("SionDoor", int3);
 			AssignCommand(oSionDoor, ActionCloseDoor(oSionDoor));

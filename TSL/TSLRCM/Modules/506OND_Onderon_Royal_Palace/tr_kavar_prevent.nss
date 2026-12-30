@@ -2,7 +2,7 @@
 void sub1(object objectParam1, object objectParam2, float floatParam3);
 
 void sub1(object objectParam1, object objectParam2, float floatParam3) {
-	if ((!GetIsObjectValid(objectParam1))) {
+	if (!GetIsObjectValid(objectParam1)) {
 		return;
 	}
 	{
@@ -19,10 +19,10 @@ void sub1(object objectParam1, object objectParam2, float floatParam3) {
 
 void main() {
 	object oEntering = GetEnteringObject();
-	if ((!GetIsPartyLeader(oEntering))) {
+	if (!GetIsPartyLeader(oEntering)) {
 		return;
 	}
-	if ((!GetLocalBoolean(GetObjectByTag("tr_kavar_enter", 0), 34))) {
+	if (!GetLocalBoolean(GetObjectByTag("tr_kavar_enter", 0), 34)) {
 		return;
 	}
 	SetGlobalFadeOut(0.0, 1.0, 0.0, 0.0, 0.0);

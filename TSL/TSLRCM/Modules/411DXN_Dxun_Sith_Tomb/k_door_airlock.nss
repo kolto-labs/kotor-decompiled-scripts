@@ -1,7 +1,7 @@
 void main() {
 	string string1;
 	object object1;
-	if ((GetTag(OBJECT_SELF) == "se_door")) {
+	if (GetTag(OBJECT_SELF) == "se_door") {
 		string1 = "sw_door";
 	}
 	else {

@@ -5,12 +5,12 @@ void main() {
 	int nParam3 = GetScriptParameter(3);
 	string string3;
 	object object1;
-	if ((sParam == "")) {
+	if (sParam == "") {
 		sParam = "wp_pc";
 	}
 	SetPartyLeader(0xFFFFFFFF);
 	int int8 = 1;
-	while ((int8 < 4)) {
+	while (int8 < 4) {
 		{
 			object oNPC = GetPartyMemberByIndex(int8);
 			if (GetIsObjectValid(oNPC)) {
@@ -18,7 +18,7 @@ void main() {
 			object1 = GetObjectByTag(string3, 0);
 			if (GetIsObjectValid(object1)) {
 				DelayCommand(IntToFloat((nParam2 + (nParam3 * int8))), AssignCommand(oNPC, ClearAllActions()));
-				if ((nParam1 == 2)) {
+				if (nParam1 == 2) {
 					DelayCommand(IntToFloat((nParam2 + (nParam3 * int8))), AssignCommand(oNPC, ActionJumpToLocation(GetLocation(object1))));
 				}
 				else {

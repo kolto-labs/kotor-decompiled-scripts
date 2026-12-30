@@ -20,10 +20,10 @@ void main() {
 			PlayRoomAnimation("104pern", 3);
 			DelayCommand(32.0, SignalEvent(OBJECT_SELF, EventUserDefined(1)));
 			{
-				object object5 = GetObjectByTag("FlameDamageArea2", 0);
-				object object7 = GetObjectByTag("FlameDamageArea3", 0);
-				DelayCommand(1.0, SignalEvent(object5, EventUserDefined(1)));
-				DelayCommand(1.0, SignalEvent(object7, EventUserDefined(1)));
+				object oTarget = GetObjectByTag("FlameDamageArea2", 0);
+				object oTarget2 = GetObjectByTag("FlameDamageArea3", 0);
+				DelayCommand(1.0, SignalEvent(oTarget, EventUserDefined(1)));
+				DelayCommand(1.0, SignalEvent(oTarget2, EventUserDefined(1)));
 			}
 			break;
 		case 5:

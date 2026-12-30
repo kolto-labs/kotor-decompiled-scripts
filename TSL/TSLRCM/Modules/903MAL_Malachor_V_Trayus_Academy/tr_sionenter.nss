@@ -14,8 +14,8 @@ void sub1() {
 }
 
 void main() {
-	if ((GetEnteringObject() == GetFirstPC())) {
-		if (((!GetLocalBoolean(OBJECT_SELF, 30)) && GetGlobalBoolean("MAL_TURNINTO_REMOTE"))) {
+	if (GetEnteringObject() == GetFirstPC()) {
+		if ((!GetLocalBoolean(OBJECT_SELF, 30)) && GetGlobalBoolean("MAL_TURNINTO_REMOTE")) {
 			SetGlobalBoolean("MAL_TURNINTO_REMOTE", 0);
 			SetGlobalFadeOut(0.0, 0.0, 0.0, 0.0, 0.0);
 			SetFadeUntilScript();

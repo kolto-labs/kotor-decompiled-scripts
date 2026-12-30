@@ -5,38 +5,38 @@ int StartingConditional() {
 	int nParam3 = GetScriptParameter(3);
 	int int7;
 	object object1;
-	if ((sParam == "")) {
+	if (sParam == "") {
 		object1 = OBJECT_SELF;
 	}
 	else {
 		object1 = GetObjectByTag(sParam, 0);
 	}
-	if ((!GetIsObjectValid(object1))) {
+	if (!GetIsObjectValid(object1)) {
 		object1 = OBJECT_SELF;
 	}
 	int nType = GetObjectType(object1);
 	object oAreaObject = GetFirstObjectInArea(OBJECT_INVALID, 1);
-	if ((nParam2 == 1)) {
+	if (nParam2 == 1) {
 		while (GetIsObjectValid(oAreaObject)) {
-			if ((GetStringLeft(GetTag(oAreaObject), GetStringLength(sParam)) == sParam)) {
+			if (GetStringLeft(GetTag(oAreaObject), GetStringLength(sParam)) == sParam) {
 				(int7++);
 			}
 			oAreaObject = GetNextObjectInArea(OBJECT_INVALID, 1);
 		}
 	}
 	else {
-		if ((nParam2 == 2)) {
+		if (nParam2 == 2) {
 			while (GetIsObjectValid(oAreaObject)) {
-				if ((GetStringRight(GetTag(oAreaObject), GetStringLength(sParam)) == sParam)) {
+				if (GetStringRight(GetTag(oAreaObject), GetStringLength(sParam)) == sParam) {
 					(int7++);
 				}
 				oAreaObject = GetNextObjectInArea(OBJECT_INVALID, 1);
 			}
 		}
 		else {
-			if ((nParam2 == 3)) {
+			if (nParam2 == 3) {
 				while (GetIsObjectValid(oAreaObject)) {
-					if ((FindSubString(GetTag(oAreaObject), sParam) >= 0)) {
+					if (FindSubString(GetTag(oAreaObject), sParam) >= 0) {
 						(int7++);
 					}
 					oAreaObject = GetNextObjectInArea(OBJECT_INVALID, 1);
@@ -44,7 +44,7 @@ int StartingConditional() {
 			}
 			else {
 				while (GetIsObjectValid(oAreaObject)) {
-					if ((GetObjectType(oAreaObject) == nType)) {
+					if (GetObjectType(oAreaObject) == nType) {
 						(int7++);
 					}
 					oAreaObject = GetNextObjectInArea(OBJECT_INVALID, 1);
@@ -52,8 +52,8 @@ int StartingConditional() {
 			}
 		}
 	}
-	if (((nParam3 > 11) && (nParam3 < 29))) {
-		if ((nParam2 == 0)) {
+	if ((nParam3 > 11) && (nParam3 < 29)) {
+		if (nParam2 == 0) {
 			AurPostString(((("Number of object type " + IntToString(nType)) + " = ") + IntToString(int7)), 5, 10, 5.0);
 		}
 		else {
@@ -61,7 +61,7 @@ int StartingConditional() {
 		}
 		SetLocalNumber(object1, nParam3, int7);
 	}
-	if ((int7 <= nParam1)) {
+	if (int7 <= nParam1) {
 		return 1;
 	}
 	return 0;

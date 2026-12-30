@@ -1,17 +1,7 @@
-// Prototypes
-object sub2(string stringParam1, int intParam2);
-void sub1(int intParam1);
+#include "k_inc_fab"
 
-object sub2(string stringParam1, int intParam2) {
-	string string1;
-	if ((intParam2 == 0)) {
-		string1 = ("sp_" + stringParam1);
-	}
-	else {
-		string1 = (("sp_" + stringParam1) + IntToString(intParam2));
-	}
-	return CreateObject(1, stringParam1, GetLocation(GetObjectByTag(string1, 0)), 0);
-}
+// Prototypes
+void sub1(int intParam1);
 
 void sub1(int intParam1) {
 	object object1;
@@ -21,37 +11,37 @@ void sub1(int intParam1) {
 	}
 	switch (intParam1) {
 		case 1:
-			object1 = sub2("sith_soldier", 1);
+			object1 = FAB_Spawn("sith_soldier", 1);
 			AssignCommand(object1, ActionMoveToObject(oMn_turretower, 1, 1.0));
-			object1 = sub2("sith_soldier", 2);
+			object1 = FAB_Spawn("sith_soldier", 2);
 			AssignCommand(object1, ActionMoveToObject(oMn_turretower, 1, 1.0));
-			object1 = sub2("sith_soldier_eli", 1);
+			object1 = FAB_Spawn("sith_soldier_eli", 1);
 			AssignCommand(object1, ActionMoveToObject(oMn_turretower, 1, 1.0));
 			break;
 		case 2:
-			object1 = sub2("sith_soldier", 3);
+			object1 = FAB_Spawn("sith_soldier", 3);
 			AssignCommand(object1, ActionMoveToObject(oMn_turretower, 1, 1.0));
-			object1 = sub2("sith_soldier_eli", 1);
+			object1 = FAB_Spawn("sith_soldier_eli", 1);
 			AssignCommand(object1, ActionMoveToObject(oMn_turretower, 1, 1.0));
-			object1 = sub2("c_boma1", 0);
+			object1 = FAB_Spawn("c_boma1", 0);
 			AssignCommand(object1, ActionMoveToObject(oMn_turretower, 1, 1.0));
 			break;
 		case 3:
-			object1 = sub2("sith_soldier", 1);
+			object1 = FAB_Spawn("sith_soldier", 1);
 			AssignCommand(object1, ActionMoveToObject(oMn_turretower, 1, 1.0));
-			object1 = sub2("sith_soldier", 2);
+			object1 = FAB_Spawn("sith_soldier", 2);
 			AssignCommand(object1, ActionMoveToObject(oMn_turretower, 1, 1.0));
-			object1 = sub2("sith_soldier", 3);
+			object1 = FAB_Spawn("sith_soldier", 3);
 			AssignCommand(object1, ActionMoveToObject(oMn_turretower, 1, 1.0));
 			break;
 		case 4:
-			object1 = sub2("sith_soldier", 1);
+			object1 = FAB_Spawn("sith_soldier", 1);
 			AssignCommand(object1, ActionMoveToObject(oMn_turretower, 1, 1.0));
-			object1 = sub2("sith_soldier", 2);
+			object1 = FAB_Spawn("sith_soldier", 2);
 			AssignCommand(object1, ActionMoveToObject(oMn_turretower, 1, 1.0));
-			object1 = sub2("sith_soldier_eli", 1);
+			object1 = FAB_Spawn("sith_soldier_eli", 1);
 			AssignCommand(object1, ActionMoveToObject(oMn_turretower, 1, 1.0));
-			object1 = sub2("c_boma1", 0);
+			object1 = FAB_Spawn("c_boma1", 0);
 			AssignCommand(object1, ActionMoveToObject(oMn_turretower, 1, 1.0));
 			break;
 	}
@@ -67,14 +57,14 @@ void main() {
 			oFfield_upper = GetObjectByTag("ffield_lower", 0);
 			SetLocked(oFfield_upper, 0);
 			DelayCommand(0.5, AssignCommand(oFfield_upper, ActionOpenDoor(oFfield_upper)));
-			if ((GetGlobalNumber("500OND_DarkSide_Iziz") == 1)) {
+			if (GetGlobalNumber("500OND_DarkSide_Iziz") == 1) {
 				oFfield_upper = GetObjectByTag("ffield_upper", 0);
 				SetLocked(oFfield_upper, 0);
 				DelayCommand(0.5, AssignCommand(oFfield_upper, ActionOpenDoor(oFfield_upper)));
 			}
 			break;
 		case 1:
-			if ((GetGlobalNumber("500OND_DarkSide_Iziz") == 1)) {
+			if (GetGlobalNumber("500OND_DarkSide_Iziz") == 1) {
 			}
 			else {
 				DelayCommand(3.0, sub1(1));

@@ -3,11 +3,11 @@ void main() {
 	int nParam1 = GetScriptParameter(1);
 	int nParam2 = GetScriptParameter(2);
 	int nParam3 = GetScriptParameter(3);
-	object object1 = GetObjectByTag(sParam, 0);
-	if ((!nParam1)) {
-		DelayCommand(IntToFloat(nParam2), SoundObjectPlay(object1));
+	object oTarget = GetObjectByTag(sParam, 0);
+	if (!nParam1) {
+		DelayCommand(IntToFloat(nParam2), SoundObjectPlay(oTarget));
 	}
 	else {
-		DelayCommand(IntToFloat(nParam2), SoundObjectFadeAndStop(object1, IntToFloat(nParam3)));
+		DelayCommand(IntToFloat(nParam2), SoundObjectFadeAndStop(oTarget, IntToFloat(nParam3)));
 	}
 }

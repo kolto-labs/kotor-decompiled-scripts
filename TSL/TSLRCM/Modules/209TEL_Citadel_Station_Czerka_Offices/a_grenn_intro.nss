@@ -6,7 +6,7 @@ void main() {
 	object o203_tsf2;
 	object oWp_tsf2_return;
 	object oAdoor_intro = GetObjectByTag("adoor_intro", 0);
-	if ((nParam1 == 1)) {
+	if (nParam1 == 1) {
 		SetLocked(oAdoor_intro, 0);
 		DelayCommand(0.5, AssignCommand(oAdoor_intro, ActionOpenDoor(oAdoor_intro)));
 		o203_gren = GetObjectByTag("203_gren", 0);
@@ -34,7 +34,7 @@ void main() {
 		DelayCommand(9.0, AssignCommand(o203_moza, ActionJumpToObject(oWp_tsf2_return, 1)));
 	}
 	else {
-		if ((nParam1 == 2)) {
+		if (nParam1 == 2) {
 			o203_moza = GetObjectByTag("203_tsf2", 0);
 			AssignCommand(o203_moza, ClearAllActions());
 			SetLockOrientationInDialog(GetPCSpeaker(), 0);
@@ -55,7 +55,7 @@ void main() {
 			DelayCommand(5.1, SetLocked(oAdoor_intro, 1));
 		}
 		else {
-			if ((nParam1 == 3)) {
+			if (nParam1 == 3) {
 				SetGlobalFadeIn(0.0, 3.0, 0.0, 0.0, 0.0);
 				SetGlobalNumber("203TEL_WallT_Call", 5);
 				o203_gren = GetObjectByTag("203_gren", 0);
@@ -88,7 +88,7 @@ void main() {
 				DelayCommand(1.5, AssignCommand(o203_moza, ActionDoCommand(SetFacing(GetFacing(oWp_tsf2_return)))));
 			}
 			else {
-				if ((nParam1 == 4)) {
+				if (nParam1 == 4) {
 					SetLocked(oAdoor_intro, 0);
 					AssignCommand(oAdoor_intro, ActionOpenDoor(oAdoor_intro));
 					DelayCommand(5.0, AssignCommand(oAdoor_intro, ActionCloseDoor(oAdoor_intro)));
@@ -102,7 +102,7 @@ void main() {
 					DelayCommand(8.0, DestroyObject(o203_moza, 0.0, 1, 0.0, 0));
 				}
 				else {
-					if ((nParam1 == 5)) {
+					if (nParam1 == 5) {
 						SetAreaUnescapable(0);
 						SetLocked(oAdoor_intro, 0);
 						AssignCommand(oAdoor_intro, ActionOpenDoor(oAdoor_intro));
@@ -127,7 +127,7 @@ void main() {
 						DelayCommand(5.0, AssignCommand(oAdoor_intro, ActionCloseDoor(oAdoor_intro)));
 					}
 					else {
-						if ((nParam1 == 6)) {
+						if (nParam1 == 6) {
 							o203_moza = GetObjectByTag("203_gren", 0);
 							DelayCommand(5.0, DestroyObject(o203_moza, 0.0, 1, 0.0, 0));
 							o203_moza = GetObjectByTag("203_tsf1", 0);
@@ -136,7 +136,7 @@ void main() {
 							DelayCommand(5.0, DestroyObject(o203_moza, 0.0, 1, 0.0, 0));
 						}
 						else {
-							if ((nParam1 == 7)) {
+							if (nParam1 == 7) {
 								object oKreia = GetObjectByTag("kreia", 0);
 								DelayCommand(0.2, AssignCommand(oKreia, ActionPlayAnimation(35, 1.0, (-1.0))));
 								object oPC = GetFirstPC();
@@ -144,16 +144,16 @@ void main() {
 								DelayCommand(0.2, AssignCommand(oPC, ActionPlayAnimation(35, 1.0, (-1.0))));
 							}
 							else {
-								if ((nParam1 == 8)) {
-									object object47 = GetObjectByTag("kreia", 0);
-									SetCreatureAILevel(object47, 3);
-									AssignCommand(object47, ClearAllActions());
-									AssignCommand(object47, ActionJumpToObject(GetObjectByTag("wp_sleep_kreia", 0), 1));
-									AssignCommand(object47, ActionDoCommand(ResetCreatureAILevel(o203_gren)));
-									object object50 = GetFirstPC();
-									SetLockOrientationInDialog(object50, 1);
-									AssignCommand(object50, ClearAllActions());
-									AssignCommand(object50, ActionJumpToObject(GetObjectByTag("wp_sleep_pc", 0), 1));
+								if (nParam1 == 8) {
+									object oTarget = GetObjectByTag("kreia", 0);
+									SetCreatureAILevel(oTarget, 3);
+									AssignCommand(oTarget, ClearAllActions());
+									AssignCommand(oTarget, ActionJumpToObject(GetObjectByTag("wp_sleep_kreia", 0), 1));
+									AssignCommand(oTarget, ActionDoCommand(ResetCreatureAILevel(o203_gren)));
+									object oPC2 = GetFirstPC();
+									SetLockOrientationInDialog(oPC2, 1);
+									AssignCommand(oPC2, ClearAllActions());
+									AssignCommand(oPC2, ActionJumpToObject(GetObjectByTag("wp_sleep_pc", 0), 1));
 								}
 							}
 						}

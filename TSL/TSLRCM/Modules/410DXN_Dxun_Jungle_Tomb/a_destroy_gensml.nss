@@ -1,6 +1,6 @@
 void main() {
 	int int1 = 2;
-	while ((int1 >= 0)) {
+	while (int1 >= 0) {
 		{
 			object oG_TURRETBL008 = GetObjectByTag("G_TURRETBL008", int1);
 			AssignCommand(oG_TURRETBL008, SetIsDestroyable(0, 0, 0));

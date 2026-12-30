@@ -13,7 +13,7 @@ void main() {
 			break;
 		case 2:
 			{
-				object object7 = GetObjectByTag("Geredi", 0);
+				object oTarget = GetObjectByTag("Geredi", 0);
 				object oTwik = GetObjectByTag("Twik", 0);
 				object oT_end = GetObjectByTag("t_end", 0);
 				AssignCommand(oTwik, ClearAllActions());
@@ -38,14 +38,14 @@ void main() {
 			break;
 		case 4:
 			{
-				object object25 = GetObjectByTag("tt_1", 0);
-				object object27 = GetObjectByTag("tt_2", 0);
-				object object29 = GetObjectByTag("Geredi", 0);
-				object object31 = GetObjectByTag("Twik", 0);
-				DestroyObject(object25, 0.0, 0, 0.0, 0);
-				DestroyObject(object27, 0.0, 0, 0.0, 0);
-				DestroyObject(object31, 0.0, 0, 0.0, 0);
-				DestroyObject(object29, 0.0, 0, 0.0, 0);
+				object oTarget2 = GetObjectByTag("tt_1", 0);
+				object oTarget3 = GetObjectByTag("tt_2", 0);
+				object oTarget4 = GetObjectByTag("Geredi", 0);
+				object oTarget5 = GetObjectByTag("Twik", 0);
+				DestroyObject(oTarget2, 0.0, 0, 0.0, 0);
+				DestroyObject(oTarget3, 0.0, 0, 0.0, 0);
+				DestroyObject(oTarget5, 0.0, 0, 0.0, 0);
+				DestroyObject(oTarget4, 0.0, 0, 0.0, 0);
 			}
 			break;
 		default:

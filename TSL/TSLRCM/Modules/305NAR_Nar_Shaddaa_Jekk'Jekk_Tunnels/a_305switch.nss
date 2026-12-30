@@ -19,9 +19,9 @@ void sub4() {
 }
 
 void sub3(string stringParam1) {
-	object object1 = GetObjectByTag(stringParam1, 0);
-	if (GetIsObjectValid(object1)) {
-		DestroyObject(object1, 0.0, 1, 0.0, 0);
+	object oTarget = GetObjectByTag(stringParam1, 0);
+	if (GetIsObjectValid(oTarget)) {
+		DestroyObject(oTarget, 0.0, 1, 0.0, 0);
 	}
 	else {
 		AurPostString((("a_305switch: " + stringParam1) + " does not exist."), 5, 5, 2.0);
@@ -41,7 +41,7 @@ void main() {
 	object oMira = GetObjectByTag("Mira", 0);
 	object oHanharr = GetObjectByTag("Hanharr", 0);
 	object oVisquis = GetObjectByTag("Visquis", 0);
-	if ((nParam1 == 0)) {
+	if (nParam1 == 0) {
 		SetNPCSelectability(7, 1);
 		NoClicksFor(1.5);
 		DelayCommand(0.5, sub1());
@@ -50,7 +50,7 @@ void main() {
 		DelayCommand(1.0, sub3("Mira"));
 		SetGlobalFadeIn(1.5, 1.0, 0.0, 0.0, 0.0);
 	}
-	if ((nParam1 == 1)) {
+	if (nParam1 == 1) {
 		AddAvailableNPCByTemplate(10, "p_hanharr");
 		RemoveAvailableNPC(7);
 		NoClicksFor(1.5);
@@ -60,7 +60,7 @@ void main() {
 		DelayCommand(1.0, sub3("Mira"));
 		SetGlobalFadeIn(1.5, 1.0, 0.0, 0.0, 0.0);
 	}
-	if ((nParam1 == 2)) {
+	if (nParam1 == 2) {
 		DelayCommand(0.5, AssignCommand(oVisquis, ActionJumpToLocation(GetLocation(GetWaypointByTag("WP_JMP_PC_MIRA")))));
 		DelayCommand(1.0, sub6());
 		DelayCommand(1.5, AssignCommand(GetFirstPC(), ClearAllActions()));

@@ -3,12 +3,12 @@ void main() {
 	object object3 = GetNextPC();
 	object object5 = GetNextPC();
 	object oEntering = GetEnteringObject();
-	if ((((oEntering == oPC) || (oEntering == object3)) || (oEntering == object5))) {
+	if (((oEntering == oPC) || (oEntering == object3)) || (oEntering == object5)) {
 		int int1;
 		object oVoggaThug1 = GetObjectByTag("VoggaThug1", 0);
 		object oVoggaThug2 = GetObjectByTag("VoggaThug2", 0);
 		int1 = IsStealthed(oEntering);
-		if ((int1 == 1)) {
+		if (int1 == 1) {
 			AssignCommand(oVoggaThug1, ClearAllActions());
 			AssignCommand(oVoggaThug2, ClearAllActions());
 			SetLocalBoolean(oVoggaThug1, 30, 1);

@@ -2,8 +2,8 @@ void main() {
 	AurPostString("k_destroytu: Console was hit", 5, 15, 10.0);
 	object oDroCon = GetObjectByTag("DroCon", 0);
 	effect efVisual = EffectVisualEffect(3003, 0);
-	location location1 = GetLocation(oDroCon);
-	ApplyEffectAtLocation(0, efVisual, location1, 0.0);
+	location lLoc = GetLocation(oDroCon);
+	ApplyEffectAtLocation(0, efVisual, lLoc, 0.0);
 	object o@@@ = GetObjectByTag("@@@", 0);
 	if (GetIsObjectValid(o@@@)) {
 		AssignCommand(GetFirstPC(), ClearAllActions());

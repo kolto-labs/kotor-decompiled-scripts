@@ -3,7 +3,7 @@ void main() {
 	int nParam1 = GetScriptParameter(1);
 	int nParam2 = GetScriptParameter(2);
 	int nParam3 = GetScriptParameter(3);
-	if ((nParam1 == 0)) {
+	if (nParam1 == 0) {
 		nParam1 = 10;
 	}
 	float float1 = IntToFloat(nParam3);

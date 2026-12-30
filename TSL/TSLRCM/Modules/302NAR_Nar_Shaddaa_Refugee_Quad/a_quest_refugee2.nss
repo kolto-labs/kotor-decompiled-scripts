@@ -4,9 +4,9 @@ void main() {
 	int int5 = GetJournalEntry("30003");
 	object oGeriel = GetObjectByTag("geriel", 0);
 	SetMaxHitPoints(oGeriel, GetMaxHitPoints(oGeriel));
-	if (((int1 == 11) && (int3 != 0))) {
+	if ((int1 == 11) && (int3 != 0)) {
 		AddJournalQuestEntry("30004", 31, 1);
-		if ((int5 == 22)) {
+		if (int5 == 22) {
 			AddJournalQuestEntry("30004", 41, 0);
 		}
 		object oExchangeThug302_1 = GetObjectByTag("ExchangeThug302_1", 0);

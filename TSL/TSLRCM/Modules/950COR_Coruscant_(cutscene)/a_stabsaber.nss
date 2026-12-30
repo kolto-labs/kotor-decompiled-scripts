@@ -4,7 +4,7 @@ void main() {
 	object oWp_pc_outside = GetObjectByTag("wp_pc_outside", 0);
 	object oMalachorDoor01 = GetObjectByTag("MalachorDoor01", 0);
 	int int3;
-	if ((GetGlobalNumber("003EBO_PC_Hilt") == 2)) {
+	if (GetGlobalNumber("003EBO_PC_Hilt") == 2) {
 		int3 = 1;
 	}
 	else {

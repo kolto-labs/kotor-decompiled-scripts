@@ -8,7 +8,7 @@ int sub1(int intParam1, int intParam2) {
 }
 
 int StartingConditional() {
-	if ((sub1(9, 4) >= 30)) {
+	if (sub1(9, 4) >= 30) {
 		return 1;
 	}
 	else {

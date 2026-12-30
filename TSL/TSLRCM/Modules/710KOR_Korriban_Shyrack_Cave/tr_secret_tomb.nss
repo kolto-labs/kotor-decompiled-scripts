@@ -1,10 +1,10 @@
 void main() {
 	object oEntering = GetEnteringObject();
-	if ((!GetIsPartyLeader(oEntering))) {
+	if (!GetIsPartyLeader(oEntering)) {
 		return;
 	}
 	object oKreia_invis = GetObjectByTag("kreia_invis", 0);
-	if ((!GetIsObjectValid(oKreia_invis))) {
+	if (!GetIsObjectValid(oKreia_invis)) {
 		return;
 	}
 	if (GetLocalBoolean(oKreia_invis, 55)) {

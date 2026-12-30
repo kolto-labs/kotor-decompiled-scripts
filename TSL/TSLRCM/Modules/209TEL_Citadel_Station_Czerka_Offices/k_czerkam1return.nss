@@ -1,12 +1,12 @@
 void main() {
 	object oEntering = GetEnteringObject();
-	if ((oEntering != GetFirstPC())) {
+	if (oEntering != GetFirstPC()) {
 		return;
 	}
 	if (GetLocalBoolean(OBJECT_SELF, 33)) {
 		return;
 	}
-	if ((GetGlobalNumber("203TEL_DroidInt_1") == 3)) {
+	if (GetGlobalNumber("203TEL_DroidInt_1") == 3) {
 		SetLocalBoolean(OBJECT_SELF, 33, 1);
 		string string1 = "c_drdith";
 		CreateObject(1, string1, GetLocation(GetObjectByTag("WP_DRDCZE1", 0)), 0);

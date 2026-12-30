@@ -1,22 +1,12 @@
+#include "k_inc_glob_party"
+
 // Prototypes
-void sub3();
 void sub2();
 void sub1();
 
-void sub3() {
-	SetPartyLeader(0xFFFFFFFF);
-	int int2 = 0;
-	while ((int2 < 12)) {
-		if (IsNPCPartyMember(int2)) {
-			RemoveNPCFromPartyToBase(int2);
-		}
-		(int2++);
-	}
-}
-
 void sub2() {
 	SetGlobalFadeIn(1.0, 1.0, 0.0, 0.0, 0.0);
-	sub3();
+	ClearPlayerParty();
 	object object1 = SpawnAvailableNPC(GetGlobalNumber("351NAR_Party1"), GetLocation(GetObjectByTag("wp_party1", 0)));
 	AddPartyMember(GetGlobalNumber("351NAR_Party1"), object1);
 	object1 = SpawnAvailableNPC(GetGlobalNumber("351NAR_Party2"), GetLocation(GetObjectByTag("wp_party2", 0)));

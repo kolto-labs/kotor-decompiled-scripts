@@ -3,7 +3,7 @@ void main() {
 	object oNPC;
 	object object2;
 	int int1 = 1;
-	while ((int1 < 4)) {
+	while (int1 < 4) {
 		{
 			string string1 = ("WP_party_" + IntToString(int1));
 			object2 = GetObjectByTag(string1, 0);

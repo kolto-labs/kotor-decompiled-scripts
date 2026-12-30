@@ -17,8 +17,8 @@ void main() {
 			break;
 		case 3:
 			{
-				object object7 = GetObjectByTag("T3M4", 0);
-				AssignCommand(oDisciple, SetFacingPoint(GetPosition(object7)));
+				object oTarget = GetObjectByTag("T3M4", 0);
+				AssignCommand(oDisciple, SetFacingPoint(GetPosition(oTarget)));
 			}
 			break;
 		case 4:

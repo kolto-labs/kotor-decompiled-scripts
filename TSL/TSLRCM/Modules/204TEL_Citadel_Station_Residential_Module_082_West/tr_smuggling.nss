@@ -1,7 +1,7 @@
 void main() {
 	object oEntering = GetEnteringObject();
-	if ((oEntering == GetPartyLeader())) {
-		if ((!GetLocalBoolean(OBJECT_SELF, 37))) {
+	if (oEntering == GetPartyLeader()) {
+		if (!GetLocalBoolean(OBJECT_SELF, 37)) {
 			object object4 = GetItemPossessedBy(oEntering, "medical_supplies");
 			if (GetIsObjectValid(object4)) {
 				SetLocalBoolean(OBJECT_SELF, 37, 1);
@@ -15,7 +15,7 @@ void main() {
 		if (GetLocalBoolean(OBJECT_SELF, 36)) {
 			return;
 		}
-		if ((GetGlobalNumber("200TEL_SmugglingM3") == 1)) {
+		if (GetGlobalNumber("200TEL_SmugglingM3") == 1) {
 			SetLocalBoolean(OBJECT_SELF, 36, 1);
 			SetGlobalNumber("200TEL_SmugglingM3", 2);
 			CreateItemOnObject("medical_supplies", GetObjectByTag("med_supplies", 0), 1, 0);

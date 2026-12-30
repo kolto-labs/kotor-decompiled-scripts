@@ -11,7 +11,7 @@ void main() {
 			{
 				int int3 = 0;
 				int3 = 0;
-				while ((int3 < 3)) {
+				while (int3 < 3) {
 				{
 					object oVisasDoor = GetObjectByTag("VisasDoor", int3);
 					AssignCommand(oVisasDoor, ActionOpenDoor(oVisasDoor));

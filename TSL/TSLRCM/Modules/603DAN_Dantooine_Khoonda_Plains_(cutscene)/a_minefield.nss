@@ -11,33 +11,33 @@ void sub3(object objectParam1) {
 }
 
 void sub2(int intParam1) {
-	if ((intParam1 == 1)) {
+	if (intParam1 == 1) {
 	}
 	else {
-		if ((intParam1 == 2)) {
+		if (intParam1 == 2) {
 			object oMine_merc = GetObjectByTag("mine_merc", 0);
-			object object3 = GetObjectByTag("mine_merc", 1);
-			object object5 = GetObjectByTag("mine_merc", 2);
+			object oTarget = GetObjectByTag("mine_merc", 1);
+			object oTarget2 = GetObjectByTag("mine_merc", 2);
 			DelayCommand(3.0, sub3(oMine_merc));
-			DelayCommand(3.5, sub3(object3));
-			DelayCommand(5.0, sub3(object5));
+			DelayCommand(3.5, sub3(oTarget));
+			DelayCommand(5.0, sub3(oTarget2));
 		}
 		else {
-			if ((intParam1 == 3)) {
-				object object7 = GetObjectByTag("mine_merc", 0);
-				object object9 = GetObjectByTag("mine_merc", 1);
-				object object11 = GetObjectByTag("mine_merc", 2);
-				object object13 = GetObjectByTag("mine_merc", 3);
-				object object15 = GetObjectByTag("mine_merc", 4);
-				object object17 = GetObjectByTag("mine_merc", 5);
-				object object19 = GetObjectByTag("mine_merc", 6);
-				DelayCommand(3.0, sub3(object7));
-				DelayCommand(3.8, sub3(object9));
-				DelayCommand(4.0, sub3(object11));
-				DelayCommand(4.2, sub3(object13));
-				DelayCommand(5.0, sub3(object15));
-				DelayCommand(5.7, sub3(object17));
-				DelayCommand(6.6, sub3(object19));
+			if (intParam1 == 3) {
+				object oTarget3 = GetObjectByTag("mine_merc", 0);
+				object oTarget4 = GetObjectByTag("mine_merc", 1);
+				object oTarget5 = GetObjectByTag("mine_merc", 2);
+				object oTarget6 = GetObjectByTag("mine_merc", 3);
+				object oTarget7 = GetObjectByTag("mine_merc", 4);
+				object oTarget8 = GetObjectByTag("mine_merc", 5);
+				object oTarget9 = GetObjectByTag("mine_merc", 6);
+				DelayCommand(3.0, sub3(oTarget3));
+				DelayCommand(3.8, sub3(oTarget4));
+				DelayCommand(4.0, sub3(oTarget5));
+				DelayCommand(4.2, sub3(oTarget6));
+				DelayCommand(5.0, sub3(oTarget7));
+				DelayCommand(5.7, sub3(oTarget8));
+				DelayCommand(6.6, sub3(oTarget9));
 			}
 		}
 	}
@@ -45,12 +45,12 @@ void sub2(int intParam1) {
 
 void sub1() {
 	int int1 = 1;
-	while ((int1 < 8)) {
+	while (int1 < 8) {
 		{
 			string string1 = ("WP_merc_0" + IntToString(int1));
-			object object1 = GetObjectByTag(string1, 0);
-			object oG_merc_az002 = CreateObject(1, "g_merc_az002", GetLocation(object1), 0);
-			if ((!GetIsObjectValid(oG_merc_az002))) {
+			object oTarget10 = GetObjectByTag(string1, 0);
+			object oG_merc_az002 = CreateObject(1, "g_merc_az002", GetLocation(oTarget10), 0);
+			if (!GetIsObjectValid(oG_merc_az002)) {
 				AssignCommand(oG_merc_az002, ClearAllActions());
 			}
 			AssignCommand(oG_merc_az002, ActionMoveToLocation(GetLocation(GetObjectByTag("wp_front_atk_1", 0)), 1));

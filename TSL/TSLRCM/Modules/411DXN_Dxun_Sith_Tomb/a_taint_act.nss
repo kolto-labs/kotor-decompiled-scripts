@@ -9,7 +9,7 @@ void main() {
 		case 1:
 			break;
 		case 2:
-			if ((GetCurrentHitPoints(GetFirstPC()) > 30)) {
+			if (GetCurrentHitPoints(GetFirstPC()) > 30) {
 				efAbilityInc = EffectDamage(30, 8, 0);
 			}
 			else {
@@ -28,51 +28,51 @@ void main() {
 			DelayCommand(0.1, DestroyObject(OBJECT_SELF, 0.0, 0, 0.0, 0));
 			break;
 		case 4:
-			if ((!GetHasSpell(45, GetFirstPC()))) {
+			if (!GetHasSpell(45, GetFirstPC())) {
 				int3 = 45;
 			}
 			else {
-				if ((!GetHasSpell(16, GetFirstPC()))) {
+				if (!GetHasSpell(16, GetFirstPC())) {
 					int3 = 16;
 				}
 				else {
-					if ((!GetHasSpell(50, GetFirstPC()))) {
+					if (!GetHasSpell(50, GetFirstPC())) {
 						int3 = 50;
 					}
 					else {
-						if ((!GetHasSpell(43, GetFirstPC()))) {
+						if (!GetHasSpell(43, GetFirstPC())) {
 							int3 = 43;
 						}
 						else {
-							if ((!GetHasSpell(7, GetFirstPC()))) {
+							if (!GetHasSpell(7, GetFirstPC())) {
 								int3 = 7;
 							}
 							else {
-								if ((!GetHasSpell(30, GetFirstPC()))) {
+								if (!GetHasSpell(30, GetFirstPC())) {
 									int3 = 30;
 								}
 								else {
-									if ((!GetHasSpell(9, GetFirstPC()))) {
+									if (!GetHasSpell(9, GetFirstPC())) {
 										int3 = 9;
 									}
 									else {
-										if ((!GetHasSpell(35, GetFirstPC()))) {
+										if (!GetHasSpell(35, GetFirstPC())) {
 											int3 = 35;
 										}
 										else {
-											if ((!GetHasSpell(38, GetFirstPC()))) {
+											if (!GetHasSpell(38, GetFirstPC())) {
 												int3 = 38;
 											}
 											else {
-												if ((!GetHasSpell(31, GetFirstPC()))) {
+												if (!GetHasSpell(31, GetFirstPC())) {
 													int3 = 31;
 												}
 												else {
-													if ((!GetHasSpell(32, GetFirstPC()))) {
+													if (!GetHasSpell(32, GetFirstPC())) {
 														int3 = 32;
 													}
 													else {
-														if ((!GetHasSpell(25, GetFirstPC()))) {
+														if (!GetHasSpell(25, GetFirstPC())) {
 															int3 = 25;
 														}
 													}

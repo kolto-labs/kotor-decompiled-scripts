@@ -17,12 +17,12 @@ void sub1() {
 void main() {
 	object oDroCon = GetObjectByTag("DroCon", 0);
 	effect efVisual = EffectVisualEffect(3003, 0);
-	location location1 = GetLocation(oDroCon);
-	DelayCommand(1.5, ApplyEffectAtLocation(0, efVisual, location1, 0.0));
+	location lLoc = GetLocation(oDroCon);
+	DelayCommand(1.5, ApplyEffectAtLocation(0, efVisual, lLoc, 0.0));
 	DelayCommand(2.0, sub1());
 	object oSpeaker = GetPCSpeaker();
 	object oMainInv = GetObjectByTag("MainInv", 0);
-	if ((GetIsObjectValid(oMainInv) == 0)) {
+	if (GetIsObjectValid(oMainInv) == FALSE) {
 		oMainInv = OBJECT_SELF;
 	}
 	ChangeToStandardFaction(oMainInv, 1);
