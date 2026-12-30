@@ -472,10 +472,10 @@ async function resolveDefinition(word, lineIdx) {
   return proto;
 }
 
-function pushJump() {
+function pushJump(fromLine) {
   if (state.selectedId === null || state.diffBase !== null) return;
   const last = state.jumpStack[state.jumpStack.length - 1];
-  const here = { id: state.selectedId, line: state.line };
+  const here = { id: state.selectedId, line: fromLine ?? state.line };
   if (!last || last.id !== here.id || last.line !== here.line) state.jumpStack.push(here);
   if (state.jumpStack.length > 50) state.jumpStack.shift();
 }
@@ -497,7 +497,7 @@ async function goToDefinition(word, lineIdx) {
     showToast(`No definition of ${word} in this script or its includes. It may be an engine function from nwscript.nss.`);
     return;
   }
-  pushJump();
+  pushJump(lineIdx + 1);
   if (def.id === state.selectedId && state.diffBase === null) {
     scrollToLine(def.line);
     renderHead(def.id);

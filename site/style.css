@@ -1397,3 +1397,5 @@ kbd {
 .comments-note { margin: 0 0 10px; max-width: 68ch; color: var(--dim); font-size: 12.5px; }
 .comments-load { padding: 5px 12px; }
 #disqus_thread { margin-top: 6px; }
+.ctx-menu { min-width: 340px; }
+.ctx-item { white-space: nowrap; }
