@@ -3,28 +3,78 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>KotOR Script Explorer</title>
+  <title>KotOR Script Explorer · Kolto Labs</title>
+  <meta name="description" content="Client-side NWScript explorer across KotOR I, KotOR II Vanilla/Aspyr, and TSLRCM with retail SHA-256 verification, recursive include trees, and clone analysis.">
+  <meta name="theme-color" content="#03131c">
+  <meta name="color-scheme" content="dark">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Kolto Labs">
+  <meta property="og:title" content="KotOR Script Explorer · Kolto Labs">
+  <meta property="og:description" content="Client-side NWScript explorer across KotOR I, KotOR II Vanilla/Aspyr, and TSLRCM with retail SHA-256 verification, recursive include trees, and clone analysis.">
+  <meta property="og:url" content="https://kolto-labs.github.io/kotor-decompiled-scripts/">
+
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="KotOR Script Explorer · Kolto Labs">
+  <meta name="twitter:description" content="Client-side NWScript explorer across KotOR I, KotOR II Vanilla/Aspyr, and TSLRCM with retail SHA-256 verification.">
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-3.5 -3 16 16' shape-rendering='crispEdges'%3E%3Crect x='-3.5' y='-3' width='16' height='16' fill='%23072130'/%3E%3Cpath fill='%234fe3ee' d='M0 0h1v1h-1zM1 0h1v1h-1zM2 0h1v1h-1zM6 0h1v1h-1zM7 0h1v1h-1zM8 0h1v1h-1zM0 1h1v1h-1zM1 1h1v1h-1zM2 1h1v1h-1zM5 1h1v1h-1zM6 1h1v1h-1zM7 1h1v1h-1zM0 2h1v1h-1zM1 2h1v1h-1zM2 2h1v1h-1zM4 2h1v1h-1zM5 2h1v1h-1zM6 2h1v1h-1zM0 3h1v1h-1zM1 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM5 3h1v1h-1zM0 4h1v1h-1zM1 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM0 5h1v1h-1zM1 5h1v1h-1zM2 5h1v1h-1zM3 5h1v1h-1zM4 5h1v1h-1zM5 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM0 7h1v1h-1zM1 7h1v1h-1zM2 7h1v1h-1zM5 7h1v1h-1zM6 7h1v1h-1zM7 7h1v1h-1zM0 8h1v1h-1zM1 8h1v1h-1zM2 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1zM0 9h1v1h-1zM1 9h1v1h-1zM2 9h1v1h-1zM6 9h1v1h-1zM7 9h1v1h-1zM8 9h1v1h-1z'/%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;600&display=swap">
   <link rel="stylesheet" href="./style.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "KotOR Script Explorer",
+    "url": "https://kolto-labs.github.io/kotor-decompiled-scripts/",
+    "description": "Client-side NWScript explorer across KotOR I, KotOR II Vanilla/Aspyr, and TSLRCM with retail SHA-256 verification, recursive include trees, and clone analysis.",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Any",
+    "publisher": {
+      "@type": "Organization",
+      "@id": "https://kolto-labs.org/#org",
+      "name": "Kolto Labs",
+      "url": "https://kolto-labs.org/",
+      "slogan": "Life support for the Odyssey engine."
+    }
+  }
+  </script>
 </head>
 <body>
+  <a class="skip-link" href="#viewer-body">Skip to script viewer</a>
+
   <header class="topbar">
     <div class="brand">
-      <span class="brand-dot" aria-hidden="true"></span>
-      <strong>KotOR Script Explorer</strong>
-      <span id="corpus-stats" class="muted">Loading catalog…</span>
+      <a class="kolto-brand" href="https://kolto-labs.org/" target="_blank" rel="noopener noreferrer" title="Kolto Labs — Life support for the Odyssey engine">
+        <svg width="22" height="22" viewBox="-3.5 -3 16 16" aria-hidden="true" focusable="false" class="kmark" shape-rendering="crispEdges"><rect x="-3.5" y="-3" width="16" height="16" fill="#072130"></rect><path fill="#4fe3ee" d="M0 0h1v1h-1zM1 0h1v1h-1zM2 0h1v1h-1zM6 0h1v1h-1zM7 0h1v1h-1zM8 0h1v1h-1zM0 1h1v1h-1zM1 1h1v1h-1zM2 1h1v1h-1zM5 1h1v1h-1zM6 1h1v1h-1zM7 1h1v1h-1zM0 2h1v1h-1zM1 2h1v1h-1zM2 2h1v1h-1zM4 2h1v1h-1zM5 2h1v1h-1zM6 2h1v1h-1zM0 3h1v1h-1zM1 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM5 3h1v1h-1zM0 4h1v1h-1zM1 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM0 5h1v1h-1zM1 5h1v1h-1zM2 5h1v1h-1zM3 5h1v1h-1zM4 5h1v1h-1zM5 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM0 7h1v1h-1zM1 7h1v1h-1zM2 7h1v1h-1zM5 7h1v1h-1zM6 7h1v1h-1zM7 7h1v1h-1zM0 8h1v1h-1zM1 8h1v1h-1zM2 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1zM0 9h1v1h-1zM1 9h1v1h-1zM2 9h1v1h-1zM6 9h1v1h-1zM7 9h1v1h-1zM8 9h1v1h-1z"></path></svg>
+        <span class="kolto-wordmark">KOLTO<span>LABS</span></span>
+      </a>
+      <span class="brand-sep" aria-hidden="true">/</span>
+      <span class="app-title">KotOR Script Explorer</span>
+      <span id="corpus-stats" class="muted corpus-badge" aria-live="polite">Loading catalog…</span>
     </div>
+
     <div class="search-wrap">
       <input id="search-input" type="search" autocomplete="off" spellcheck="false"
         placeholder="Search name, path, module, container, SHA… (/ or Ctrl+K)"
         aria-label="Search scripts">
       <div class="mode-toggle" role="tablist" aria-label="Search mode">
-        <button id="mode-lookup" class="active" data-mode="lookup" type="button">Quick</button>
-        <button id="mode-code" data-mode="code" type="button">Full-Text</button>
+        <button id="mode-lookup" class="active" data-mode="lookup" type="button" role="tab" aria-selected="true">Quick</button>
+        <button id="mode-code" data-mode="code" type="button" role="tab" aria-selected="false">Full-Text</button>
       </div>
     </div>
-    <nav class="top-links">
-      <a id="repo-link" href="https://github.com/kolto-labs/kotor-decompiled-scripts" target="_blank" rel="noopener">GitHub</a>
-      <a id="wiki-link" href="https://github.com/kolto-labs/kotor-decompiled-scripts/wiki" target="_blank" rel="noopener">Wiki</a>
+
+    <nav class="top-links" aria-label="Kolto Labs and project links">
+      <a href="https://kolto-labs.org/" target="_blank" rel="noopener noreferrer">Kolto Labs</a>
+      <a href="https://kolto-labs.org/site/projects/" target="_blank" rel="noopener noreferrer">Projects</a>
+      <a href="https://discord.gg/YT5V94PMzk" target="_blank" rel="noopener noreferrer">Discord</a>
+      <a id="repo-link" href="https://github.com/kolto-labs/kotor-decompiled-scripts" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a id="wiki-link" href="https://github.com/kolto-labs/kotor-decompiled-scripts/wiki" target="_blank" rel="noopener noreferrer">Wiki</a>
+      <button id="crt-toggle" class="crt-btn" type="button" aria-pressed="false" title="Toggle CRT scanlines">CRT</button>
     </nav>
   </header>
 
@@ -36,13 +86,13 @@
     <select id="module-filter" aria-label="Filter by module">
       <option value="">All modules</option>
     </select>
-    <span id="query-perf" class="muted perf"></span>
+    <span id="query-perf" class="muted perf" aria-live="polite"></span>
   </section>
 
   <main class="layout">
     <aside class="pane pane-list" aria-label="Script results">
       <div class="pane-head">
-        <span id="result-count">0 scripts</span>
+        <span id="result-count" aria-live="polite">0 scripts</span>
       </div>
       <div id="result-list" class="list"></div>
       <button id="show-more" class="show-more" type="button" hidden>Show more</button>
@@ -52,16 +102,54 @@
       <div id="viewer-head" class="viewer-head">
         <div class="viewer-title muted">Select a script from the list or press <code>/</code> to search.</div>
       </div>
-      <div id="viewer-body" class="viewer-body">
+      <div id="viewer-body" class="viewer-body" tabindex="-1">
         <div class="empty-state">
-          <h2>Fast client-side NWScript lookup</h2>
-          <ul>
-            <li><strong>Quick mode:</strong> instant in-memory search across names, paths, modules, containers, and retail SHA-256 digests.</li>
-            <li><strong>Full-Text mode:</strong> on-demand Pagefind WASM index across all script source bodies.</li>
-            <li><strong>Dependency chains:</strong> recursive <code>#include</code> and reverse caller trees with clickable header links.</li>
-            <li><strong>Cross-locations &amp; clones:</strong> find every other module with the same filename or identical bytecode/source.</li>
-            <li><strong>Similar scripts:</strong> precomputed Jaccard similarity over includes, engine calls, and string tags.</li>
-          </ul>
+          <div class="empty-hero">
+            <p class="empty-eyebrow">KOLTO LABS · ODYSSEY ARCHIVE</p>
+            <h1>KotOR Script Explorer</h1>
+            <p class="empty-lead">Client-side NWScript lookup across KotOR I, KotOR II Vanilla/Aspyr, and TSLRCM with retail SHA-256 verification.</p>
+          </div>
+
+          <div class="feature-grid">
+            <article class="feature-card">
+              <h2>Quick Search</h2>
+              <p>Instant in-memory lookup across script names, paths, modules, containers, and retail SHA-256 digests.</p>
+            </article>
+            <article class="feature-card">
+              <h2>Full-Text WASM (Pagefind)</h2>
+              <p>On-demand Pagefind WASM index searching across every decompiled script source body in the browser.</p>
+            </article>
+            <article class="feature-card">
+              <h2>Recursive <code>#include</code> &amp; Caller Chains</h2>
+              <p>Traverse forward include trees and reverse caller graphs with clickable header links.</p>
+            </article>
+            <article class="feature-card">
+              <h2>Clones &amp; Similarity</h2>
+              <p>Find every module sharing a filename, identical bytecode or source clones, and Jaccard-similar scripts.</p>
+            </article>
+          </div>
+
+          <section class="kolto-ecosystem" aria-labelledby="kolto-ecosystem-heading">
+            <h2 id="kolto-ecosystem-heading" class="eco-heading">Built by Kolto Labs <span class="eco-tagline">— Life support for the Odyssey engine</span></h2>
+            <div class="eco-grid">
+              <a class="eco-card" href="https://kolto-labs.org/site/play/" target="_blank" rel="noopener noreferrer">
+                <strong class="eco-name">Project Telos</strong>
+                <span class="eco-desc">KotOR I &amp; II in your browser with mods, debugger, and TAS tools.</span>
+              </a>
+              <a class="eco-card" href="https://github.com/kolto-labs/odynsscomp" target="_blank" rel="noopener noreferrer">
+                <strong class="eco-name">odynsscomp</strong>
+                <span class="eco-desc">Zero-dependency Rust NWScript compiler verifying this corpus.</span>
+              </a>
+              <a class="eco-card" href="https://github.com/kolto-labs/kotor-mcp" target="_blank" rel="noopener noreferrer">
+                <strong class="eco-name">kq / kotor-mcp</strong>
+                <span class="eco-desc">CLI &amp; MCP toolkit for querying KotOR installs and reconstructing includes.</span>
+              </a>
+              <a class="eco-card" href="https://github.com/kolto-labs/bioware-formats" target="_blank" rel="noopener noreferrer">
+                <strong class="eco-name">bioware-formats</strong>
+                <span class="eco-desc">Shared Rust libraries and <code>kotor-ncs</code> decompiler/fingerprinter.</span>
+              </a>
+            </div>
+          </section>
         </div>
       </div>
     </section>
@@ -71,6 +159,19 @@
       <div id="rel-body" class="rel-body muted">Select a script to inspect dependencies, callers, clones, and similar scripts.</div>
     </aside>
   </main>
+
+  <footer class="kolto-footer">
+    <div class="footer-brand">
+      <svg width="14" height="14" viewBox="-3.5 -3 16 16" aria-hidden="true" focusable="false" class="kmark" shape-rendering="crispEdges"><rect x="-3.5" y="-3" width="16" height="16" fill="#072130"></rect><path fill="#4fe3ee" d="M0 0h1v1h-1zM1 0h1v1h-1zM2 0h1v1h-1zM6 0h1v1h-1zM7 0h1v1h-1zM8 0h1v1h-1zM0 1h1v1h-1zM1 1h1v1h-1zM2 1h1v1h-1zM5 1h1v1h-1zM6 1h1v1h-1zM7 1h1v1h-1zM0 2h1v1h-1zM1 2h1v1h-1zM2 2h1v1h-1zM4 2h1v1h-1zM5 2h1v1h-1zM6 2h1v1h-1zM0 3h1v1h-1zM1 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM5 3h1v1h-1zM0 4h1v1h-1zM1 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM0 5h1v1h-1zM1 5h1v1h-1zM2 5h1v1h-1zM3 5h1v1h-1zM4 5h1v1h-1zM5 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM0 7h1v1h-1zM1 7h1v1h-1zM2 7h1v1h-1zM5 7h1v1h-1zM6 7h1v1h-1zM7 7h1v1h-1zM0 8h1v1h-1zM1 8h1v1h-1zM2 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1zM0 9h1v1h-1zM1 9h1v1h-1zM2 9h1v1h-1zM6 9h1v1h-1zM7 9h1v1h-1zM8 9h1v1h-1z"></path></svg>
+      <span>Kolto Labs · Life support for the Odyssey engine</span>
+    </div>
+    <nav class="footer-links" aria-label="Footer links">
+      <a href="https://kolto-labs.org/" target="_blank" rel="noopener noreferrer">kolto-labs.org</a>
+      <a href="https://kolto-labs.org/site/projects/" target="_blank" rel="noopener noreferrer">Projects</a>
+      <a href="https://discord.gg/YT5V94PMzk" target="_blank" rel="noopener noreferrer">Discord</a>
+      <a href="https://github.com/kolto-labs/kotor-decompiled-scripts" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </nav>
+  </footer>
 
   <script type="module" src="./app.js"></script>
 </body>

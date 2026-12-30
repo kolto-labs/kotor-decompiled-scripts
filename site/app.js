@@ -5,7 +5,7 @@ import {
   decodeUrlState,
   encodeUrlState,
   esc,
-  highlightLine,
+  highlightLines,
   matchesFacets,
   quickSearch,
   resolveRepo,
@@ -38,6 +38,66 @@ const state = {
 };
 
 const el = (id) => document.getElementById(id);
+const copyTimers = new WeakMap();
+
+async function copyWithFeedback(btn, text) {
+  if (!btn || !navigator.clipboard?.writeText) return;
+  try {
+    await navigator.clipboard.writeText(text);
+  } catch {
+    return;
+  }
+  const orig = btn.dataset.origLabel || btn.textContent;
+  btn.dataset.origLabel = orig;
+  btn.textContent = "Copied!";
+  btn.classList.add("copied");
+  const prev = copyTimers.get(btn);
+  if (prev) clearTimeout(prev);
+  copyTimers.set(
+    btn,
+    setTimeout(() => {
+      btn.textContent = orig;
+      btn.classList.remove("copied");
+      copyTimers.delete(btn);
+    }, 1400),
+  );
+}
+
+function initCrtToggle() {
+  const crtBtn = el("crt-toggle");
+  let on = false;
+  try {
+    on = localStorage.getItem("kolto:crt") === "1";
+  } catch {
+    on = false;
+  }
+  const apply = (enabled) => {
+    document.documentElement.classList.toggle("crt", enabled);
+    if (crtBtn) crtBtn.setAttribute("aria-pressed", String(enabled));
+  };
+  apply(on);
+  if (crtBtn) {
+    crtBtn.addEventListener("click", () => {
+      on = !on;
+      apply(on);
+      try {
+        localStorage.setItem("kolto:crt", on ? "1" : "0");
+      } catch {
+        // Ignore storage errors (e.g., restricted storage)
+      }
+    });
+  }
+}
+
+function updateModeUi() {
+  const isLookup = state.mode === "lookup";
+  const lookupBtn = el("mode-lookup");
+  const codeBtn = el("mode-code");
+  lookupBtn.classList.toggle("active", isLookup);
+  lookupBtn.setAttribute("aria-selected", String(isLookup));
+  codeBtn.classList.toggle("active", !isLookup);
+  codeBtn.setAttribute("aria-selected", String(!isLookup));
+}
 
 function treeBadgeClass(tree) {
   return tree.startsWith("K1/") ? "badge badge-k1" : "badge badge-tsl";
@@ -196,8 +256,14 @@ async function selectScript(id, targetLine) {
     (cont ? `<span>Archive: <code>${esc(cont)}</code></span>` : "") +
     (rsha ? `<span>SHA: <code>${rsha.slice(0, 12)}…</code> <button class="btn" id="copy-sha" type="button">Copy SHA</button></span>` : "") +
     `<button class="btn" id="copy-src" type="button">Copy source</button>` +
+    `<button class="btn" id="copy-link" type="button">Copy permalink</button>` +
     `<a href="${ghUrl}" target="_blank" rel="noopener">View on GitHub ↗</a>` +
     `</div>`;
+
+  const copySha = el("copy-sha");
+  if (copySha) copySha.onclick = () => copyWithFeedback(copySha, rsha);
+  const copyLink = el("copy-link");
+  if (copyLink) copyLink.onclick = () => copyWithFeedback(copyLink, location.href);
 
   renderRelationships(id);
   el("viewer-body").innerHTML = `<div class="empty-state muted">Loading source…</div>`;
@@ -218,11 +284,11 @@ async function selectScript(id, targetLine) {
     incMap.set(state.rows[tid][F.name].replace(/\.nss$/i, "").toLowerCase(), tid);
   }
 
-  const lines = src.replace(/\r\n/g, "\n").split("\n");
-  const rowsHtml = lines.map((ln, idx) => {
+  const highlightedLines = highlightLines(src, incMap);
+  const rowsHtml = highlightedLines.map((html, idx) => {
     const num = idx + 1;
     const hl = state.line === num ? " class=\"hl\"" : "";
-    return `<tr id="L${num}"${hl}><td class="ln" data-ln="${num}">${num}</td><td class="lc">${highlightLine(ln, incMap)}</td></tr>`;
+    return `<tr id="L${num}"${hl}><td class="ln" data-ln="${num}">${num}</td><td class="lc">${html}</td></tr>`;
   }).join("");
   el("viewer-body").innerHTML = `<table class="code-table"><tbody>${rowsHtml}</tbody></table>`;
 
@@ -244,10 +310,8 @@ async function selectScript(id, targetLine) {
     if (tr) tr.scrollIntoView({ block: "center" });
   }
 
-  const copySha = el("copy-sha");
-  if (copySha) copySha.onclick = () => navigator.clipboard?.writeText(rsha);
   const copySrc = el("copy-src");
-  if (copySrc) copySrc.onclick = () => navigator.clipboard?.writeText(src);
+  if (copySrc) copySrc.onclick = () => copyWithFeedback(copySrc, src);
 }
 
 function renderRelLinks(ids) {
@@ -255,8 +319,8 @@ function renderRelLinks(ids) {
   return ids.map((id) => {
     const r = state.rows[id];
     const mod = state.catalog.modules[r[F.modIdx]];
-    return `<button type="button" class="rel-link" data-jump="${id}">` +
-      `<span>${esc(r[F.name])}</span><span class="rel-sub">${esc(mod)}</span></button>`;
+    return `<button type="button" class="rel-link" data-jump="${id}" title="${esc(r[F.path])}">` +
+      `<span class="rel-name">${esc(r[F.name])}</span><span class="rel-sub">${esc(mod)}</span></button>`;
   }).join("");
 }
 
@@ -271,8 +335,8 @@ function renderRelationships(id) {
       const r = state.rows[tid];
       const indent = "  ".repeat(depth) + (depth ? "└ " : "");
       return `<div class="tree-row"><span class="tree-indent">${indent}</span>` +
-        `<button type="button" class="rel-link" data-jump="${tid}">` +
-        `<span>${esc(r[F.name])}${cycle ? " ↺" : ""}</span>` +
+        `<button type="button" class="rel-link" data-jump="${tid}" title="${esc(r[F.path])}">` +
+        `<span class="rel-name">${esc(r[F.name])}${cycle ? " ↺" : ""}</span>` +
         `<span class="rel-sub">${esc(state.catalog.modules[r[F.modIdx]])}</span></button></div>`;
     }).join("");
     if (res.truncated) html += `<div class="rel-empty">…capped at ${MAX_TRANSITIVE_NODES} nodes</div>`;
@@ -282,8 +346,11 @@ function renderRelationships(id) {
   const simHtml = row[F.similar].length
     ? row[F.similar].map(([tid, pct]) => {
         const r = state.rows[tid];
-        return `<button type="button" class="rel-link" data-jump="${tid}">` +
-          `<span>${esc(r[F.name])}</span><span class="sim-pct">${pct}%</span></button>`;
+        const mod = state.catalog.modules[r[F.modIdx]];
+        return `<button type="button" class="rel-link" data-jump="${tid}" title="${esc(r[F.path])}">` +
+          `<span class="rel-name">${esc(r[F.name])}</span>` +
+          `<span class="rel-sub">${esc(mod)}</span>` +
+          `<span class="sim-pct">${pct}%</span></button>`;
       }).join("")
     : `<div class="rel-empty">None above 25% overlap</div>`;
 
@@ -301,6 +368,7 @@ function renderRelationships(id) {
 }
 
 async function init() {
+  initCrtToggle();
   const initialPath = readUrl();
   const resp = await fetch("./data/catalog.json");
   const catalog = await resp.json();
@@ -320,8 +388,7 @@ async function init() {
 
   const input = el("search-input");
   input.value = state.query;
-  el("mode-lookup").classList.toggle("active", state.mode === "lookup");
-  el("mode-code").classList.toggle("active", state.mode === "code");
+  updateModeUi();
 
   let timer = 0;
   input.addEventListener("input", () => {
@@ -330,11 +397,24 @@ async function init() {
     timer = setTimeout(runSearch, state.mode === "code" ? 120 : 15);
   });
 
+  input.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      e.preventDefault();
+      if (input.value) {
+        input.value = "";
+        state.query = "";
+        clearTimeout(timer);
+        runSearch();
+      } else {
+        input.blur();
+      }
+    }
+  });
+
   for (const m of ["lookup", "code"]) {
     el(`mode-${m}`).addEventListener("click", () => {
       state.mode = m;
-      el("mode-lookup").classList.toggle("active", m === "lookup");
-      el("mode-code").classList.toggle("active", m === "code");
+      updateModeUi();
       runSearch();
     });
   }
@@ -353,10 +433,34 @@ async function init() {
   });
 
   document.addEventListener("keydown", (e) => {
-    if ((e.key === "/" && document.activeElement !== input) || ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k")) {
+    const active = document.activeElement;
+    const tag = active?.tagName;
+    const inField = tag === "INPUT" || tag === "SELECT" || tag === "TEXTAREA" || active?.isContentEditable;
+
+    if ((e.key === "/" && !inField) || ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k")) {
       e.preventDefault();
       input.focus();
       input.select();
+      return;
+    }
+
+    if (!inField && !e.altKey && !e.ctrlKey && !e.metaKey && (e.key === "ArrowDown" || e.key === "ArrowUp")) {
+      if (!state.matches.length) return;
+      e.preventDefault();
+      const curIdx = state.selectedId === null ? -1 : state.matches.indexOf(state.selectedId);
+      const nextIdx = e.key === "ArrowDown"
+        ? (curIdx < 0 ? 0 : Math.min(curIdx + 1, state.matches.length - 1))
+        : (curIdx < 0 ? 0 : Math.max(curIdx - 1, 0));
+      const nextId = state.matches[nextIdx];
+      if (nextIdx >= state.shown) {
+        state.shown = nextIdx + PAGE_SIZE;
+        renderList();
+      }
+      if (nextId !== state.selectedId) {
+        selectScript(nextId, null);
+      }
+      const rowBtn = el("result-list").querySelector(`.row-item[data-id="${nextId}"]`);
+      if (rowBtn) rowBtn.scrollIntoView({ block: "nearest", behavior: "smooth" });
     }
   });
 
