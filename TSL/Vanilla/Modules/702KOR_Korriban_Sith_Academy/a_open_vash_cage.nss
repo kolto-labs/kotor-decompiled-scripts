@@ -1,4 +1,4 @@
-#include "k_inc_tres_702"
+#include "k_inc_treas_k2"
 
 void main() {
 	object oCage = GetObjectByTag("cage_jedi");
@@ -21,7 +21,7 @@ void main() {
 			}
 			AddJournalQuestEntry("LightsaberQuest",10*i);
 		}
-		else sItem = GetTreasureSpecific(GetGlobalNumber("G_PC_LEVEL")-2+Random(5),140);
+		else sItem = GetTreasureSpecific(13, 140);
 		CreateItemOnObject( sItem, oRecipient, 1 );
 	}
 }
