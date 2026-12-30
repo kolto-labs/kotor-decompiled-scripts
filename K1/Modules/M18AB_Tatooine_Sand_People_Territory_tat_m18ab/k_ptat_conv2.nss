@@ -1,5 +1,3 @@
-// Byte code does not match
-
 void main() {
 
  	SetGlobalNumber("K_Geno_Vorn", 2);

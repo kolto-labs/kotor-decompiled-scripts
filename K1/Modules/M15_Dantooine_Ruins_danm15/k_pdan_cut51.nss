@@ -1,5 +1,3 @@
-// Byte code does not match
-
 void main() {
 
  	object oInvis = GetObjectByTag("dan15_cutobj01", 0);

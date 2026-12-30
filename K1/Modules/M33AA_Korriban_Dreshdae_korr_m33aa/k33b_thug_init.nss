@@ -1,4 +1,3 @@
-// Byte code does not match
 // Likely used a Korriban include that does not exist in the shipped game files.
 
 #include "k_inc_utility"

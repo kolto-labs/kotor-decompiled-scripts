@@ -1,5 +1,3 @@
-// Byte code does not match
-
 // Prototypes
 void sub1();
 

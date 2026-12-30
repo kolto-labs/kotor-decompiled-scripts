@@ -1,5 +1,3 @@
-// Byte code does not match
-
 void main() {
 	object object1 = GetModuleItemAcquired();
 	object oHolocron = GetObjectByTag("holocron", 0);

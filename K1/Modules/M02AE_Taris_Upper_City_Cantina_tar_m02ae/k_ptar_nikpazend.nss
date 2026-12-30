@@ -1,5 +1,3 @@
-// Byte code does not match
-
 void main() {
 	if ((GetLastPazaakResult() == 0)) {
 		SetGlobalNumber("Tar_PazNik", (GetGlobalNumber("Tar_PazNik") + 1));

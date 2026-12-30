@@ -1,5 +1,3 @@
-// Byte code does not match
-
 void main() {
 	object oNPC = GetPartyMemberByIndex(0);
 	if ((oNPC == GetLastUsedBy())) {

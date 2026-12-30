@@ -1,5 +1,3 @@
-// Byte code does not match
-
 void main() {
 	object oEntering = GetEnteringObject();
 	object oNearestEbo_invis_raka = GetNearestObjectByTag("ebo_invis_raka", OBJECT_SELF, 1);

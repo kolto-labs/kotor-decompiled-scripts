@@ -1,5 +1,3 @@
-// Byte code does not match
-
 // Prototypes
 void sub1(string stringParam1, int intParam2, int intParam3, float floatParam4);
 

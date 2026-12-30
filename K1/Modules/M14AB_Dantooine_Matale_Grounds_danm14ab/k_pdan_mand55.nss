@@ -1,5 +1,3 @@
-// Byte code does not match
-
 void main() {
  	int int1 = GetUserDefinedEventNumber();
  	switch (int1) {

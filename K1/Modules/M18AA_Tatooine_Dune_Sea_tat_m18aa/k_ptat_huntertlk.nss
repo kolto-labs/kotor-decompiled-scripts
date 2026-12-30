@@ -1,5 +1,3 @@
-// Byte code does not match
-
 void main() {
 	object oEntering = GetEnteringObject();
 	object oTat18_hunter_01 = GetObjectByTag("tat18_hunter_01", 0);

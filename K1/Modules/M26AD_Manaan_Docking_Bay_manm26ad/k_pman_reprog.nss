@@ -1,5 +1,3 @@
-// Byte code does not match
-
 void main() {
 	object oSpeaker = GetPCSpeaker();
 	SetGlobalFadeOut(0.0, 0.0, 0.0, 0.0, 0.0);

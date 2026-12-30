@@ -1,5 +1,3 @@
-// Byte code does not match
-
 void main() {
 
  	object oInvis = GetObjectByTag("k_ptar_invis_speaker", 0);

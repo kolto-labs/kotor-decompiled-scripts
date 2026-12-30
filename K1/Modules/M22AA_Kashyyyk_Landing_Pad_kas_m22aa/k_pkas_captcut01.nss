@@ -1,5 +1,3 @@
-// Byte code does not match
-
 #include "k_inc_kas"
 
  void Spawn_CS_NPCs() {

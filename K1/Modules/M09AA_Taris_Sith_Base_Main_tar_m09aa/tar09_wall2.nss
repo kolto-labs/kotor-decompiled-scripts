@@ -1,5 +1,3 @@
-// Byte code does not match
-
 void main() {
 	if ((GetLocked(OBJECT_SELF) == 0)) {
 		PlayAnimation(201, 1.0, 0.0);
