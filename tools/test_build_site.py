@@ -107,6 +107,22 @@ class BuildSiteTests(unittest.TestCase):
             self.assertNotIn(d2[0], sim_ids_d1)
             self.assertNotIn(un[0], sim_ids_d1)
 
+    def test_repo_and_branch_metadata(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            repo = Path(td) / "repo"
+            out = Path(td) / "out"
+            write_file(repo / "K1/Modules/m01/s_test.nss", "void main() {}\n")
+            build_site(
+                repo,
+                out,
+                skip_stubs=True,
+                github_repo="fork-owner/kotor-decompiled-scripts",
+                branch="dev",
+            )
+            catalog = json.loads((out / "data/catalog.json").read_text(encoding="utf-8"))
+            self.assertEqual(catalog["repo"], "fork-owner/kotor-decompiled-scripts")
+            self.assertEqual(catalog["branch"], "dev")
+
 
 if __name__ == "__main__":
     unittest.main()

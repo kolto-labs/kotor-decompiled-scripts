@@ -1,6 +1,27 @@
 const PAGE_SIZE = 150;
 const MAX_TRANSITIVE_NODES = 120;
-const REPO_BLOB = "https://github.com/kolto-labs/kotor-decompiled-scripts/blob/main/";
+const FALLBACK_REPO = "kolto-labs/kotor-decompiled-scripts";
+
+function resolveRepo(catalog) {
+  const branch = catalog.branch || "main";
+  let slug = catalog.repo || "";
+  if (!slug) {
+    const hostMatch = /^([^.]+)\.github\.io$/i.exec(location.hostname);
+    const repoSeg = location.pathname.split("/").filter(Boolean)[0];
+    if (hostMatch && repoSeg) {
+      slug = `${hostMatch[1]}/${repoSeg}`;
+    } else {
+      slug = FALLBACK_REPO;
+    }
+  }
+  return {
+    slug,
+    branch,
+    repoUrl: `https://github.com/${slug}`,
+    wikiUrl: `https://github.com/${slug}/wiki`,
+    blobBase: `https://github.com/${slug}/blob/${encodeURIComponent(branch)}/`,
+  };
+}
 
 const F = {
   id: 0, treeIdx: 1, modIdx: 2, name: 3, path: 4, lines: 5, bytes: 6, flags: 7,
@@ -10,6 +31,7 @@ const F = {
 
 const state = {
   catalog: null,
+  repo: null,
   rows: [],
   byPath: new Map(),
   searchIndex: [],
@@ -256,7 +278,7 @@ async function selectScript(id, targetLine) {
   const tree = state.catalog.trees[row[F.treeIdx]];
   const cont = state.catalog.containers[row[F.contIdx]];
   const rsha = row[F.retailSha];
-  const ghUrl = REPO_BLOB + row[F.path].split("/").map(encodeURIComponent).join("/");
+  const ghUrl = state.repo.blobBase + row[F.path].split("/").map(encodeURIComponent).join("/");
 
   el("viewer-head").innerHTML =
     `<div class="viewer-path"><strong>${esc(row[F.path])}</strong></div>` +
@@ -398,6 +420,9 @@ async function init() {
   const resp = await fetch("./data/catalog.json");
   const catalog = await resp.json();
   state.catalog = catalog;
+  state.repo = resolveRepo(catalog);
+  el("repo-link").href = state.repo.repoUrl;
+  el("wiki-link").href = state.repo.wikiUrl;
   state.rows = catalog.rows;
   state.searchIndex = catalog.rows.map((r) => {
     state.byPath.set(r[F.path], r[F.id]);
