@@ -1,0 +1,426 @@
+#!/usr/bin/env python3
+"""Build static GitHub Pages Script Explorer data, raw assets, and Pagefind stubs."""
+
+from __future__ import annotations
+
+import argparse
+from collections import defaultdict
+import csv
+from datetime import datetime, timezone
+import hashlib
+import html
+import json
+from pathlib import Path
+import re
+import shutil
+import sys
+import time
+
+TREES = [
+    ("K1", "K1/Data"),
+    ("K1", "K1/Modules"),
+    ("K1", "K1/Rims"),
+    ("TSL", "TSL/Vanilla"),
+    ("TSL", "TSL/Aspyr"),
+    ("TSL", "TSL/TSLRCM"),
+]
+
+FALLBACK_INCLUDE_DIRS = {
+    "K1": ["K1/Data/scripts.bif"],
+    "TSL": ["TSL/Vanilla/Data/Scripts"],
+}
+
+COMMENTS_RE = re.compile(r'//[^\r\n]*|/\*.*?\*/|"(?:\\.|[^"\\])*"', re.DOTALL)
+INCLUDE_RE = re.compile(r'^\s*#include\s+"([^"]+)"', re.MULTILINE | re.IGNORECASE)
+ENTRY_RE = re.compile(
+    r"\b(?:void\s+main|int\s+StartingConditional)\s*\(", re.IGNORECASE
+)
+CALL_RE = re.compile(r"\b([A-Za-z_][A-Za-z0-9_]*)\s*\(")
+STR_LIT_RE = re.compile(r'"([^"\\\r\n]{3,40})"')
+IGNORED_CALLS = frozenset(
+    {
+        "if",
+        "for",
+        "while",
+        "switch",
+        "return",
+        "sizeof",
+        "main",
+        "StartingConditional",
+    }
+)
+DENCS_SUB_RE = re.compile(r"^sub\d+$", re.IGNORECASE)
+
+# shortcut: skip tokens appearing in >25% of scripts to bound quadratic candidate pairs;
+# upgrade to MinHash/LSH if the corpus grows far beyond ~25k scripts.
+MAX_TOKEN_DF_FRAC = 0.25
+MIN_JACCARD = 0.25
+MAX_SIMILAR = 8
+MAX_CANDIDATE_TOKENS = 48
+MAX_CLONE_OR_SAMENAME = 80
+
+
+def strip_comments(source: str, keep_strings: bool = True) -> str:
+    def repl(match: re.Match[str]) -> str:
+        text = match.group(0)
+        if keep_strings and text.startswith('"'):
+            return text
+        return " "
+
+    return COMMENTS_RE.sub(repl, source)
+
+
+def load_manifest(repo_root: Path) -> dict[str, tuple[str, str]]:
+    manifest_path = repo_root / "tools" / "bytecode" / "references.tsv"
+    if not manifest_path.is_file():
+        return {}
+    rows: dict[str, tuple[str, str]] = {}
+    with manifest_path.open("r", encoding="utf-8") as fh:
+        for row in csv.DictReader(fh, delimiter="\t"):
+            rows[row["source"]] = (row["container"], row["sha256"])
+    return rows
+
+
+def extract_features(code_with_strings: str, include_stems: list[str]) -> set[str]:
+    feats: set[str] = {f"i:{s}" for s in include_stems}
+    code_no_strings = strip_comments(code_with_strings, keep_strings=False)
+    for name in CALL_RE.findall(code_no_strings):
+        if name in IGNORED_CALLS or DENCS_SUB_RE.match(name):
+            continue
+        feats.add(f"c:{name.lower()}")
+    for lit in STR_LIT_RE.findall(code_with_strings):
+        clean = lit.strip().lower()
+        if clean and " " not in clean:
+            feats.add(f"s:{clean}")
+    return feats
+
+
+def compute_similar(
+    feature_sets: list[set[str]],
+    clone_sets: list[set[int]],
+    games: list[str],
+) -> list[list[list[int]]]:
+    total = len(feature_sets)
+    if total == 0:
+        return []
+    max_df = total if total < 20 else max(2, int(total * MAX_TOKEN_DF_FRAC))
+    inv: dict[str, list[int]] = defaultdict(list)
+    for idx, fset in enumerate(feature_sets):
+        for tok in fset:
+            inv[tok].append(idx)
+
+    # Keep only informative tokens (appearing in 2..max_df scripts)
+    common = {tok for tok, ids in inv.items() if len(ids) > max_df or len(ids) < 2}
+    for tok in common:
+        del inv[tok]
+
+    # Prefer rarer tokens when capping candidate fan-out
+    results: list[list[list[int]]] = [[] for _ in range(total)]
+    for i in range(total):
+        fset = feature_sets[i]
+        if len(fset) < 2:
+            continue
+        toks = [t for t in fset if t in inv]
+        if not toks:
+            continue
+        toks.sort(key=lambda t: len(inv[t]))
+        counts: dict[int, int] = defaultdict(int)
+        game_i = games[i]
+        for tok in toks[:MAX_CANDIDATE_TOKENS]:
+            for j in inv[tok]:
+                if j != i and games[j] == game_i:
+                    counts[j] += 1
+        if not counts:
+            continue
+        clones_i = clone_sets[i]
+        len_i = len(fset)
+        scored: list[tuple[float, int]] = []
+        for j, inter in counts.items():
+            if j in clones_i:
+                continue
+            union = len_i + len(feature_sets[j]) - inter
+            if union <= 0:
+                continue
+            sim = inter / union
+            if sim >= MIN_JACCARD:
+                scored.append((sim, j))
+        if not scored:
+            continue
+        scored.sort(key=lambda item: (-item[0], item[1]))
+        results[i] = [[j, int(round(sim * 100))] for sim, j in scored[:MAX_SIMILAR]]
+    return results
+
+
+def build_site(repo_root: Path, out_dir: Path, skip_stubs: bool = False) -> dict:
+    t0 = time.monotonic()
+    repo_root = repo_root.resolve()
+    out_dir = out_dir.resolve()
+    if out_dir.exists():
+        shutil.rmtree(out_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+
+    refs = load_manifest(repo_root)
+    tree_names = [t[1] for t in TREES]
+    modules: list[str] = []
+    mod_index: dict[str, int] = {}
+    containers: list[str] = [""]
+    cont_index: dict[str, int] = {"": 0}
+
+    def get_mod_id(name: str) -> int:
+        if name not in mod_index:
+            mod_index[name] = len(modules)
+            modules.append(name)
+        return mod_index[name]
+
+    def get_cont_id(name: str) -> int:
+        if name not in cont_index:
+            cont_index[name] = len(containers)
+            containers.append(name)
+        return cont_index[name]
+
+    records: list[dict] = []
+    by_dir_stem: dict[tuple[str, str], int] = {}
+    by_tree_stem: dict[tuple[str, str], list[int]] = defaultdict(list)
+    by_game_stem: dict[tuple[str, str], list[int]] = defaultdict(list)
+    by_name: dict[str, list[int]] = defaultdict(list)
+    by_retail_sha: dict[str, list[int]] = defaultdict(list)
+    by_src_sha: dict[str, list[int]] = defaultdict(list)
+    feature_sets: list[set[str]] = []
+    games: list[str] = []
+
+    raw_root = out_dir / "raw"
+    stubs_root = out_dir / "search-stubs"
+    if not skip_stubs:
+        stubs_root.mkdir(parents=True, exist_ok=True)
+
+    for tree_idx, (game, tree_rel) in enumerate(TREES):
+        base = repo_root / tree_rel
+        if not base.is_dir():
+            continue
+        for file_path in sorted(base.rglob("*.nss")):
+            if file_path.is_symlink() or not file_path.is_file():
+                continue
+            rel = file_path.relative_to(repo_root).as_posix()
+            raw_bytes = file_path.read_bytes()
+            text = raw_bytes.decode("latin1")
+            norm_bytes = text.replace("\r\n", "\n").encode("utf-8")
+            full_src_sha = hashlib.sha256(norm_bytes).hexdigest()
+            lines = text.count("\n") + (0 if not text or text.endswith("\n") else 1)
+
+            parent_rel = file_path.parent.relative_to(repo_root).as_posix()
+            module_name = file_path.parent.name
+            name = file_path.name
+            stem_lower = file_path.stem.lower()
+
+            container, retail_sha = refs.get(rel, ("", ""))
+            code_with_strings = strip_comments(text, keep_strings=True)
+            is_header = ENTRY_RE.search(strip_comments(text, keep_strings=False)) is None
+            inc_raw = INCLUDE_RE.findall(code_with_strings)
+            inc_stems = [
+                Path(i.replace("\\", "/")).stem.lower() for i in inc_raw
+            ]
+
+            idx = len(records)
+            records.append(
+                {
+                    "id": idx,
+                    "game": game,
+                    "treeIdx": tree_idx,
+                    "tree": tree_rel,
+                    "modIdx": get_mod_id(module_name),
+                    "module": module_name,
+                    "parentRel": parent_rel,
+                    "name": name,
+                    "path": rel,
+                    "lines": lines,
+                    "bytes": len(raw_bytes),
+                    "flags": 1 if is_header else 0,
+                    "contIdx": get_cont_id(container),
+                    "container": container,
+                    "retailSha": retail_sha,
+                    "srcShaFull": full_src_sha,
+                    "srcSha": full_src_sha[:12],
+                    "incStems": inc_stems,
+                }
+            )
+            games.append(game)
+            by_dir_stem[(parent_rel.lower(), stem_lower)] = idx
+            by_tree_stem[(tree_rel, stem_lower)].append(idx)
+            by_game_stem[(game, stem_lower)].append(idx)
+            by_name[name.lower()].append(idx)
+            if retail_sha:
+                by_retail_sha[retail_sha].append(idx)
+            by_src_sha[full_src_sha].append(idx)
+            feature_sets.append(extract_features(code_with_strings, inc_stems))
+
+            # Copy raw script for instant offline viewing on Pages
+            dest_raw = raw_root / rel
+            dest_raw.parent.mkdir(parents=True, exist_ok=True)
+            dest_raw.write_bytes(raw_bytes)
+
+            if not skip_stubs:
+                stub_path = stubs_root / f"{idx}.html"
+                esc_rel = html.escape(rel)
+                esc_tree = html.escape(tree_rel)
+                esc_name = html.escape(name)
+                esc_mod = html.escape(module_name)
+                esc_cont = html.escape(container)
+                esc_code = html.escape(text)
+                stub_html = (
+                    "<!doctype html><html lang='en'><head><meta charset='utf-8'>"
+                    f"<title>{esc_name} ({esc_tree})</title></head><body>"
+                    f"<main data-pagefind-body data-pagefind-filter='tree:{esc_tree}'>"
+                    f"<span data-pagefind-meta='id'>{idx}</span>"
+                    f"<span data-pagefind-meta='path'>{esc_rel}</span>"
+                    f"<h1>{esc_name}</h1>"
+                    f"<p>{esc_mod} {esc_cont} {esc_rel}</p>"
+                    f"<pre>{esc_code}</pre></main></body></html>"
+                )
+                stub_path.write_text(stub_html, encoding="utf-8")
+
+    # Resolve direct #include edges and reverse callers
+    includes: list[list[int]] = [[] for _ in records]
+    callers: list[list[int]] = [[] for _ in records]
+    for rec in records:
+        i = rec["id"]
+        parent_l = rec["parentRel"].lower()
+        tree_rel = rec["tree"]
+        game = rec["game"]
+        seen_targets: list[int] = []
+        for stem in rec["incStems"]:
+            target = by_dir_stem.get((parent_l, stem))
+            if target is None and tree_rel == "TSL/TSLRCM":
+                ov_hits = by_dir_stem.get(("tsl/tslrcm/override", stem))
+                if ov_hits is not None:
+                    target = ov_hits
+            if target is None:
+                for fb in FALLBACK_INCLUDE_DIRS.get(game, []):
+                    fb_hit = by_dir_stem.get((fb.lower(), stem))
+                    if fb_hit is not None:
+                        target = fb_hit
+                        break
+            if target is None:
+                tree_hits = by_tree_stem.get((tree_rel, stem))
+                if tree_hits:
+                    target = tree_hits[0]
+            if target is None:
+                game_hits = by_game_stem.get((game, stem))
+                if game_hits:
+                    target = game_hits[0]
+            if target is not None and target != i and target not in seen_targets:
+                seen_targets.append(target)
+        includes[i] = seen_targets
+        for t in seen_targets:
+            callers[t].append(i)
+
+    # Cross-location sameName & exact clones (retailSha or full srcSha)
+    same_name_lists: list[list[int]] = []
+    clone_lists: list[list[int]] = []
+    clone_sets: list[set[int]] = []
+    for rec in records:
+        i = rec["id"]
+        sn = [x for x in by_name[rec["name"].lower()] if x != i]
+        same_name_lists.append(sn[:MAX_CLONE_OR_SAMENAME])
+
+        cset: set[int] = set()
+        if rec["retailSha"]:
+            cset.update(by_retail_sha[rec["retailSha"]])
+        cset.update(by_src_sha[rec["srcShaFull"]])
+        cset.discard(i)
+        clone_sets.append(cset)
+        clone_lists.append(sorted(cset)[:MAX_CLONE_OR_SAMENAME])
+
+    similar_lists = compute_similar(feature_sets, clone_sets, games)
+
+    rows = [
+        [
+            rec["id"],
+            rec["treeIdx"],
+            rec["modIdx"],
+            rec["name"],
+            rec["path"],
+            rec["lines"],
+            rec["bytes"],
+            rec["flags"],
+            rec["contIdx"],
+            rec["retailSha"],
+            rec["srcSha"],
+            includes[rec["id"]],
+            callers[rec["id"]],
+            same_name_lists[rec["id"]],
+            clone_lists[rec["id"]],
+            similar_lists[rec["id"]],
+        ]
+        for rec in records
+    ]
+
+    catalog = {
+        "version": 1,
+        "generatedAt": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "trees": tree_names,
+        "modules": modules,
+        "containers": containers,
+        "fields": [
+            "id",
+            "treeIdx",
+            "modIdx",
+            "name",
+            "path",
+            "lines",
+            "bytes",
+            "flags",
+            "contIdx",
+            "retailSha",
+            "srcSha",
+            "includes",
+            "callers",
+            "sameName",
+            "clones",
+            "similar",
+        ],
+        "rows": rows,
+    }
+
+    data_dir = out_dir / "data"
+    data_dir.mkdir(parents=True, exist_ok=True)
+    catalog_path = data_dir / "catalog.json"
+    catalog_json = json.dumps(catalog, separators=(",", ":"))
+    catalog_path.write_text(catalog_json, encoding="utf-8")
+
+    # Copy static frontend assets if present
+    site_src = repo_root / "site"
+    if site_src.is_dir():
+        for asset in site_src.iterdir():
+            if asset.is_file():
+                shutil.copy2(asset, out_dir / asset.name)
+
+    elapsed = time.monotonic() - t0
+    stats = {
+        "scripts": len(records),
+        "trees": {t: sum(1 for r in records if r["tree"] == t) for t in tree_names},
+        "includeEdges": sum(len(x) for x in includes),
+        "cloneScripts": sum(1 for x in clone_lists if x),
+        "similarScripts": sum(1 for x in similar_lists if x),
+        "catalogBytes": len(catalog_json.encode("utf-8")),
+        "elapsedSec": round(elapsed, 2),
+    }
+    return stats
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--repo", type=Path, default=Path("."))
+    parser.add_argument("--out", type=Path, default=Path("_site"))
+    parser.add_argument(
+        "--skip-stubs",
+        action="store_true",
+        help="Skip generating Pagefind HTML stubs (faster for tests)",
+    )
+    args = parser.parse_args(argv)
+    stats = build_site(args.repo, args.out, skip_stubs=args.skip_stubs)
+    print(json.dumps(stats, indent=2))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
