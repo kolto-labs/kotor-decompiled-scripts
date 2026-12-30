@@ -6,7 +6,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from build_site import build_site
+from build_site import build_site, index_corpus
 
 
 def write_file(path: Path, text: str) -> None:
@@ -122,6 +122,36 @@ class BuildSiteTests(unittest.TestCase):
             catalog = json.loads((out / "data/catalog.json").read_text(encoding="utf-8"))
             self.assertEqual(catalog["repo"], "fork-owner/kotor-decompiled-scripts")
             self.assertEqual(catalog["branch"], "dev")
+
+    def test_include_precedence_in_process(self) -> None:
+        def rec(game: str, tree_idx: int, tree: str, parent: str, name: str, text: str) -> dict:
+            raw = text.encode("latin1")
+            return {
+                "game": game,
+                "treeIdx": tree_idx,
+                "tree": tree,
+                "module": parent.split("/")[-1],
+                "parentRel": parent,
+                "name": name,
+                "stemLower": name.removesuffix(".nss").lower(),
+                "path": f"{parent}/{name}",
+                "rawBytes": raw,
+                "text": text,
+            }
+
+        records = [
+            rec("TSL", 5, "TSL/TSLRCM", "TSL/TSLRCM/Modules/m01", "caller.nss", '#include "k_shared"\nvoid main() {}'),
+            rec("TSL", 5, "TSL/TSLRCM", "TSL/TSLRCM/Override", "k_shared.nss", "int x = 1;"),
+            rec("TSL", 3, "TSL/Vanilla", "TSL/Vanilla/Data/Scripts", "k_shared.nss", "int x = 2;"),
+        ]
+        catalog, _stats = index_corpus(records, {})
+        by_path = {row[4]: row for row in catalog["rows"]}
+        # TSLRCM Override must beat Vanilla Data/Scripts
+        caller = by_path["TSL/TSLRCM/Modules/m01/caller.nss"]
+        override = by_path["TSL/TSLRCM/Override/k_shared.nss"]
+        vanilla = by_path["TSL/Vanilla/Data/Scripts/k_shared.nss"]
+        self.assertEqual(caller[11], [override[0]])
+        self.assertNotIn(vanilla[0], caller[11])
 
 
 if __name__ == "__main__":
