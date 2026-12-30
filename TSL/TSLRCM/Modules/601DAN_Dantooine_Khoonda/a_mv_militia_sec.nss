@@ -4,7 +4,7 @@ void main() {
 	object oWp_militia_sec2;
 	int int3 = 0;
 	float float1 = 0.0;
-	if ((nParam1 == 0)) {
+	if (nParam1 == 0) {
 		oWp_militia_sec2 = GetObjectByTag("wp_militia_sec1", 0);
 		int3 = 1;
 	}

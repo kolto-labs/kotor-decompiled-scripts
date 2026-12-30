@@ -4,7 +4,7 @@ int StartingConditional() {
 		case 0:
 			{
 				int int3 = GetJournalEntry("zchallenge");
-				if (((int3 != 0) && (int3 < 20))) {
+				if ((int3 != 0) && (int3 < 20)) {
 				return 1;
 				}
 			}

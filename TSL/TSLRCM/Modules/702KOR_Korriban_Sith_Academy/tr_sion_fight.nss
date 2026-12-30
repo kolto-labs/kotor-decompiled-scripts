@@ -1,7 +1,7 @@
 void main() {
 	object oPC = GetEnteringObject();
-	if ((((GetFirstPC() == oPC) || (GetNextPC() == oPC)) || (GetNextPC() == oPC))) {
-		if ((!GetLocalBoolean(OBJECT_SELF, 55))) {
+	if (((GetFirstPC() == oPC) || (GetNextPC() == oPC)) || (GetNextPC() == oPC)) {
+		if (!GetLocalBoolean(OBJECT_SELF, 55)) {
 			return;
 		}
 		if (GetLocalBoolean(OBJECT_SELF, 50)) {

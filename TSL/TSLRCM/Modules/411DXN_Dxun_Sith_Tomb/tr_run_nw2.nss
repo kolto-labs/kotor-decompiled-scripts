@@ -1,9 +1,9 @@
 void main() {
 	object oEntering = GetEnteringObject();
-	if ((!GetIsPartyLeader(oEntering))) {
+	if (!GetIsPartyLeader(oEntering)) {
 		return;
 	}
-	if ((!GetLocalBoolean(GetObjectByTag("tr_reinforce_west", 0), 40))) {
+	if (!GetLocalBoolean(GetObjectByTag("tr_reinforce_west", 0), 40)) {
 		return;
 	}
 	if (GetLocalBoolean(OBJECT_SELF, 50)) {

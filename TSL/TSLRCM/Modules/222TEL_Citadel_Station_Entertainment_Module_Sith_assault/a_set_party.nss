@@ -1,12 +1,13 @@
+#include "k_inc_glob_party"
+
 // Prototypes
 void sub2();
-void sub1();
 
 void sub2() {
 	object oNPC;
 	object object2;
 	int int1 = 1;
-	while ((int1 < 4)) {
+	while (int1 < 4) {
 		{
 			string string1 = ("WP_party_" + IntToString(int1));
 			object2 = GetObjectByTag(string1, 0);
@@ -18,22 +19,11 @@ void sub2() {
 	}
 }
 
-void sub1() {
-	SetPartyLeader(0xFFFFFFFF);
-	int int2 = 0;
-	while ((int2 < 12)) {
-		if (IsNPCPartyMember(int2)) {
-			RemoveNPCFromPartyToBase(int2);
-		}
-		(int2++);
-	}
-}
-
 void main() {
 	SetGlobalFadeOut(0.0, 0.0, 0.0, 0.0, 0.0);
 	SetSoloMode(0);
 	SetPartyLeader(0xFFFFFFFF);
-	sub1();
+	ClearPlayerParty();
 	SetNPCSelectability(9, 0);
 	object oVisasmarr = GetObjectByTag("visasmarr", 0);
 	if (GetIsObjectValid(oVisasmarr)) {

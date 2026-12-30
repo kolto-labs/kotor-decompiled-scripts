@@ -1,8 +1,8 @@
 void main() {
-	if ((GetGlobalNumber("000_Visas_Dead") > 0)) {
+	if (GetGlobalNumber("000_Visas_Dead") > 0) {
 		return;
 	}
-	if ((!GetIsPartyLeader(GetEnteringObject()))) {
+	if (!GetIsPartyLeader(GetEnteringObject())) {
 		return;
 	}
 	if (GetLocalBoolean(OBJECT_SELF, 55)) {
@@ -16,7 +16,7 @@ void main() {
 	AssignCommand(GetObjectByTag("Visas", 0), ActionStartConversation(GetFirstPC(), "851medit", 0, 0, 0, "", "", "", "", "", "", 0, 0xFFFFFFFF, 0xFFFFFFFF, 0));
 	int int4 = 0;
 	int4 = 0;
-	while ((int4 < 3)) {
+	while (int4 < 3) {
 		{
 			object oVisasDoor = GetObjectByTag("VisasDoor", int4);
 			AssignCommand(oVisasDoor, ActionOpenDoor(oVisasDoor));

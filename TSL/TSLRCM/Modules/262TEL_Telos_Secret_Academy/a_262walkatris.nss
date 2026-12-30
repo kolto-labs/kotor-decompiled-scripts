@@ -1,13 +1,13 @@
 void main() {
 	object oAtris = GetObjectByTag("Atris", 0);
 	object oWP_PC_Council2 = GetWaypointByTag("WP_PC_Council2");
-	location location1 = GetLocation(oWP_PC_Council2);
+	location lLoc = GetLocation(oWP_PC_Council2);
 	int nParam1 = GetScriptParameter(1);
 	switch (nParam1) {
 		case 0:
 			ActionPauseConversation();
 			AssignCommand(GetFirstPC(), ClearAllActions());
-			AssignCommand(GetFirstPC(), ActionMoveToLocation(location1, 0));
+			AssignCommand(GetFirstPC(), ActionMoveToLocation(lLoc, 0));
 			DelayCommand(7.0, SetDialogPlaceableCamera(2));
 			DelayCommand(14.0, ActionResumeConversation());
 			RemovePartyMember(0);

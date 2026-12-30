@@ -12,10 +12,10 @@ void main() {
 		case 1:
 			AssignCommand(oVisasMarr, ActionPlayAnimation(35, 1.0, (-1.0)));
 			{
-				object object4 = GetObjectByTag("VisasMarr", 0);
-				if (GetIsObjectValid(object4)) {
-				int nAlign = GetAlignmentGoodEvil(object4);
-				if ((nAlign == 2)) {
+				object oTarget = GetObjectByTag("VisasMarr", 0);
+				if (GetIsObjectValid(oTarget)) {
+				int nAlign = GetAlignmentGoodEvil(oTarget);
+				if (nAlign == 2) {
 					DelayCommand(2.0, PlayRoomAnimation("851nih46", 2));
 					DelayCommand(8.2, PlayRoomAnimation("851nih46", 3));
 				}
@@ -33,10 +33,10 @@ void main() {
 			DelayCommand(3.0, AssignCommand(oVisasMarr, ActionForceMoveToObject(GetObjectByTag("sp_visas_meditation", 0), 0, 1.0, 30.0)));
 			DelayCommand(8.0, ActionResumeConversation());
 			{
-				object object7 = GetObjectByTag("VisasMarr", 0);
-				if (GetIsObjectValid(object7)) {
-				int int7 = GetAlignmentGoodEvil(object7);
-				if ((int7 == 2)) {
+				object oTarget2 = GetObjectByTag("VisasMarr", 0);
+				if (GetIsObjectValid(oTarget2)) {
+				int int7 = GetAlignmentGoodEvil(oTarget2);
+				if (int7 == 2) {
 					PlayRoomAnimation("851nih46", 1);
 				}
 				else {
@@ -55,10 +55,10 @@ void main() {
 			break;
 		case 5:
 			{
-				object object9 = GetObjectByTag("VisasMarr", 0);
-				if (GetIsObjectValid(object9)) {
-				int int10 = GetAlignmentGoodEvil(object9);
-				if ((int10 == 2)) {
+				object oTarget3 = GetObjectByTag("VisasMarr", 0);
+				if (GetIsObjectValid(oTarget3)) {
+				int int10 = GetAlignmentGoodEvil(oTarget3);
+				if (int10 == 2) {
 				}
 				}
 			}

@@ -1,9 +1,9 @@
 void main() {
 	object oEntering = GetEnteringObject();
-	if ((!GetIsPartyLeader(oEntering))) {
+	if (!GetIsPartyLeader(oEntering)) {
 		return;
 	}
-	if ((GetGlobalNumber("601DAN_Battle_Mili") != 1)) {
+	if (GetGlobalNumber("601DAN_Battle_Mili") != 1) {
 		return;
 	}
 	else {
@@ -13,19 +13,19 @@ void main() {
 		object oWP_WEST_DOOR_2 = GetObjectByTag("WP_WEST_DOOR_2", 0);
 		object oWP_WEST_DOOR_3 = GetObjectByTag("WP_WEST_DOOR_3", 0);
 		object oNPC = GetPartyMemberByIndex(0);
-		object object11 = GetPartyMemberByIndex(1);
-		object object13 = GetPartyMemberByIndex(2);
+		object oMember = GetPartyMemberByIndex(1);
+		object oMember2 = GetPartyMemberByIndex(2);
 		if (GetIsObjectValid(oNPC)) {
 			AssignCommand(oNPC, ClearAllActions());
 			AssignCommand(oNPC, ActionJumpToLocation(GetLocation(oWP_WEST_DOOR_1)));
 		}
-		if (GetIsObjectValid(object11)) {
-			AssignCommand(object11, ClearAllActions());
-			AssignCommand(object11, ActionJumpToLocation(GetLocation(oWP_WEST_DOOR_2)));
+		if (GetIsObjectValid(oMember)) {
+			AssignCommand(oMember, ClearAllActions());
+			AssignCommand(oMember, ActionJumpToLocation(GetLocation(oWP_WEST_DOOR_2)));
 		}
-		if (GetIsObjectValid(object13)) {
-			AssignCommand(object13, ClearAllActions());
-			AssignCommand(object13, ActionJumpToLocation(GetLocation(oWP_WEST_DOOR_3)));
+		if (GetIsObjectValid(oMember2)) {
+			AssignCommand(oMember2, ClearAllActions());
+			AssignCommand(oMember2, ActionJumpToLocation(GetLocation(oWP_WEST_DOOR_3)));
 		}
 		SetGlobalFadeIn(0.0, 1.0, 0.0, 0.0, 0.0);
 		DelayCommand(0.1, AssignCommand(GetFirstPC(), ClearAllActions()));

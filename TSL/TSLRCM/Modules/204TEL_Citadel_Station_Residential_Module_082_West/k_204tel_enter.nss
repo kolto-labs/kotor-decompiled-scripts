@@ -2,12 +2,12 @@
 void sub1(string stringParam1, int intParam2);
 
 void sub1(string stringParam1, int intParam2) {
-	object object1 = GetObjectByTag(stringParam1, 0);
-	if (GetIsObjectValid(object1)) {
-		AssignCommand(object1, ClearAllActions());
-		AssignCommand(object1, ActionCloseDoor(object1));
+	object oTarget = GetObjectByTag(stringParam1, 0);
+	if (GetIsObjectValid(oTarget)) {
+		AssignCommand(oTarget, ClearAllActions());
+		AssignCommand(oTarget, ActionCloseDoor(oTarget));
 		if (intParam2) {
-			AssignCommand(object1, ActionLockObject(object1));
+			AssignCommand(oTarget, ActionLockObject(oTarget));
 		}
 	}
 	else {
@@ -20,13 +20,13 @@ void main() {
 		return;
 	}
 	object oEntering = GetEnteringObject();
-	if ((oEntering == GetFirstPC())) {
+	if (oEntering == GetFirstPC()) {
 		if (GetGlobalBoolean("204TEL_Spawn_B4D4")) {
 			SetGlobalBoolean("204TEL_Spawn_B4D4", 0);
 			CreateObject(1, "n_b4d4", GetLocation(GetObjectByTag("WP_DRDITH1", 0)), 0);
 		}
-		if ((GetGlobalNumber("203TEL_Czerka_Attack") == 1)) {
-			if ((!GetGlobalBoolean("204TEL_Attack_Spawned"))) {
+		if (GetGlobalNumber("203TEL_Czerka_Attack") == 1) {
+			if (!GetGlobalBoolean("204TEL_Attack_Spawned")) {
 				SetGlobalBoolean("204TEL_Attack_Spawned", 1);
 				object o203_Moza = GetObjectByTag("203_Moza", 0);
 				SetLocalBoolean(OBJECT_SELF, 36, 1);

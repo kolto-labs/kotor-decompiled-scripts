@@ -1,6 +1,6 @@
 void main() {
 	object oEntering = GetEnteringObject();
-	if ((oEntering == GetFirstPC())) {
+	if (oEntering == GetFirstPC()) {
 		object oDarthsion = GetObjectByTag("darthsion", 0);
 		if (GetIsObjectValid(oDarthsion)) {
 			object oWP_sion_facing = GetObjectByTag("WP_sion_facing", 0);

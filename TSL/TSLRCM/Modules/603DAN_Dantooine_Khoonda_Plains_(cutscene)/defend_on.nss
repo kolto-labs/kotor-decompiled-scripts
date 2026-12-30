@@ -20,28 +20,28 @@ void sub2(object objectParam1) {
 }
 
 void sub1() {
-	if (((GetGlobalNumber("601DAN_Battle_Mili") == 0) || (GetGlobalNumber("601DAN_Battle_Mili") == 4))) {
+	if ((GetGlobalNumber("601DAN_Battle_Mili") == 0) || (GetGlobalNumber("601DAN_Battle_Mili") == 4)) {
 		AurPostString("Battle not ON.", 5, 15, 10.0);
 	}
 	else {
 		string string1 = "khoonda_turret";
 		int nGlobal = GetGlobalNumber("602DAN_Turret_State");
 		int int5 = 1;
-		while ((int5 <= 3)) {
+		while (int5 <= 3) {
 			{
 				string string2 = (string1 + IntToString(int5));
-				object object1 = GetObjectByTag(string2, 0);
-				if (GetIsObjectValid(object1)) {
-				if ((nGlobal == 0)) {
-					ChangeToStandardFaction(object1, 6);
+				object oTarget = GetObjectByTag(string2, 0);
+				if (GetIsObjectValid(oTarget)) {
+				if (nGlobal == 0) {
+					ChangeToStandardFaction(oTarget, 6);
 				}
 				else {
-					if ((nGlobal == 1)) {
-						ChangeToStandardFaction(object1, 2);
+					if (nGlobal == 1) {
+						ChangeToStandardFaction(oTarget, 2);
 					}
 					else {
-						if ((nGlobal == 2)) {
-							ChangeToStandardFaction(object1, 1);
+						if (nGlobal == 2) {
+							ChangeToStandardFaction(oTarget, 1);
 						}
 					}
 				}
@@ -55,7 +55,7 @@ void sub1() {
 void main() {
 	sub1();
 	int int1 = 0;
-	while ((int1 < 6)) {
+	while (int1 < 6) {
 		{
 			object oG_merc_west = GetObjectByTag("g_merc_west", int1);
 			if (GetIsObjectValid(oG_merc_west)) {
@@ -65,7 +65,7 @@ void main() {
 		(int1++);
 	}
 	int1 = 0;
-	while ((int1 < 6)) {
+	while (int1 < 6) {
 		{
 			object oG_merc_east = GetObjectByTag("g_merc_east", int1);
 			if (GetIsObjectValid(oG_merc_east)) {

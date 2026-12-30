@@ -1,6 +1,6 @@
 void main() {
 	string string1 = "1";
-	if ((GetTag(OBJECT_SELF) == "power_gen")) {
+	if (GetTag(OBJECT_SELF) == "power_gen") {
 		string1 = "2";
 	}
 	AssignCommand(OBJECT_SELF, ActionPlayAnimation(203, 1.0, 0.0));

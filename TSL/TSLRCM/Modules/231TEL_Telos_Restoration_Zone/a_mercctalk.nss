@@ -5,7 +5,7 @@ void main() {
 	}
 	SetLocalBoolean(OBJECT_SELF, 30, 1);
 	object o231_mercc = GetObjectByTag("231_mercc", 0);
-	if ((!GetIsObjectValid(o231_mercc))) {
+	if (!GetIsObjectValid(o231_mercc)) {
 		return;
 	}
 	AssignCommand(GetFirstPC(), ActionJumpToObject(GetObjectByTag("WP_MERCC_TALK", 0), 1));

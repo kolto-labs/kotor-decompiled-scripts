@@ -1,8 +1,8 @@
 void main() {
 	int nParam1 = GetScriptParameter(1);
-	if ((nParam1 == 1)) {
+	if (nParam1 == 1) {
 	}
-	if ((nParam1 == 2)) {
+	if (nParam1 == 2) {
 		object oMand = GetObjectByTag("Mand", 0);
 		ApplyEffectToObject(50, EffectMovementSpeedDecrease(25), oMand, 0.0);
 		AssignCommand(oMand, ActionMoveToObject(GetObjectByTag("wp_mandalore_01", 0), 0, 1.0));

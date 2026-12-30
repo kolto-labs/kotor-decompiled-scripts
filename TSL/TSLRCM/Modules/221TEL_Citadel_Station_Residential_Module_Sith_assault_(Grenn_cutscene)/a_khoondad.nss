@@ -1,30 +1,20 @@
+#include "k_inc_fab"
+
 // Prototypes
-object sub2(string stringParam1, int intParam2);
 void sub1(int intParam1, string stringParam2);
 
-object sub2(string stringParam1, int intParam2) {
-	string string1;
-	if ((intParam2 == 0)) {
-		string1 = ("sp_" + stringParam1);
-	}
-	else {
-		string1 = (("sp_" + stringParam1) + IntToString(intParam2));
-	}
-	return CreateObject(1, stringParam1, GetLocation(GetObjectByTag(string1, 0)), 0);
-}
-
 void sub1(int intParam1, string stringParam2) {
-	sub2("mercgun", intParam1);
-	sub2("mercgun", (intParam1 + 1));
-	sub2("mercgun", (intParam1 + 2));
-	sub2("mercgun", (intParam1 + 3));
+	FAB_Spawn("mercgun", intParam1);
+	FAB_Spawn("mercgun", (intParam1 + 1));
+	FAB_Spawn("mercgun", (intParam1 + 2));
+	FAB_Spawn("mercgun", (intParam1 + 3));
 	{
 		int nLen = GetStringLength("mercgun");
 		object oAreaObject = GetFirstObjectInArea(OBJECT_INVALID, 1);
 		string string1;
 		while (GetIsObjectValid(oAreaObject)) {
 		string1 = GetStringLeft(GetTag(oAreaObject), nLen);
-		if ((string1 == "mercgun")) {
+		if (string1 == "mercgun") {
 			AssignCommand(oAreaObject, ActionMoveToObject(GetWaypointByTag(stringParam2), 1, 1.0));
 		}
 		oAreaObject = GetNextObjectInArea(OBJECT_INVALID, 1);
@@ -46,7 +36,7 @@ void main() {
 			oAreaObject = GetFirstObjectInArea(OBJECT_INVALID, 1);
 			while (GetIsObjectValid(oAreaObject)) {
 				string1 = GetStringLeft(GetTag(oAreaObject), nLen);
-				if ((((string1 == "khound") || (string1 == "kinrat")) || (string1 == "g_kinr"))) {
+				if (((string1 == "khound") || (string1 == "kinrat")) || (string1 == "g_kinr")) {
 					DestroyObject(oAreaObject, 0.0, 0, 0.0, 0);
 				}
 				oAreaObject = GetNextObjectInArea(OBJECT_INVALID, 1);
@@ -58,7 +48,7 @@ void main() {
 			DelayCommand(9.0, sub1(11, "wp_garage_pc"));
 			break;
 		case 5:
-			if ((GetGlobalNumber("601DAN_1Squad") == 0)) {
+			if (GetGlobalNumber("601DAN_1Squad") == 0) {
 				SetGlobalNumber("601DAN_1Squad", 1);
 				SetGlobalNumber("601DAN_2Squad", 2);
 				SetGlobalNumber("601DAN_3Squad", 4);
@@ -72,14 +62,14 @@ void main() {
 			AssignCommand(oPC, ActionJumpToObject(GetWaypointByTag("wp_speech_pc"), 1));
 			AssignCommand(GetObjectByTag("npc_zherron", 0), ActionJumpToObject(GetWaypointByTag("wp_speech_zherron"), 1));
 			nLen = 1;
-			while ((nLen <= 6)) {
-				sub2("g_militia", nLen);
+			while (nLen <= 6) {
+				FAB_Spawn("g_militia", nLen);
 				(nLen++);
 			}
 			break;
 		case 11:
 			nLen = 1;
-			while ((nLen <= nParam2)) {
+			while (nLen <= nParam2) {
 				AssignCommand(GetObjectByTag("g_militia", nLen), ActionPlayAnimation(108, 1.0, 0.0));
 				(nLen++);
 			}

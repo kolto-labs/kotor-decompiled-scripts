@@ -17,7 +17,7 @@ void main() {
 	int nParam4 = GetScriptParameter(4);
 	int nParam5 = GetScriptParameter(5);
 	string sParam = GetScriptStringParameter();
-	if ((nParam1 == 0)) {
+	if (nParam1 == 0) {
 		sub1(nParam2, nParam3, nParam4, nParam5, sParam);
 		SetLocalBoolean(GetFirstPC(), 20, 1);
 	}

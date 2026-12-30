@@ -12,7 +12,7 @@ void sub1() {
 
 void main() {
 	SetGlobalFadeOut(0.0, 1.0, 0.0, 0.0, 0.0);
-	if ((!IsAvailableCreature(0))) {
+	if (!IsAvailableCreature(0)) {
 		AddAvailableNPCByTemplate(0, "p_atton");
 	}
 	DelayCommand(0.3, sub1());

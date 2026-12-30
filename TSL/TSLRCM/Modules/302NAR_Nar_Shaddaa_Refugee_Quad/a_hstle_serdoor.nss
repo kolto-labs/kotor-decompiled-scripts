@@ -1,13 +1,13 @@
 void main() {
 	int int1 = GetJournalEntry("30003");
-	if ((((((int1 != 21) && (int1 != 22)) && (int1 != 11)) && (GetGlobalNumber("302NAR_Serroco") != 2)) && (!IsStealthed(GetPartyLeader())))) {
+	if (((((int1 != 21) && (int1 != 22)) && (int1 != 11)) && (GetGlobalNumber("302NAR_Serroco") != 2)) && (!IsStealthed(GetPartyLeader()))) {
 		int int5;
 		int int6 = 25;
 		object oNearestSerrocoThugCommon = GetNearestObjectByTag("SerrocoThugCommon", OBJECT_SELF, 1);
 		AssignCommand(oNearestSerrocoThugCommon, ClearAllActions());
 		AssignCommand(oNearestSerrocoThugCommon, ActionBarkString(102819));
 		int5 = 0;
-		while ((int5 <= int6)) {
+		while (int5 <= int6) {
 			{
 				object oSerrocoThugCommon = GetObjectByTag("SerrocoThugCommon", int5);
 				object oSerrocoThug1 = GetObjectByTag("SerrocoThug1", int5);
@@ -24,7 +24,7 @@ void main() {
 		}
 		int int9 = 4;
 		int5 = 0;
-		while ((int5 <= int9)) {
+		while (int5 <= int9) {
 			{
 				object oSerrocoThugVeteran = GetObjectByTag("SerrocoThugVeteran", int5);
 				if (GetIsObjectValid(oSerrocoThugVeteran)) {

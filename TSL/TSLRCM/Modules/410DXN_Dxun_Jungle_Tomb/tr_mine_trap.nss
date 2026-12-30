@@ -2,47 +2,47 @@ void main() {
 	int int1;
 	object oShapeObject;
 	int int2 = GetTrapBaseType(OBJECT_SELF);
-	location location1 = GetLocation(OBJECT_SELF);
-	if ((((((int2 == 3) || (int2 == 4)) || (int2 == 19)) || (int2 == 5)) || (int2 == 20))) {
+	location lLoc = GetLocation(OBJECT_SELF);
+	if (((((int2 == 3) || (int2 == 4)) || (int2 == 19)) || (int2 == 5)) || (int2 == 20)) {
 		int int4;
 		int int5;
 		effect efDamage;
-		if ((int2 == 3)) {
+		if (int2 == 3) {
 			int5 = 18;
 			int1 = 15;
 		}
-		if ((int2 == 4)) {
+		if (int2 == 4) {
 			int5 = 30;
 			int1 = 20;
 		}
-		if ((int2 == 19)) {
+		if (int2 == 19) {
 			int5 = 42;
 			int1 = 25;
 		}
-		if ((int2 == 5)) {
+		if (int2 == 5) {
 			int5 = 54;
 			int1 = 30;
 		}
-		if ((int2 == 20)) {
+		if (int2 == 20) {
 			int5 = 66;
 			int1 = 35;
 		}
 		int int6 = GetOwnerDemolitionsSkill(OBJECT_SELF);
-		if ((int6 > 0)) {
+		if (int6 > 0) {
 			int5 = (int5 + int6);
 		}
 		float float1 = 3.3;
-		if ((int6 > 0)) {
+		if (int6 > 0) {
 			float1 = (float1 + (0.1 * int6));
 		}
-		oShapeObject = GetFirstObjectInShape(4, float1, location1, 1, 1, [0.0,0.0,0.0]);
+		oShapeObject = GetFirstObjectInShape(4, float1, lLoc, 1, 1, [0.0,0.0,0.0]);
 		while (GetIsObjectValid(oShapeObject)) {
-			if ((!GetIsNeutral(oShapeObject, OBJECT_SELF))) {
+			if (!GetIsNeutral(oShapeObject, OBJECT_SELF)) {
 				int5 = GetReflexAdjustedDamage(int5, oShapeObject, int1, 0, OBJECT_SELF);
 				efDamage = EffectDamage(int5, 2, 0);
 				ApplyEffectToObject(0, efDamage, oShapeObject, 0.0);
 			}
-			oShapeObject = GetNextObjectInShape(4, float1, location1, 1, 1, [0.0,0.0,0.0]);
+			oShapeObject = GetNextObjectInShape(4, float1, lLoc, 1, 1, [0.0,0.0,0.0]);
 		}
 	}
 	object oTr_stealth = GetObjectByTag("tr_stealth", 0);

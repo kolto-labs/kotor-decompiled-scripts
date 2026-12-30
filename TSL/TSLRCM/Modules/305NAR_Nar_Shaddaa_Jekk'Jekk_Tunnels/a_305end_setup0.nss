@@ -29,10 +29,10 @@ void main() {
 	DestroyObject(GetObjectByTag("KHoundA", 0), 0.0, 0, 0.0, 0);
 	int int1 = 0;
 	string string1 = "g_darkjedi002";
-	object object33 = GetObjectByTag(string1, int1);
-	while ((object33 != OBJECT_INVALID)) {
-		DestroyObject(object33, 0.1, 0, 0.0, 0);
+	object oTarget = GetObjectByTag(string1, int1);
+	while (oTarget != OBJECT_INVALID) {
+		DestroyObject(oTarget, 0.1, 0, 0.0, 0);
 		(int1++);
-		object33 = GetObjectByTag(string1, int1);
+		oTarget = GetObjectByTag(string1, int1);
 	}
 }

@@ -13,7 +13,7 @@ void main() {
 			break;
 		case 2:
 			{
-				object object7 = GetObjectByTag("Geredi", 0);
+				object oTarget = GetObjectByTag("Geredi", 0);
 				object oTwik = GetObjectByTag("Twik", 0);
 				object oT_end = GetObjectByTag("t_end", 0);
 				AssignCommand(oTwik, ClearAllActions());
@@ -28,11 +28,11 @@ void main() {
 				object oTt_warp2 = GetObjectByTag("tt_warp2", 0);
 				object oTt_1 = GetObjectByTag("tt_1", 0);
 				object oTt_2 = GetObjectByTag("tt_2", 0);
-				object object25 = GetObjectByTag("Geredi", 0);
-				object object27 = GetObjectByTag("Twik", 0);
-				vector struct2 = GetPositionFromLocation(GetLocation(object25));
-				vector struct4 = GetPositionFromLocation(GetLocation(object27));
-				DelayCommand(3.0, AssignCommand(object25, SetFacingPoint(struct4)));
+				object oTarget2 = GetObjectByTag("Geredi", 0);
+				object oTarget3 = GetObjectByTag("Twik", 0);
+				vector struct2 = GetPositionFromLocation(GetLocation(oTarget2));
+				vector struct4 = GetPositionFromLocation(GetLocation(oTarget3));
+				DelayCommand(3.0, AssignCommand(oTarget2, SetFacingPoint(struct4)));
 				AssignCommand(oTt_1, ClearAllActions());
 				AssignCommand(oTt_1, ActionJumpToLocation(GetLocation(oTt_warp1)));
 				AssignCommand(oTt_1, ActionForceMoveToLocation(GetLocation(oTt_end1), 0, 30.0));
@@ -45,14 +45,14 @@ void main() {
 			break;
 		case 4:
 			{
-				object object29 = GetObjectByTag("tt_1", 0);
-				object object31 = GetObjectByTag("tt_2", 0);
-				object object33 = GetObjectByTag("Geredi", 0);
-				object object35 = GetObjectByTag("Twik", 0);
-				DestroyObject(object29, 0.0, 0, 0.0, 0);
-				DestroyObject(object31, 0.0, 0, 0.0, 0);
-				DestroyObject(object35, 0.0, 0, 0.0, 0);
-				DestroyObject(object33, 0.0, 0, 0.0, 0);
+				object oTarget4 = GetObjectByTag("tt_1", 0);
+				object oTarget5 = GetObjectByTag("tt_2", 0);
+				object oTarget6 = GetObjectByTag("Geredi", 0);
+				object oTarget7 = GetObjectByTag("Twik", 0);
+				DestroyObject(oTarget4, 0.0, 0, 0.0, 0);
+				DestroyObject(oTarget5, 0.0, 0, 0.0, 0);
+				DestroyObject(oTarget7, 0.0, 0, 0.0, 0);
+				DestroyObject(oTarget6, 0.0, 0, 0.0, 0);
 			}
 			break;
 		default:

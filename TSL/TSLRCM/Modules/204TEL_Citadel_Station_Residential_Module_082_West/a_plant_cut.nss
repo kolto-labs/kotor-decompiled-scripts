@@ -5,7 +5,7 @@ void sub1() {
 	string string1;
 	object oNPC;
 	int int1 = 0;
-	while ((int1 < 3)) {
+	while (int1 < 3) {
 		oNPC = GetPartyMemberByIndex(int1);
 		string1 = ("WP_party_" + IntToString(int1));
 		AurPostString(string1, 5, (15 + int1), 10.0);
@@ -42,15 +42,15 @@ void main() {
 			break;
 		case 2:
 			{
-				object object6 = GetObjectByTag("ith_plant", 0);
-				if (GetIsObjectValid(object6)) {
+				object oTarget = GetObjectByTag("ith_plant", 0);
+				if (GetIsObjectValid(oTarget)) {
 				object oSpeaker = GetPCSpeaker();
 				if (GetIsObjectValid(oSpeaker)) {
-					AssignCommand(object6, ClearAllActions());
-					AssignCommand(object6, ActionMoveToObject(oSpeaker, 1, 1.0));
+					AssignCommand(oTarget, ClearAllActions());
+					AssignCommand(oTarget, ActionMoveToObject(oSpeaker, 1, 1.0));
 					vector struct4 = GetPositionFromLocation(GetLocation(oSpeaker));
 					AssignCommand(OBJECT_SELF, SetFacingPoint(struct4));
-					AssignCommand(object6, SetLockOrientationInDialog(object6, 1));
+					AssignCommand(oTarget, SetLockOrientationInDialog(oTarget, 1));
 				}
 				}
 			}

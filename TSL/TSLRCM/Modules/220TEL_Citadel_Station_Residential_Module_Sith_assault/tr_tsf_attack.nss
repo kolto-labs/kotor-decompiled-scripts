@@ -2,13 +2,13 @@ void main() {
 	object oEntering = GetEnteringObject();
 	if (GetIsPC(oEntering)) {
 		object oTr_tsf_attack = GetObjectByTag("tr_tsf_attack", 0);
-		if ((!GetLocalBoolean(oTr_tsf_attack, 29))) {
+		if (!GetLocalBoolean(oTr_tsf_attack, 29)) {
 			SetLocalBoolean(oTr_tsf_attack, 29, 1);
 			object oTsf_sold;
 			object oWP_fight_tsf_lead_2;
 			int int3 = 6;
 			int int4 = 0;
-			while ((int4 < int3)) {
+			while (int4 < int3) {
 				oTsf_sold = GetObjectByTag("tsf_sold", int4);
 				AssignCommand(oTsf_sold, ClearAllActions());
 				oWP_fight_tsf_lead_2 = GetObjectByTag("WP_fight_tsf_1", int4);

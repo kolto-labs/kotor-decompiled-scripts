@@ -26,8 +26,8 @@ void main() {
 				AssignCommand(oDisciple, ActionMoveToObject(oWP_disc_cut_7_1, 0, 1.0));
 				AssignCommand(oDisciple, ActionPlayAnimation(100, 1.0, 0.0));
 				AssignCommand(oDisciple, ActionDoCommand(SetDialogPlaceableCamera(25)));
-				object object13 = GetObjectByTag("WP_kreia_cut_3_2", 0);
-				AssignCommand(oDisciple, ActionMoveToObject(object13, 0, 1.0));
+				object oTarget = GetObjectByTag("WP_kreia_cut_3_2", 0);
+				AssignCommand(oDisciple, ActionMoveToObject(oTarget, 0, 1.0));
 				AssignCommand(oDisciple, ActionPlayAnimation(100, 1.0, 0.0));
 				AssignCommand(oDisciple, ActionPlayAnimation(101, 1.0, 0.0));
 			}
@@ -62,8 +62,8 @@ void main() {
 			break;
 		case 10:
 			{
-				object object25 = GetObjectByTag("WP_kreia_cut_3_3", 0);
-				AssignCommand(oKreia, ActionJumpToObject(object25, 1));
+				object oTarget2 = GetObjectByTag("WP_kreia_cut_3_3", 0);
+				AssignCommand(oKreia, ActionJumpToObject(oTarget2, 1));
 			}
 			break;
 	}

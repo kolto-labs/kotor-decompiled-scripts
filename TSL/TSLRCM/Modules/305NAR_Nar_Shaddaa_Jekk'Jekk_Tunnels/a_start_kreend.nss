@@ -3,12 +3,12 @@ void sub1(string stringParam1);
 
 void sub1(string stringParam1) {
 	int int1 = 0;
-	object object1 = GetObjectByTag(stringParam1, int1);
-	while (GetIsObjectValid(object1)) {
+	object oTarget = GetObjectByTag(stringParam1, int1);
+	while (GetIsObjectValid(oTarget)) {
 		{
 			effect efDeath = EffectDeath(0, 0, 1);
-			ApplyEffectToObject(0, efDeath, object1, 0.0);
-			object1 = GetObjectByTag(stringParam1, (int1++));
+			ApplyEffectToObject(0, efDeath, oTarget, 0.0);
+			oTarget = GetObjectByTag(stringParam1, (int1++));
 		}
 	}
 }

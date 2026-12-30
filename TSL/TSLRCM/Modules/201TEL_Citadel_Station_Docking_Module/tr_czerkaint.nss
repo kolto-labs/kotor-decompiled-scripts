@@ -1,10 +1,10 @@
 void main() {
 	object oEntering = GetEnteringObject();
-	if ((oEntering != GetPartyLeader())) {
+	if (oEntering != GetPartyLeader()) {
 		return;
 	}
-	if ((!GetLocalBoolean(OBJECT_SELF, 36))) {
-		if ((GetGlobalNumber("203TEL_DroidInt_1") == 1)) {
+	if (!GetLocalBoolean(OBJECT_SELF, 36)) {
+		if (GetGlobalNumber("203TEL_DroidInt_1") == 1) {
 			SetLocalBoolean(OBJECT_SELF, 36, 1);
 			CreateObject(1, "g_exlt", GetLocation(GetObjectByTag("wp_czerkaleader", 0)), 0);
 			CreateObject(1, "n_czerkaguard02", GetLocation(GetObjectByTag("wp_czerkaguard02", 0)), 0);
