@@ -4,9 +4,9 @@ Many retail K1 and TSL scripts were compiled against earlier revisions of `nwscr
 
 ## Common DeNCS failure modes
 
-- **Mangled `switch` statements:** DeNCS frequently flattens `switch` blocks into nested `if`/`else` chains (for example, `k_pkas_randwalk2.nss`, noted `2023-10-17` on Discord `99233a36`).
-- **Variable declarations inside `switch`/`case`:** Declaring a local variable inside an unbraced `case` label produces mismatched bytecode (for example, `153HAR/a_sion_cut.nss`, reported `2023-02-19` by ebmar and DarthParametric on Discord `99233a36`).
-- **Un-decompilable instruction sequences:** Certain K1 scripts require hex-editing or manual reconstruction from `ncsdis` / `kq cat --disasm` output (for example, DarthParametric's `2022-12-31` `DECOMP_REPLACE` workaround).
+- **Mangled `switch` statements:** DeNCS frequently flattens `switch` blocks into nested `if`/`else` chains (for example, `k_pkas_randwalk2.nss`, noted `2023-10-17` in Deadly Stream `#modding`). [[Discord](https://discord.com/channels/259507540503691267/259507540503691267/1163694275725361203)]
+- **Variable declarations inside `switch`/`case`:** Declaring a local variable inside an unbraced `case` label produces mismatched bytecode (for example, `153HAR/a_sion_cut.nss`, reported `2023-02-19` by ebmar and @DarthParametric in Deadly Stream `#modding`). [[Discord](https://discord.com/channels/259507540503691267/259507540503691267/1076804903210590268)]
+- **Un-decompilable instruction sequences:** Certain K1 scripts require hex-editing or manual reconstruction from `ncsdis` / `kq cat --disasm` output (for example, @DarthParametric's `2022-12-31` `DECOMP_REPLACE` workaround). [[Discord](https://discord.com/channels/259507540503691267/259507540503691267/1058665182970249216)]
 - **Inlined `#include` boilerplate:** Scripts compiled against pre-patch headers appear as ~3,300-line files full of `sub1..sub166` functions even when they already contain `#include "k_inc_generic"`.
 
 ## Historical `nwscript.nss` declaration profiles
