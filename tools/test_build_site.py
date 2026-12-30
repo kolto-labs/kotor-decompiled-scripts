@@ -6,7 +6,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from build_site import build_site, index_corpus
+from build_site import build_site, index_corpus, scan_corpus
 
 
 def write_file(path: Path, text: str) -> None:
@@ -106,6 +106,19 @@ class BuildSiteTests(unittest.TestCase):
             self.assertIn(du[0], sim_ids_d1)
             self.assertNotIn(d2[0], sim_ids_d1)
             self.assertNotIn(un[0], sim_ids_d1)
+
+    def test_catalog_maps_modules_to_planets(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            repo = Path(td) / "repo"
+            write_file(repo / "K1/Data/scripts.bif/h_a.nss", "void HA() {}\n")
+            write_file(repo / "K1/Modules/M03AA_Taris_Lower_City_tar_m03aa/k_ptar_x.nss", "void main() {}\n")
+            write_file(repo / "TSL/Vanilla/Modules/101PER_Peragus_Administration_Level/a_x.nss", "void main() {}\n")
+            catalog, _ = index_corpus(scan_corpus(repo), {})
+            names = [catalog["planets"][i] for i in catalog["modulePlanet"]]
+            by_module = dict(zip(catalog["modules"], names))
+            self.assertEqual(by_module["scripts.bif"], "Shared (engine and includes)")
+            self.assertEqual(by_module["M03AA_Taris_Lower_City_tar_m03aa"], "Taris")
+            self.assertEqual(by_module["101PER_Peragus_Administration_Level"], "Peragus")
 
     def test_repo_and_branch_metadata(self) -> None:
         with tempfile.TemporaryDirectory() as td:

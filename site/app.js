@@ -8,7 +8,10 @@ import {
   highlightLines,
   matchesFacets,
   quickSearch,
+  planetOf,
   resolveRepo,
+  SORTS,
+  sortMatches,
   suggest,
 } from "./catalog_engine.js";
 import { analyze, isIdentifier, KEYWORDS, resolveLocal } from "./symbols.js";
@@ -32,6 +35,10 @@ const state = {
   treeFilter: "",
   headersOnly: false,
   moduleFilter: "",
+  planetFilter: "",
+  sort: "name",
+  expanded: new Set(),
+  childLimit: new Map(),
   query: "",
   mode: "lookup",
   matches: [],
@@ -165,6 +172,8 @@ function readUrl() {
   state.mode = decoded.mode;
   state.treeFilter = decoded.treeFilter;
   state.moduleFilter = decoded.moduleFilter;
+  state.planetFilter = decoded.planetFilter;
+  state.sort = SORTS.some(([v]) => v === decoded.sort) ? decoded.sort : "name";
   state.headersOnly = decoded.headersOnly;
   state.line = decoded.line;
   state.pendingDiffPath = decoded.diffPath;
@@ -189,12 +198,36 @@ function populateFilters() {
     });
   });
 
-  const modSel = el("module-filter");
-  const sortedMods = [...state.catalog.modules].sort((a, b) => a.localeCompare(b));
-  modSel.innerHTML = `<option value="">All modules (${sortedMods.length})</option>` +
-    sortedMods.map((m) => `<option value="${esc(m)}">${esc(m)}</option>`).join("");
-  modSel.value = state.moduleFilter;
+  const planetSel = el("planet-filter");
+  const planetCounts = new Map();
+  for (const r of state.rows) {
+    const name = planetOf(state.catalog, F, r);
+    planetCounts.set(name, (planetCounts.get(name) || 0) + 1);
+  }
+  planetSel.innerHTML = `<option value="">All planets</option>` +
+    (state.catalog.planets || []).map((pl) =>
+      `<option value="${esc(pl)}">${esc(pl)} (${(planetCounts.get(pl) || 0).toLocaleString()})</option>`).join("");
+  planetSel.value = state.planetFilter;
+
+  el("sort-by").innerHTML = SORTS.map(([v, label]) => `<option value="${v}">${esc(label)}</option>`).join("");
+  el("sort-by").value = state.sort;
+
+  populateModuleFilter();
   el("headers-only").checked = state.headersOnly;
+}
+
+function populateModuleFilter() {
+  const modSel = el("module-filter");
+  const planetIdx = state.planetFilter ? state.catalog.planets.indexOf(state.planetFilter) : -1;
+  const mods = state.catalog.modules
+    .map((m, i) => [m, i])
+    .filter(([, i]) => planetIdx < 0 || state.catalog.modulePlanet?.[i] === planetIdx)
+    .map(([m]) => m)
+    .sort((a, b) => a.localeCompare(b));
+  if (state.moduleFilter && !mods.includes(state.moduleFilter)) state.moduleFilter = "";
+  modSel.innerHTML = `<option value="">All modules (${mods.length})</option>` +
+    mods.map((m) => `<option value="${esc(m)}">${esc(m)}</option>`).join("");
+  modSel.value = state.moduleFilter;
 }
 
 async function ensurePagefind() {
@@ -237,17 +270,72 @@ async function runSearch() {
         state.excerpts.set(id, d.excerpt || "");
       }
     }
-    state.matches = ids;
+    state.matches = sortMatches(ids, state.catalog, F, state.sort);
     const dt = (performance.now() - t0).toFixed(1);
     el("query-perf").textContent = `${ids.length}/${res.results.length} hits · ${dt} ms (Pagefind)`;
     renderList();
     return;
   }
 
-  state.matches = quickSearch(state.catalog, state.searchIndex, F, state);
+  state.matches = sortMatches(quickSearch(state.catalog, state.searchIndex, F, state), state.catalog, F, state.sort);
   const dt = (performance.now() - t0).toFixed(1);
   el("query-perf").textContent = `${state.matches.length.toLocaleString()} hits · ${dt} ms`;
   renderList();
+}
+
+const CHILD_PAGE = 25;
+const MAX_DEPTH = 6;
+
+const shortPlanet = (name) => name.replace(/ \(.*\)$/, "");
+
+function usedLabel(n) {
+  return n ? `used by ${n.toLocaleString()}` : "unused";
+}
+
+function rowKey(parentKey, id) {
+  return parentKey ? `${parentKey}>${id}` : String(id);
+}
+
+// The dependents of `id`: scripts that #include it, most-used first.
+function dependentsOf(id) {
+  return [...state.rows[id][F.callers]].sort((a, b) =>
+    state.rows[b][F.callers].length - state.rows[a][F.callers].length || a - b);
+}
+
+function toggleHtml(key, count, open) {
+  if (!count) return `<span class="row-toggle-spacer" aria-hidden="true"></span>`;
+  return `<button type="button" class="row-toggle" data-key="${key}" aria-expanded="${open}" ` +
+    `title="${open ? "Hide" : "Show"} the ${count.toLocaleString()} script${count === 1 ? "" : "s"} that include this one" ` +
+    `aria-label="${open ? "Collapse" : "Expand"} ${count.toLocaleString()} dependent${count === 1 ? "" : "s"}">${open ? "▾" : "▸"}</button>`;
+}
+
+function childrenHtml(id, key, depth, ancestors) {
+  const all = dependentsOf(id);
+  const limit = state.childLimit.get(key) || CHILD_PAGE;
+  const shown = all.slice(0, limit);
+  let html = `<div class="row-children" role="group" aria-label="Scripts that include ${esc(state.rows[id][F.name])}">`;
+  for (const cid of shown) {
+    const r = state.rows[cid];
+    const ckey = rowKey(key, cid);
+    const cycle = ancestors.has(cid);
+    const n = r[F.callers].length;
+    const open = !cycle && state.expanded.has(ckey) && depth < MAX_DEPTH;
+    html += `<div class="child-row" style="--depth:${depth}">` +
+      (cycle ? `<span class="row-toggle-spacer" aria-hidden="true"></span>` : toggleHtml(ckey, depth < MAX_DEPTH ? n : 0, open)) +
+      `<button type="button" class="child-item" data-id="${cid}" title="${esc(r[F.path])}">` +
+      `<span class="row-name">${esc(r[F.name])}${cycle ? " ↺" : ""}</span>` +
+      `<span class="row-meta-inline">${esc(shortPlanet(planetOf(state.catalog, F, r)) || state.catalog.modules[r[F.modIdx]])}${n ? ` · ${n.toLocaleString()} use it` : ""}</span></button></div>`;
+    if (open) {
+      const next = new Set(ancestors);
+      next.add(cid);
+      html += childrenHtml(cid, ckey, depth + 1, next);
+    }
+  }
+  if (all.length > shown.length) {
+    html += `<div class="child-row" style="--depth:${depth}"><span class="row-toggle-spacer" aria-hidden="true"></span>` +
+      `<button type="button" class="child-more" data-more="${key}" data-total="${all.length}">Show ${Math.min(CHILD_PAGE * 2, all.length - shown.length).toLocaleString()} more (${(all.length - shown.length).toLocaleString()} left)</button></div>`;
+  }
+  return html + `</div>`;
 }
 
 function renderList() {
@@ -264,24 +352,60 @@ function renderList() {
     const excerpt = state.excerpts.get(id);
     const incCount = row[F.includes].length;
     const calCount = row[F.callers].length;
-    return `<button type="button" class="row-item${sel}" data-id="${id}">` +
+    const key = String(id);
+    const open = state.expanded.has(key);
+    return `<div class="row-wrap">` +
+      `<div class="row-line">${toggleHtml(key, calCount, open)}` +
+      `<button type="button" class="row-item${sel}" data-id="${id}">` +
       `<div class="row-top"><span class="row-name">${esc(row[F.name])}</span>` +
       `<span class="${treeBadgeClass(tree)}">${esc(tree)}</span></div>` +
-      `<div class="row-meta">${esc(mod)} · ${row[F.lines]}L · #inc:${incCount} · used:${calCount}` +
+      `<div class="row-meta">${esc(mod)} · ${row[F.lines]}L · #inc:${incCount} · ${usedLabel(calCount)}` +
       (isHdr ? ` <span class="badge badge-hdr">HDR</span>` : "") + `</div>` +
       (excerpt ? `<div class="row-excerpt">${excerpt}</div>` : "") +
-      `</button>`;
+      `</button></div>` +
+      (open ? childrenHtml(id, key, 1, new Set([id])) : "") +
+      `</div>`;
   }).join("");
 
-  list.querySelectorAll(".row-item").forEach((btn) => {
-    btn.addEventListener("click", () => openFromSearch(Number(btn.dataset.id)));
-  });
+  el("collapse-all").hidden = state.expanded.size === 0;
 
   const more = el("show-more");
   more.hidden = slice.length >= total;
   if (!more.hidden) {
     more.textContent = `Show more (${(total - slice.length).toLocaleString()} remaining)`;
   }
+}
+
+function onListClick(e) {
+  const toggle = e.target.closest(".row-toggle");
+  if (toggle) {
+    const key = toggle.dataset.key;
+    if (state.expanded.has(key)) {
+      for (const k of [...state.expanded]) if (k === key || k.startsWith(`${key}>`)) state.expanded.delete(k);
+    } else state.expanded.add(key);
+    const scroller = el("result-list");
+    const top = scroller.scrollTop;
+    renderList();
+    scroller.scrollTop = top;
+    return;
+  }
+  const more = e.target.closest(".child-more");
+  if (more) {
+    const key = more.dataset.more;
+    state.childLimit.set(key, (state.childLimit.get(key) || CHILD_PAGE) + CHILD_PAGE * 2);
+    const scroller = el("result-list");
+    const top = scroller.scrollTop;
+    renderList();
+    scroller.scrollTop = top;
+    return;
+  }
+  const child = e.target.closest(".child-item");
+  if (child) {
+    selectScript(Number(child.dataset.id), null);
+    return;
+  }
+  const item = e.target.closest(".row-item");
+  if (item) openFromSearch(Number(item.dataset.id));
 }
 
 function renderHead(id) {
@@ -707,7 +831,7 @@ function renderPopularSection(usingServer) {
   list.innerHTML = state.frontIds.map((id) => {
     const r = state.rows[id];
     const count = usingServer ? state.popularity.get(id) : r[F.callers].length;
-    const unit = usingServer ? "searches" : "scripts include it";
+    const unit = usingServer ? (count === 1 ? "search" : "searches") : "scripts include it";
     return `<li><button type="button" class="pop-item" data-id="${id}" title="${esc(r[F.path])}">` +
       `<span class="pop-name">${esc(r[F.name])}</span>` +
       `<span class="pop-meta">${esc(state.catalog.trees[r[F.treeIdx]])} · ${count.toLocaleString()} ${unit}</span></button></li>`;
@@ -755,7 +879,7 @@ function renderSuggest() {
       const r = state.rows[id];
       const pop = state.popularity.get(id);
       return `<li role="option" id="sg-${i}" data-id="${id}" class="suggest-item"><span class="pop-name">${esc(r[F.name])}</span>` +
-        `<span class="pop-meta">${esc(state.catalog.trees[r[F.treeIdx]])}${pop ? ` · ${pop.toLocaleString()} searches` : ""}</span></li>`;
+        `<span class="pop-meta">${esc(state.catalog.trees[r[F.treeIdx]])}${pop ? ` · ${pop.toLocaleString()} ${pop === 1 ? "search" : "searches"}` : ""}</span></li>`;
     }).join("");
   box.hidden = false;
   input.setAttribute("aria-expanded", "true");
@@ -933,6 +1057,20 @@ async function init() {
   el("module-filter").addEventListener("change", (e) => {
     state.moduleFilter = e.target.value;
     runSearch();
+  });
+  el("planet-filter").addEventListener("change", (e) => {
+    state.planetFilter = e.target.value;
+    populateModuleFilter();
+    runSearch();
+  });
+  el("sort-by").addEventListener("change", (e) => {
+    state.sort = e.target.value;
+    runSearch();
+  });
+  el("result-list").addEventListener("click", onListClick);
+  el("collapse-all").addEventListener("click", () => {
+    state.expanded.clear();
+    renderList();
   });
   el("show-more").addEventListener("click", () => {
     state.shown += PAGE_SIZE;
