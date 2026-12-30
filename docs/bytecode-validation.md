@@ -31,14 +31,14 @@ The check starts with the retail engine tables. For K1 it also tries the
 11- and five-argument ActionStartConversation declarations and reports which
 table matched. Other historical signatures can still cause a failure.
 
-Every push to `master`, including a PR merge, runs the full vanilla audit.
+Every push to `main`, including a PR merge, runs the full vanilla audit.
 Open the **Verify archived bytecode** step in that commit's **Vanilla bytecode**
 run to see the failures and the total matched. Each push gets its own run, so
 a newer merge can arrive while the previous audit is still running. Any
 failed comparison makes that commit's audit fail.
 
 The manual workflow defaults to checking the selected branch against its merge
-base with master. Choose **all** to audit every paired executable and report
+base with main. Choose **all** to audit every paired executable and report
 pre-existing failures.
 To block merges on PR regressions, require **Verify vanilla NCS** in the
 branch rules.
@@ -48,7 +48,7 @@ branch rules.
 Install [odynsscomp](https://github.com/kolto-labs/odynsscomp) and use the
 compiler revision pinned in the workflow for the same results.
 
-    python3 tools/verify_bytecode.py --base origin/master
+    python3 tools/verify_bytecode.py --base origin/main
     python3 tools/verify_bytecode.py --paths K1/Data/scripts.bif/01_test.nss
     python3 tools/verify_bytecode.py --all --jobs 8
 

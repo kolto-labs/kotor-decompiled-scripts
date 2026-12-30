@@ -21,7 +21,7 @@ Use the `odynsscomp` revision pinned in
 `.github/workflows/vanilla-bytecode.yml` when reproducing CI results.
 
 - Changed-script bytecode check (stage newly added files first):
-  `python3 tools/verify_bytecode.py --base origin/master`
+  `python3 tools/verify_bytecode.py --base origin/main`
 - Specific script(s):
   `python3 tools/verify_bytecode.py --paths <path/to/script.nss>`
 - Full audit:
@@ -35,7 +35,7 @@ Use the `odynsscomp` revision pinned in
   `python3 -m unittest discover -s tools -p 'test_*.py'`
 - NWScript formatting and hygiene check (matches
   `.github/workflows/nwscript-style.yml`):
-  `git -c core.whitespace=blank-at-eol,cr-at-eol,-blank-at-eof,-space-before-tab diff --check --find-renames origin/master HEAD -- ':(icase,glob)**/*.nss'`
+  `git -c core.whitespace=blank-at-eol,cr-at-eol,-blank-at-eof,-space-before-tab diff --check --find-renames origin/main HEAD -- ':(icase,glob)**/*.nss'`
 
 ## Control-flow refactors and dual-compiler checks
 

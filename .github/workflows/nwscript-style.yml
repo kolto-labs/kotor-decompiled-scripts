@@ -5,11 +5,11 @@ on:
     types: [opened, synchronize, reopened, labeled, unlabeled]
   merge_group:
   push:
-    branches: [master]
+    branches: [main]
   workflow_dispatch:
     inputs:
       scope:
-        description: Check the entire repository or the changes against master
+        description: Check the entire repository or the changes against main
         type: choice
         options: [all, changed]
         default: all
@@ -44,7 +44,7 @@ jobs:
             echo "Checking every tracked NWScript file"
           else
             case "$EVENT" in
-              workflow_dispatch) base=$(git merge-base HEAD origin/master) ;;
+              workflow_dispatch) base=$(git merge-base HEAD origin/main) ;;
               pull_request) base=$(git rev-parse HEAD^1) ;;
               merge_group) base="$MERGE_GROUP_BASE" ;;
               push)
