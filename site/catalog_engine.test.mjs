@@ -8,6 +8,7 @@ import {
   decodeUrlState,
   encodeUrlState,
   highlightLine,
+  highlightLines,
   quickSearch,
   resolveRepo,
 } from "./catalog_engine.js";
@@ -57,6 +58,65 @@ test("highlightLine turns resolved #include into clickable link and escapes HTML
   const html = highlightLine('#include "k_inc_generic" // <tag>', new Map([["k_inc_generic", 42]]));
   assert.match(html, /data-inc="42"/);
   assert.match(html, /&lt;tag&gt;/);
+});
+
+test("highlightLines keeps multi-line block comments as comments without keyword/type tokens", () => {
+  const src = [
+    "/*",
+    "    This include houses all of the stunt/render",
+    "    calls for the end game. if void return for",
+    "    modules sta_m45ac and sta_m45ad.",
+    "*/",
+    "void main() {",
+    "    for (int i = 0; i < 1; i++) {}",
+    "}",
+  ].join("\r\n");
+  const lines = highlightLines(src);
+  assert.equal(lines.length, 8);
+  for (let i = 0; i < 5; i++) {
+    assert.match(lines[i], /^<span class="tok-com">[\s\S]*<\/span>$/);
+    assert.doesNotMatch(lines[i], /tok-kw|tok-ty/);
+  }
+  assert.match(lines[5], /<span class="tok-ty">void<\/span>/);
+  assert.match(lines[6], /<span class="tok-kw">for<\/span>/);
+  assert.match(lines[6], /<span class="tok-ty">int<\/span>/);
+});
+
+test("highlightLines handles inline block comments and re-opened comments on the same line", () => {
+  const src = [
+    "/* comment */ int x = 1;",
+    "int a = 0; /* opens",
+    "still comment for void */ int b = 2; /* reopens",
+    "if while */ return;",
+  ].join("\n");
+  const lines = highlightLines(src);
+  assert.match(lines[0], /^<span class="tok-com">\/\* comment \*\/<\/span> <span class="tok-ty">int<\/span>/);
+  assert.match(lines[1], /<span class="tok-ty">int<\/span>.*<span class="tok-com">\/\* opens<\/span>$/);
+  assert.match(lines[2], /^<span class="tok-com">still comment for void \*\/<\/span> <span class="tok-ty">int<\/span>.*<span class="tok-com">\/\* reopens<\/span>$/);
+  assert.doesNotMatch(lines[2].split("*/")[0], /tok-kw|tok-ty/);
+  assert.match(lines[3], /^<span class="tok-com">if while \*\/<\/span> <span class="tok-kw">return<\/span>;$/);
+});
+
+test("highlightLines does not start block comments from // comments or string literals", () => {
+  const src = [
+    "// /* not a block comment",
+    "int a = 1;",
+    'string s = "/* also not a block comment";',
+    'string t = "escaped \\" /* still string";',
+    "for (int i = 0; i < 1; i++) {}",
+  ].join("\n");
+  const lines = highlightLines(src);
+  assert.match(lines[0], /^<span class="tok-com">\/\/ \/\* not a block comment<\/span>$/);
+  assert.match(lines[1], /<span class="tok-ty">int<\/span>/);
+  assert.match(lines[2], /<span class="tok-str">&quot;\/\* also not a block comment&quot;<\/span>/);
+  assert.match(lines[3], /<span class="tok-str">&quot;escaped \\&quot; \/\* still string&quot;<\/span>/);
+  assert.match(lines[4], /<span class="tok-kw">for<\/span>/);
+});
+
+test("highlightLines treats /*/ as an unclosed block comment opener", () => {
+  const lines = highlightLines("/*/ for\nvoid */ int x = 1;");
+  assert.equal(lines[0], '<span class="tok-com">/*/ for</span>');
+  assert.match(lines[1], /^<span class="tok-com">void \*\/<\/span> <span class="tok-ty">int<\/span>/);
 });
 
 test("resolveRepo prefers catalog.repo, falls back to github.io, then default", () => {

@@ -104,19 +104,35 @@ export function buildTransitiveTree(rows, F, rootId, edgeKey, maxNodes = 120, ma
   return { items: out, truncated };
 }
 
-const NW_RE = /\/\/[^\r\n]*|\/\*[\s\S]*?\*\/|"(?:\\.|[^"\\])*"|\b(?:void|int|float|string|object|vector|location|effect|event|talent|itemproperty)\b|\b(?:if|else|switch|case|default|while|for|do|break|continue|return|const|struct)\b|\b\d+(?:\.\d+)?f?\b|^\s*#include\s+"[^"]+"/gm;
+const NW_RE = /\/\/[^\r\n]*|\/\*[\s\S]*?\*\/|(\/\*[\s\S]*)|"(?:\\.|[^"\\])*"|\b(?:void|int|float|string|object|vector|location|effect|event|talent|itemproperty)\b|\b(?:if|else|switch|case|default|while|for|do|break|continue|return|const|struct)\b|\b\d+(?:\.\d+)?f?\b|^\s*#include\s+"[^"]+"/gm;
 const KW_SET = new Set(["if", "else", "switch", "case", "default", "while", "for", "do", "break", "continue", "return", "const", "struct"]);
 const TY_SET = new Set(["void", "int", "float", "string", "object", "vector", "location", "effect", "event", "talent", "itemproperty"]);
 
-export function highlightLine(raw, incMap = new Map()) {
+function highlightLineState(raw, incMap, inBlockComment) {
+  if (inBlockComment) {
+    const end = raw.indexOf("*/");
+    if (end === -1) {
+      return { html: `<span class="tok-com">${esc(raw)}</span>`, inBlockComment: true };
+    }
+    const rest = highlightLineState(raw.slice(end + 2), incMap, false);
+    return {
+      html: `<span class="tok-com">${esc(raw.slice(0, end + 2))}</span>${rest.html}`,
+      inBlockComment: rest.inBlockComment,
+    };
+  }
+
   let out = "";
   let last = 0;
+  let opensBlockComment = false;
   NW_RE.lastIndex = 0;
   let m;
   while ((m = NW_RE.exec(raw)) !== null) {
     if (m.index > last) out += esc(raw.slice(last, m.index));
     const tok = m[0];
-    if (tok.startsWith("//") || tok.startsWith("/*")) {
+    if (m[1] !== undefined) {
+      out += `<span class="tok-com">${esc(tok)}</span>`;
+      opensBlockComment = true;
+    } else if (tok.startsWith("//") || tok.startsWith("/*")) {
       out += `<span class="tok-com">${esc(tok)}</span>`;
     } else if (tok.startsWith('"')) {
       out += `<span class="tok-str">${esc(tok)}</span>`;
@@ -139,6 +155,22 @@ export function highlightLine(raw, incMap = new Map()) {
     last = NW_RE.lastIndex;
   }
   if (last < raw.length) out += esc(raw.slice(last));
+  return { html: out, inBlockComment: opensBlockComment };
+}
+
+export function highlightLine(raw, incMap = new Map()) {
+  return highlightLineState(raw, incMap, false).html;
+}
+
+export function highlightLines(src, incMap = new Map()) {
+  const lines = String(src).replace(/\r\n/g, "\n").split("\n");
+  const out = new Array(lines.length);
+  let inBlockComment = false;
+  for (let i = 0; i < lines.length; i++) {
+    const res = highlightLineState(lines[i], incMap, inBlockComment);
+    out[i] = res.html;
+    inBlockComment = res.inBlockComment;
+  }
   return out;
 }
 
