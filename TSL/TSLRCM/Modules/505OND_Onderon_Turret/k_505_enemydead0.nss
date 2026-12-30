@@ -1,5 +1,3 @@
-// Byte code does not match
-
 void main() {
 	SWMG_OnDeath();
 	SWMG_PlayAnimation(SWMG_GetPlayer(), "SithLoop10d", 1, 0, 1);
@@ -11,7 +9,7 @@ void main() {
 	SetCustomToken(10, string1);
 	SetCustomToken(11, string3);
 	BarkString(OBJECT_INVALID, 127828);
-	if ((int3 >= nGlobal)) {
+	if (int3 >= nGlobal) {
 		SetGlobalBoolean("505OND_Turret_Done", 1);
 	}
 }
