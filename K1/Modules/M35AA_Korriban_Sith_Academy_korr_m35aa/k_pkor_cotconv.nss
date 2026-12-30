@@ -1,5 +1,3 @@
-// Byte code does not match
-
 void main() {
 	object object1 = GetLastUsedBy();
 	object object3 = GetItemPossessedBy(object1, "k35_itm_sithdevc");

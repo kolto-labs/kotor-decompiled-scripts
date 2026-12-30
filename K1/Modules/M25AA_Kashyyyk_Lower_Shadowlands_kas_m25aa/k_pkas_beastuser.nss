@@ -1,7 +1,5 @@
 #include "k_inc_generic"
 
-// Byte code does not match
-
 #include "k_inc_utility"
 
  void main() {

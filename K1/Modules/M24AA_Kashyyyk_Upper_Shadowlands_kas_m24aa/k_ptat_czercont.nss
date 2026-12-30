@@ -1,5 +1,3 @@
-// Byte code does not match
-
 void main() {
 	object oPC = GetFirstPC();
 	object oKas24_pgener_01 = GetObjectByTag("kas24_pgener_01", 0);

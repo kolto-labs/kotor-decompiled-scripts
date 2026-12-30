@@ -1,5 +1,3 @@
-// Byte code does not match
-
 void main() {
 	if ((GetIsPC(GetEnteringObject()) == 1)) {
 		SetPartyLeader(0xFFFFFFFF);

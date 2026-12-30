@@ -1,5 +1,3 @@
-// Byte code does not match
-
 void main() {
 	SetGlobalNumber("Tar_SwoopRaceCounter", 3);
 	SetGlobalNumber("Tar_SwoopStatus", 2);

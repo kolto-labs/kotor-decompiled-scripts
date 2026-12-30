@@ -1,4 +1,3 @@
-// Byte code does not match
 #include "k_inc_debug"
 
 void main() {

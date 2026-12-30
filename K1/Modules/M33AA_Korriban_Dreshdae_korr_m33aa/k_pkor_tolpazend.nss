@@ -1,5 +1,3 @@
-// Byte code does not match
-
 void main() {
 	if ((GetLastPazaakResult() == 0)) {
 		SetGlobalNumber("KOR_PAZTOLL", (GetGlobalNumber("KOR_PAZTOLL") + 1));

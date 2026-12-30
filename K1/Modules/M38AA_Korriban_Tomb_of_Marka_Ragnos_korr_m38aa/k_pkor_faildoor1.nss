@@ -1,5 +1,3 @@
-// Byte code does not match
-
 void main() {
 	object oPC = GetFirstPC();
 	SetGlobalNumber("KOR_DOOR38A", 1);

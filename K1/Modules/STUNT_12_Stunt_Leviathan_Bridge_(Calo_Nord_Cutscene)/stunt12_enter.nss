@@ -1,5 +1,3 @@
-// Byte code does not match
-
 void main() {
 	object oStunt12_speak = GetObjectByTag("stunt12_speak", 0);
 	object oPC = GetFirstPC();

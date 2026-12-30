@@ -1,5 +1,3 @@
-// Byte code does not match
-
 void main() {
 	if (GetGlobalBoolean("MAN_SHORTCUT")) {
 		ActionStartConversation(GetFirstPC(), "", 0, 1, 0, "", "", "", "", "", "");

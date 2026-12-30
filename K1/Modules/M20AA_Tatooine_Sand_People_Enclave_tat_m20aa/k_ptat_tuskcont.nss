@@ -1,5 +1,3 @@
-// Byte code does not match
-
 void main() {
 	object oPC = GetFirstPC();
 	object oTat18_tuskanfac = GetObjectByTag("tat18_tuskanfac", 0);

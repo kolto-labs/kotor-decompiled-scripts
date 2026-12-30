@@ -1,5 +1,3 @@
-// Byte code does not match
-
 void main() {
 	object oCalo082 = GetObjectByTag("Calo082", 0);
 	if ((!GetIsObjectValid(oCalo082))) {

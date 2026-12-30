@@ -1,7 +1,5 @@
 #include "k_inc_generic"
 
-// Byte code does not match
-
 void main() {
 
  	object oPC = GetFirstPC();

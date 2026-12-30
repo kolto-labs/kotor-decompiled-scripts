@@ -1,5 +1,3 @@
-// Byte code does not match
-
 void main() {
 	object object1 = GetLastUsedBy();
 	if ((GetIsPC(object1) == 1)) {
