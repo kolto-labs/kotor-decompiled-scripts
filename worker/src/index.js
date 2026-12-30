@@ -17,7 +17,7 @@ let pathsCache = { at: 0, set: null };
 
 async function realPaths(env) {
   if (pathsCache.set && Date.now() - pathsCache.at < PATHS_TTL_MS) return pathsCache.set;
-  const resp = await fetch(`${env.SITE_URL.replace(/\/$/, "")}/data/paths.json`, { cf: { cacheTtl: 3600 } });
+  const resp = await fetch(`${env.SITE_URL.replace(/\/$/, "")}/data/paths.json`, { cf: { cacheTtlByStatus: { "200-299": 3600, "300-599": 0 } } });
   if (!resp.ok) throw new Error(`paths.json ${resp.status}`);
   const list = await resp.json();
   pathsCache = { at: Date.now(), set: new Set(list) };
