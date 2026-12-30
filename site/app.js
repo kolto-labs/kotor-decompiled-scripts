@@ -11,6 +11,9 @@ import {
   resolveRepo,
 } from "./catalog_engine.js";
 
+import { SITE_CONFIG } from "./config.js";
+import { mountComments } from "./comments.js";
+
 const PAGE_SIZE = 150;
 const MAX_TRANSITIVE_NODES = 120;
 
@@ -290,7 +293,12 @@ async function selectScript(id, targetLine) {
     const hl = state.line === num ? " class=\"hl\"" : "";
     return `<tr id="L${num}"${hl}><td class="ln" data-ln="${num}">${num}</td><td class="lc">${html}</td></tr>`;
   }).join("");
-  el("viewer-body").innerHTML = `<table class="code-table"><tbody>${rowsHtml}</tbody></table>`;
+  el("viewer-body").innerHTML = `<table class="code-table"><tbody>${rowsHtml}</tbody></table><div id="comments-root"></div>`;
+  mountComments(el("comments-root"), SITE_CONFIG.disqusShortname, {
+    identifier: `${state.repo.slug}:${row[F.path]}`,
+    url: `${location.origin}${location.pathname}?s=${encodeURIComponent(row[F.path])}`,
+    title: row[F.name],
+  });
 
   el("viewer-body").querySelectorAll(".inc-link").forEach((node) => {
     node.addEventListener("click", () => selectScript(Number(node.dataset.inc), null));
