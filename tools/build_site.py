@@ -10,9 +10,11 @@ from datetime import datetime, timezone
 import hashlib
 import html
 import json
+import os
 from pathlib import Path
 import re
 import shutil
+import subprocess
 import sys
 import time
 
@@ -151,7 +153,40 @@ def compute_similar(
     return results
 
 
-def build_site(repo_root: Path, out_dir: Path, skip_stubs: bool = False) -> dict:
+GITHUB_REMOTE_RE = re.compile(r"github\.com[:/]([^/\s]+/[^/\s]+?)(?:\.git)?/?$")
+
+
+def detect_repo_slug(repo_root: Path) -> str:
+    env_slug = os.environ.get("GITHUB_REPOSITORY", "").strip()
+    if env_slug and "/" in env_slug:
+        return env_slug
+    for cmd in (
+        ["git", "-C", str(repo_root), "remote", "get-url", "origin"],
+        ["git", "-C", str(repo_root), "remote", "-v"],
+    ):
+        try:
+            out = subprocess.check_output(
+                cmd, stderr=subprocess.DEVNULL, text=True
+            )
+        except (OSError, subprocess.CalledProcessError):
+            continue
+        match = GITHUB_REMOTE_RE.search(out)
+        if match:
+            return match.group(1)
+    return ""
+
+
+def detect_branch() -> str:
+    return os.environ.get("GITHUB_REF_NAME", "").strip() or "main"
+
+
+def build_site(
+    repo_root: Path,
+    out_dir: Path,
+    skip_stubs: bool = False,
+    github_repo: str = "",
+    branch: str = "",
+) -> dict:
     t0 = time.monotonic()
     repo_root = repo_root.resolve()
     out_dir = out_dir.resolve()
@@ -354,9 +389,14 @@ def build_site(repo_root: Path, out_dir: Path, skip_stubs: bool = False) -> dict
         for rec in records
     ]
 
+    resolved_repo = github_repo.strip() or detect_repo_slug(repo_root)
+    resolved_branch = branch.strip() or detect_branch()
+
     catalog = {
         "version": 1,
         "generatedAt": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "repo": resolved_repo,
+        "branch": resolved_branch,
         "trees": tree_names,
         "modules": modules,
         "containers": containers,
@@ -416,8 +456,24 @@ def main(argv: list[str] | None = None) -> int:
         action="store_true",
         help="Skip generating Pagefind HTML stubs (faster for tests)",
     )
+    parser.add_argument(
+        "--github-repo",
+        default="",
+        help="Override owner/repo slug written to catalog.json",
+    )
+    parser.add_argument(
+        "--branch",
+        default="",
+        help="Override default branch written to catalog.json",
+    )
     args = parser.parse_args(argv)
-    stats = build_site(args.repo, args.out, skip_stubs=args.skip_stubs)
+    stats = build_site(
+        args.repo,
+        args.out,
+        skip_stubs=args.skip_stubs,
+        github_repo=args.github_repo,
+        branch=args.branch,
+    )
     print(json.dumps(stats, indent=2))
     return 0
 
