@@ -1,19 +1,25 @@
-// Byte code does not match
-
 void main() {
 	int nParam1 = GetScriptParameter(1);
 	int int3 = 19;
 	object oPC = GetFirstPC();
 	switch (nParam1) {
 		case 1:
+		case 2:
 			int3 = 10136;
 			break;
+		case 3:
+		case 4:
 			int3 = 10147;
 			break;
+		case 5:
+		case 6:
 			int3 = 10137;
 			break;
+		case 7:
+		case 8:
 			int3 = 10139;
 			break;
+	}
 			if ((nParam1 <= 8)) {
 				if (((nParam1 % 2) == 1)) {
 					ActionPauseConversation();
@@ -123,4 +129,3 @@ void main() {
 		case 7:
 		case 8:
 	}
-}
