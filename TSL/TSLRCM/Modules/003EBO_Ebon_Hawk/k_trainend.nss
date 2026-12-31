@@ -1,9 +1,4 @@
-// Byte code does not match
-
-// Prototypes
-void sub1();
-
-void sub1() {
+void EndTraining() {
 	object oPC = GetFirstPC();
 	object oVisasMarr = GetObjectByTag("VisasMarr", 0);
 	object oKreia = GetObjectByTag("Kreia", 0);
@@ -21,15 +16,9 @@ void sub1() {
 }
 
 void main() {
-	int int1 = GetRunScriptVar();
-	switch (int1) {
+	int nEvent = GetRunScriptVar();
+	switch (nEvent) {
 		case 1:
-			sub1();
-			break;
-			sub1();
-			break;
-			sub1();
-			break;
 		case 2:
 		case 4:
 		case 8:
@@ -37,7 +26,13 @@ void main() {
 		case 32:
 		case 64:
 		case 128:
+			EndTraining();
+			break;
 		case 200:
+			EndTraining();
+			break;
 		case 201:
+			EndTraining();
+			break;
 	}
 }
