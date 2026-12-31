@@ -63,16 +63,23 @@ export function matchesFacets(row, catalog, F, { treeFilter = "", headersOnly = 
 }
 
 export const SORTS = [
-  ["name", "Default order"],
   ["used", "Most used"],
   ["used-asc", "Least used"],
   ["includes", "Most includes"],
   ["lines", "Longest"],
   ["planet", "Planet"],
+  ["name", "Archive order"],
 ];
 
+// The order to use when the visitor hasn't picked one ("" in the state): most
+// used while browsing, Pagefind's relevance order for full-text results.
+export function effectiveSort({ sort, mode, query = "" }) {
+  if (sort) return sort;
+  return mode === "code" && query.trim().length >= 2 ? "name" : "used";
+}
+
 // Returns a new array of row ids ordered by `sort`. Ties keep their incoming
-// order, so "name" (the default) leaves the list untouched.
+// order, so "name" leaves the list untouched.
 export function sortMatches(ids, catalog, F, sort) {
   if (!sort || sort === "name") return ids;
   const rows = catalog.rows;
@@ -219,7 +226,7 @@ export function decodeUrlState(search, hash) {
     treeFilter: p.get("tree") || "",
     moduleFilter: p.get("mod") || "",
     planetFilter: p.get("planet") || "",
-    sort: p.get("sort") || "name",
+    sort: p.get("sort") || "",
     headersOnly: p.get("hdr") === "1",
     diffPath: p.get("d") || "",
     line: m ? Number(m[1]) : null,
@@ -235,7 +242,7 @@ export function encodeUrlState(state, rows, F, pathname = "/") {
   if (state.treeFilter) params.set("tree", state.treeFilter);
   if (state.moduleFilter) params.set("mod", state.moduleFilter);
   if (state.planetFilter) params.set("planet", state.planetFilter);
-  if (state.sort && state.sort !== "name") params.set("sort", state.sort);
+  if (state.sort) params.set("sort", state.sort);
   if (state.headersOnly) params.set("hdr", "1");
   const hash = state.line ? `#L${state.line}` : "";
   const qs = params.toString();
