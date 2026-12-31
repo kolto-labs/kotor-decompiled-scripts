@@ -71,10 +71,12 @@ class BuildSiteTests(unittest.TestCase):
 
             # Minimal frontend asset check
             write_file(repo / "site/index.html", "<!doctype html><title>Test</title>")
+            write_file(repo / "site/vendor/lib/chunks/a.js", "export {};")
 
             stats = build_site(repo, out, skip_stubs=False)
             self.assertEqual(stats["scripts"], 6)
             self.assertTrue((out / "index.html").is_file())
+            self.assertTrue((out / "vendor/lib/chunks/a.js").is_file())
             self.assertTrue((out / "raw/K1/Modules/m01/s_door.nss").is_file())
             self.assertTrue((out / "search-stubs/0.html").is_file())
 

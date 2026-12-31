@@ -105,23 +105,6 @@ body::before {
   }
 }
 
-/* Optional CRT scanline overlay toggled via :root.crt */
-:root.crt body::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 9999;
-  pointer-events: none;
-  opacity: 0.18;
-  background: repeating-linear-gradient(
-    to bottom,
-    transparent 0px,
-    transparent 2px,
-    rgba(2, 16, 24, 0.82) 2px,
-    rgba(2, 16, 24, 0.82) 4px
-  );
-}
-
 @media (prefers-reduced-motion: reduce) {
   body::before {
     animation: none;
@@ -404,37 +387,6 @@ kbd {
 
 .top-links a:hover {
   color: var(--prime);
-}
-
-.crt-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding: 4px 8px;
-  border-radius: 5px;
-  border: 1px solid var(--rule);
-  background: var(--well);
-  color: var(--dim);
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  cursor: pointer;
-  transition: border-color 120ms ease, color 120ms ease, background-color 120ms ease;
-}
-
-.crt-btn:hover {
-  border-color: var(--rule-hi);
-  background: var(--panel-2);
-  color: var(--ink-hi);
-}
-
-.crt-btn[aria-pressed="true"] {
-  border-color: var(--prime);
-  background: var(--prime-bg);
-  color: var(--prime);
-  box-shadow: 0 0 0 1px rgba(79, 227, 238, 0.22);
 }
 
 /* ==========================================================================
@@ -1301,7 +1253,6 @@ kbd {
   .mode-toggle button,
   .pill,
   #module-filter,
-  .crt-btn,
   .btn {
     min-height: 34px;
   }
@@ -1430,3 +1381,7 @@ kbd {
 .row-meta { white-space: normal; }
 .child-item .row-name { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .child-item .row-meta-inline { flex: 0 0 auto; max-width: 38%; }
+
+/* The Kolto Labs navbar mounts here. The height is reserved so the page doesn't jump when it loads. */
+#kolto-shell { flex: 0 0 auto; min-height: 51px; position: relative; z-index: 60; }
+.top-links a { color: var(--link); }
