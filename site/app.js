@@ -11,6 +11,7 @@ import {
   planetOf,
   resolveRepo,
   SORTS,
+  effectiveSort,
   sortMatches,
   suggest,
 } from "./catalog_engine.js";
@@ -36,7 +37,7 @@ const state = {
   headersOnly: false,
   moduleFilter: "",
   planetFilter: "",
-  sort: "name",
+  sort: "",
   expanded: new Set(),
   childLimit: new Map(),
   query: "",
@@ -173,7 +174,7 @@ function readUrl() {
   state.treeFilter = decoded.treeFilter;
   state.moduleFilter = decoded.moduleFilter;
   state.planetFilter = decoded.planetFilter;
-  state.sort = SORTS.some(([v]) => v === decoded.sort) ? decoded.sort : "name";
+  state.sort = SORTS.some(([v]) => v === decoded.sort) ? decoded.sort : "";
   state.headersOnly = decoded.headersOnly;
   state.line = decoded.line;
   state.pendingDiffPath = decoded.diffPath;
@@ -210,7 +211,7 @@ function populateFilters() {
   planetSel.value = state.planetFilter;
 
   el("sort-by").innerHTML = SORTS.map(([v, label]) => `<option value="${v}">${esc(label)}</option>`).join("");
-  el("sort-by").value = state.sort;
+  el("sort-by").value = effectiveSort(state);
 
   populateModuleFilter();
   el("headers-only").checked = state.headersOnly;
@@ -251,6 +252,8 @@ async function runSearch() {
   state.excerpts.clear();
   syncUrl();
   const q = state.query.trim();
+  const sort = effectiveSort(state);
+  el("sort-by").value = sort;
   const t0 = performance.now();
 
   if (state.mode === "code" && q.length >= 2) {
@@ -270,14 +273,14 @@ async function runSearch() {
         state.excerpts.set(id, d.excerpt || "");
       }
     }
-    state.matches = sortMatches(ids, state.catalog, F, state.sort);
+    state.matches = sortMatches(ids, state.catalog, F, sort);
     const dt = (performance.now() - t0).toFixed(1);
     el("query-perf").textContent = `${ids.length}/${res.results.length} hits · ${dt} ms (Pagefind)`;
     renderList();
     return;
   }
 
-  state.matches = sortMatches(quickSearch(state.catalog, state.searchIndex, F, state), state.catalog, F, state.sort);
+  state.matches = sortMatches(quickSearch(state.catalog, state.searchIndex, F, state), state.catalog, F, sort);
   const dt = (performance.now() - t0).toFixed(1);
   el("query-perf").textContent = `${state.matches.length.toLocaleString()} hits · ${dt} ms`;
   renderList();

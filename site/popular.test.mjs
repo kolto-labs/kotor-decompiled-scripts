@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { recordHit, resolveTop } from "./popular.js";
-import { suggest, createFieldMap, buildSearchIndex, decodeUrlState, encodeUrlState, quickSearch, sortMatches, planetOf } from "./catalog_engine.js";
+import { suggest, createFieldMap, buildSearchIndex, decodeUrlState, encodeUrlState, quickSearch, sortMatches, effectiveSort, planetOf } from "./catalog_engine.js";
 
 const catalog = {
   fields: ["id", "treeIdx", "modIdx", "name", "path", "contIdx", "retailSha", "srcSha", "callers"],
@@ -95,5 +95,14 @@ test("planet and sort round-trip through the URL; the default sort is omitted", 
   const d = decodeUrlState(url.slice(url.indexOf("?")), "");
   assert.equal(d.planetFilter, "Taris");
   assert.equal(d.sort, "used");
-  assert.ok(!encodeUrlState({ ...base, planetFilter: "", sort: "name" }, planetCatalog.rows, PF, "/x/").includes("sort="));
+  assert.ok(!encodeUrlState({ ...base, planetFilter: "", sort: "" }, planetCatalog.rows, PF, "/x/").includes("sort="));
+  assert.ok(encodeUrlState({ ...base, planetFilter: "", sort: "name" }, planetCatalog.rows, PF, "/x/").includes("sort=name"));
+});
+
+test("browsing defaults to most used, full-text keeps relevance, an explicit choice wins", () => {
+  assert.equal(effectiveSort({ sort: "", mode: "quick", query: "" }), "used");
+  assert.equal(effectiveSort({ sort: "", mode: "quick", query: "k_inc" }), "used");
+  assert.equal(effectiveSort({ sort: "", mode: "code", query: "GetFirstPC" }), "name");
+  assert.equal(effectiveSort({ sort: "used", mode: "code", query: "GetFirstPC" }), "used");
+  assert.equal(effectiveSort({ sort: "name", mode: "quick", query: "" }), "name");
 });
