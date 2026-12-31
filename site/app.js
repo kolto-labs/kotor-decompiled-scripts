@@ -123,30 +123,20 @@ async function copyWithFeedback(btn, text) {
   );
 }
 
-function initCrtToggle() {
-  const crtBtn = el("crt-toggle");
-  let on = false;
-  try {
-    on = localStorage.getItem("kolto:crt") === "1";
-  } catch {
-    on = false;
-  }
-  const apply = (enabled) => {
-    document.documentElement.classList.toggle("crt", enabled);
-    if (crtBtn) crtBtn.setAttribute("aria-pressed", String(enabled));
+// The Kolto Labs navbar, settings and music (built from kolto-labs/site by
+// tools/kolto_shell). It loads after the page is usable and the explorer works
+// without it if it fails to load.
+function loadKoltoShell() {
+  const start = async () => {
+    try {
+      await import("./vendor/kolto-shell/shell.js");
+      window.KoltoShell.mount(el("kolto-shell"), { defaultSound: "off" });
+    } catch {
+      el("kolto-shell")?.remove();
+    }
   };
-  apply(on);
-  if (crtBtn) {
-    crtBtn.addEventListener("click", () => {
-      on = !on;
-      apply(on);
-      try {
-        localStorage.setItem("kolto:crt", on ? "1" : "0");
-      } catch {
-        // Ignore storage errors (e.g., restricted storage)
-      }
-    });
-  }
+  if ("requestIdleCallback" in window) requestIdleCallback(start, { timeout: 1500 });
+  else setTimeout(start, 300);
 }
 
 function updateModeUi() {
@@ -497,6 +487,7 @@ async function selectScript(id, targetLine, diffBaseId = null) {
   const row = state.rows[id];
   if (!row) return;
   hideCtxMenu();
+  window.KoltoShell?.navigated();
   state.selectedId = id;
   state.diffBase = diffBaseId;
   state.line = targetLine || null;
@@ -977,7 +968,7 @@ function renderRelationships(id) {
 }
 
 async function init() {
-  initCrtToggle();
+  loadKoltoShell();
   const initialPath = readUrl();
   const resp = await fetch("./data/catalog.json");
   const catalog = await resp.json();

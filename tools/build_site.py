@@ -452,6 +452,9 @@ def emit_site(
         for asset in site_src.iterdir():
             if asset.is_file() and not asset.name.endswith(".test.mjs"):
                 shutil.copy2(asset, out_dir / asset.name)
+        vendor = site_src / "vendor"
+        if vendor.is_dir():
+            shutil.copytree(vendor, out_dir / "vendor", dirs_exist_ok=True)
 
     return len(catalog_json.encode("utf-8"))
 
