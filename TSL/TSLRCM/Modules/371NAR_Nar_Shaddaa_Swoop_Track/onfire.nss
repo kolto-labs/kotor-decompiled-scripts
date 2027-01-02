@@ -24,9 +24,6 @@ int StartingConditional() {
 	if ((fPositionY > 3800.0)) {
 		return 0;
 	}
-	if ((nGear < (-1))) {
-		return 0;
-	}
 	if ((nGear == (-1))) {
 		oSound = GetObjectByTag("Penalty", 0);
 		SoundObjectPlay(oSound);

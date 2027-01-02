@@ -9,7 +9,7 @@ int StartingConditional() {
 	float fAccel1 = 20.0;
 	float fAccel2 = 8.0;
 	float fAccel3 = 6.0;
-	float fAccel4 = 3.0;
+	float fAccel4 = 4.0;
 	float fAccel5 = 2.0;
 	object oSound;
 	nSpeedUpgrade = SWMG_GetSwoopUpgrade(0);
@@ -27,7 +27,7 @@ int StartingConditional() {
 		if ((nGear == 0)) {
 			nGear = (nGear + 1);
 			SWMG_SetPlayerMinSpeed((fSpeed1 * fSpeedScale));
-			SWMG_SetPlayerMaxSpeed(((fSpeed1 * 2) * fSpeedScale));
+			SWMG_SetPlayerMaxSpeed((fSpeed2 + 10.0));
 			SWMG_SetPlayerAccelerationPerSecond((fAccel1 * fAccelScale));
 			vector vTunnelNeg;
 			vTunnelNeg.x = (-13.0);
@@ -41,7 +41,7 @@ int StartingConditional() {
 				if ((fSpeed > fSpeed2)) {
 					nGear = (nGear + 1);
 					SWMG_SetPlayerMinSpeed((fSpeed2 * fSpeedScale));
-					SWMG_SetPlayerMaxSpeed(((fSpeed2 * 2) * fSpeedScale));
+					SWMG_SetPlayerMaxSpeed((fSpeed3 + 10.0));
 					SWMG_SetPlayerAccelerationPerSecond((fAccel2 * fAccelScale));
 				}
 				else {
@@ -53,7 +53,7 @@ int StartingConditional() {
 					if ((fSpeed > fSpeed3)) {
 						nGear = (nGear + 1);
 						SWMG_SetPlayerMinSpeed((fSpeed3 * fSpeedScale));
-						SWMG_SetPlayerMaxSpeed(((fSpeed3 * 1.9) * fSpeedScale));
+						SWMG_SetPlayerMaxSpeed((fSpeed4 + 5.0));
 						SWMG_SetPlayerAccelerationPerSecond(((fAccel3 * fAccelScale) * fAccelScale));
 					}
 					else {
@@ -65,7 +65,7 @@ int StartingConditional() {
 						if ((fSpeed > fSpeed4)) {
 							nGear = (nGear + 1);
 							SWMG_SetPlayerMinSpeed((fSpeed4 * fSpeedScale));
-							SWMG_SetPlayerMaxSpeed(((fSpeed4 * 1.5) * fSpeedScale));
+							SWMG_SetPlayerMaxSpeed((fSpeed5 + 5.0));
 							SWMG_SetPlayerAccelerationPerSecond(((fAccel4 * fAccelScale) * fAccelScale));
 						}
 						else {

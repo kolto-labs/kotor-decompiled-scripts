@@ -42,30 +42,31 @@ int StartingConditional() {
 		float fMinSpeed;
 		float fMaxSpeed;
 		float fAcceleration;
+		AurPostString(("Mine - New Gear: " + IntToString(nNewGear)), 0, 17, 5.0);
 		switch (nNewGear) {
 			default:
 			case 1:
 				fSpeed = 35.0;
 				fMinSpeed = (fSpeed1 * fSpeedScale);
-				fMaxSpeed = ((fSpeed1 * 2) * fSpeedScale);
+				fMaxSpeed = (fSpeed2 + 10.0);
 				fAcceleration = (fAccel1 * fAccelScale);
 				break;
 			case 2:
 				fSpeed = 60.0;
 				fMinSpeed = (fSpeed2 * fSpeedScale);
-				fMaxSpeed = ((fSpeed2 * 2) * fSpeedScale);
+				fMaxSpeed = (fSpeed3 + 10.0);
 				fAcceleration = (fAccel2 * fAccelScale);
 				break;
 			case 3:
 				fSpeed = 100.0;
 				fMinSpeed = (fSpeed3 * fSpeedScale);
-				fMaxSpeed = ((fSpeed3 * 1.9) * fSpeedScale);
+				fMaxSpeed = (fSpeed4 + 5.0);
 				fAcceleration = (fAccel3 * fAccelScale);
 				break;
 			case 4:
 				fSpeed = 150.0;
 				fMinSpeed = (fSpeed4 * fSpeedScale);
-				fMaxSpeed = ((fSpeed4 * 1.5) * fSpeedScale);
+				fMaxSpeed = (fSpeed5 + 5.0);
 				fAcceleration = (fAccel4 * fAccelScale);
 				break;
 		}
