@@ -7,13 +7,12 @@ int StartingConditional() {
 		int nDamage = 100;
 		object oSound = GetObjectByTag("Damage", 0);
 		SoundObjectPlay(oSound);
-		object oSwoop = SWMG_GetPlayer();
 		location lImpact;
-		vector vPosition = SWMG_GetPosition(oSwoop);
+		vector vPosition = SWMG_GetPosition(oPlayer);
 		lImpact = Location(vPosition, 0.0);
 		ApplyEffectAtLocation(0, EffectVisualEffect(1044, 0), lImpact, 0.0);
 		SWMG_DestroyMiniGameObject(OBJECT_SELF);
-		SWMG_PlayAnimation(oSwoop, "", 0, 0, 0);
+		SWMG_PlayAnimation(oPlayer, "", 0, 0, 0);
 		int nOldGear = GetGlobalNumber("MIN_RACE_GEAR");
 		int nNewGear = (nOldGear - 2);
 		if ((nNewGear < 1)) {
@@ -47,25 +46,25 @@ int StartingConditional() {
 			case 1:
 				fSpeed = 35.0;
 				fMinSpeed = (fSpeed1 * fSpeedScale);
-				fMaxSpeed = ((fSpeed1 * 2) * fSpeedScale);
+				fMaxSpeed = (fSpeed2 + 10.0);
 				fAcceleration = (fAccel1 * fAccelScale);
 				break;
 			case 2:
 				fSpeed = 60.0;
 				fMinSpeed = (fSpeed2 * fSpeedScale);
-				fMaxSpeed = ((fSpeed2 * 2) * fSpeedScale);
+				fMaxSpeed = (fSpeed3 + 10.0);
 				fAcceleration = (fAccel2 * fAccelScale);
 				break;
 			case 3:
 				fSpeed = 100.0;
 				fMinSpeed = (fSpeed3 * fSpeedScale);
-				fMaxSpeed = ((fSpeed3 * 1.9) * fSpeedScale);
+				fMaxSpeed = (fSpeed4 + 5.0);
 				fAcceleration = (fAccel3 * fAccelScale);
 				break;
 			case 4:
 				fSpeed = 150.0;
 				fMinSpeed = (fSpeed4 * fSpeedScale);
-				fMaxSpeed = ((fSpeed4 * 1.5) * fSpeedScale);
+				fMaxSpeed = (fSpeed5 + 5.0);
 				fAcceleration = (fAccel4 * fAccelScale);
 				break;
 		}
@@ -75,18 +74,18 @@ int StartingConditional() {
 		SWMG_SetPlayerAccelerationPerSecond(fAcceleration);
 		oSound = GetObjectByTag(("Engine0" + IntToString(nNewGear)), 0);
 		SoundObjectPlay(oSound);
-		SWMG_PlayAnimation(oSwoop, ("cDistL" + IntToString(nNewGear)), 0, 0, 0);
-		SWMG_PlayAnimation(oSwoop, "damage", 0, 0, 1);
-		SWMG_PlayAnimation(oSwoop, (("gear" + IntToString(nNewGear)) + "l"), 1, 0, 1);
-		int nHitPoints = SWMG_GetHitPoints(oSwoop);
+		SWMG_PlayAnimation(oPlayer, ("cDistL" + IntToString(nNewGear)), 0, 0, 0);
+		SWMG_PlayAnimation(oPlayer, "damage", 0, 0, 1);
+		SWMG_PlayAnimation(oPlayer, (("gear" + IntToString(nNewGear)) + "l"), 1, 0, 1);
+		int nHitPoints = SWMG_GetHitPoints(oPlayer);
 		int nRemainingHP = (nHitPoints - nDamage);
 		if ((nRemainingHP < 0)) {
 			nRemainingHP = 0;
 		}
-		SetLocalNumber(GetObjectByTag("racedialog", 0), SW_NUMBER_HEALERAI_THRESHOLD, FloatToInt(((100.0 * nRemainingHP) / SWMG_GetMaxHitPoints(oSwoop))));
-		SWMG_SetFollowerHitPoints(oSwoop, nRemainingHP);
+		SetLocalNumber(GetObjectByTag("racedialog", 0), SW_NUMBER_HEALERAI_THRESHOLD, FloatToInt(((100.0 * nRemainingHP) / SWMG_GetMaxHitPoints(oPlayer))));
+		SWMG_SetFollowerHitPoints(oPlayer, nRemainingHP);
 		SWMG_SetPlayerInvincibility(1.0);
-		SWMG_StartInvulnerability(oSwoop);
+		SWMG_StartInvulnerability(oPlayer);
 	}
 	return 0;
 }

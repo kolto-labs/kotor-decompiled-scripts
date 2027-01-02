@@ -1,5 +1,3 @@
-// Byte code does not match
-
 struct structtype2 {
 	int int1;
 	int int3;
@@ -1243,11 +1241,9 @@ int sub79(object objectParam1) {
 			if ((oShapeObject == OBJECT_SELF)) {
 			int8 = 0;
 			}
-			int8;
 			if ((int8 && GetIsDead(oShapeObject))) {
 			int8 = 0;
 			}
-			int8;
 			if ((int8 && (!GetIsFriend(oShapeObject, OBJECT_SELF)))) {
 			int8 = 0;
 			}
@@ -2719,7 +2715,6 @@ talent sub35(int intParam1) {
 		}
 		nLocal = (nLocal + 1);
 		SetLocalNumber(OBJECT_SELF, intGLOB_14, nLocal);
-		int9;
 		if ((int9 && (nLocal >= int12))) {
 			SetLocalNumber(OBJECT_SELF, intGLOB_8, 3);
 			SetLocalNumber(OBJECT_SELF, intGLOB_7, int2);
